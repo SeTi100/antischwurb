@@ -139,6 +139,12 @@ seiten_vorlage_widerlegung:
 sprachregeln: # Entscheidungen F-13 / F-15 (2026-11-28)
   rechtschreibung: CH # F-13 Option A: "ss" statt "ß", «…» statt „…“ (Linter: Warnung)
   gender_sonderzeichen_verboten: true # F-15: neutrale Formen ("Forschende"), keine :innen/*innen/_innen//innen/Binnen-I (Linter: Fehler)
+  gender_sonderzeichen_muster: # E-027, ergänzt durch P8 2026-11-28 (Linter: exit 1)
+    - "\\w+(:|\\*|_|/)innen\\b"
+    - "\\b\\w+[a-z]Innen\\b" # Binnen-I
+  anrede_verboten: # E-026, ergänzt durch P8 (Linter: Fehler; «Sie»/«Ihr» am Satzanfang als Warnung zur Sichtprüfung)
+    - "\\b(du|Du|dich|dir|dein\\w*|euch|euer\\w*)\\b"
+    - "(?<![.!?»] )\\b(Sie|Ihnen|Ihr|Ihre[nmrs]?)\\b"
 
 sperrwoerter_und_ersatz:
   hart_gesperrt: # CI-Fehler bei Vorkommen im öffentlichen Text
