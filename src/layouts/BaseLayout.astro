@@ -1,0 +1,31 @@
+---
+import "../styles/basis.css";
+
+interface Props {
+  titel: string;
+  beschreibung?: string;
+  /** false für Seiten ohne eigene Adresse (z. B. 404) */
+  kanonisch?: boolean;
+}
+
+const { titel, beschreibung = "Klimafakten mit Quellen und geprüften Daten.", kanonisch = true } = Astro.props;
+const seitentitel = titel === "antischwurb" ? titel : `${titel} · antischwurb`;
+---
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitentitel}</title>
+    <meta name="description" content={beschreibung} />
+    {kanonisch && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    {!kanonisch && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <header class="kopf"><div class="seite"><a href="/">antischwurb</a></div></header>
+    <main class="seite">
+      <slot />
+    </main>
+    <footer class="fuss"><div class="seite">Texte und Grafiken: CC BY 4.0 (Ausnahmen siehe Quellen).</div></footer>
+  </body>
+</html>
