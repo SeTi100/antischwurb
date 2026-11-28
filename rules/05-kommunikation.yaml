@@ -136,14 +136,18 @@ seiten_vorlage_widerlegung:
     pflicht: true
     min_eintraege: 2
 
+sprachregeln: # Entscheidungen F-13 / F-15 (2026-11-28)
+  rechtschreibung: CH # F-13 Option A: "ss" statt "ß", «…» statt „…“ (Linter: Warnung)
+  gender_sonderzeichen_verboten: true # F-15: neutrale Formen ("Forschende"), keine :innen/*innen/_innen//innen/Binnen-I (Linter: Fehler)
+
 sperrwoerter_und_ersatz:
   hart_gesperrt: # CI-Fehler bei Vorkommen im öffentlichen Text
     - wort: "Schwurbler"
       ersatz: "skeptische Menschen / falsche Behauptung"
     - wort: "Klimaleugner"
-      ersatz: "Skeptiker:innen / ablehnende Behauptung"
+      ersatz: "skeptische Menschen / ablehnende Behauptung"
     - wort: "Querdenker"
-      ersatz: "Kritiker:innen / skeptische Stimmen"
+      ersatz: "kritische Stimmen / skeptische Menschen"
     - wort: "Idiot"
       ersatz: "(streichen – nie Personen abwerten)"
     - wort: "Dummheit"

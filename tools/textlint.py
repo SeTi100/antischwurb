@@ -6,7 +6,10 @@ Harte Fehler (Exit-Code 1, CI rot):
   - Wort aus sperrwoerter_und_ersatz.hart_gesperrt im Text
   - Pflichtabschnitt aus seiten_vorlage_widerlegung fehlt (nur Widerlegungs-Seiten)
 
+  - Genderzeichen/Binnen-I (sprachregeln.gender_sonderzeichen_verboten, F-15)
+
 Warnungen (CI bleibt grün, Hinweis im PR):
+  - „ß“ und „…“-Anführungszeichen bei sprachregeln.rechtschreibung: CH (F-13)
   - Wort aus warnung_pruefen
   - Satz länger als satzlaenge_hart_max, Ø-Satzlänge über satzlaenge_schnitt_max
   - Flesch-Amstad unter flesch_amstad_min, Wiener Sachtextformel 4 über wiener_sachtextformel_4_max
@@ -70,8 +73,11 @@ def frontmatter_trennen(roh: str) -> tuple[dict, str, int]:
     return {}, roh, 0
 
 
-def klartext(md: str) -> str:
-    """Markdown → Lesetext. Zeilenzahl bleibt erhalten (für Zeilenangaben)."""
+def klartext(md: str, hervorhebung_entfernen: bool = True) -> str:
+    """Markdown → Lesetext. Zeilenzahl bleibt erhalten (für Zeilenangaben).
+
+    hervorhebung_entfernen=False lässt * und _ stehen (nötig für den Gender-Check,
+    sonst würde aus „Leser*innen“ unbemerkt „Leserinnen“)."""
     t = re.sub(r"```.*?```", lambda m: "\n" * m.group(0).count("\n"), md, flags=re.S)
     t = re.sub(r"`[^`]*`", " ", t)
     t = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), t, flags=re.S)
@@ -80,7 +86,8 @@ def klartext(md: str) -> str:
     t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)  # Links
     t = re.sub(r"<[^>]+>", " ", t)  # HTML/MDX-Tags
     t = re.sub(r"^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+", "", t, flags=re.M)
-    t = re.sub(r"[*_]{1,3}", "", t)
+    if hervorhebung_entfernen:
+        t = re.sub(r"[*_]{1,3}", "", t)
     return t
 
 
@@ -140,6 +147,35 @@ def lesbarkeit(text: str) -> dict | None:
 
 
 # ---------------------------------------------------------------- Prüfungen
+
+# F-15: Genderzeichen und Binnen-I (Leser:innen, Leser*in, Leser_innen, Leser/-innen, LeserInnen)
+GENDER_RE = re.compile(
+    r"[A-Za-zÄÖÜäöüß]+(?:[:*_·]|/-?)[iI]n(?:nen)?\b"
+    r"|[A-Za-zÄÖÜäöüß]*[a-zäöüß]{3}In(?:nen)?\b"
+)
+GENDER_AUSNAHMEN = ("linkedin",)
+# F-13 Option A (CH): ss statt ß, «…» statt „…“
+CH_RE = re.compile(r"[A-Za-zÄÖÜäöü]*ß[A-Za-zÄÖÜäöüß]*|[„“]")
+
+
+def pruefe_sprachregeln(datei, texte, regeln) -> list[Befund]:
+    """texte: Liste (text_mit_hervorhebung, zeilenversatz, herkunft)."""
+    sr = regeln.get("sprachregeln", {}) or {}
+    befunde = []
+    for text, versatz, herkunft in texte:
+        if sr.get("gender_sonderzeichen_verboten"):
+            for m in GENDER_RE.finditer(text):
+                if m.group(0).lower() in GENDER_AUSNAHMEN:
+                    continue
+                befunde.append(Befund(datei, zeile_von(text, m.start(), versatz) if versatz >= 0 else 1, "error",
+                                      f"Genderzeichen „{m.group(0)}“{herkunft} → neutrale Form verwenden "
+                                      f"(z. B. „Forschende“, „Lesende“, „skeptische Menschen“)"))
+        if str(sr.get("rechtschreibung", "")).upper() == "CH":
+            for m in CH_RE.finditer(text):
+                hinweis = "„ß“ → „ss“ (Schweizer Rechtschreibung)" if "ß" in m.group(0) else "„…“ → «…» (Schweizer Anführungszeichen)"
+                befunde.append(Befund(datei, zeile_von(text, m.start(), versatz) if versatz >= 0 else 1, "warning",
+                                      f"„{m.group(0)}“{herkunft}: {hinweis}"))
+    return befunde
 
 def wort_muster(wort: str) -> re.Pattern:
     teile = [re.escape(t) for t in wort.split()]
@@ -285,6 +321,8 @@ def pruefe_datei(datei: Path, regeln: dict) -> list[Befund]:
     texte = [(text, versatz, "")] + [(v, -1, f" (Frontmatter `{k}`)") for k, v in frontmatter_texte(fm)]
     ist_widerlegung = WIDERLEGUNG_DIR.name in datei.parts
     befunde = pruefe_woerter(datei, texte, regeln)
+    roh_texte = [(klartext(body, hervorhebung_entfernen=False), versatz, "")] + texte[1:]
+    befunde += pruefe_sprachregeln(datei, roh_texte, regeln)
     befunde += pruefe_lesbarkeit(datei, text, versatz, regeln.get("lesbarkeit_ziele", {}), ist_widerlegung)
     if ist_widerlegung:
         befunde += pruefe_vorlage(datei, fm, body, versatz, regeln.get("seiten_vorlage_widerlegung", []))
