@@ -8,6 +8,7 @@ Statische Website mit automatisch aktualisierten, geprüften Daten.
 ## Inhalte und Schemas
 
 Inhalte liegen in `src/content/` (`quellen/`, `behauptungen/`, `bereiche/`, `grafiken/`, `glossar.yaml`). `src/content/schemas.ts` beschreibt jedes Feld (Zod), `src/content.config.ts` bindet die Schemas ein und prüft Querverweise. Ein Literatur-Eintrag mit Datenart, ein Datensatz ohne Datenart oder ein Verweis auf eine fehlende Quelle bricht den Build ab. Tests: `npm test`.
+
 ## Header und Weiterleitungen
 
 `public/_headers` setzt die CSP (`default-src 'self'`, kein Inline-Code), Sicherheits-Header und Cache-Regeln (`/_astro/*` ein Jahr, `/sw.js` no-cache). `public/_redirects` leitet `/themen/methoden-datenarten/` per 301 auf `/methodik/` um. Der Build-Report prüft Inline-Code und die Free-Plan-Limits von Cloudflare (20 000 Dateien, 25 MiB je Datei, `_headers`/`_redirects`-Regeln).
