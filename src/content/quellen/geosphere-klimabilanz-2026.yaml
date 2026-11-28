@@ -1,0 +1,33 @@
+id: geosphere-klimabilanz-2026
+quellentyp: amt
+titel: 'GeoSphere Austria: Klimabilanz August 2026'
+institution: GeoSphere Austria
+rang: 4
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'GeoSphere Austria (03.09.2026): Klimabilanz (Presseunterlage).'
+doi: null
+landing_url: https://www.geosphere.at/de/dokumente/news/news_presse/klimabilanz_august-2026_final.pdf/@@download/file
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Der österreichische Wetterdienst ordnet aktuelle Messwerte in seine Messreihe seit
+  1767 ein.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: messreihe-1767
+  abschnitt: Klimabilanz
+  kernaussage: Österreich hat eine Messreihe seit 1767 (Tiefland) bzw. 1851 (Gipfel) und verzeichnet darin
+    neue Rekorde.

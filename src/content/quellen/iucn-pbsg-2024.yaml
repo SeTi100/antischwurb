@@ -1,0 +1,38 @@
+id: iucn-pbsg-2024
+quellentyp: amt
+titel: 'IUCN: Statusbericht der Eisbären-Teilpopulationen (2024)'
+institution: IUCN/SSC Polar Bear Specialist Group
+rang: 4
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'IUCN/SSC Polar Bear Specialist Group (Oktober 2024): Status Report on the World''s Polar Bear
+  Subpopulations.'
+doi: null
+landing_url: https://www.iucn-pbsg.org/wp-content/uploads/2024/11/PBSG-Status-Criteria-and-Report_Final_2024Oct7.pdf
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Die Fachgruppe der Weltnaturschutzunion bewertet regelmässig den Zustand aller Eisbär-Bestände.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: 20-teilpopulationen
+  abschnitt: Statusbericht
+  kernaussage: Es gibt 20 Teilpopulationen mit sehr unterschiedlicher Lage; für mehrere fehlen verlässliche
+    Zählungen.
+- id: abkommen-1973
+  abschnitt: Hintergrund
+  kernaussage: Nach dem internationalen Schutzabkommen von 1973 erholten sich mehrere Bestände von der
+    Überjagung.
+  herkunft: P2 (eisbaeren-nehmen-zu, wahrer_kern)

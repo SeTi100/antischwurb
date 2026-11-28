@@ -1,0 +1,17 @@
+id: isotopen-kohlenstoffbudget
+titel: Herkunft des CO₂ und Emissionen der Länder
+kernfrage: Woher stammt das zusätzliche CO₂, und wer stösst wie viel aus?
+intro: Isotope und Sauerstoff zeigen die fossile Herkunft des zusätzlichen CO₂. Die Länderdaten zeigen,
+  wie verschieden Anteile je nach Blickwinkel ausfallen.
+hauptgrafik: kohlenstoff-fingerabdruck
+pflichtlink:
+  label: 'Länderperspektive: «Nur 2 %»'
+  href: /behauptungen/nur-zwei-prozent/#laenderperspektive
+name_p1: Isotopen-Signatur des CO2 & globales Kohlenstoffbudget
+pfad: /themen/isotopen-kohlenstoffbudget/
+behauptungen:
+- co2-mensch-anteil-winzig
+- deutschland-nur-zwei-prozent
+- china-baut-kohlekraftwerke
+sekundaer:
+- co2-folgt-temperatur

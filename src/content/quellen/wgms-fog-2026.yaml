@@ -1,0 +1,36 @@
+id: wgms-fog-2026
+quellentyp: datensatz
+titel: Gletscherschwankungen weltweit (WGMS Fluctuations of Glaciers 2026)
+titel_original: WGMS Fluctuations of Glaciers (FoG) Database 2026
+institution: World Glacier Monitoring Service (WGMS, Universitaet Zuerich)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'WGMS (2026): Fluctuations of Glaciers Database, World Glacier Monitoring Service, Zurich.'
+doi: 10.5904/wgms-fog-2026-02-10
+landing_url: https://wgms.ch/data_exploration/
+download_url: https://wgms.ch/downloads/DOI-WGMS-FoG-2026-02-10.zip
+lizenz: CC-BY-4.0
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: true
+import_modus: automatisch
+baseline: n/a (jaehrliche Bilanz)
+einfache_erklaerung: Der World Glacier Monitoring Service in Zürich sammelt Gletschermessungen aus aller
+  Welt, auch aus Österreich und Deutschland.
+rohdaten_basis:
+- Nationale Gletschermessnetze (inkl. GLAMOS, AT, DE)
+unabhaengigkeit_hinweis: Konsolidiertes globales Referenznetz; integriert GLAMOS (CH) sowie oesterreichische/bayerische/globale
+  Gletscherreihen.
+update_intervall: jaehrlich (Release 2026-02-10)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: Versions-ZIP-Name mit Datum unter wgms.ch
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: alpen-massenbilanz
+  abschnitt: DOI-WGMS-FoG-2026-02-10.zip, Massenbilanz-Tabelle, gefiltert auf Gletscher in CH/AT/DE
+  kernaussage: Auch Gletscher in Österreich und Deutschland verlieren seit Jahrzehnten Masse.
+  herkunft: P3 (bereiche regional-dach-klima-gletscher); Pipeline-Filter

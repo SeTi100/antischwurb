@@ -1,0 +1,36 @@
+id: noaa-sil-d13c-mlo
+quellentyp: datensatz
+titel: Kohlenstoff-13 im CO₂ am Mauna Loa (NOAA/INSTAAR)
+titel_original: NOAA GML / INSTAAR Stable Carbon Isotope (d13C in CO2) – Mauna Loa
+institution: NOAA GML & INSTAAR Stable Isotope Lab (University of Colorado)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'White, J. W. C. et al. (2015): Stable Isotopic Composition of Atmospheric CO2 (1990-2014), INSTAAR
+  / NOAA ESRL GML.'
+doi: n/a
+landing_url: https://gml.noaa.gov/aftp/data/trace_gases/co2c13/flask/README_surface_flask_co2c13.html
+download_url: https://gml.noaa.gov/aftp/data/trace_gases/co2c13/flask/surface/co2c13_mlo_surface-flask_1_sil_month.txt
+lizenz: US Public Domain / NOAA GML
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: VPDB-CO2 Referenzskala (Permille)
+einfache_erklaerung: Kohlenstoff aus Pflanzen und fossilen Brennstoffen enthält weniger schweres Kohlenstoff-13.
+  Sinkt dieser Anteil in der Luft, stammt das zusätzliche CO₂ aus solchen Quellen.
+rohdaten_basis:
+- Flaschenproben Mauna Loa, Isotopen-Massenspektrometrie
+unabhaengigkeit_hinweis: Eigenes Isotopen-Massenspektrometrie-Verfahren (Suess-Effekt); zeigt direkten
+  Rueckgang des schweren 13C-Isotops durch fossile (biogene) Kohlenstoffquellen.
+update_intervall: historisch eingefroren (Stand 2014-12, Last-Modified 2015-10-26)
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: Letzte Datenzeile (MLO 2014 12 -8.429)
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: d13c-abnahme
+  abschnitt: co2c13_mlo_surface-flask_1_sil_month.txt, Reihe 1990–2014
+  kernaussage: Der Anteil von Kohlenstoff-13 im CO₂ sank bis 2014 auf -8,429 Promille (Suess-Effekt).

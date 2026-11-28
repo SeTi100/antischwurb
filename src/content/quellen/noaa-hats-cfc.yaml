@@ -1,0 +1,36 @@
+id: noaa-hats-cfc
+quellentyp: datensatz
+titel: FCKW-11 und FCKW-12 in der Luft (NOAA HATS)
+titel_original: NOAA GML HATS Combined CFC-11 & CFC-12 Global Monthly Means
+institution: NOAA Global Monitoring Laboratory (Halocarbons & other Atmospheric Trace Species)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Montzka, S. A. / Dutton, G. S. et al. (2026): NOAA HATS Combined CFC-11 and CFC-12 Data, NOAA
+  GML.'
+doi: n/a
+landing_url: https://gml.noaa.gov/hats/combined/CFC11.html
+download_url: https://gml.noaa.gov/aftp/data/hats/cfcs/cfc11/combined/HATS_global_F11.txt
+lizenz: US Public Domain / NOAA GML
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutwerte ppt)
+einfache_erklaerung: Ein weltweites Messnetz misst, wie viel der ozonschädlichen FCKW noch in der Luft
+  sind.
+rohdaten_basis:
+- NOAA-HATS-Bodenmessnetz (Gaschromatographie)
+unabhaengigkeit_hinweis: Eigenes globales Boden-GC-MS/ECD-Netzwerk unabhaengig von NASA-Satelliten und
+  AGAGE.
+update_intervall: halbjaehrlich / jaehrlich (Last-Modified 2026-06-11 bis 2026-06)
+update_intervall_tage: 183
+karenz_tage: 45
+stand_erkennen: 'Letzte Year/Month-Zeile & Date-Header (# Date: 2026-06-11)'
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: fckw-ruecklauf
+  abschnitt: HATS_global_F11.txt und HATS_global_F12.txt, 1977–2026
+  kernaussage: Die Konzentration von FCKW-11 und FCKW-12 sinkt seit ihrem Höchststand.

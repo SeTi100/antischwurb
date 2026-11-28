@@ -1,0 +1,36 @@
+id: meteoschweiz-ch2025
+quellentyp: amt
+titel: Klimazukunft Schweiz CH2025 (MeteoSchweiz, 2025)
+institution: MeteoSchweiz / NCCS
+rang: 4
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'MeteoSchweiz (03.11.2025): Klimazukunft Schweiz – CH2025 (Broschüre).'
+doi: null
+landing_url: https://www.meteoschweiz.admin.ch/dam/jcr:eaf5e318-06ac-4448-9be1-2810ec867688/Broschuere_CH2025_DE_Spread.pdf
+download_url: https://www.meteoschweiz.admin.ch/dam/jcr:eaf5e318-06ac-4448-9be1-2810ec867688/Broschuere_CH2025_DE_Spread.pdf
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Die Klimaszenarien des Bundes zeigen, wie stark sich die Schweiz schon erwärmt hat
+  und was zu erwarten ist.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: ueber-2-grad
+  abschnitt: Kernaussagen
+  kernaussage: Die Schweiz hat sich seit vorindustrieller Zeit bereits um über 2,0 °C erwärmt.
+- id: hitze-haeufiger
+  abschnitt: Extremereignisse
+  kernaussage: Ein Hitzeereignis, das heute einmal in 50 Jahren vorkommt, wird in einer 1,5-Grad-Welt
+    2,6-mal und in einer 3-Grad-Welt 16,7-mal häufiger.

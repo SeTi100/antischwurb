@@ -1,0 +1,90 @@
+id: schweizer-gletscher
+titel: Gletscher der Alpen verlieren Eis
+untertitel: Jährliche Massenbilanz in Meter Wasseräquivalent; kumuliert seit Messbeginn
+seiten:
+- alpengletscher-waren-frueher-schon-klein
+- regional-dach-klima-gletscher
+- klima-waermeinseleffekt
+datenarten:
+- messung
+dach_umschalter: true
+dach_varianten:
+  CH:
+    standard: true
+    datensaetze:
+    - id: wgms-fog-2026
+      label: Schweizer Referenzgletscher (WGMS)
+      datenart: messung
+      farbe: '#0072B2'
+      linienstil: solid
+      hat_fehlerband: true
+      lttb_erlaubt: false
+      hinweis: 'F-26-Empfehlung: Grafik auf WGMS (CC BY 4.0, ephemer), Textzahlen aus GLAMOS-Bericht'
+    alternative:
+      id: glamos-massbalance
+      status: NC-Fallback, nur nach Lizenzantwort (E-030)
+  DE:
+    datensaetze:
+    - id: wgms-fog-2026
+      label: Gletscher in Deutschland (WGMS)
+      datenart: messung
+      farbe: '#0072B2'
+      linienstil: solid
+      hat_fehlerband: false
+      lttb_erlaubt: true
+  AT:
+    datensaetze:
+    - id: wgms-fog-2026
+      label: Gletscher in Österreich (WGMS)
+      datenart: messung
+      farbe: '#0072B2'
+      linienstil: solid
+      hat_fehlerband: false
+      lttb_erlaubt: true
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1914-linear
+    label: Ab Messbeginn
+    modus: linear
+    t_min: erstes Jahr in WGMS-Auswahl
+    t_max: maxYear
+  - id: 2000-linear
+    label: Ab 2000
+    modus: linear
+    t_min: 2000
+    t_max: maxYear
+  standard_preset: 1914-linear
+baseline: keine (jährliche Bilanz; kumuliert ab erstem gemeinsamen Jahr = 0)
+nc_hinweis: 'Falls GLAMOS-Daten eingesetzt werden (nach Lizenzklärung): «Daten: GLAMOS, nur nichtkommerzielle
+  Nutzung, siehe CONTENT-LICENSE.md»'
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+- gletscher
+- anzahl gemessener Gletscher
+unsicherheit_erklaerung: Das Band zeigt die Messunsicherheit der Massenbilanz, wie WGMS sie angibt. Früher
+  wurden weniger Gletscher gemessen.
+leicht_falsch_verstanden:
+- Die Balken zeigen, wie viel Eis ein Gletscher pro Jahr gewinnt oder verliert. Ein Balken unter null
+  heisst Verlust. Die Einheit Meter Wasseräquivalent beschreibt eine Wasserschicht über der ganzen Gletscherfläche.
+- Die Linie summiert alle Jahre. Ein einzelnes gutes Jahr mit viel Schnee ändert den Verlauf kaum.
+- Gemessen werden einzelne Referenzgletscher. Der GLAMOS-Bericht rechnet daraus das Volumen aller Schweizer
+  Gletscher hoch.
+no_js_fallback:
+  svg_datei: public/grafiken/schweizer-gletscher-{land}.svg
+  tabelle_aggregat: Mittlere Bilanz je 5 Jahre; kumuliert
+offene_punkte:
+- 'F-26: WGMS statt GLAMOS als Grafikquelle bis Lizenzantwort'
+p3_ids:
+- wgms-fog-2026
+p7_status:
+  wgms-fog-2026:
+    mirror: ja
+    nc: false
+    ephemer: true
+    import_modus: automatisch
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

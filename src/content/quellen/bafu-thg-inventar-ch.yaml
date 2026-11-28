@@ -1,0 +1,35 @@
+id: bafu-thg-inventar-ch
+quellentyp: datensatz
+titel: Treibhausgasinventar der Schweiz (BAFU)
+titel_original: BAFU Treibhausgasinventar der Schweiz (Ausgabe 2026)
+institution: Bundesamt fuer Umwelt (BAFU)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'BAFU (2026): Treibhausgasinventar der Schweiz 1990-2024 (Tabelle-Inventar-2026_DE.xlsx).'
+doi: n/a
+landing_url: https://www.bafu.admin.ch/de/treibhausgasinventar
+download_url: https://www.bafu.admin.ch/dam/de/sd-web/C71YhQGTyfR7/Tabelle-Inventar-2026_DE.xlsx
+lizenz: Bundescopyright (Quellenverweis Pflicht, keine explizite OGD-Kennzeichnung in DAM)
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: fallback
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1990 (Klimaziel-Referenzjahr)
+einfache_erklaerung: Das offizielle Inventar zählt alle Treibhausgase, die in der Schweiz selbst ausgestossen
+  werden, nach den Regeln der Vereinten Nationen.
+rohdaten_basis:
+- Nationales UNFCCC-Inventar
+unabhaengigkeit_hinweis: Offizielles nationales UNFCCC-Inventar der Schweiz nach IPCC-Leitlinien (Territorialprinzip
+  inkl. Brennstoff-/Treibstoffabsatz).
+update_intervall: jaehrlich (jeweils April fuer Jahr t-2)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: BAFU Landingpage /de/treibhausgasinventar auf aktuelle Tabelle-Inventar-YYYY_DE.xlsx pruefen
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: inland-1990-2024
+  abschnitt: Tabelle-Inventar-2026_DE.xlsx, Total 1990–2024
+  kernaussage: Das Inventar weist die Inlandsemissionen der Schweiz für 1990 bis 2024 aus.

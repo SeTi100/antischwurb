@@ -1,0 +1,39 @@
+id: wmo-sogc-2025
+quellentyp: sachstandsbericht
+titel: 'WMO: Zustand des globalen Klimas 2025 (erschienen 2026)'
+institution: World Meteorological Organization (WMO)
+rang: 3
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'WMO (2026): State of the Global Climate 2025.'
+doi: null
+landing_url: https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Die Weltorganisation für Meteorologie fasst jedes Jahr die wichtigsten Klimamessungen
+  aller Wetterdienste zusammen.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: 11-waermste-jahre
+  abschnitt: Kernaussagen
+  kernaussage: Die Jahre 2015 bis 2025 waren die elf wärmsten Jahre der Messgeschichte.
+- id: energieungleichgewicht
+  abschnitt: Kernaussagen
+  kernaussage: Das Energieungleichgewicht der Erde war so hoch wie noch nie in 65 Jahren Messung.
+- id: ozean-18-fach
+  abschnitt: Ozeanwärme
+  kernaussage: Die Ozeane nehmen jährlich etwa das 18-Fache des weltweiten menschlichen Energieverbrauchs
+    an Wärme auf.

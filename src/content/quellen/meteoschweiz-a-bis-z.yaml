@@ -1,0 +1,34 @@
+id: meteoschweiz-a-bis-z
+quellentyp: amt
+titel: 'MeteoSchweiz: Wetter und Klima von A bis Z'
+institution: MeteoSchweiz
+rang: 4
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'MeteoSchweiz (2026): Wetter und Klima von A bis Z.'
+doi: null
+landing_url: https://www.meteoschweiz.admin.ch/wetter/wetter-und-klima-von-a-bis-z.html
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Das Lexikon von MeteoSchweiz erklärt Fachbegriffe zu Wetter und Klima.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: nullgradgrenze
+  abschnitt: Stichwort Nullgradgrenze
+  kernaussage: Die Nullgradgrenze ist in der Schweiz seit über 150 Jahren um 200 bis 700 m gestiegen.
+- id: wetter-vs-klima
+  abschnitt: Stichworte Wetter / Klima
+  kernaussage: Wetter beschreibt den kurzfristigen Zustand, Klima den langjährigen Durchschnitt.

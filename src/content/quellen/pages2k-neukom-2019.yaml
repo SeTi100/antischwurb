@@ -1,0 +1,41 @@
+id: pages2k-neukom-2019
+quellentyp: datensatz
+titel: Globale Temperatur der letzten 2 000 Jahre (PAGES 2k 2019)
+titel_original: PAGES 2k Consortium Global Mean Surface Temperature Reconstruction (Neukom et al. 2019)
+institution: PAGES 2k Network / NOAA NCEI Paleoclimatology (Universitaet Bern u. a.)
+rang: 1
+datenart: proxy-rekonstruktion
+datenart_label: Rekonstruktion (Proxy)
+zitat: PAGES 2k Consortium (2019), Nature Geoscience 12, 643-649.
+doi: 10.1038/s41561-019-0400-0
+landing_url: https://www.ncei.noaa.gov/access/paleo-search/study/26872
+download_url: https://www.ncei.noaa.gov/pub/data/paleo/pages2k/neukom2019temp/recons/Full_ensemble_median_and_95pct_range.txt
+lizenz: US Public Domain / NOAA Paleoclimatology
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: 1961-1990 (bzw. 1850-1900 / 1951-1980 re-basierbar)
+einfache_erklaerung: Hunderte Naturarchive wie Baumringe, Korallen und Seesedimente ergeben zusammen eine
+  Temperaturkurve für die ganze Erde seit dem Jahr 1. Sieben Rechenmethoden liefern ein gemeinsames Band.
+rohdaten_basis:
+- Multi-Proxy-Netz PAGES 2k (Baumringe, Korallen, Sedimente, Eis, Dokumente)
+unabhaengigkeit_hinweis: Multi-Proxy-Netzwerk (Baumringe, Korallen, Seesedimente, Eiskerne, historische
+  Dokumente) mit 7 statistischen Rekonstruktionsmethoden.
+update_intervall: statisch
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: NOAA Study 26872
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: ensemble-2000-jahre
+  abschnitt: Full_ensemble_median_and_95pct_range.txt, Median und 95-%-Bereich, 1–2017 CE
+  kernaussage: Über fast zwei Jahrtausende kühlte die Erde leicht ab; seit dem späten 19. Jahrhundert
+    folgt ein steiler weltweiter Anstieg.
+  herkunft: P4 (synthese-pages2k)
+- id: unsicherheit-vor-1000
+  abschnitt: Full_ensemble_median_and_95pct_range.txt, Breite des 95-%-Bereichs
+  kernaussage: Vor dem Jahr 1000 gibt es weniger Archive; das Unsicherheitsband wird deshalb breiter.
+  herkunft: P4 (synthese-pages2k, Grenzen)

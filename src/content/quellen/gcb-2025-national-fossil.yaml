@@ -1,0 +1,36 @@
+id: gcb-2025-national-fossil
+quellentyp: datensatz
+titel: CO₂-Emissionen nach Ländern (Global Carbon Budget 2025)
+titel_original: Global Carbon Budget 2025 – National Fossil Carbon Emissions v1.0
+institution: Global Carbon Project / ICOS Carbon Portal
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Andrew, R. M. & Peters, G. P. (2025): National Fossil Carbon Emissions 2025 v1.0, ICOS-CP.'
+doi: 10.18160/gcp-2025
+landing_url: https://meta.icos-cp.eu/objects/loCXyssaalv6DPdO6Qdj90qQ
+download_url: https://data.icos-cp.eu/licence?ids=%5B%22loCXyssaalv6DPdO6Qdj90qQ%22%5D
+lizenz: CC-BY-4.0
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: manuell_jaehrlich
+baseline: n/a
+einfache_erklaerung: Das Global Carbon Project schätzt jedes Jahr die CO₂-Emissionen aller Länder aus
+  Kohle, Öl, Gas und Zement. Die Daten zeigen Werte im Land selbst, über den Konsum und über die Geschichte.
+rohdaten_basis:
+- Nationale Energie-, Zement- und Handelsstatistiken
+unabhaengigkeit_hinweis: Eigenstaendige Zusammenfuehrung nationaler Energie-, Zement- und Handelsdatenbanken
+  (UNFCCC, IEA, EI, Zementstatistiken).
+update_intervall: jaehrlich
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: ICOS Objekt-ID loCXyssaalv6DPdO6Qdj90qQ / GCP DOI
+aktualitaet_status_regel: manuell
+zitatstellen:
+- id: laenderreihen
+  abschnitt: National Fossil Carbon Emissions 2025 v1.0 (XLSX), territorial und konsumbasiert
+  kernaussage: Für jedes Land liegen Jahresemissionen vor; daraus lassen sich Anteile, Summen und Verläufe
+    berechnen.

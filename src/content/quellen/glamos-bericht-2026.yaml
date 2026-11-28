@@ -1,0 +1,42 @@
+id: glamos-bericht-2026
+quellentyp: amt
+titel: 'GLAMOS: Jahresbericht Schweizer Gletscher 2025/2026'
+institution: GLAMOS – Glacier Monitoring Switzerland
+rang: 4
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'GLAMOS (23.09.2026): Annual mass balance of Swiss glaciers in 2025/2026.'
+doi: null
+landing_url: https://doi.glamos.ch/pubs/annualrep/annualrep_2026.pdf
+download_url: https://doi.glamos.ch/pubs/annualrep/annualrep_2026.pdf
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Der jährliche Bericht des Schweizer Gletschermessnetzes fasst zusammen, wie viel
+  Eis die Gletscher im letzten Jahr verloren haben.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: fast-20-prozent-seit-2021
+  abschnitt: Kernaussagen 2025/2026
+  kernaussage: Seit 2021 schrumpfte das Schweizer Gletschervolumen um fast 20 %; allein 2025/2026 um 5,5
+    %.
+- id: 42-6-km3
+  abschnitt: Kernaussagen 2025/2026
+  kernaussage: Es bleiben noch rund 42,6 km³ Eis, über 30 km³ weniger als im Jahr 2000.
+- id: verlust-2022-2026-doppelt
+  abschnitt: Kernaussagen 2025/2026
+  kernaussage: Der Verlust 2022–2026 war mehr als doppelt so gross wie in jeder früheren 5-Jahres-Periode.
+- id: hochalpin-bis-3800
+  abschnitt: Messnetz
+  kernaussage: Die gemessenen Gletscher reichen bis 3 800 m ü. M., weit weg von Städten.

@@ -1,0 +1,40 @@
+id: gcb-2025-global-budget
+quellentyp: datensatz
+titel: Globales Kohlenstoffbudget 2025 (Global Carbon Project)
+titel_original: Global Carbon Budget 2025 (Global Budget v1.0)
+institution: Global Carbon Project / ICOS Carbon Portal
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Friedlingstein, P. et al. (2025/2026): Global Carbon Budget 2025, ESSD / ICOS-CP.'
+doi: 10.18160/gcp-2025
+landing_url: https://www.icos-cp.eu/impact/science/global-carbon-budget/2025
+download_url: https://data.icos-cp.eu/licence?ids=%5B%22qSjPBsV1drZnYdH-yCJMmkGn%22%5D
+lizenz: CC-BY-4.0 (mit Click-Through-Lizenzbestaetigung auf ICOS-CP)
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: manuell_jaehrlich
+baseline: n/a (jaehrliche Fluesse)
+einfache_erklaerung: Das Kohlenstoffbudget bilanziert jedes Jahr, wie viel CO₂ Menschen ausstossen und
+  wie viel davon Ozeane und Pflanzen wieder aufnehmen.
+rohdaten_basis:
+- Energiestatistiken
+- Atmosphärische CO₂-Messungen
+- Ozean-CO₂-Produkte
+- Biosphären-Modelle
+unabhaengigkeit_hinweis: Synthese aus Energiestatistiken (CDIAC/UN/BP/EI), atmosphärischen CO2-Messungen
+  (NOAA/Scripps), Ozean-CO2-Produkten (SOCAT) und Biosphaeren-Modellen.
+update_intervall: jaehrlich (jeweils im November, COP-Release)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: DOI 10.18160/gcp-2025 bzw. ICOS-CP-Landingpage
+aktualitaet_status_regel: manuell
+zitatstellen:
+- id: senken
+  abschnitt: Global Carbon Budget 2025 v1.0 (XLSX), Spalten fossil, ocean sink, land sink
+  kernaussage: Ozeane und Landpflanzen nehmen zusammen etwa die Hälfte der menschlichen CO₂-Emissionen
+    auf; der Rest bleibt in der Luft.
+  herkunft: P2 (co2-folgt-temperatur, Gegenargument, GCB 2024)

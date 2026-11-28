@@ -1,0 +1,151 @@
+id: sonne-vs-temperatur
+titel: Sonnenstrahlung und Erdtemperatur seit 1950
+untertitel: 'Oben: Sonne in W/m²; Mitte: globale Temperatur; unten: Stratosphäre und untere Lufthülle'
+seiten:
+- sonne-ist-schuld
+- sonnenaktivitaet
+datenarten:
+- messung
+kleine_vielfache: true
+datensaetze:
+- id: noaa-ncei-tsi-cdr-v03
+  label: Sonnenstrahlung (NOAA-Datenreihe)
+  datenart: messung
+  farbe: '#E69F00'
+  linienstil: solid
+  hat_fehlerband: true
+  lttb_erlaubt: false
+  hinweis: 'Orange nur mit Kontur; Linie in #000000 30 % umrandet'
+  panel: sonne
+- id: pmod-tsi-zenodo-composite
+  label: Sonnenstrahlung (Davoser Komposit ab 1978)
+  datenart: messung
+  farbe: '#CC79A7'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  panel: sonne
+- id: nasa-lasp-tsis1-tsi
+  label: Sonnenstrahlung (TSIS-1 ab 2018)
+  datenart: messung
+  farbe: '#009E73'
+  linienstil: dotted
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  panel: sonne
+- id: hadcrut-5-2-0-0
+  label: Globale Temperatur (HadCRUT5)
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: true
+  lttb_erlaubt: false
+  panel: temperatur
+  zweischichtig: Einzeljahre opacity 0.35 + 10-Jahres-Mittel
+- id: noaa-star-msu-v5-tlt
+  label: Untere Lufthülle (TLT, Satellit)
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  panel: schichten
+  serie: tlt
+- id: noaa-star-msu-v5-tlt
+  label: Stratosphäre (TLS, Satellit)
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  panel: schichten
+  serie: tls
+- id: oulu-cosmic-rays-phi
+  label: Kosmische Strahlung (optional)
+  datenart: messung
+  farbe: '#999999'
+  linienstil: dotted
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  panel: sonne
+  optional: true
+  hinweis: P7-Fallback; nur wenn Lizenz geklärt
+weggelassen:
+- silso-sunspot-v2 (NC; im MVP nur als Link auf Quellenseite)
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1950-linear
+    label: Ab 1950
+    modus: linear
+    t_min: 1950
+    t_max: maxYear
+  - id: 1978-linear
+    label: Satellitenzeit ab 1978
+    modus: linear
+    t_min: 1978
+    t_max: maxYear
+  standard_preset: 1950-linear
+baseline: 1850–1900 = 0,0 °C (Re-Basing in process_data.py, Offset im JSON-Header) (nur Temperaturpanel);
+  Sonne absolut in W/m²
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+unsicherheit_erklaerung: Das Band der Sonnenreihe zeigt die Unsicherheit der NOAA-Datenreihe. Die Unterschiede
+  zwischen den drei Sonnenreihen liegen bei Bruchteilen eines W/m².
+leicht_falsch_verstanden:
+- 'Die beiden oberen Teilgrafiken haben eigene Achsen. Zwei Kurven nebeneinander beweisen für sich keinen
+  Zusammenhang. Der Vergleich zeigt aber: Die Sonne hat keinen Aufwärtstrend.'
+- Die Sonnenachse beginnt nicht bei 0. Der Zyklus von 11 Jahren wirkt dadurch gross. Er beträgt weniger
+  als ein Tausendstel der Strahlung.
+- Unten kühlt die Stratosphäre ab, während die untere Luft wärmer wird. Eine stärkere Sonne würde beide
+  Schichten erwärmen.
+no_js_fallback:
+  svg_datei: public/grafiken/sonne-vs-temperatur.svg
+  tabelle_aggregat: Mittel je 11 Jahre (ein Sonnenzyklus) für Sonne, Temperatur, TLT und TLS
+p3_ids:
+- hadcrut-5-2-0-0
+- nasa-lasp-tsis1-tsi
+- noaa-ncei-tsi-cdr-v03
+- noaa-star-msu-v5-tlt
+- oulu-cosmic-rays-phi
+- pmod-tsi-zenodo-composite
+p7_status:
+  hadcrut-5-2-0-0:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  nasa-lasp-tsis1-tsi:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-ncei-tsi-cdr-v03:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-star-msu-v5-tlt:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  oulu-cosmic-rays-phi:
+    mirror: fallback
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  pmod-tsi-zenodo-composite:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+fallback_regel: 'Fallback-Datensätze [''oulu-cosmic-rays-phi'']: Serie nur rendern, wenn Lizenz geklärt;
+  sonst ausblenden und Link auf Quellenseite (E-010).'
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

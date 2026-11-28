@@ -1,0 +1,40 @@
+id: epica-jouzel-800kyr-temp
+quellentyp: datensatz
+titel: Antarktis-Temperatur aus dem EPICA-Dome-C-Eis (Jouzel et al. 2007)
+titel_original: EPICA Dome C 800KYr Deuterium & Temperature Estimates (Jouzel et al. 2007)
+institution: NOAA NCEI Paleoclimatology / LSCE
+rang: 1
+datenart: proxy-rekonstruktion
+datenart_label: Rekonstruktion (Proxy)
+zitat: Jouzel, J. et al. (2007), Science 317(5839), 793-796 (NOAA Study 6090).
+doi: 10.1126/science.1141038
+landing_url: https://www.ncei.noaa.gov/access/paleo-search/study/6090
+download_url: https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/epica_domec/edc3deuttemp2007-noaa.txt
+lizenz: US Public Domain / NOAA Paleoclimatology Open Data
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: Mittelwert der letzten 1000 Jahre (Antarktis-Anomalie)
+einfache_erklaerung: Das Verhältnis schwerer und leichter Wassermoleküle im Eis verrät, wie kalt es beim
+  Schneefall über der Antarktis war. Die Kurve zeigt die örtliche Temperatur, nicht das Weltmittel.
+rohdaten_basis:
+- EPICA-Dome-C-Eis (Deuterium)
+unabhaengigkeit_hinweis: Wasserisotop im Eis selbst (andere Messgroesse und anderes Altersregister als
+  Gasblasen-CO2); zeigt antarktische Polarempfindlichkeit (~2x global).
+update_intervall: statisch
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: NOAA Study 6090
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: eiszeitzyklen
+  abschnitt: edc3deuttemp2007-noaa.txt, Spalte Temperaturanomalie, 801 662–38 Jahre BP
+  kernaussage: Die Antarktis-Temperatur zeigt acht Eiszeit-Warmzeit-Zyklen in 800 000 Jahren.
+- id: polare-verstaerkung
+  abschnitt: Studien-Metadaten NOAA 6090 / P3-Feld unabhaengigkeit
+  kernaussage: Die Antarktis reagiert etwa doppelt so stark wie das globale Mittel; ein Eiszeit-Sprung
+    von rund 9–10 °C in Dome C entspricht etwa 4–6 °C weltweit.
+  herkunft: P3 + P4 (eisbohrkerne-isotope, Grenzen)

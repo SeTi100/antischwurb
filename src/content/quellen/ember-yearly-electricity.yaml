@@ -1,0 +1,36 @@
+id: ember-yearly-electricity
+quellentyp: datensatz
+titel: Stromerzeugung nach Quellen weltweit (Ember)
+titel_original: Ember Yearly Global Electricity Data
+institution: Ember Energy
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Ember (2026): Yearly Electricity Data (release_generation_yearly_global.csv), Ember Energy.'
+doi: n/a
+landing_url: https://ember-energy.org/data/yearly-electricity-data/
+download_url: https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv
+lizenz: CC-BY-4.0
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a
+einfache_erklaerung: Ember sammelt die Stromstatistiken aller Länder und zeigt, wie viel Strom aus Kohle,
+  Gas, Sonne, Wind und anderen Quellen kommt.
+rohdaten_basis:
+- Nationale Netzbetreiber- und Energiestatistiken
+unabhaengigkeit_hinweis: Eigenstaendige Zusammenfuehrung nationaler Netzbetreiber- & Statistikdaten (z.
+  B. NBS China, CEA Indien, Eurostat, BFE).
+update_intervall: jaehrlich + monatliche Ergaenzungen (Last-Modified 2026-11-17)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: Max Year je Land + Last-Modified Header
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: china-indien-mix
+  abschnitt: release_generation_yearly_global.csv, Länder China und Indien, 2000–2025
+  kernaussage: Die Stromerzeugung aus Sonne und Wind wächst in China seit Jahren stark.
+  herkunft: P2 (china-baut-kohlekraftwerke) – Werte aus Datei

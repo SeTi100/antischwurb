@@ -1,0 +1,47 @@
+id: ipcc-ar6-wg1
+quellentyp: sachstandsbericht
+titel: 'Weltklimarat IPCC: Sechster Sachstandsbericht, Teil 1 (2021)'
+institution: IPCC
+rang: 3
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'IPCC (2021): Climate Change 2021: The Physical Science Basis. Contribution of Working Group I
+  to the Sixth Assessment Report.'
+doi: 10.1017/9781009157896
+landing_url: https://www.ipcc.ch/report/ar6/wg1/
+download_url: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Der Weltklimarat fasst alle paar Jahre den Stand der Forschung zusammen. Tausende
+  Fachleute prüfen die Texte.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: mensch-hauptursache
+  abschnitt: Summary for Policymakers, Abschnitt A
+  kernaussage: Nur mit menschlichen Treibhausgasen lässt sich die beobachtete Erwärmung erklären; natürliche
+    Einflüsse allein ergeben keinen solchen Anstieg.
+- id: land-schneller
+  abschnitt: Summary for Policymakers / Kap. 2
+  kernaussage: Landflächen erwärmen sich stärker als das globale Mittel, das die Ozeane einschliesst.
+- id: wetter-klima
+  abschnitt: Kapitel 1 (Framing, Context and Methods)
+  kernaussage: Klima beschreibt die Statistik des Wetters über lange Zeiträume, meist 30 Jahre.
+  url: https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-1/
+- id: paleo-co2-rueckkopplung
+  abschnitt: Kap. 2 und 5 (Paläo-CO₂)
+  kernaussage: In der Klimageschichte wirkte CO₂ als Rückkopplung, die Erwärmung verstärkte.
+- id: aerosole-1950-1970
+  abschnitt: Kap. 3/7 (Aerosole)
+  kernaussage: Kühlende Schwefelaerosole bremsten die Erwärmung Mitte des 20. Jahrhunderts.

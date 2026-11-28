@@ -1,0 +1,107 @@
+id: ozon-fckw
+titel: FCKW in der Luft und das Ozonloch
+untertitel: 'Oben: FCKW-11 und FCKW-12 in ppt; unten: grösste Fläche des Ozonlochs je Jahr'
+seiten:
+- ozonloch-war-panikmache
+- ozonloch-schrumpft-nicht-verbot-nutzlos
+- ozonloch-erfolgsgeschichte
+datenarten:
+- messung
+kleine_vielfache: true
+datensaetze:
+- id: noaa-hats-cfc
+  label: FCKW-11 und -12 (NOAA)
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  panel: fckw
+- id: agage-12box-halocarbons
+  label: FCKW-11 und -12 (AGAGE, Gegenprobe)
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  panel: fckw
+- id: noaa-odgi
+  label: Ozon zerstörende Gase, Index (100 % = Höchststand)
+  datenart: messung
+  farbe: '#009E73'
+  linienstil: dotted
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  panel: fckw
+  optional: true
+- id: nasa-ozone-watch
+  label: Ozonloch, grösste Fläche (Mio. km²)
+  datenart: messung
+  farbe: '#CC79A7'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  panel: ozonloch
+  zweischichtig: Einzeljahre als Punkte + 10-Jahres-Mittel
+markierungen:
+- jahr: 1987
+  label: Montreal-Protokoll
+- jahr: 2022
+  label: Hunga-Tonga-Effekt (Jahresschwankung)
+  ansicht: ozonloch
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1979-linear
+    label: Ab 1979
+    modus: linear
+    t_min: 1979
+    t_max: maxYear
+  standard_preset: 1979-linear
+baseline: 'keine (Absolutwerte); ODGI: Höchststand = 100 %, 1980 = 0 %'
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+unsicherheit_erklaerung: Die Fläche des Ozonlochs schwankt von Jahr zu Jahr stark. Die Punkte zeigen diese
+  Schwankung, die Linie den Durchschnitt über 10 Jahre.
+leicht_falsch_verstanden:
+- Das Ozonloch öffnet sich jedes Jahr im Südfrühling neu. Ein grosses Ozonloch in einem einzelnen Jahr
+  widerlegt die Erholung nicht.
+- FCKW bleiben 50 bis über 100 Jahre in der Luft. Deshalb sinkt die obere Kurve langsam, obwohl die Produktion
+  seit Jahrzehnten verboten ist.
+- Die Erholung zeigt sich zuerst bei den Gasen oben und erst später beim Ozonloch unten.
+no_js_fallback:
+  svg_datei: public/grafiken/ozon-fckw.svg
+  tabelle_aggregat: FCKW-11/-12 je 5 Jahre; Ozonloch-Fläche je Jahr
+p3_ids:
+- agage-12box-halocarbons
+- nasa-ozone-watch
+- noaa-hats-cfc
+- noaa-odgi
+p7_status:
+  agage-12box-halocarbons:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  nasa-ozone-watch:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-hats-cfc:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-odgi:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

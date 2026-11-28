@@ -1,0 +1,289 @@
+id: klimageschichte-800k
+titel: 'CO₂ und Temperatur: 800 000 Jahre bis heute'
+untertitel: Drei gekoppelte Ansichten mit gemeinsamer Zeitachse; Temperatur relativ zu 1850–1900
+seiten:
+- startseite
+- klima-gab-es-schon-immer
+- co2-folgt-temperatur
+- eiszeiten-milankovic
+entscheidungen:
+- E-023
+- E-024
+- E-031
+- W-09
+datenarten:
+- proxy-rekonstruktion
+- messung
+panels:
+- id: A-co2
+  titel: CO₂-Gehalt der Luft (ppm)
+  y_einheit: ppm
+  beginnt_bei_null: false
+  y_min: 160
+  datensaetze:
+  - id: epica-bereiter-800kyr-co2
+    label: Antarktische Eisbohrkerne (Rekonstruktion)
+    datenart: proxy-rekonstruktion
+    farbe: '#CC79A7'
+    linienstil: solid
+    hat_fehlerband: true
+    lttb_erlaubt: false
+    quelle_datei: antarctica2015co2composite-noaa.txt (NOAA-Studie 17975, Komposit inkl. jüngstem Abschnitt
+      bis 2001 CE)
+    band_spalte: 1σ der Komposit-Spalte, im Chart als ±2σ-Band (≈95 %)
+  - id: noaa-gml-co2-mlo
+    label: Luftmessung Mauna Loa (Messung)
+    datenart: messung
+    farbe: '#0072B2'
+    linienstil: solid
+    hat_fehlerband: false
+    lttb_erlaubt: true
+    zweischichtig: Monatswerte opacity 0.35 + Jahresmittel
+- id: B-global
+  titel: Globale Temperatur (°C gegenüber 1850–1900)
+  y_einheit: °C
+  sichtbar_ab: -10050
+  leer_in_s1_hinweis: Für diese Zeit gibt es keine globale Rekonstruktion in Jahresauflösung. Die Antarktis-Ansicht
+    darunter zeigt die Eiszeitzyklen.
+  datensaetze:
+  - id: kaufman-temp12k-2020
+    label: Holozän-Synthese 12 000 Jahre (Rekonstruktion)
+    datenart: proxy-rekonstruktion
+    farbe: '#CC79A7'
+    linienstil: dashed
+    hat_fehlerband: true
+    lttb_erlaubt: false
+    nur_segment: S2 (kompakt)
+    hinweis: 'Holozän-Conundrum: Band zeigt die Spannweite zwischen Proxy-Synthesen mit Maximum vor rund
+      6 500 Jahren und sanfteren Verfahren (E-024).'
+  - id: pages2k-neukom-2019
+    label: 2 000 Jahre, Multi-Proxy-Ensemble (Rekonstruktion)
+    datenart: proxy-rekonstruktion
+    farbe: '#CC79A7'
+    linienstil: solid
+    hat_fehlerband: true
+    lttb_erlaubt: false
+    ab: 1
+  - id: hadcrut-5-2-0-0
+    label: HadCRUT5 mit 95-%-Bereich (Messung)
+    datenart: messung
+    farbe: '#0072B2'
+    linienstil: solid
+    hat_fehlerband: true
+    lttb_erlaubt: false
+    zweischichtig: Einzeljahre opacity 0.35 + 10-Jahres-Mittel
+  - id: nasa-gistemp-v4
+    label: GISTEMP v4 (Messung)
+    datenart: messung
+    farbe: '#D55E00'
+    linienstil: dashed
+    hat_fehlerband: false
+    lttb_erlaubt: true
+    hinweis: ohne eigenes Band im MVP; Ensemble nasa-gistemp-v4-ensemble (12,46 GB) wird nicht gespiegelt
+  - id: noaa-globaltemp-v6
+    label: NOAAGlobalTemp v6 (Messung)
+    datenart: messung
+    farbe: '#009E73'
+    linienstil: dotted
+    hat_fehlerband: false
+    lttb_erlaubt: true
+  rohdaten_hinweis: HadCRUT5, GISTEMP und NOAAGlobalTemp teilen die Rohdaten GHCN/ICOADS; sie sind keine
+    unabhängigen Messsysteme.
+- id: C-antarktis
+  titel: Temperatur der Antarktis (°C, eigene Achse)
+  y_einheit: °C (Antarktis, Dome C)
+  eigene_y_achse: true
+  pflichthinweis: Die Antarktis reagiert etwa doppelt so stark wie das globale Mittel. Diese Kurve darf
+    nicht mit der globalen Temperatur verglichen werden.
+  datensaetze:
+  - id: epica-jouzel-800kyr-temp
+    label: EPICA Dome C, Deuterium (Rekonstruktion)
+    datenart: proxy-rekonstruktion
+    farbe: '#CC79A7'
+    linienstil: solid
+    hat_fehlerband: false
+    lttb_erlaubt: true
+    nur_segment: S1–S3
+    hinweis: 'Baseline der Quelle: Mittel der letzten 1000 Jahre; nicht auf 1850–1900 umrechnen, sondern
+      Achse beschriften'
+x_achse:
+  typ: zeit_gemischt
+  segmente_preset: paleo-5-segmente
+  segmente:
+  - id: S1
+    t_min: -798050
+    t_max: -18050
+    u_min: 0
+    u_max: 35
+    label: 800 000 bis 20 000 Jahre vor heute
+  - id: S2
+    t_min: -18050
+    t_max: 1000
+    u_min: 35
+    u_max: 55
+    label: 20 000 Jahre vor heute bis 1000
+  - id: S3
+    t_min: 1000
+    t_max: 1850
+    u_min: 55
+    u_max: 72
+    label: 1000 bis 1850
+  - id: S4
+    t_min: 1850
+    t_max: 1958
+    u_min: 72
+    u_max: 84
+    label: 1850 bis 1958
+  - id: S5
+    t_min: 1958
+    t_max: maxYear
+    u_min: 84
+    u_max: 100
+    label: 1958 bis heute
+  presets:
+  - id: 800k-gestreckt
+    label: 800 000 Jahre (Übersicht, S1–S5)
+    modus: zeit_gemischt
+    standard: true
+  - id: 800k-linear
+    label: 800 000 Jahre (streng linear)
+    modus: linear
+    t_min: -798050
+    t_max: maxYear
+    zweck: 'Ehrlichkeitscheck: zeigt die reale senkrechte Flanke rechts'
+  - id: 12k-linear
+    label: 12 000 Jahre (linear)
+    modus: linear
+    t_min: -10050
+    t_max: maxYear
+  - id: 2k-linear
+    label: 2 000 Jahre (linear)
+    modus: linear
+    t_min: 1
+    t_max: maxYear
+  - id: 1850-linear
+    label: Ab 1850 (linear)
+    modus: linear
+    t_min: 1850
+    t_max: maxYear
+  - id: deglaziation
+    label: Ende der Eiszeit (20 000–10 000 Jahre vor heute, linear)
+    modus: linear
+    t_min: -18050
+    t_max: -8050
+    nur_auf:
+    - co2-folgt-temperatur
+    zweck: zeigt Reihenfolge CO₂-Anstieg und globale Erwärmung
+  standard_preset: 800k-gestreckt
+  ticks:
+  - -798050
+  - -598050
+  - -398050
+  - -198050
+  - -18050
+  - -8050
+  - 1000
+  - 1500
+  - 1850
+  - 1958
+  - 2000
+  - 2026
+  masstabswechsel_markline_u:
+  - 35
+  - 55
+  - 72
+  - 84
+ueberlappungen:
+- label: Überlappung & Eichkontrolle CO₂ (1958–1978)
+  t_von: 1958
+  t_bis: 1978
+  panel: A-co2
+  test: '|Komposit − Mauna Loa| ≤ 2 ppm im Fenster, sonst Build-Warnung (W-09)'
+- label: Überlappung & Eichkontrolle Temperatur (1850–2000)
+  t_von: 1850
+  t_bis: 2000
+  panel: B-global
+baseline: 1850–1900 = 0,0 °C (Re-Basing in process_data.py, Offset im JSON-Header)
+lttb_regel: 'lttb_erlaubt: false für alle Bänder und für die Übergangszonen 1850–2000 und 1958–1978; dichte
+  Reihen über Min-Max-Envelopes in Python'
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+- panel
+unsicherheit_erklaerung: Das graue Band zeigt die Unsicherheit. Bei den Eisbohrkernen umfasst es die Messung
+  der Luftblasen und die Altersbestimmung. Bei den Thermometerdaten wird es nach links breiter, weil es
+  früher weniger Stationen gab.
+leicht_falsch_verstanden:
+- 'Die Zeitachse ist in Abschnitte geteilt. Links stehen 780 000 Jahre auf gleich viel Platz wie rechts
+  rund 70 Jahre. Der Knopf «800 000 Jahre (streng linear)» zeigt die echte Zeit: Der heutige Anstieg wird
+  dann zu einer senkrechten Linie.'
+- Die Antarktis-Kurve unten hat eine eigene Achse. Die Antarktis schwankt etwa doppelt so stark wie die
+  ganze Erde. Die Werte lassen sich nicht direkt mit der globalen Temperatur vergleichen.
+- Vor 1850 stammen die Werte aus Naturarchiven wie Eis und Baumringen. Diese Archive glätten einzelne
+  Jahre. Ab 1850 stammen sie von Thermometern. Beide Reihen werden getrennt gezeigt und überlappen sich
+  zur Kontrolle.
+no_js_fallback:
+  svg_datei: public/grafiken/klimageschichte-800k.svg
+  tabelle_aggregat: CO₂ und Antarktis-Temperatur je 10 000 Jahre (S1), je 1000 Jahre (S2), je 50 Jahre
+    (S3/S4), je 5 Jahre (S5); globale Temperatur je 50 bzw. 10 Jahre
+  details_summary: Werte als Tabelle anzeigen
+offene_punkte:
+- '[UNGEPRÜFT] Enthält der jüngste Abschnitt der Komposit-Datei Law-Dome-Werte? Prüfung beim ersten Abruf
+  (Dateikopf, Wertebereich 1958–2001). Fallback: zusätzlich antarctica2015co2law-noaa.txt (CE 1–1996)
+  als eigene Serie.'
+- '[UNGEPRÜFT] ECharts axisLabel.customValues in 6.1.0 (Übergabe P6 an P10)'
+p3_ids:
+- epica-bereiter-800kyr-co2
+- epica-jouzel-800kyr-temp
+- hadcrut-5-2-0-0
+- kaufman-temp12k-2020
+- nasa-gistemp-v4
+- noaa-globaltemp-v6
+- noaa-gml-co2-mlo
+- pages2k-neukom-2019
+p7_status:
+  epica-bereiter-800kyr-co2:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: statisch
+  epica-jouzel-800kyr-temp:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: statisch
+  hadcrut-5-2-0-0:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  kaufman-temp12k-2020:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: statisch
+  nasa-gistemp-v4:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-globaltemp-v6:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-gml-co2-mlo:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  pages2k-neukom-2019:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: statisch
+nc_hinweis: null
+dach_umschalter: false

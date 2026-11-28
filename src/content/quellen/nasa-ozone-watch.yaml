@@ -1,0 +1,36 @@
+id: nasa-ozone-watch
+quellentyp: datensatz
+titel: Grösse des Ozonlochs über der Antarktis (NASA Ozone Watch)
+titel_original: NASA Ozone Watch – Antarctic Ozone Hole Annual Statistics
+institution: NASA Goddard Space Flight Center
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'NASA Ozone Watch Team (2025/2026): Antarctic Ozone Hole Annual Area and Minimum Ozone Data, NASA
+  GSFC.'
+doi: n/a
+landing_url: https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html
+download_url: https://ozonewatch.gsfc.nasa.gov/meteorology/annual_data.txt
+lizenz: NASA Open Data / US Public Domain
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutflaeche & DU; Schwelle <220 DU)
+einfache_erklaerung: Satelliten messen jedes Jahr, wie gross das Ozonloch über der Antarktis wird und
+  wie wenig Ozon es dort minimal gibt.
+rohdaten_basis:
+- UV-Satelliten (TOMS, OMI, OMPS)
+unabhaengigkeit_hinweis: Eigenstaendiges UV-/Backscatter-Satellitenverfahren unabhaengig von bodengestuetzten
+  FCKW-Gaschromatographen.
+update_intervall: jaehrlich (nach Ende der Antarktis-Saison, Oktober/Dezember; Last-Modified 2025-10-20)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: Letztes Jahr in annual_data.txt
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: flaeche-1979-2025
+  abschnitt: annual_data.txt, 1979–2025
+  kernaussage: Das Ozonloch öffnet sich jedes Jahr neu; seine Grösse schwankt von Jahr zu Jahr stark.

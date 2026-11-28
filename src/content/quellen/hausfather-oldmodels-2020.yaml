@@ -1,0 +1,39 @@
+id: hausfather-oldmodels-2020
+quellentyp: datensatz
+titel: Frühere Klimamodelle im Vergleich mit Messungen (Hausfather et al. 2020)
+titel_original: Hausfather et al. (2020) Historical Climate Model Projections vs. Observations
+institution: University of California Berkeley / NASA GISS / MIT
+rang: 1
+datenart: modell
+datenart_label: Modell
+zitat: Hausfather, Z., Drake, H. F., Abbott, T. & Schmidt, G. A. (2020), Geophys. Res. Lett. 47.
+doi: 10.1029/2019GL085378
+landing_url: https://github.com/hausfath/OldModels
+download_url: https://raw.githubusercontent.com/hausfath/OldModels/master/data/raw/obs_temp_data/combined_temps_Jan_2019.csv
+lizenz: MIT License
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: Startjahr der jeweiligen historischen Projektion
+einfache_erklaerung: Die Studie prüft Klimamodelle aus den Jahren 1970 bis 2007 gegen das, was danach
+  tatsächlich gemessen wurde.
+rohdaten_basis:
+- Historische Modellprojektionen
+- Messreihen der globalen Temperatur
+unabhaengigkeit_hinweis: Stellt fruehere Modellvorhersagen aus der Zeit VOR der Erwaermung (out-of-sample,
+  1970-2007) echten Messungen gegenueber; 14 von 17 Projektionen trafen die beobachtete Erwaermungsrate
+  innerhalb der Unsicherheit (oder nach Antriebs-Korrektur).
+update_intervall: statisch (Publikations-Repository zu GRL 2020)
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: GitHub Repo Commit / Release
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: 14-von-17
+  abschnitt: Repository OldModels / GRL 2020
+  kernaussage: 14 von 17 früheren Projektionen trafen die gemessene Erwärmungsrate innerhalb der Unsicherheit
+    oder nach Korrektur der Antriebe.
+  herkunft: P3 (unabhaengigkeit)

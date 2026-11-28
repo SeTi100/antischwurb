@@ -1,0 +1,84 @@
+id: wetter-vs-klima
+titel: Wetter schwankt, das Klima zeigt den Durchschnitt
+untertitel: Monatsmittel Basel-Binningen seit 1864 und das Jahresmittel
+seiten:
+- klima-es-wird-kaelter-wetter
+- wettervorhersage-keine-woche
+- methoden-datenarten
+datenarten:
+- messung
+datensaetze:
+- id: meteoschweiz-ogd-nbcn
+  label: Monatsmittel Basel (dünn)
+  datenart: messung
+  farbe: '#999999'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: bas-monat
+  opacity: 0.35
+- id: meteoschweiz-ogd-nbcn
+  label: Jahresmittel Basel
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: bas-jahr
+- id: meteoschweiz-ogd-nbcn
+  label: 30-Jahres-Mittel Basel
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: bas-30j
+  linienbreite: 3
+zusatzansicht:
+  id: jahresgang
+  label: 'Jahresgang: Januar bis Dezember, je Jahrzehnt eine Linie'
+  farbskala: viridis
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1864-linear
+    label: Ab 1864
+    modus: linear
+    t_min: 1864
+    t_max: maxYear
+  - id: 1991-linear
+    label: Ab 1991
+    modus: linear
+    t_min: 1991
+    t_max: maxYear
+  standard_preset: 1864-linear
+baseline: Absolutwerte °C (Monats- und Jahresmittel); Anomalie-Modus optional gegenüber 1864–1900
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+unsicherheit_erklaerung: Die Grafik zeigt keine Bänder. Die grauen Monatswerte zeigen, wie stark das Wetter
+  schwankt.
+leicht_falsch_verstanden:
+- Die graue Zickzacklinie zeigt einzelne Monate. Die Linie schwankt jedes Jahr zwischen Winter und Sommer.
+  Das ist Wetter und Jahreszeit, kein Trend.
+- Die rote Linie zeigt den Durchschnitt über 30 Jahre. Erst diese Linie zeigt das Klima, und sie steigt
+  über die Jahrzehnte.
+- Die Grafik zeigt eine einzelne Station in Basel. Weltweite Aussagen stützen sich auf Tausende Stationen
+  an Land, Bojen im Meer und Satelliten.
+no_js_fallback:
+  svg_datei: public/grafiken/wetter-vs-klima.svg
+  tabelle_aggregat: Jahresmittel und 30-Jahres-Mittel je 10 Jahre
+p3_ids:
+- meteoschweiz-ogd-nbcn
+p7_status:
+  meteoschweiz-ogd-nbcn:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

@@ -1,0 +1,35 @@
+id: gfz-gravis-ice-sheets
+quellentyp: datensatz
+titel: Eismasse der Antarktis und Grönlands aus Schwerefeld-Satelliten (GFZ GravIS)
+titel_original: GFZ COST-G GravIS Level-3 GRACE/GRACE-FO Ice Sheet Mass Changes (AIS & GIS)
+institution: GFZ Helmholtz-Zentrum Potsdam & Alfred-Wegener-Institut (AWI)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Sasgen, I. / GFZ COST-G GravIS (2026): Basin-averaged AIS & GIS Ice Mass Changes (RL02), GFZ ISDC.'
+doi: 10.5880/COST-G.GRAVIS_02_L3_ICE
+landing_url: https://gravis.gfz.de/
+download_url: https://isdc-data.gfz.de/grace/GravIS/COST-G/Level-3/ICE/AIS/GRAVIS-3_COSTG_0200_AIS_BAVE_AWI_0001.asc
+lizenz: CC-BY-4.0
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: Mittelwert 2002-04 bis 2020-03
+einfache_erklaerung: Die Satelliten GRACE und GRACE-FO messen kleinste Änderungen der Erdanziehung. Daraus
+  ergibt sich, wie viel Eis die grossen Eisschilde verlieren.
+rohdaten_basis:
+- GRACE/GRACE-FO-Schwerefeldmessung
+unabhaengigkeit_hinweis: Eigenstaendiges Gravimetrie-Verfahren (Schwerfeldmessung aus dem All via GRACE/GRACE-FO
+  mit GIA-Korrektur ICE-6G_D).
+update_intervall: monatlich (Last-Modified 2026-10-08 bis 2026-07)
+update_intervall_tage: 31
+karenz_tage: 20
+stand_erkennen: '#time_coverage_end im Dateiheader bzw. letzte Dezimaljahr-Zeile (2026.5384)'
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: antarktis-verlust
+  abschnitt: GRAVIS-3_COSTG_0200_AIS…asc, 2002–2026 (Lücke 2017–2018)
+  kernaussage: Der antarktische Eisschild an Land verliert seit 2002 netto Masse.

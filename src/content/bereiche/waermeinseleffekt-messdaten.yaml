@@ -1,0 +1,12 @@
+id: waermeinseleffekt-messdaten
+titel: Wärmeinseln, Messstationen und Korrekturen
+kernfrage: Lassen sich die Temperaturreihen durch Städte oder Korrekturen erklären?
+intro: Städte sind wärmer als das Land. Messreihen werden korrigiert, wenn Geräte wechseln. Diese Seite
+  zeigt, was das für den Trend bedeutet.
+hauptgrafik: rohdaten-vs-homogenisiert
+name_p1: Wärmeinseleffekt, Messstationen & Datenhomogenisierung
+pfad: /themen/waermeinseleffekt-messdaten/
+behauptungen:
+- klima-waermeinseleffekt
+- klima-daten-manipuliert
+sekundaer: []

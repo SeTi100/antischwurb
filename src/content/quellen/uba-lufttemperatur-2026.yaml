@@ -1,0 +1,31 @@
+id: uba-lufttemperatur-2026
+quellentyp: amt
+titel: 'Umweltbundesamt: Trends der Lufttemperatur in Deutschland'
+institution: Umweltbundesamt (UBA) / DWD
+rang: 4
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'Umweltbundesamt (30.03.2026): Trends der Lufttemperatur (auf DWD-Basis).'
+doi: null
+landing_url: https://www.umweltbundesamt.de/daten/umweltzustand-trends/klima/trends-der-lufttemperatur
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Das deutsche Umweltbundesamt wertet die DWD-Messungen seit 1881 aus.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: 10-waermste-jahre
+  abschnitt: Kernaussagen
+  kernaussage: Alle zehn wärmsten Jahre in Deutschland seit 1881 liegen im 21. Jahrhundert.

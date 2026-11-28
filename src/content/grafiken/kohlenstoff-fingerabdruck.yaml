@@ -1,0 +1,102 @@
+id: kohlenstoff-fingerabdruck
+titel: Der Fingerabdruck des zusätzlichen CO₂
+untertitel: 'Drei Messungen am Mauna Loa: CO₂ steigt, Sauerstoff und Kohlenstoff-13 sinken'
+seiten:
+- co2-mensch-anteil-winzig
+- isotopen-kohlenstoffbudget
+datenarten:
+- messung
+kleine_vielfache: true
+datensaetze:
+- id: noaa-gml-co2-mlo
+  label: CO₂ (ppm)
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+- id: scripps-o2-mlo
+  label: Sauerstoff O₂/N₂ (per meg)
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  ab: 1991
+- id: noaa-sil-d13c-mlo
+  label: Kohlenstoff-13 δ¹³C (Promille)
+  datenart: messung
+  farbe: '#009E73'
+  linienstil: dotted
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  bis: 2014
+  hinweis: Reihe endet 2014; kein Weiterzeichnen
+zusatz_panel:
+  titel: 'Kohlenstoffbilanz: Quellen und Senken (GtCO₂ pro Jahr)'
+  datensaetze:
+  - gcb-2025-global-budget
+  typ: 'Balken: fossil, Landnutzung, Ozeansenke, Landsenke, Zuwachs in der Luft'
+  hinweis: Manueller Import jeweils im November (E-019); Text-Zahlen aus GCB 2024 bis zur Nachführung
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1958-linear
+    label: Ab 1958
+    modus: linear
+    t_min: 1958
+    t_max: maxYear
+  - id: 1990-linear
+    label: Ab 1990
+    modus: linear
+    t_min: 1990
+    t_max: maxYear
+  standard_preset: 1958-linear
+baseline: je Reihe eigene Referenzskala (VPDB, SIO-O₂-Skala); keine Umrechnung
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+unsicherheit_erklaerung: Die Messunsicherheiten sind kleiner als die Schwankung von Monat zu Monat und
+  werden als Hinweis im Tooltip genannt.
+leicht_falsch_verstanden:
+- 'Die drei Teilgrafiken haben verschiedene Einheiten und eigene Achsen. Wichtig ist die Richtung: CO₂
+  steigt, Sauerstoff und Kohlenstoff-13 sinken.'
+- Eine sinkende Kurve bei Sauerstoff heisst nicht, dass die Luft knapp wird. Der Rückgang ist winzig,
+  aber genau messbar.
+- Die Balken unten zeigen Netto-Flüsse. Die grossen natürlichen Flüsse hin und zurück gleichen sich fast
+  aus. Sichtbar bleibt nur, was netto hinzukommt.
+no_js_fallback:
+  svg_datei: public/grafiken/kohlenstoff-fingerabdruck.svg
+  tabelle_aggregat: Jahresmittel aller drei Reihen je 5 Jahre; Budgetposten letztes Jahr
+p3_ids:
+- gcb-2025-global-budget
+- noaa-gml-co2-mlo
+- noaa-sil-d13c-mlo
+- scripps-o2-mlo
+p7_status:
+  gcb-2025-global-budget:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: manuell_jaehrlich
+  noaa-gml-co2-mlo:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-sil-d13c-mlo:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: statisch
+  scripps-o2-mlo:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

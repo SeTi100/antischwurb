@@ -1,0 +1,39 @@
+id: nasa-gistemp-v4
+quellentyp: datensatz
+titel: Globale Oberflächentemperatur GISTEMP v4 (NASA)
+titel_original: NASA GISS Surface Temperature Analysis (GISTEMP v4)
+institution: NASA Goddard Institute for Space Studies (GISS)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Lenssen, N. et al. (2019), J. Geophys. Res. Atmos. 124(12); GISTEMP Team (2026), NASA GISS.
+doi: 10.1029/2018JD029522
+landing_url: https://data.giss.nasa.gov/gistemp/
+download_url: https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv
+lizenz: US Public Domain (NASA Open Data)
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1951-1980
+einfache_erklaerung: Die NASA berechnet aus Stations- und Meeresdaten ein eigenes globales Temperaturmittel
+  seit 1880 mit einer eigenen Methode, um Lücken zu füllen.
+rohdaten_basis:
+- GHCN v4 (Land)
+- ERSST v5 / ICOADS (Meer)
+unabhaengigkeit_hinweis: Eigene 1200-km-Raeumlichkeits-Interpolation (Hansen/Lebedeff) auf Basis von GHCN
+  v4 (Land) und ERSST v5 (Ozean). Teilt Rohdatenbasis GHCN/ICOADS mit HadCRUT5, NOAA GlobalTemp und Berkeley
+  Earth.
+update_intervall: monatlich
+update_intervall_tage: 31
+karenz_tage: 20
+stand_erkennen: Letzte nicht-***-Monatsspalte in GLB.Ts+dSST.csv sowie HTTP Last-Modified Header
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: trend-ab-1880
+  abschnitt: GLB.Ts+dSST.csv, Spalte J-D
+  kernaussage: GISTEMP zeigt denselben Anstieg seit dem späten 19. Jahrhundert wie HadCRUT5, nutzt aber
+    teilweise dieselben Rohdaten.
+  dynamisch: true

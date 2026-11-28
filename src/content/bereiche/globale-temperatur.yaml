@@ -1,0 +1,18 @@
+id: globale-temperatur
+titel: Globale Oberflächentemperatur
+kernfrage: Wie stark hat sich die Erde seit 1850 erwärmt?
+intro: Mehrere Auswertungen messen die Temperatur an Land und auf dem Meer seit 1850. Alle zeigen denselben
+  Anstieg. Die Rohdaten stammen zum grossen Teil aus denselben Wetterstationen.
+hauptgrafik: globale-temperatur-ab-1850
+name_p1: Globale Oberflächentemperatur
+pfad: /themen/globale-temperatur/
+behauptungen:
+- klima-es-wird-kaelter-wetter
+- klima-erwaermungspause
+sekundaer:
+- klima-waermeinseleffekt
+- klima-daten-manipuliert
+- klima-gab-es-schon-immer
+- ozeane-kuehlen-ab
+- dach-erwaermt-sich-kaum
+- wettervorhersage-keine-woche

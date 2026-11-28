@@ -1,0 +1,48 @@
+id: wmo-unep-ozon-2022
+quellentyp: sachstandsbericht
+titel: 'WMO/UNEP: Wissenschaftlicher Bericht zum Ozonabbau 2022'
+institution: WMO / UNEP
+rang: 3
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'WMO/UNEP (2022): Scientific Assessment of Ozone Depletion: 2022. GAW Report No. 278.'
+doi: null
+landing_url: https://ozone.unep.org/sites/default/files/2023-02/Scientific-Assessment-of-Ozone-Depletion-2022.pdf
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Alle vier Jahre fassen Fachleute im Auftrag der Vereinten Nationen den Zustand der
+  Ozonschicht zusammen.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: erholung-2040-2066
+  abschnitt: Executive Summary
+  kernaussage: Die Ozonschicht erreicht den Stand von 1980 etwa 2040 im globalen Mittel, 2045 in der Arktis
+    und 2066 über der Antarktis.
+- id: montreal-wirkt
+  abschnitt: Executive Summary
+  kernaussage: Seit dem Montreal-Protokoll sinken Chlor und Brom aus FCKW; die Ozonschicht erholt sich
+    seit etwa 2000 messbar.
+- id: jahresschwankung
+  abschnitt: Antarktisches Ozonloch
+  kernaussage: Kalte Winter im Polarwirbel und Ereignisse wie der Ausbruch des Hunga Tonga können das
+    Ozonloch einzelner Jahre vergrössern.
+- id: fckw-11-aufgedeckt
+  abschnitt: CFC-11-Emissionen
+  kernaussage: Unerwartete neue FCKW-11-Emissionen wurden durch das Messnetz entdeckt und gingen danach
+    wieder deutlich zurück.
+- id: world-avoided
+  abschnitt: World Avoided
+  kernaussage: Ohne Montreal-Protokoll wären UV-Strahlung und Erwärmung deutlich stärker gestiegen.

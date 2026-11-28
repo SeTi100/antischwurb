@@ -1,0 +1,38 @@
+id: kaufman-temp12k-2020
+quellentyp: datensatz
+titel: Globale Temperatur der letzten 12 000 Jahre (Temperature 12k, Kaufman et al. 2020)
+titel_original: Temp12k Holocene Global Temperature Reconstruction (Kaufman et al. 2020)
+institution: NOAA NCEI Paleoclimatology
+rang: 1
+datenart: proxy-rekonstruktion
+datenart_label: Rekonstruktion (Proxy)
+zitat: Kaufman, D. et al. (2020), Scientific Data 7, 201.
+doi: 10.1038/s41597-020-0530-7
+landing_url: https://www.ncei.noaa.gov/access/paleo-search/study/29712
+download_url: https://www.ncei.noaa.gov/pub/data/paleo/reconstructions/kaufman2020/temp12k_allmethods_percentiles.csv
+lizenz: US Public Domain / NOAA Paleoclimatology
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: 1800-1900 CE
+einfache_erklaerung: Über 1 300 Proxy-Reihen, vor allem aus Meeres- und Seesedimenten, ergeben eine globale
+  Temperaturkurve für die Zeit seit dem Ende der letzten Eiszeit.
+rohdaten_basis:
+- Temperature-12k-Kompendium (Sedimente, Pollen, Eis)
+unabhaengigkeit_hinweis: Unabhaengiges globales Holozaen-Multi-Proxy-Kompendium (Pollen, Foraminiferen,
+  Alkenone, Eisbohrkerne) zur Brueckenbildung zwischen Eiszeit und letzten 2000 Jahren.
+update_intervall: statisch
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: NOAA Study 29712
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: holozaen-band
+  abschnitt: temp12k_allmethods_percentiles.csv, 5.–95. Perzentil
+  kernaussage: Für die Zeit vor rund 6 500 Jahren zeigen Proxy-Synthesen ein leicht wärmeres Maximum von
+    etwa +0,5 bis +0,7 °C gegenüber 1850–1900, mit breiter Unsicherheit; andere Verfahren finden einen
+    sanfteren Verlauf.
+  herkunft: P4 (synthese-holozaen-12k, Conundrum)

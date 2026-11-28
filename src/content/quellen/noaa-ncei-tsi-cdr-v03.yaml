@@ -1,0 +1,37 @@
+id: noaa-ncei-tsi-cdr-v03
+quellentyp: datensatz
+titel: Sonnenstrahlung seit 1610 (NOAA Climate Data Record)
+titel_original: NOAA NCEI Total Solar Irradiance Climate Data Record v03r00
+institution: NOAA NCEI / NRL / LASP
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Coddington, O. et al. (2023/2026): NOAA CDR of Total Solar Irradiance (NRLTSI2 v03r00), NOAA NCEI.'
+doi: 10.25921/k2ff-p712
+landing_url: https://www.ncei.noaa.gov/products/climate-data-records/total-solar-irradiance
+download_url: https://www.ncei.noaa.gov/data/total-solar-irradiance/access/yearly/tsi_v03r00_yearly_s1610_e2025_c20260305.nc
+lizenz: US Public Domain (NOAA CDR)
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (~1361 W/m^2 Absolutwert)
+einfache_erklaerung: Diese Reihe verbindet moderne Satellitenmessungen mit einem Modell aus Sonnenflecken
+  und reicht bis 1610 zurück.
+rohdaten_basis:
+- Satellitenradiometer
+- NRLTSI2-Modell
+unabhaengigkeit_hinweis: NRLTSI2-Modell kombiniert mit modernen Radiometer-Messungen; unabhaengiges Verfahren
+  gegenueber dem PMOD/Davos-Komposit.
+update_intervall: monatlich / jaehrlich
+update_intervall_tage: 31
+karenz_tage: 20
+stand_erkennen: Verzeichnisindex .../access/monthly/ bzw. .../yearly/ (Enddatum eYYYY im Dateinamen)
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: kein-trend-seit-1970
+  abschnitt: tsi_v03r00_yearly…nc, 1950–2025
+  kernaussage: Seit den 1970er-Jahren zeigt die Sonnenstrahlung keinen steigenden Trend, nur den 11-Jahres-Zyklus.
+  herkunft: P2 (sonne-ist-schuld) / P3

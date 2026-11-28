@@ -1,0 +1,36 @@
+id: noaa-aggi
+quellentyp: datensatz
+titel: Treibhausgas-Index AGGI (NOAA)
+titel_original: NOAA Annual Greenhouse Gas Index (AGGI)
+institution: NOAA Global Monitoring Laboratory (GML)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Butler, J. H. & Montzka, S. A. (2026): The NOAA Annual Greenhouse Gas Index (AGGI), NOAA GML.'
+doi: 10.25925/20201016
+landing_url: https://gml.noaa.gov/aggi/aggi.html
+download_url: https://gml.noaa.gov/aggi/AGGI_Table.csv
+lizenz: US Public Domain / CC0
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1750 (vorindustrieller Strahlungsantrieb = 0 W/m^2) bzw. Index 1990=1.0
+einfache_erklaerung: Der Index rechnet gemessene Gaskonzentrationen in ihre Wärmewirkung um. Er zeigt,
+  welches Gas wie stark zur zusätzlichen Erwärmung beiträgt.
+rohdaten_basis:
+- NOAA-GML-Bodenmessnetz
+unabhaengigkeit_hinweis: Basiert auf NOAA-GML-Oberflaechenmessungen und IPCC-Strahlungstransfer-Formeln;
+  belegt direkt warum 0.04% CO2 den staerksten Antrieb liefern.
+update_intervall: jaehrlich (Herbst, Last-Modified 2026-10-21)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: Letztes Year in AGGI_Table.csv
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: co2-groesster-anteil
+  abschnitt: AGGI_Table.csv, Spalten CO2 und Total
+  kernaussage: CO₂ liefert den grössten Teil der zusätzlichen Wärmewirkung der langlebigen Treibhausgase.
+  herkunft: 'P3 (unabhaengigkeit: «belegt direkt, warum 0,04 % CO₂ den stärksten Antrieb liefern»)'

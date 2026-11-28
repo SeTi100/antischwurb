@@ -44,8 +44,7 @@ const behauptungen = defineCollection({
     generateId: ({ entry, data }) => (typeof data.id === "string" ? data.id : entry.replace(/\.md$/, "")),
   }),
   schema: behauptungBasis.extend({
-    bereich_id: reference("bereiche"),
-    sekundaer_bereiche: z.array(reference("bereiche")).default([]),
+    bereich_id: z.union([z.literal("methoden-datenarten"), reference("bereiche")]),
     hauptgrafik: behauptungBasis.shape.hauptgrafik.extend({
       grafik_id: reference("grafiken"),
       quelle_ids: z.array(reference("quellen")).min(1),

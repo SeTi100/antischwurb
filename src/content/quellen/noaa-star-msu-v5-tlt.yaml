@@ -1,0 +1,44 @@
+id: noaa-star-msu-v5-tlt
+quellentyp: datensatz
+titel: Satelliten-Temperatur der Lufthülle (NOAA STAR, TLT und TLS)
+titel_original: NOAA STAR MSU/AMSU Layer Mean Temperature CDR v5.0 (TLT & TLS)
+institution: NOAA NESDIS Center for Satellite Applications and Research (STAR)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Zou, C.-Z. et al. (2023), NOAA STAR MSU/AMSU TCDR v5.0, NOAA NESDIS.
+doi: 10.7289/V5057D0D
+landing_url: https://www.star.nesdis.noaa.gov/smcd/emb/mscat/
+download_url: https://www.star.nesdis.noaa.gov/data/mscat/MSU_AMSU_v5.0/Monthly_Atmospheric_Layer_Mean_Temperature/Global_Mean_Anomaly_Time_Series/NESDIS-STAR_TCDR_TLT_Combined_With_TMT_TUT_TLS_Monthly_S198101-E202507_V5.0_Regional_Means_Anomaly.txt
+lizenz: US Public Domain (NOAA CDR)
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1981-2010
+einfache_erklaerung: Satelliten messen seit 1978 die Mikrowellenstrahlung der Luft. Daraus ergibt sich
+  die Temperatur der unteren Lufthülle (Troposphäre) und der höheren Schicht (Stratosphäre) – ganz ohne
+  Thermometer am Boden.
+rohdaten_basis:
+- Satelliten-Mikrowellenradiometer MSU/AMSU
+unabhaengigkeit_hinweis: VOLLSTAENDIG UNABHAENGIGES MESSSYSTEM gegenueber Bodenstationen (Satelliten-Mikrowellenradiometer
+  MSU/AMSU statt Thermometer). Beweist gleichzeitig Erwaermung der Troposphaere UND Abkuehlung der Stratosphaere
+  (Treibhausgas-Fingerabdruck vs. Sonne).
+update_intervall: unregelmaessig (v5.0 Stand E202507, Last-Modified 2025-08-05)
+update_intervall_tage: 365
+karenz_tage: 90
+stand_erkennen: Verzeichnislisting .../Global_Mean_Anomaly_Time_Series/ auf Enddatum EYYYYMM pruefen (fuer
+  TLS eigene Datei S197812-E202507)
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: tlt-erwaermung
+  abschnitt: NESDIS-STAR_TCDR_TLT…V5.0, Spalte Global TLT, 1981–2025
+  kernaussage: Die untere Lufthülle erwärmt sich auch nach Satellitenmessung, die unabhängig von Bodenstationen
+    ist.
+- id: tls-abkuehlung
+  abschnitt: NESDIS-STAR_TCDR…TLS, 1978–2025
+  kernaussage: Gleichzeitig kühlt die Stratosphäre ab – ein Muster, das zu Treibhausgasen passt und nicht
+    zu einer stärkeren Sonne.
+  herkunft: P3 (unabhaengigkeit)

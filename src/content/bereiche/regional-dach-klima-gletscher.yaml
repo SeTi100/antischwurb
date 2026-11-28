@@ -1,0 +1,15 @@
+id: regional-dach-klima-gletscher
+titel: 'Schweiz, Deutschland, Österreich: Temperatur und Gletscher'
+kernfrage: Wie stark erwärmt sich der Alpenraum?
+intro: Die Messreihen der drei Länder reichen bis ins 18. und 19. Jahrhundert zurück. Der Umschalter zeigt
+  jedes Land einzeln.
+hauptgrafik: dach-temperatur
+zusatzgrafik: schweizer-gletscher
+dach_switcher: true
+name_p1: 'Regional DACH: Temperatur, Niederschlag & Alpengletscher'
+pfad: /themen/regional-dach-klima-gletscher/
+behauptungen:
+- alpengletscher-waren-frueher-schon-klein
+- dach-erwaermt-sich-kaum
+sekundaer:
+- klima-es-wird-kaelter-wetter

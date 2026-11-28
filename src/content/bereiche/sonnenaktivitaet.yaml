@@ -1,0 +1,11 @@
+id: sonnenaktivitaet
+titel: Sonne und kosmische Strahlung
+kernfrage: Kann die Sonne die Erwärmung erklären?
+intro: Satelliten messen die Strahlung der Sonne seit 1978. Diese Seite vergleicht sie mit der Temperatur
+  der Erde.
+hauptgrafik: sonne-vs-temperatur
+name_p1: Sonnenaktivität & kosmische Strahlung
+pfad: /themen/sonnenaktivitaet/
+behauptungen:
+- sonne-ist-schuld
+sekundaer: []

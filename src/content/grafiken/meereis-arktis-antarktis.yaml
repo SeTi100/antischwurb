@@ -1,0 +1,116 @@
+id: meereis-arktis-antarktis
+titel: Meereis und Landeis an beiden Polen
+untertitel: Meereisfläche in Mio. km²; Landeis der Antarktis in Gigatonnen
+seiten:
+- klima-antarktis-eis-waechst
+- eisbaeren-nehmen-zu
+- meereis
+datenarten:
+- messung
+ansichten:
+- id: arktis-september
+  label: Arktis, September
+  datensaetze:
+  - nsidc-sea-ice-index-v4
+  - eumetsat-osisaf-sea-ice-v3
+  standard_fuer:
+  - eisbaeren-nehmen-zu
+- id: antarktis-februar
+  label: Antarktis, Februar
+  datensaetze:
+  - nsidc-sea-ice-index-v4
+  - eumetsat-osisaf-sea-ice-v3
+- id: antarktis-landeis
+  label: Antarktis, Landeis
+  datensaetze:
+  - gfz-gravis-ice-sheets
+  - imbie-ice-sheets
+  standard_fuer:
+  - klima-antarktis-eis-waechst
+datensaetze:
+- id: nsidc-sea-ice-index-v4
+  label: NSIDC Sea Ice Index
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+- id: eumetsat-osisaf-sea-ice-v3
+  label: EUMETSAT OSI SAF (Gegenprobe)
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+- id: gfz-gravis-ice-sheets
+  label: GRACE/GRACE-FO, Schwerefeld (ab 2002)
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: true
+  lttb_erlaubt: false
+- id: imbie-ice-sheets
+  label: IMBIE, alle Methoden (1992–2020)
+  datenart: messung
+  farbe: '#009E73'
+  linienstil: dashed
+  hat_fehlerband: true
+  lttb_erlaubt: false
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1979-linear
+    label: Ab 1979
+    modus: linear
+    t_min: 1979
+    t_max: maxYear
+  standard_preset: 1979-linear
+baseline: 'Meereis absolut (km²); Landeis kumulativ: IMBIE ab 1992-01 = 0, GRAVIS-Mittel 2002–2020 → auf
+  IMBIE 2002-04 angeglichen'
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+unsicherheit_erklaerung: Beim Landeis zeigt das Band die Unsicherheit der Satellitenmessung. Beim Meereis
+  sind die Unterschiede zwischen NSIDC und OSI SAF die beste Abschätzung.
+leicht_falsch_verstanden:
+- Meereis ist gefrorenes Meerwasser und schwimmt. Landeis liegt auf dem Kontinent. Wenn Meereis schmilzt,
+  steigt der Meeresspiegel kaum; wenn Landeis abfliesst, schon.
+- Das antarktische Meereis schwankt stark von Jahr zu Jahr. Ein einzelnes Jahr mit viel Eis sagt wenig
+  über den Langzeittrend.
+- 'Die Landeis-Kurve zeigt die Summe seit Messbeginn. Eine fallende Linie heisst: Jedes Jahr geht netto
+  Eis verloren.'
+no_js_fallback:
+  svg_datei: public/grafiken/meereis-arktis-antarktis.svg
+  tabelle_aggregat: Meereis je Jahr (Sept./Feb.), Landeis je 2 Jahre
+p3_ids:
+- eumetsat-osisaf-sea-ice-v3
+- gfz-gravis-ice-sheets
+- imbie-ice-sheets
+- nsidc-sea-ice-index-v4
+p7_status:
+  eumetsat-osisaf-sea-ice-v3:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  gfz-gravis-ice-sheets:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  imbie-ice-sheets:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  nsidc-sea-ice-index-v4:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

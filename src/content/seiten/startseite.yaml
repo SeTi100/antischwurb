@@ -1,0 +1,38 @@
+titel_h1: Was Messdaten über Klima und Umwelt zeigen
+einleitung: Diese Seite prüft verbreitete Behauptungen zu Klima und Umwelt an echten Daten. Jede Antwort
+  beginnt mit dem, was an einer Behauptung stimmt. Danach zeigen Messungen und Quellen, wo der Fehlschluss
+  liegt. Alle Zahlen sind verlinkt und lassen sich nachprüfen.
+leitgrafik:
+  grafik_id: klimageschichte-800k
+  preset: 800k-gestreckt
+  bildunterschrift: CO₂ und Temperatur über 800 000 Jahre. [Über diesen Zeitraum schwankte CO₂ zwischen
+    etwa 170 und 300 ppm]{cite="epica-bereiter-800kyr-co2#bereich-800k"}. [Im Oktober 2026 lag der Monatswert
+    bei 426,69 ppm]{cite="noaa-gml-co2-mlo#mlo-2026-10"}.
+bloecke:
+- id: einstieg-behauptungen
+  titel: Häufige Behauptungen
+  auswahl:
+  - klima-gab-es-schon-immer
+  - deutschland-nur-zwei-prozent
+  - sonne-ist-schuld
+  - klima-daten-manipuliert
+  - co2-nur-004-prozent
+  - dach-erwaermt-sich-kaum
+  sortierung: Rang aus 02-behauptungen.md (Verbreitung)
+- id: themen
+  titel: Themen
+  inhalt: 10 MVP-Bereiche als Kacheln mit Name, Kernfrage und Anzahl Behauptungen
+- id: so-arbeiten-wir
+  titel: So arbeiten wir
+  text: Jede Grafik zeigt, ob ihre Daten aus einer Messung, einer Rekonstruktion, einer Reanalyse oder
+    einem Modell stammen.
+  link: /methodik/
+- id: schweiz
+  titel: Schweiz, Deutschland, Österreich
+  text: Temperatur und Gletscher lassen sich für alle drei Länder umschalten.
+  link: /themen/regional-dach-klima-gletscher/
+- id: bald
+  titel: Bald verfügbar
+  text: Erneuerbare Energien, Elektroautos, Wärmepumpen und Kosten des Klimaschutzes.
+  link: /bald/
+freshness: FreshnessBadge der Leitgrafik (Stand der Mauna-Loa-Reihe)

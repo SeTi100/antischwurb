@@ -1,0 +1,35 @@
+id: shakun-2012
+quellentyp: fachartikel
+titel: CO₂ und globale Temperatur am Ende der letzten Eiszeit (Shakun et al. 2012)
+institution: Harvard / Oregon State University u. a.
+rang: 2
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'Shakun, J. D. et al. (2012): Global warming preceded by increasing carbon dioxide concentrations
+  during the last deglaciation. Nature 484, 49–54.'
+doi: 10.1038/nature10915
+landing_url: https://doi.org/10.1038/nature10915
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: 80 Temperatur-Archive aus aller Welt zeigen, wie sich die globale Temperatur am Ende
+  der letzten Eiszeit im Vergleich zum CO₂ entwickelte.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: co2-vor-globaler-erwaermung
+  abschnitt: Abstract
+  kernaussage: Global gesehen stieg CO₂ vor dem grössten Teil der Erwärmung; über 90 % der globalen Erwärmung
+    folgten erst nach dem CO₂-Anstieg.
+  herkunft: P3 + P4 (eisbohrkerne-gasblasen)

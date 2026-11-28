@@ -1,0 +1,95 @@
+id: emissionen-laender-perspektiven
+titel: 'Emissionen eines Landes: vier Blickwinkel'
+untertitel: Jahresanteil, Summe kleiner Länder, Inland gegen Fussabdruck
+seiten:
+- deutschland-nur-zwei-prozent
+- china-baut-kohlekraftwerke
+- isotopen-kohlenstoffbudget
+datenarten:
+- messung
+- modell
+ansichten:
+- id: jahresanteil
+  label: Anteil am Welt-CO₂ (fossil, letztes Jahr)
+  datensaetze:
+  - gcb-2025-national-fossil
+  hervorheben:
+  - CHE
+  - DEU
+  - AUT
+- id: summe-unter-2
+  label: Alle Länder unter 2 % zusammen
+  datensaetze:
+  - gcb-2025-national-fossil
+  berechnung: Summe aller Länder mit Anteil < 2 % im letzten Jahr; in Pipeline berechnet, Ergebnis mit
+    Jahr ausweisen
+- id: pro-kopf
+  label: Pro Kopf
+  datensaetze:
+  - gcb-2025-national-fossil
+  berechnung: '[UNGEPRÜFT] Bevölkerungsreihe nötig; GCB-Datei prüfen, ob pro-Kopf-Spalte enthalten ist.
+    Sonst Ansicht im MVP ausblenden.'
+- id: inland-vs-fussabdruck-ch
+  label: 'Schweiz: Inland gegen Fussabdruck'
+  datensaetze:
+  - bafu-thg-inventar-ch
+  - bfs-bafu-thg-fussabdruck-ch
+  hinweis: bafu-thg-inventar-ch ist P7-Fallback; Ansicht erscheint, sobald Lizenz geklärt ist, sonst nur
+    Fussabdruck-Reihe mit Link
+dach_umschalter: false
+laender_link: 'Die Ansicht «jahresanteil» ist als Ankerziel #laenderperspektive verlinkbar (Pflichtlink
+  von isotopen-kohlenstoffbudget).'
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1990-linear
+    label: Ab 1990
+    modus: linear
+    t_min: 1990
+    t_max: maxYear
+  standard_preset: 1990-linear
+baseline: keine (Absolutwerte bzw. Anteile)
+tooltip_felder:
+- land
+- jahr
+- wert in Mt CO₂ bzw. %
+- datenart (E-002)
+- importmodus (manuell, Stand)
+unsicherheit_erklaerung: GCB nennt für Länderemissionen eine Unsicherheit von einigen Prozent. Der Tooltip
+  nennt sie als Text.
+leicht_falsch_verstanden:
+- Ein kleiner Anteil eines Landes heisst nicht, dass er bedeutungslos ist. Viele kleine Anteile ergeben
+  zusammen einen grossen Teil der Welt-Emissionen. Die zweite Ansicht zeigt diese Summe.
+- Die Inlandsemissionen zählen nur, was im Land ausgestossen wird. Der Fussabdruck zählt auch, was für
+  importierte Güter im Ausland entsteht.
+- Die Fussabdruck-Reihe ist eine Modellrechnung aus Handelsdaten. Das Etikett «Modell» kennzeichnet sie.
+no_js_fallback:
+  svg_datei: public/grafiken/emissionen-laender-perspektiven.svg
+  tabelle_aggregat: Top-20 Länder plus CH/DE/AT, letztes Jahr; Summe < 2 %
+offene_punkte:
+- '[UNGEPRÜFT] Pro-Kopf-Werte (Bevölkerungsquelle)'
+- Textzahlen GCB 2024 → nach November-Import GCB 2025 nachführen (E-019)
+p3_ids:
+- bafu-thg-inventar-ch
+- bfs-bafu-thg-fussabdruck-ch
+- gcb-2025-national-fossil
+p7_status:
+  bafu-thg-inventar-ch:
+    mirror: fallback
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  bfs-bafu-thg-fussabdruck-ch:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  gcb-2025-national-fossil:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: manuell_jaehrlich
+nc_hinweis: null
+fallback_regel: 'Fallback-Datensätze [''bafu-thg-inventar-ch'']: Serie nur rendern, wenn Lizenz geklärt;
+  sonst ausblenden und Link auf Quellenseite (E-010).'
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

@@ -1,0 +1,21 @@
+pfad: /bald/
+titel_h1: Diese Themen folgen als Nächstes
+intro: Nach dem Start folgen vier Themen zu Lösungen, mit Fokus auf die Schweiz. Dazu kommt eine genauere
+  Ansicht der letzten 12 000 Jahre.
+bereiche:
+- id: erneuerbare-energien
+  titel: Erneuerbare Energien
+  ch_fokus: Winterstrom, Speicher und Netz in der Schweiz
+- id: elektromobilitaet
+  titel: Elektroautos
+  ch_fokus: Lebenszyklus mit Schweizer Strommix (PSI-Ökobilanz)
+- id: waermepumpen
+  titel: Wärmepumpen
+  ch_fokus: 'Altbau und Frost: Felddaten aus der Schweiz'
+- id: kosten-klimaschutz
+  titel: Kosten des Klimaschutzes
+  ch_fokus: Kosten und vermiedene Schäden für die Schweiz
+- id: holozaen-2000-jahre
+  titel: Holozän und die letzten 2 000 Jahre
+  ch_fokus: Detailvergleich der Rekonstruktionen (E-024)
+hinweis: Keine Daten, keine Zahlen auf dieser Seite – nur Ankündigung, damit nichts ungeprüft erscheint.
