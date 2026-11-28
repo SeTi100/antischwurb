@@ -18,9 +18,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
       - run: pytest -q
       - run: python -m pipeline.validate
+      - name: Text-Linter (Regeln aus rules/05-kommunikation.yaml)
+        run: python -m tools.textlint
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
