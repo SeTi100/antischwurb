@@ -3,12 +3,12 @@
 Statische Website mit automatisch aktualisierten, geprüften Daten.
 
 - **Seite:** Cloudflare Workers (statische Assets): Build `npm run build` → `dist/`, Deploy `npx wrangler deploy` (Konfiguration in `wrangler.jsonc`).
-- **Daten:** GitHub Actions (`.github/workflows/update-data.yml`) führt `fetch → process → validate` in Python aus und committet nur geprüfte Daten.
+- **Daten:** GitHub Actions (wöchentlich; ohne Datenänderung spätestens alle 45 Tage ein Heartbeat-Commit auf `data/status.json`, damit GitHub den Zeitplan nicht nach 60 Tagen pausiert) (`.github/workflows/update-data.yml`) führt `fetch → process → validate` in Python aus und committet nur geprüfte Daten.
 
 ## Text-Linter
 
 `python -m tools.textlint [Pfade]` prüft alle `.md`/`.mdx` unter `src/content/` gegen `rules/05-kommunikation.yaml` (läuft in der CI bei jedem PR).
 
-- **Fehler (CI rot):** gesperrte Wörter (z. B. „Schwurbler“), fehlende Pflichtabschnitte auf Widerlegungs-Seiten (`src/content/behauptungen/`).
-- **Warnung:** Prüfwörter (z. B. „vielleicht“, „innert“), Satzlänge, Flesch-Amstad, Wiener Sachtextformel 4, Wortzahlen.
+- **Fehler (CI rot):** gesperrte Wörter (z. B. „Schwurbler“), Genderzeichen wie „:innen“ oder Binnen-I (F-15, neutrale Formen wie „Forschende“ verwenden), fehlende Pflichtabschnitte auf Widerlegungs-Seiten (`src/content/behauptungen/`).
+- **Warnung:** „ß“ und „…“ (Schweizer Rechtschreibung, F-13: „ss“ und «…»), Prüfwörter (z. B. „vielleicht“, „innert“), Satzlänge, Flesch-Amstad, Wiener Sachtextformel 4, Wortzahlen.
 - Pflichtabschnitt gilt als vorhanden, wenn es den Frontmatter-Schlüssel (z. B. `kurzantwort`) oder die Überschrift `## <ui_titel>` (z. B. `## Was daran stimmt`) gibt. Beispiel: `tests/fixtures/behauptungen/beispiel.md`.

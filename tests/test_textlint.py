@@ -103,3 +103,30 @@ def test_main_exitcode(tmp_path, monkeypatch):
     schlecht = schreibe(tmp_path, "schlecht.md", "Querdenker irren.\n")
     assert textlint.main([str(gut)]) == 0
     assert textlint.main([str(schlecht)]) == 1
+
+
+def test_genderzeichen_sind_fehler(tmp_path):
+    for wort in ["Leser:innen", "Leser*innen", "Leser_innen", "Leser/-innen", "LeserInnen", "Forscher:in"]:
+        d = schreibe(tmp_path, "g.md", f"Das wissen viele {wort} schon.\n")
+        fehler = stufen(pruefe_datei(d, REGELN), "error")
+        assert any("Genderzeichen" in f for f in fehler), wort
+
+
+def test_neutrale_formen_und_normale_woerter_ok(tmp_path):
+    d = schreibe(tmp_path, "n.md", "Forschende und Lesende messen innen und aussen. Die Leserinnen und Leser auf LinkedIn.\n")
+    assert not stufen(pruefe_datei(d, REGELN), "error")
+
+
+def test_genderzeichen_im_frontmatter(tmp_path):
+    d = schreibe(tmp_path, "f.md", "---\ntitel: Für Skeptiker:innen\n---\nText.\n")
+    assert any("Genderzeichen" in f for f in stufen(pruefe_datei(d, REGELN), "error"))
+
+
+def test_ch_rechtschreibung_warnt(tmp_path):
+    d = schreibe(tmp_path, "c.md", "Das ist ein großer „Fehler“. Das ist gross und «richtig».\n")
+    befunde = pruefe_datei(d, REGELN)
+    assert not stufen(befunde, "error")
+    w = stufen(befunde, "warning")
+    assert any("großer" in x for x in w)
+    assert sum("Anführungszeichen" in x for x in w) == 2
+    assert not any("gross" in x and "ß" not in x for x in w)

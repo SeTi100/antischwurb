@@ -19,7 +19,7 @@ Hier steht später, was an der Behauptung richtig ist. Der Text nennt den wahren
 
 ## Wo der Fehlschluss liegt
 
-Hier steht später, wo der Denkfehler liegt. Der Text nennt die Technik des Fehlschlusses beim Namen. Danach erklärt er die Ursache. Er stützt sich auf [zwei Quellen]{cite="quelle-a#stelle-1"} und eine [zweite Quelle]{cite="quelle-b#stelle-2"}. Beide sind unabhängig. Die Sätze bleiben kurz. Jeder Satz hat nur einen Gedanken. Fachwörter werden sofort erklärt. Zahlen haben immer eine Bezugsgröße. Der Ton bleibt freundlich und auf Augenhöhe. Niemand wird verspottet. Wer den Text liest, versteht den Fehler. Wer den Text liest, kann ihn auch anderen erklären. Das ist das Ziel dieses Abschnitts.
+Hier steht später, wo der Denkfehler liegt. Der Text nennt die Technik des Fehlschlusses beim Namen. Danach erklärt er die Ursache. Er stützt sich auf [zwei Quellen]{cite="quelle-a#stelle-1"} und eine [zweite Quelle]{cite="quelle-b#stelle-2"}. Beide sind unabhängig. Die Sätze bleiben kurz. Jeder Satz hat nur einen Gedanken. Fachwörter werden sofort erklärt. Zahlen haben immer eine Bezugsgrösse. Der Ton bleibt freundlich und auf Augenhöhe. Niemand wird verspottet. Wer den Text liest, versteht den Fehler. Wer den Text liest, kann ihn auch anderen erklären. Das ist das Ziel dieses Abschnitts.
 
 ## Was wir sicher wissen – und was unsicher bleibt
 
