@@ -5,6 +5,10 @@ Statische Website mit automatisch aktualisierten, geprüften Daten.
 - **Seite:** [Astro](https://astro.build/) 7 (statisch, `astro.config.mjs`, Seiten in `src/pages/`) auf Cloudflare Workers (statische Assets): Build `npm run build` → `dist/` (danach prüft `tools/build-report.mjs` das 50-KB-Budget der Startseite und dass keine fremden Fonts/CDNs eingebunden sind), lokal `npm run dev`, Deploy `npx wrangler deploy` (Konfiguration in `wrangler.jsonc`).
 - **Daten:** GitHub Actions (wöchentlich; ohne Datenänderung spätestens alle 45 Tage ein Heartbeat-Commit auf `data/status.json`, damit GitHub den Zeitplan nicht nach 60 Tagen pausiert) (`.github/workflows/update-data.yml`) führt `fetch → process → validate` in Python aus und committet nur geprüfte Daten.
 
+## Inhalte und Schemas
+
+Inhalte liegen in `src/content/` (`quellen/`, `behauptungen/`, `bereiche/`, `grafiken/`, `glossar.yaml`). `src/content/schemas.ts` beschreibt jedes Feld (Zod), `src/content.config.ts` bindet die Schemas ein und prüft Querverweise. Ein Literatur-Eintrag mit Datenart, ein Datensatz ohne Datenart oder ein Verweis auf eine fehlende Quelle bricht den Build ab. Tests: `npm test`.
+
 ## Text-Linter
 
 `python -m tools.textlint [Pfade]` prüft alle `.md`/`.mdx` unter `src/content/` gegen `rules/05-kommunikation.yaml` (läuft in der CI bei jedem PR).
