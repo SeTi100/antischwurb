@@ -1,6 +1,7 @@
 node_modules/
 dist/
-data/raw/
+# Ephemere Downloads > 10 MB (E-020), werden nie committet
+data/raw/tmp/
 __pycache__/
 .pytest_cache/
 .venv/
