@@ -1,0 +1,224 @@
+# research/05-kommunikation.yaml
+# Projekt: antischwurb (Arbeitspaket P5, Stand: 2026-11-28)
+# Maschinenlesbare Regeln für Redaktion, P4 (Grafik), P6 (Astro-Schema/Linter), P8 & P9 (QA)
+
+meta:
+  projekt: antischwurb
+  dokument: research/05-kommunikation.yaml
+  stand: "2026-11-28"
+  hauptanker_land: CH # E-009
+  sprachniveau: "Einfache Sprache (DIN ISO 24495-1:2024 / DIN 8581-1:2024)"
+
+lesbarkeit_ziele:
+  satzlaenge_schnitt_max: 15
+  satzlaenge_hart_max: 25
+  nebensaetze_pro_satz_max: 1
+  flesch_amstad_min: 60
+  wiener_sachtextformel_4_max: 9.0
+  gesamtlaenge_artikel_woerter:
+    min: 400
+    max: 650
+
+schreibregeln:
+  - id: R-01
+    titel: "Fakt in die Überschrift, Mythos in markierten Kasten"
+    vertrauen: HOCH
+    quelle_ids: [lewandowsky-2020]
+  - id: R-02
+    titel: "Wahren Kern präzise anerkennen ohne Mythos zu bestätigen"
+    vertrauen: HOCH
+    quelle_ids: [hornsey-fielding-2017, corner-2018]
+  - id: R-03
+    titel: "Fehlschluss-Technik benennen und Ursache erklären"
+    vertrauen: HOCH
+    quelle_ids: [schmid-betsch-2019, roozenbeek-2022, lewandowsky-2020]
+  - id: R-04
+    titel: "Ein Satz, ein Gedanke (Ø <= 15, max. 25 Wörter)"
+    vertrauen: HOCH
+    quelle_ids: [din-iso-24495-1-2024, din-8581-1-2024, lewandowsky-2020]
+  - id: R-05
+    titel: "Aktiv, Verben statt Nomen, konsistente Begriffe"
+    vertrauen: HOCH
+    quelle_ids: [din-8581-1-2024, bredel-maass-hildesheim]
+  - id: R-06
+    titel: "Fachwörter vermeiden oder sofort im Satz erklären"
+    vertrauen: HOCH
+    quelle_ids: [din-iso-24495-1-2024, lewandowsky-2020]
+  - id: R-07
+    titel: "Zahlen mit Bezugsgröße, Maßstab und natürlichen Häufigkeiten"
+    vertrauen: HOCH
+    quelle_ids: [gigerenzer-2011, corner-2018]
+  - id: R-08
+    titel: "Gesichertes zuerst, Unsicherheit als numerische Spannweite"
+    vertrauen: HOCH
+    quelle_ids: [van-der-bles-2020, budescu-2014, howe-2019, pnas-nexus-2025]
+  - id: R-09
+    titel: "Respektvoller Ton auf Augenhöhe, kein Spott"
+    vertrauen: HOCH
+    quelle_ids: [hornsey-fielding-2017, lewandowsky-2020, din-iso-24495-1-2024]
+  - id: R-10
+    titel: "DACH-Verständlichkeit mit Schweizer Hauptanker (E-009)"
+    vertrauen: MITTEL
+    quelle_ids: [din-iso-24495-1-2024]
+  - id: R-11
+    titel: "Datenart (E-002) und Quellen-Unabhängigkeit sichtbar machen"
+    vertrauen: HOCH
+    quelle_ids: [harold-2016]
+  - id: R-12
+    titel: "Lesbarkeitsformeln + menschlicher Verständlichkeitscheck"
+    vertrauen: HOCH
+    quelle_ids: [amstad-1978, bamberger-vanecek-1984, din-iso-24495-1-2024]
+
+seiten_vorlage_widerlegung:
+  - nr: 1
+    feld: titel_h1
+    pflicht: true
+    woerter_min: 6
+    woerter_max: 12
+    regel: "Faktische Kernaussage, keine Frage, kein Mythos"
+  - nr: 2
+    feld: haeufige_behauptung
+    pflicht: true
+    woerter_min: 8
+    woerter_max: 25
+    regel: "Klar gerahmter Zitat-Kasten"
+  - nr: 3
+    feld: kurzantwort
+    pflicht: true
+    woerter_min: 18
+    woerter_max: 38
+    regel: "1-2 Sätze, mindestens 1 klickbare Quelle"
+  - nr: 4
+    feld: hauptgrafik
+    pflicht: true
+    pflicht_meta: [datenart, fehlerband_vorhanden, quelle_ids]
+  - nr: 5
+    feld: wahrer_kern
+    ui_titel: "Was daran stimmt"
+    pflicht: true
+    woerter_min: 35
+    woerter_max: 75
+  - nr: 6
+    feld: fehlschluss
+    ui_titel: "Wo der Fehlschluss liegt"
+    pflicht: true
+    woerter_min: 85
+    woerter_max: 160
+    min_unabhaengige_quellen: 2
+  - nr: 7
+    feld: unsicherheit
+    ui_titel: "Was wir sicher wissen – und was unsicher bleibt"
+    pflicht: true
+    woerter_min: 45
+    woerter_max: 95
+  - nr: 8
+    feld: grafik_missverstaendnisse
+    ui_titel: "Was man hier leicht falsch versteht"
+    pflicht: true
+    stichpunkte_min: 2
+    stichpunkte_max: 3
+    woerter_min: 55
+    woerter_max: 110
+  - nr: 9
+    feld: haeufige_nachfragen
+    ui_titel: "Häufige Nachfragen"
+    pflicht: true
+    eintraege_min: 2
+    eintraege_max: 3
+  - nr: 10
+    feld: fakten_fazit
+    pflicht: true
+    woerter_min: 18
+    woerter_max: 40
+    regel: "Kein Label 'Fazit:' oder 'Zusammenfassung:'"
+  - nr: 11
+    feld: quellen_rohdaten
+    pflicht: true
+    min_eintraege: 2
+
+sperrwoerter_und_ersatz:
+  hart_gesperrt: # CI-Fehler bei Vorkommen im öffentlichen Text
+    - wort: "Schwurbler"
+      ersatz: "skeptische Menschen / falsche Behauptung"
+    - wort: "Klimaleugner"
+      ersatz: "Skeptiker:innen / ablehnende Behauptung"
+    - wort: "Querdenker"
+      ersatz: "Kritiker:innen / skeptische Stimmen"
+    - wort: "Idiot"
+      ersatz: "(streichen – nie Personen abwerten)"
+    - wort: "Dummheit"
+      ersatz: "Fehlschluss / Missverständnis"
+    - wort: "Apokalypse"
+      ersatz: "konkrete, bezifferte Folgen"
+    - wort: "Weltuntergang"
+      ersatz: "konkrete, bezifferte Risiken"
+    - wort: "100 % bewiesen"
+      ersatz: "durch mehrere unabhängige Messungen belegt"
+  warnung_pruefen: # CI-Warnung zur redaktionellen Kontrolle
+    - wort: "vielleicht"
+      ersatz: "numerische Spannweite (von–bis) angeben"
+    - wort: "möglicherweise"
+      ersatz: "numerische Spannweite oder Wahrscheinlichkeitsbereich angeben"
+    - wort: "offensichtlich"
+      ersatz: "konkreten Messwert nennen"
+    - wort: "völliger Unsinn"
+      ersatz: "widerspricht den Messdaten"
+    - wort: "Katastrophe"
+      ersatz: "konkretes Ereignis / bezifferter Schaden"
+    - wort: "dramatisch"
+      ersatz: "konkreter Vergleichswert (z. B. doppelt so stark)"
+    - wort: "innert"
+      ersatz: "innerhalb von"
+
+unsicherheit_mapping_ipcc:
+  - verbal: "so gut wie sicher"
+    numerisch: "über 99 % Wahrscheinlichkeit"
+  - verbal: "sehr wahrscheinlich"
+    numerisch: "über 90 % Wahrscheinlichkeit"
+  - verbal: "wahrscheinlich"
+    numerisch: "über 66 % Wahrscheinlichkeit"
+
+grafik_farben_barrierefrei:
+  standard: "Okabe-Ito (Color Universal Design) + WCAG 2.1 SC 1.4.1 / 1.4.11"
+  kategorial:
+    - rolle: primaer_linie
+      name: Blue
+      hex: "#0072B2"
+      kontrast_weiss: 5.19
+      wcag_1_4_11_auf_weiss: true
+    - rolle: sekundaer_linie_warnung
+      name: Vermillion
+      hex: "#D55E00"
+      kontrast_weiss: 3.87
+      wcag_1_4_11_auf_weiss: true
+    - rolle: tertiaer_linie
+      name: Bluish Green
+      hex: "#009E73"
+      kontrast_weiss: 3.42
+      wcag_1_4_11_auf_weiss: true
+    - rolle: quartaer_linie
+      name: Reddish Purple
+      hex: "#CC79A7"
+      kontrast_weiss: 3.06
+      wcag_1_4_11_auf_weiss: true
+    - rolle: flaeche_nur_mit_kontur_oder_darkmode
+      name: Orange
+      hex: "#E69F00"
+      kontrast_weiss: 2.25
+      wcag_1_4_11_auf_weiss: false
+    - rolle: flaeche_nur_mit_kontur_oder_darkmode
+      name: Sky Blue
+      hex: "#56B4E9"
+      kontrast_weiss: 2.31
+      wcag_1_4_11_auf_weiss: false
+    - rolle: unsicherheitsband
+      name: Neutral Grey
+      hex: "#999999"
+      deckkraft_prozent: "20-30"
+    - rolle: text_und_achsen
+      name: Black
+      hex: "#000000"
+      kontrast_weiss: 21.0
+      wcag_1_4_11_auf_weiss: true
+  kontinuierlich_erlaubt: ["viridis", "cividis"]
+  kontinuierlich_verboten: ["jet", "rainbow"]

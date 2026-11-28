@@ -21,6 +21,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pytest -q
       - run: python -m pipeline.validate
+      - name: Text-Linter (Regeln aus rules/05-kommunikation.yaml)
+        run: python -m tools.textlint
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
