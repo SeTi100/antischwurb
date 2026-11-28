@@ -33,7 +33,7 @@ after(aufraeumen);
 
 function baue() {
   const out = mkdtempSync(join(tmpdir(), "antischwurb-build-"));
-  const r = spawnSync("npx", ["astro", "build", "--outDir", out], { encoding: "utf8" });
+  const r = spawnSync(process.execPath, ["node_modules/astro/bin/astro.mjs", "build", "--outDir", out], { encoding: "utf8" });
   rmSync(out, { recursive: true, force: true });
   return { code: r.status, log: `${r.stdout}\n${r.stderr}` };
 }

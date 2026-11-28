@@ -1,0 +1,12 @@
+id: treibhausgase
+titel: Treibhausgase
+kernfrage: Wie viel CO₂ ist in der Luft, und warum wirkt es?
+intro: Seit 1958 wird CO₂ am Mauna Loa direkt gemessen. Messstationen weltweit bestätigen den Anstieg.
+hauptgrafik: co2-mauna-loa-1958
+name_p1: Treibhausgase (CO2, CH4, N2O)
+pfad: /themen/treibhausgase/
+behauptungen:
+- co2-nur-004-prozent
+sekundaer:
+- co2-folgt-temperatur
+- co2-mensch-anteil-winzig

@@ -1,0 +1,114 @@
+id: datenarten-vergleich
+titel: 'Vier Datenarten: Messung, Rekonstruktion, Reanalyse, Modell'
+untertitel: Globale Temperatur, °C gegenüber 1850–1900
+seiten:
+- methoden-datenarten
+datenarten:
+- messung
+- proxy-rekonstruktion
+- reanalyse
+- modell
+datensaetze:
+- id: hadcrut-5-2-0-0
+  label: 'Messung: HadCRUT5'
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: true
+  lttb_erlaubt: false
+- id: pages2k-neukom-2019
+  label: 'Rekonstruktion: PAGES 2k'
+  datenart: proxy-rekonstruktion
+  farbe: '#CC79A7'
+  linienstil: solid
+  hat_fehlerband: true
+  lttb_erlaubt: false
+- id: era5-climate-pulse
+  label: 'Reanalyse: ERA5 (Tageswerte ab 1940)'
+  datenart: reanalyse
+  farbe: '#009E73'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  hinweis: Baseline 1991–2020 → 1850–1900 per Offset aus HadCRUT5 (dokumentiert); als «nicht unabhängig»
+    markiert
+- id: hausfather-oldmodels-2020
+  label: 'Modell: frühere Projektionen'
+  datenart: modell
+  farbe: '#D55E00'
+  linienstil: dotted
+  hat_fehlerband: true
+  lttb_erlaubt: false
+copernicus_pflichttext: Contains modified Copernicus Climate Change Service information [Jahr]. Neither
+  the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information
+  or data it contains.
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1850-linear
+    label: Ab 1850
+    modus: linear
+    t_min: 1850
+    t_max: maxYear
+  - id: 1940-linear
+    label: Ab 1940
+    modus: linear
+    t_min: 1940
+    t_max: maxYear
+  - id: 1000-linear
+    label: Ab 1000
+    modus: linear
+    t_min: 1000
+    t_max: maxYear
+  standard_preset: 1850-linear
+ueberlappungen:
+- label: Überlappung Rekonstruktion und Messung
+  t_von: 1850
+  t_bis: 2000
+baseline: 1850–1900 = 0,0 °C (Re-Basing in process_data.py, Offset im JSON-Header)
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+unsicherheit_erklaerung: Jede Datenart hat ihre eigene Art von Unsicherheit. Die Bänder sind je Datenart
+  beschriftet.
+leicht_falsch_verstanden:
+- Vier Kurven, die übereinstimmen, sind nicht automatisch vier unabhängige Beweise. ERA5 nutzt dieselben
+  Messungen, die auch in HadCRUT5 stecken.
+- Die Modellkurve zeigt Projektionen aus der Vergangenheit, nicht die Zukunft. Diese Projektionen lassen
+  sich mit der späteren Messung vergleichen.
+- Die Reanalyse liefert auch die jüngsten Tage. Diese Werte sind vorläufig und können sich noch ändern.
+no_js_fallback:
+  svg_datei: public/grafiken/datenarten-vergleich.svg
+  tabelle_aggregat: Mittel je 10 Jahre je Datenart
+p3_ids:
+- era5-climate-pulse
+- hadcrut-5-2-0-0
+- hausfather-oldmodels-2020
+- pages2k-neukom-2019
+p7_status:
+  era5-climate-pulse:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  hadcrut-5-2-0-0:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  hausfather-oldmodels-2020:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: statisch
+  pages2k-neukom-2019:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: statisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

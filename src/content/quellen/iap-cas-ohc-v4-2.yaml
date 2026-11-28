@@ -1,0 +1,36 @@
+id: iap-cas-ohc-v4-2
+quellentyp: datensatz
+titel: Wärmeinhalt der Ozeane (IAP/CAS, China)
+titel_original: IAP/CAS Global Ocean Heat Content v4.2 (0-2000m)
+institution: Institute of Atmospheric Physics (IAP), Chinese Academy of Sciences
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Cheng, L. et al. (2024), Earth Syst. Sci. Data 16, 3517-3546 (IAPv4).
+doi: 10.5194/essd-16-3517-2024
+landing_url: http://www.ocean.iap.ac.cn/
+download_url: http://www.ocean.iap.ac.cn/ftp/images_files/IAPv4.2_OHC_estimate_update.txt
+lizenz: Wissenschaftlich frei zugaenglich ueber IAP/CAS-FTP (keine Standard-SPDX-Lizenz im TXT-Header)
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: fallback
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 2006-2015
+einfache_erklaerung: Ein Institut der Chinesischen Akademie der Wissenschaften wertet dieselben Meeresmessungen
+  mit einem eigenen Verfahren aus. Das prüft die Methode der NOAA.
+rohdaten_basis:
+- Argo-Bojen
+- XBT/CTD-Schiffssonden
+unabhaengigkeit_hinweis: Eigenstaendiges XBT-Bias-Korrektur- und Ensemble-Mapping-Verfahren (Ensemble
+  Optimal Interpolation) unabhaengig von NOAA Levitus-Methodik.
+update_intervall: jaehrlich / unregelmaessig (Last-Modified 2026-01-08 bis 2025-12)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: Letzte Monatszeile in IAPv4.2_OHC_estimate_update.txt
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: anstieg-0-2000m
+  abschnitt: IAPv4.2_OHC_estimate_update.txt, 1940–2025
+  kernaussage: Auch die unabhängige IAP-Auswertung zeigt einen stetigen Anstieg der Ozeanwärme.

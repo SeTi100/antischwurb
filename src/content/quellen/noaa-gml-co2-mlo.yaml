@@ -1,0 +1,44 @@
+id: noaa-gml-co2-mlo
+quellentyp: datensatz
+titel: CO₂-Messung am Mauna Loa (NOAA)
+titel_original: NOAA GML Atmospheric CO2 at Mauna Loa Observatory
+institution: NOAA Global Monitoring Laboratory (GML)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Lan, X., Tans, P. & Thoning, K. W. (2026), NOAA GML Mauna Loa CO2 Monthly Data.
+doi: 10.15138/9N0H-ZH07
+landing_url: https://gml.noaa.gov/ccgg/trends/
+download_url: https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv
+lizenz: CC0 1.0 / US Public Domain
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutkonzentration in ppm)
+einfache_erklaerung: Seit 1958 messen Geräte auf dem Vulkan Mauna Loa (Hawaii, 3 397 m) den CO₂-Gehalt
+  der Luft. Es ist die längste direkte CO₂-Messreihe der Welt.
+rohdaten_basis:
+- Mauna-Loa-NDIR/CRDS (NOAA)
+unabhaengigkeit_hinweis: Eigenes NOAA-Kalibrierlabor & NDIR/CRDS-Messgeraete; arbeitet parallel/unabhaengig
+  zum Scripps-CO2-Programm auf demselben Vulkanstandort.
+update_intervall: monatlich
+update_intervall_tage: 31
+karenz_tage: 20
+stand_erkennen: Letzte Datenzeile nach '#' Kommentarheader sowie Last-Modified (2026-11-19)
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: mlo-2026-10
+  abschnitt: co2_mm_mlo.csv, Zeile 2026-10, Spalte average
+  kernaussage: 'Monatsmittel CO₂ am Mauna Loa im Oktober 2026: 426,69 ppm.'
+  dynamisch: true
+- id: anstieg-seit-vorindustriell
+  abschnitt: co2_mm_mlo.csv, aktueller Monatswert im Vergleich zu rund 280 ppm vorindustriell
+  kernaussage: Der CO₂-Gehalt liegt über 52 % über dem vorindustriellen Wert von rund 280 ppm.
+  herkunft: P2 (co2-nur-004-prozent)
+  dynamisch: true
+- id: jahresgang
+  abschnitt: co2_mm_mlo.csv, Monatswerte
+  kernaussage: Die Monatswerte zeigen jedes Jahr ein Auf und Ab durch das Pflanzenwachstum der Nordhalbkugel.

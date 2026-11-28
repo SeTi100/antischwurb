@@ -1,0 +1,11 @@
+id: ozeanwaerme
+titel: Ozeanwärme
+kernfrage: Wie viel Wärme nehmen die Meere auf?
+intro: Tausende Messbojen messen die Temperatur der Ozeane bis in 2 000 m Tiefe.
+hauptgrafik: ozeanwaerme-0-2000m
+name_p1: Ozeanwärme & Energieaufnahme der Meere
+pfad: /themen/ozeanwaerme/
+behauptungen:
+- ozeane-kuehlen-ab
+sekundaer:
+- klima-erwaermungspause

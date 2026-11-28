@@ -1,0 +1,138 @@
+id: dach-temperatur
+titel: Temperatur in der Schweiz, Deutschland und Österreich
+untertitel: Jahresmittel, °C gegenüber dem frühesten verfügbaren Teil von 1850–1900; global zum Vergleich
+seiten:
+- dach-erwaermt-sich-kaum
+- regional-dach-klima-gletscher
+- klima-es-wird-kaelter-wetter
+datenarten:
+- messung
+dach_umschalter: true
+dach_varianten:
+  CH:
+    standard: true
+    datensaetze:
+    - id: meteoschweiz-ogd-nbcn
+      label: 'Schweiz: Mittel homogener NBCN-Stationen'
+      datenart: messung
+      farbe: '#D55E00'
+      linienstil: solid
+      hat_fehlerband: false
+      lttb_erlaubt: true
+      zweischichtig: Einzeljahre opacity 0.35 + 30-Jahres-Mittel
+      pipeline: 'Mittel der NBCN-Stationen mit Reihe ab 1864 [UNGEPRÜFT: Stationsauswahl P10]'
+    baseline: 1864–1900
+    textzahl: meteoschweiz-ch2025#ueber-2-grad
+  DE:
+    datensaetze:
+    - id: dwd-regional-averages-de
+      label: 'Deutschland: Flächenmittel DWD'
+      datenart: messung
+      farbe: '#D55E00'
+      linienstil: solid
+      hat_fehlerband: false
+      lttb_erlaubt: true
+      zweischichtig: Einzeljahre opacity 0.35 + 30-Jahres-Mittel
+    baseline: 1881–1900
+    textzahl: uba-lufttemperatur-2026#10-waermste-jahre
+  AT:
+    datensaetze:
+    - id: geosphere-histalp-at
+      label: 'Österreich: Wien (HISTALP)'
+      datenart: messung
+      farbe: '#D55E00'
+      linienstil: solid
+      hat_fehlerband: false
+      lttb_erlaubt: true
+      zweischichtig: Einzeljahre opacity 0.35 + 30-Jahres-Mittel
+    - id: geosphere-spartacus-v3
+      label: 'Österreich: Messraster ab 1961'
+      datenart: messung
+      farbe: '#CC79A7'
+      linienstil: dashed
+      hat_fehlerband: false
+      lttb_erlaubt: true
+      pipeline: '[UNGEPRÜFT] Flächenmittel statt Gitterpunkt 47.5/14.5 – Methode in P10 klären; bis dahin
+        ausblenden'
+    baseline: 1850–1900
+    textzahl: geosphere-klimabilanz-2026#messreihe-1767
+datensaetze:
+- id: hadcrut-5-2-0-0
+  label: Global (HadCRUT5) zum Vergleich
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: dashed
+  hat_fehlerband: true
+  lttb_erlaubt: false
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1850-linear
+    label: Ab 1850
+    modus: linear
+    t_min: 1850
+    t_max: maxYear
+  - id: 1961-linear
+    label: Ab 1961
+    modus: linear
+    t_min: 1961
+    t_max: maxYear
+  standard_preset: 1850-linear
+baseline: 1850–1900 bzw. verfügbarer Teil (CH ab 1864, DE ab 1881), in Untertitel und Achse benannt
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+- land
+unsicherheit_erklaerung: Das graue Band gehört zur globalen Kurve. Die Länderreihen zeigen ihre Schwankung
+  über die dünnen Einzeljahre.
+leicht_falsch_verstanden:
+- 'Die Länderkurve steigt steiler als die globale Kurve. Das ist erwartet: Land erwärmt sich stärker als
+  das Meer, und die Weltkurve schliesst die Ozeane ein.'
+- Die Bezugszeit ist je Land leicht verschieden, weil die Messreihen unterschiedlich früh beginnen. Der
+  Untertitel nennt sie jeweils.
+- Die Wiener Reihe ist eine einzelne Station. Diese Station steht für Österreich, bis ein Flächenmittel
+  verfügbar ist.
+no_js_fallback:
+  svg_datei: public/grafiken/dach-temperatur-{land}.svg
+  tabelle_aggregat: 30-Jahres-Mittel je Land und global
+  hinweis: drei SVGs (CH, DE, AT); ohne JS sind alle drei als <details> sichtbar
+offene_punkte:
+- '[UNGEPRÜFT] NBCN-Stationsauswahl für das CH-Mittel'
+- '[UNGEPRÜFT] SPARTACUS-Flächenmittel'
+p3_ids:
+- dwd-regional-averages-de
+- geosphere-histalp-at
+- geosphere-spartacus-v3
+- hadcrut-5-2-0-0
+- meteoschweiz-ogd-nbcn
+p7_status:
+  dwd-regional-averages-de:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  geosphere-histalp-at:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  geosphere-spartacus-v3:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  hadcrut-5-2-0-0:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  meteoschweiz-ogd-nbcn:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

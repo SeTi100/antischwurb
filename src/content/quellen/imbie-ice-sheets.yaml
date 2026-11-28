@@ -1,0 +1,37 @@
+id: imbie-ice-sheets
+quellentyp: datensatz
+titel: Eisschild-Bilanz aus drei Satellitenverfahren (IMBIE)
+titel_original: IMBIE Ice Sheet Mass Balance Inter-comparison (Antarktis & Groenland)
+institution: IMBIE Consortium / British Antarctic Survey (BAS) & ESA/NASA
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Otosaka, I. N. et al. (2023), Earth Syst. Sci. Data 15, 1597-1616.
+doi: 10.5285/77b64c55-7166-4a06-9def-2e400398e452
+landing_url: https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=77b64c55-7166-4a06-9def-2e400398e452
+download_url: https://ramadda.data.bas.ac.uk/repository/entry/get/imbie_antarctica_2021_Gt.csv?entryid=synth%3A77b64c55-7166-4a06-9def-2e400398e452%3AL2ltYmllX2FudGFyY3RpY2FfMjAyMV9HdC5jc3Y%3D
+lizenz: CC-BY-4.0 / UK Open Government Licence
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1992-01 (kumulativer Start = 0)
+einfache_erklaerung: Ein internationales Team vergleicht drei Messverfahren – Schwerefeld, Höhenmessung
+  und Eisfluss – und führt sie zu einer Bilanz zusammen.
+rohdaten_basis:
+- Gravimetrie
+- Altimetrie
+- Input-Output-Methode
+unabhaengigkeit_hinweis: 'Kombiniert drei physisch unabhaengige Satellitenverfahren: Gravimetrie (GRACE),
+  Altimetrie (CryoSat/ICESat) und Input-Output-Massenbilanz (InSAR).'
+update_intervall: alle ca. 3-5 Jahre (Otosaka et al. 2023; Erweiterung 2026 unter BAS entry 128c5e33-5224-4197-82f0-19dcc95b80a0)
+update_intervall_tage: 1460
+karenz_tage: 365
+stand_erkennen: IMBIE/BAS Repository Entry-ID bzw. Nachfolge-DOI
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: netto-verlust-1992-2020
+  abschnitt: imbie_antarctica_2021_Gt.csv, 1992–2020
+  kernaussage: Die Antarktis hat zwischen 1992 und 2020 netto Eis verloren.

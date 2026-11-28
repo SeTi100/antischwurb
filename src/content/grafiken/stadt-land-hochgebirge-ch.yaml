@@ -1,0 +1,106 @@
+id: stadt-land-hochgebirge-ch
+titel: 'Stadt, Land und Berg: alle werden wärmer'
+untertitel: Jahresmittel ausgewählter Stationen der Schweiz, °C gegenüber 1864–1900
+seiten:
+- klima-waermeinseleffekt
+- waermeinseleffekt-messdaten
+datenarten:
+- messung
+datensaetze:
+- id: meteoschweiz-ogd-nbcn
+  label: Basel-Binningen (Stadtrand)
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: bas
+  zweischichtig: Einzeljahre opacity 0.35 + 30-Jahres-Mittel
+- id: meteoschweiz-ogd-nbcn
+  label: Genf (Stadt)
+  datenart: messung
+  farbe: '#E69F00'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: 'gve [UNGEPRÜFT: Stationscode]'
+  hinweis: Orange nur mit dunkler Kontur
+- id: meteoschweiz-ogd-nbcn
+  label: Säntis (2502 m)
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: 'sae [UNGEPRÜFT: Stationscode]'
+- id: meteoschweiz-ogd-nbcn
+  label: Grosser St. Bernhard (2472 m)
+  datenart: messung
+  farbe: '#009E73'
+  linienstil: dotted
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: 'gsb [UNGEPRÜFT: Stationscode]'
+zusatz_panel:
+  titel: 'Global: Boden und Satellit'
+  datensaetze:
+  - hadcrut-5-2-0-0
+  - noaa-star-msu-v5-tlt
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1864-linear
+    label: Ab 1864
+    modus: linear
+    t_min: 1864
+    t_max: maxYear
+  - id: 1979-linear
+    label: Ab 1979 (Satellitenzeit)
+    modus: linear
+    t_min: 1979
+    t_max: maxYear
+  standard_preset: 1864-linear
+baseline: 1864–1900 (verfügbarer Teil von 1850–1900, im Untertitel benannt); Zusatzpanel 1850–1900
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+- stationshöhe
+unsicherheit_erklaerung: Die Stationsreihen sind homogenisiert. Die Unsicherheit wird von MeteoSchweiz
+  nicht als Band ausgeliefert; die dünnen Einzeljahre zeigen die Schwankung.
+leicht_falsch_verstanden:
+- Die Werte sind Abweichungen vom Mittel 1864–1900 jeder Station. Absolut ist es auf dem Säntis natürlich
+  viel kälter als in Basel.
+- Bergstationen liegen weit weg von Beton und Asphalt. Zeigen sie denselben Anstieg, kann die Stadtwärme
+  den Trend nicht erklären.
+- Die Satellitenkurve im unteren Teil misst die Luft selbst aus dem All. Diese Messung nutzt keine Bodenstation.
+no_js_fallback:
+  svg_datei: public/grafiken/stadt-land-hochgebirge-ch.svg
+  tabelle_aggregat: 30-Jahres-Mittel je Station und Differenz zu 1864–1900
+offene_punkte:
+- '[UNGEPRÜFT] NBCN-Stationscodes ausser «bas» über STAC-Katalog klären (P10)'
+p3_ids:
+- hadcrut-5-2-0-0
+- meteoschweiz-ogd-nbcn
+- noaa-star-msu-v5-tlt
+p7_status:
+  hadcrut-5-2-0-0:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  meteoschweiz-ogd-nbcn:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-star-msu-v5-tlt:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

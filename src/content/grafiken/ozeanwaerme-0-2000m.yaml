@@ -1,0 +1,95 @@
+id: ozeanwaerme-0-2000m
+titel: Wärmeinhalt der Ozeane 0–2000 m
+untertitel: Abweichung in 10²² Joule; Fehlerband = Standardfehler
+seiten:
+- ozeane-kuehlen-ab
+- klima-erwaermungspause
+- ozeanwaerme
+datenarten:
+- messung
+datensaetze:
+- id: noaa-ncei-ohc
+  label: NOAA NCEI, 0–2000 m (ab 1955, Pentaden)
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: true
+  lttb_erlaubt: false
+  hinweis: Baseline der Quelle 1955–2006; keine Umrechnung, Achse «Abweichung vom Mittel 1955–2006»
+- id: noaa-ncei-ohc
+  label: NOAA NCEI, 0–700 m
+  datenart: messung
+  farbe: '#56B4E9'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: 0-700m
+  hinweis: 'Sky Blue nur als Linie mit dunkler Kontur (2 px Rand #000000 30 %), sonst Okabe-Ito Bluish
+    Green verwenden'
+- id: iap-cas-ohc-v4-2
+  label: IAP/CAS, 0–2000 m (Gegenprobe)
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: dashed
+  hat_fehlerband: true
+  lttb_erlaubt: false
+  optional: true
+  hinweis: 'P7-Fallback: nur verlinkt/gerendert, wenn Lizenzklärung positiv; Baseline 2006–2015 → auf
+    NOAA-Mittel 2006–2015 verschoben'
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1955-linear
+    label: Ab 1955
+    modus: linear
+    t_min: 1955
+    t_max: maxYear
+  - id: 2005-linear
+    label: Argo-Zeit ab 2005
+    modus: linear
+    t_min: 2005
+    t_max: maxYear
+  standard_preset: 1955-linear
+ueberlappungen:
+- label: Ausbau des Argo-Netzes
+  t_von: 2000
+  t_bis: 2005
+  art: markArea_hinweis
+baseline: 'Quelle: 1955–2006 (Temperaturbaseline 1850–1900 gilt hier nicht; Wärmeinhalt ist keine Temperatur)'
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+unsicherheit_erklaerung: Das Band zeigt den Standardfehler. Vor dem Ausbau der Argo-Bojen um 2005 ist
+  es deutlich breiter.
+leicht_falsch_verstanden:
+- Die Achse zeigt Energie in Joule, nicht Grad Celsius. Ein kleiner Temperaturanstieg im riesigen Ozean
+  entspricht einer gewaltigen Wärmemenge.
+- Die Werte sind Abweichungen vom Mittel 1955–2006. Der Nullpunkt ist eine Bezugslinie, kein «normaler»
+  Zustand.
+- Vor 2005 gab es weniger Messungen. Deshalb ist das Band dort breiter. Der Anstieg ist trotzdem in beiden
+  Abschnitten klar zu sehen.
+no_js_fallback:
+  svg_datei: public/grafiken/ozeanwaerme-0-2000m.svg
+  tabelle_aggregat: Pentadenwerte 0–2000 m mit Standardfehler, 0–700 m
+p3_ids:
+- iap-cas-ohc-v4-2
+- noaa-ncei-ohc
+p7_status:
+  iap-cas-ohc-v4-2:
+    mirror: fallback
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-ncei-ohc:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+fallback_regel: 'Fallback-Datensätze [''iap-cas-ohc-v4-2'']: Serie nur rendern, wenn Lizenz geklärt; sonst
+  ausblenden und Link auf Quellenseite (E-010).'
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

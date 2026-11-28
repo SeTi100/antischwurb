@@ -1,0 +1,35 @@
+id: hausfather-2017
+quellentyp: fachartikel
+titel: Prüfung der Meeres-Temperaturkorrekturen (Hausfather et al. 2017)
+institution: Berkeley Earth / UC Berkeley
+rang: 2
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'Hausfather, Z. et al. (2017): Assessing recent warming using instrumentally homogeneous sea surface
+  temperature records. Science Advances 3, e1601207.'
+doi: 10.1126/sciadv.1601207
+landing_url: https://doi.org/10.1126/sciadv.1601207
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Die Studie vergleicht korrigierte Meerestemperaturen mit Messsystemen, die keine
+  Korrektur brauchen, etwa Bojen und Argo.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: korrektur-bestaetigt
+  abschnitt: Abstract
+  kernaussage: Messsysteme ohne Korrekturbedarf bestätigen die korrigierten Meerestemperaturen; die Korrekturen
+    erzeugen keine künstliche Erwärmung.
+  herkunft: P3 (Prüfprotokoll klima-daten-manipuliert)

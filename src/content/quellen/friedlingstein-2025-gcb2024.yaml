@@ -1,0 +1,46 @@
+id: friedlingstein-2025-gcb2024
+quellentyp: fachartikel
+titel: Globales Kohlenstoffbudget 2024 (Friedlingstein et al. 2025)
+institution: Global Carbon Project
+rang: 2
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'Friedlingstein, P. et al. (2025): Global Carbon Budget 2024. Earth System Science Data 17(3),
+  965–1039.'
+doi: 10.5194/essd-17-965-2025
+landing_url: https://essd.copernicus.org/articles/17/965/2025/
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Der Fachartikel zum Kohlenstoffbudget 2024 nennt die Emissionen der Welt und einzelner
+  Länder sowie die Aufnahme durch Meer und Land.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: fossil-2024
+  abschnitt: Kernergebnisse 2024
+  kernaussage: Die fossilen CO₂-Emissionen betrugen 2024 rund 37,4 Milliarden Tonnen.
+- id: senken-haelfte
+  abschnitt: Ozean- und Landsenke
+  kernaussage: Ozeane und Land nehmen zusammen rund die Hälfte der menschlichen Emissionen auf; sie sind
+    derzeit Senke, nicht Quelle.
+- id: china-2024
+  abschnitt: Länderergebnisse 2024
+  kernaussage: China stiess 2024 rund 11,9 Milliarden Tonnen fossiles CO₂ aus (+0,1 %); Indien +3,7 %,
+    EU -2,8 %, USA -0,9 %.
+- id: laenderanteile
+  abschnitt: Länderdaten territorial / konsumbasiert / historisch
+  kernaussage: Die Schweiz und Österreich liegen jeweils deutlich unter 0,2 % der weltweiten Inlandsemissionen,
+    Deutschland bei rund 1,2 %.
+  herkunft: P2 (deutschland-nur-zwei-prozent, wahrer_kern)

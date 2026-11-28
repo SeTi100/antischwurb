@@ -1,0 +1,37 @@
+id: bfs-bafu-thg-fussabdruck-ch
+quellentyp: datensatz
+titel: Treibhausgas-Fussabdruck der Schweiz (BFS/BAFU)
+titel_original: BFS / BAFU Treibhausgas-Fussabdruck der Schweiz (konsumbasiert)
+institution: Bundesamt fuer Statistik (BFS) & Bundesamt fuer Umwelt (BAFU)
+rang: 1
+datenart: modell
+datenart_label: Modell
+zitat: 'Bundesamt fuer Statistik BFS / BAFU (2025/2026): Treibhausgas-Fussabdruck der Schweiz, Asset 36327098.'
+doi: n/a
+landing_url: https://opendata.swiss/de/dataset/treibhausgas-fussabdruck-tausend-tonnen-co2-aquivalente
+download_url: https://dam-api.bfs.admin.ch/hub/api/dam/assets/36327098/master
+lizenz: 'Open Government Data Schweiz (opendata.swiss terms_by: freie Nutzung mit Quellenangabe)'
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (kt CO2eq bzw. t CO2eq pro Kopf)
+einfache_erklaerung: Der Fussabdruck zählt auch die Emissionen, die im Ausland für Waren entstehen, die
+  in der Schweiz verbraucht werden.
+rohdaten_basis:
+- Umweltgesamtrechnung Schweiz (inkl. Importe)
+unabhaengigkeit_hinweis: Eigenstaendige Schweizer Umwelt-Volkswirtschaftliche Gesamtrechnung (inkl. grauer
+  Importemissionen, im Gegensatz zu reinen Territorialbilanzen).
+update_intervall: jaehrlich (Last-Modified 2025-12-03; Verursachergruppen-XLSX 36768503 Stand 2026-09-01)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: BFS DAM Asset API bzw. letztes Jahr in der CSV
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: fussabdruck-vs-inland
+  abschnitt: Asset 36327098 (CSV), 2000–2023
+  kernaussage: Der konsumbasierte Fussabdruck der Schweiz ist deutlich grösser als die Emissionen im Inland.
+  herkunft: 'P2 (deutschland-nur-zwei-prozent: «Importe in der Schweiz besonders hoch») – Faktor wird
+    in der Pipeline berechnet; P9 prüft'

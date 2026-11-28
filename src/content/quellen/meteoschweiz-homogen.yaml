@@ -1,0 +1,32 @@
+id: meteoschweiz-homogen
+quellentyp: amt
+titel: 'MeteoSchweiz: Homogene Messreihen ab 1864'
+institution: MeteoSchweiz
+rang: 4
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'MeteoSchweiz (2026): Homogene Messreihen ab 1864.'
+doi: null
+landing_url: https://www.meteoschweiz.admin.ch/klima/grundlagen-fuer-die-klimaanalyse-daten-und-methoden/homogene-messreihen-ab-1864.html
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: MeteoSchweiz erklärt, wie Messbrüche erkannt und korrigiert werden, und zeigt Original-
+  und korrigierte Reihen nebeneinander.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: original-vs-homogen
+  abschnitt: Seite «Homogene Messreihen ab 1864»
+  kernaussage: MeteoSchweiz veröffentlicht Original- und homogene Reihen ab 1864 zum direkten Vergleich.

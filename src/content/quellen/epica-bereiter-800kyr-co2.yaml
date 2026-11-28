@@ -1,0 +1,55 @@
+id: epica-bereiter-800kyr-co2
+quellentyp: datensatz
+titel: CO₂ aus antarktischen Eisbohrkernen, 800 000 Jahre (Komposit Bereiter et al. 2015)
+titel_original: Antarctic Ice Cores Revised 800KYr CO2 Data (Bereiter et al. 2015)
+institution: NOAA NCEI Paleoclimatology / Universitaet Bern
+rang: 1
+datenart: proxy-rekonstruktion
+datenart_label: Rekonstruktion (Proxy)
+zitat: Bereiter, B. et al. (2015), Geophys. Res. Lett. 42, 542-549 (NOAA Study 17975).
+doi: 10.25921/n8y4-bp27
+landing_url: https://www.ncei.noaa.gov/access/paleo-search/study/17975
+download_url: https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/antarctica2015co2composite-noaa.txt
+lizenz: US Public Domain / NOAA Paleoclimatology Open Data
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: n/a (Absolutkonzentration in ppmv; Zeitachse yr BP 1950)
+einfache_erklaerung: In antarktischem Eis sind winzige Luftblasen eingeschlossen. Labors messen darin
+  den CO₂-Gehalt der Luft von früher. Mehrere Eisbohrkerne ergeben zusammen eine Kurve über 800 000 Jahre.
+rohdaten_basis:
+- Antarktis-Eiskern-Luftblasen (Dome C, Vostok, Law Dome u. a.)
+unabhaengigkeit_hinweis: Direkte Luftblasen-Messung in Eisbohrkernen auf AICC2012-Altersmodell; unabhaengig
+  von instrumentellen Thermometern und Meeressedimenten.
+update_intervall: statisch (kanonischer Referenzdatensatz)
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: NOAA Study 17975 / DOI
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: bereich-800k
+  abschnitt: Komposit-Datei, Spalte CO₂ (ppm), gesamter Zeitraum 800 000 Jahre vor heute bis 1850
+  kernaussage: Über 800 000 Jahre schwankte CO₂ zwischen etwa 170–185 ppm in Eiszeiten und 280–300 ppm
+    in Warmzeiten.
+  herkunft: P4 (synthese-eiskerne-800k-co2) auf Basis P3
+- id: anstieg-deglaziation
+  abschnitt: Komposit-Datei, Abschnitt ca. 20 000–10 000 Jahre vor heute
+  kernaussage: Am Ende der letzten Eiszeit stieg CO₂ um rund 1–2 ppm pro Jahrhundert.
+  herkunft: P4 Regel 5 (Änderungsrate) – Pipeline berechnet Wert nach; P9 prüft
+- id: vorindustriell-280
+  abschnitt: Komposit-Datei, Werte um 1750–1850
+  kernaussage: Vor der Industrialisierung lag CO₂ bei rund 280 ppm.
+  herkunft: P2 (co2-nur-004-prozent, benoetigte_belege)
+- id: ueberlappung-1958-1978
+  abschnitt: Komposit-Datei, jüngste Werte bis 2001 CE (-51 Jahre BP) im Vergleich zu Mauna Loa
+  kernaussage: Im Fenster 1958–1978 überlappen Eiskern-Werte und direkte Luftmessung; P4 nennt eine Übereinstimmung
+    von etwa ±1–2 ppm.
+  herkunft: P4 (eisbohrkerne-gasblasen, Eichung); Pipeline-Test Pflicht
+p8_hinweis: 'W-09: Fetcher lädt zwingend die Komposit-Datei der NOAA-Studie 17975 (antarctica2015co2composite-noaa.txt,
+  laut Metadaten 805 669 bis -51 Jahre BP = 2001 CE), NICHT antarctica2015co2domec-noaa.txt (endet 805
+  Jahre BP = ca. 1145 CE). Ob der jüngste Abschnitt aus Law Dome stammt, ist in den Metadaten nicht ausgewiesen
+  [UNGEPRÜFT] – Prüfung beim ersten Abruf über Dateikopf und Plausibilitätstest gegen noaa-gml-co2-mlo
+  im Fenster 1958–1978.'

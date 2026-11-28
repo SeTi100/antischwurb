@@ -1,0 +1,35 @@
+id: eumetsat-osisaf-sea-ice-v3
+quellentyp: datensatz
+titel: Meereisausdehnung, europäische Auswertung (EUMETSAT OSI SAF)
+titel_original: EUMETSAT OSI SAF Sea Ice Index v3.0 (NH & SH)
+institution: EUMETSAT Ocean and Sea Ice SAF / MET Norway
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Lavergne, T. et al. / EUMETSAT OSI SAF (2025/2026): Sea Ice Index v3.0 (OSI-420-b).'
+doi: 10.15770/EUM_SAF_OSI_0026
+landing_url: https://osisaf-hl.met.no/v3p0-sea-ice-index
+download_url: https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_extent_nh_sii-v3p0_monthly.txt
+lizenz: CC-BY-4.0
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutwerte in km^2)
+einfache_erklaerung: Ein europäischer Dienst wertet die Satellitendaten mit einem anderen Verfahren aus.
+  So lassen sich die US-Werte prüfen.
+rohdaten_basis:
+- Passive Mikrowellen-Satelliten (OSI-SAF-Verfahren)
+unabhaengigkeit_hinweis: Eigenstaendiges europaeisches Retrieval-Verfahren (Hybrid/Bristol-Algorithmus
+  auf SSMIS/AMSR2) unabhaengig von NSIDC NASA-Team.
+update_intervall: taeglich / monatlich (Last-Modified 2026-11-28 10:22 GMT)
+update_intervall_tage: 1
+karenz_tage: 10
+stand_erkennen: Letzte Datenzeile in der TXT-Datei
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: gegenprobe
+  abschnitt: ice_extent_nh/sh_sii-v3p0_monthly.txt
+  kernaussage: Die europäische Auswertung zeigt denselben Verlauf des Meereises wie NSIDC.

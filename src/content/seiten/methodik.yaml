@@ -1,0 +1,68 @@
+pfad: /methodik/
+titel_h1: 'So arbeiten wir: Datenarten, Quellen und Lizenzen'
+abschnitte:
+- id: datenarten
+  titel: Woher stammen die Daten?
+  text: 'Nicht jede Zahl entsteht auf dieselbe Art. Deshalb trägt jede Grafik ein Etikett mit einer von
+    vier Datenarten.
+
+    - **Messung:** Direkte Ablesung mit einem Gerät, etwa Thermometer, Tauchbojen oder Satelliten. Messreihen
+    reichen meist 50 bis 170 Jahre zurück.
+
+    - **Rekonstruktion:** Indirekte Werte aus Naturarchiven wie Eisbohrkernen, Baumringen oder Korallen.
+    Rekonstruktionen reichen weit zurück, sind aber unschärfer.
+
+    - **Reanalyse:** Messdaten und ein Wettermodell zusammen, etwa ERA5. Eine Reanalyse füllt Lücken zwischen
+    Stationen, ist aber keine unabhängige Quelle zu diesen Messungen.
+
+    - **Modell:** Berechnung nach physikalischen Gesetzen im Computer. Modelle beantworten «Was wäre,
+    wenn»-Fragen und tragen immer eine Spannweite.'
+  grafik: datenarten-vergleich
+- id: unabhaengigkeit
+  titel: Wann sind zwei Quellen wirklich unabhängig?
+  text: Vier Forschungsgruppen können aus denselben Wetterstationen vier Temperaturkurven berechnen. Das
+    prüft die Rechenwege, nutzt aber dieselben Rohdaten. Unabhängig wird ein Ergebnis erst, wenn verschiedene
+    Messsysteme dasselbe zeigen. Beispiele sind Thermometer an Land, Bojen im Meer, Satelliten und Gletscher.
+    Jede Quellenseite nennt deshalb ihre Rohdatenbasis.
+- id: aufbau
+  titel: Wie eine Antwort aufgebaut ist
+  text: Jede Seite beginnt mit dem Fakt in der Überschrift. Danach folgt die Behauptung in einem markierten
+    Kasten. Der Abschnitt «Was daran stimmt» nennt den wahren Kern. «Wo der Fehlschluss liegt» erklärt
+    den Denkfehler. «Was wir sicher wissen – und was unsicher bleibt» trennt Gesichertes von Offenem.
+- id: unsicherheit
+  titel: Wie Unsicherheit beschrieben wird
+  text: 'Unsicherheit wird als Zahlenbereich angegeben. Wörter wie «wahrscheinlich» folgen der Skala des
+    Weltklimarats: wahrscheinlich heisst über 66 Prozent, sehr wahrscheinlich über 90 Prozent, so gut
+    wie sicher über 99 Prozent.'
+- id: zeitachse
+  titel: Warum die lange Zeitachse in Abschnitte geteilt ist
+  text: 800 000 Jahre passen nicht gut auf einen Bildschirm. Die Leitgrafik teilt die Zeit deshalb in
+    fünf Abschnitte mit eigenem Massstab. Gestrichelte Linien zeigen jeden Massstabswechsel. Der Knopf
+    «streng linear» zeigt jederzeit die echte Zeit.
+- id: aktualitaet
+  titel: Wie aktuell die Daten sind
+  text: Ein automatischer Ablauf lädt die Daten regelmässig neu. Jede Grafik zeigt ihren Datenstand. Ist
+    eine Reihe länger nicht erneuert worden, erscheint ein Hinweis. Einige Datensätze werden einmal jährlich
+    von Hand eingespielt, etwa das Global Carbon Budget im November.
+- id: lizenzen
+  titel: Lizenzen
+  text: Der Programmcode steht unter der MIT-Lizenz. Eigene Texte und Grafiken stehen unter CC BY 4.0.
+    Grafiken aus Daten mit Einschränkung «nicht kommerziell» sind ausgenommen; die Liste steht in CONTENT-LICENSE.md.
+    Einige Rohdaten dürfen nicht weitergegeben werden. Für sie zeigt die Quellenseite nur den Link zur
+    Originalquelle.
+  liste_nc:
+  - berkeley-earth-hr
+  - silso-sunspot-v2
+  - glamos-massbalance
+  - faostat-crops-livestock
+  - bafu-empa-kunststoffe-ch
+- id: offline
+  titel: Nutzung ohne Internet
+  text: Die Seite lässt sich als App auf dem Startbildschirm speichern. Bereits besuchte Seiten und Grafiken
+    bleiben dann ohne Netz lesbar. Ohne JavaScript erscheint jede Grafik als Bild mit einer Tabelle der
+    Werte.
+- id: fehler-melden
+  titel: Fehler melden
+  text: Fehler und Hinweise lassen sich über die Kontaktadresse im Impressum oder als Issue im öffentlichen
+    Repository melden.
+begleitbehauptung: wettervorhersage-keine-woche

@@ -1,0 +1,16 @@
+pfad: /impressum/
+titel_h1: Impressum
+status: PLATZHALTER – wird vom Projektinhaber manuell finalisiert (E-029)
+inhalt:
+- 'Verantwortlich für den Inhalt: [NAME – vom Projektinhaber einzusetzen]'
+- 'Adresse: Güterstrasse 10, 8952 Schlieren, Postfach 382, Schweiz (vorläufig, E-029)'
+- 'Kontakt: [PROJEKT-E-MAIL – vom Projektinhaber einzusetzen]'
+- 'Art des Angebots: private, nicht kommerzielle Informationsseite ohne Werbung und ohne Verkauf'
+- 'Haftung für Links: Die verlinkten Quellen liegen in der Verantwortung ihrer Anbieter.'
+- 'Lizenzen: Code MIT, eigene Texte und Grafiken CC BY 4.0, Ausnahmen siehe CONTENT-LICENSE.md'
+keine_private_wohnadresse: true
+fachperson_hinweis: '[FACHPERSON] Ob eine Postfachanschrift für Lesende in Deutschland nach § 18 MStV
+  bzw. § 5 DDG genügt, ist nicht abschliessend geklärt (07-recht.md). Vor Launch durch eine Fachperson
+  prüfen lassen.'
+build_regel: Build-Warnung (nicht Fehler), solange Platzhalter in eckigen Klammern enthalten sind; Launch-Checkliste
+  blockiert

@@ -1,0 +1,92 @@
+id: co2-mauna-loa-1958
+titel: CO₂-Gehalt der Luft seit 1958
+untertitel: Monatsmittel am Mauna Loa in ppm; zwei unabhängige Messgruppen
+seiten:
+- co2-nur-004-prozent
+- treibhausgase
+datenarten:
+- messung
+datensaetze:
+- id: noaa-gml-co2-mlo
+  label: NOAA, Monatsmittel
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  zweischichtig: Monatswerte opacity 0.35 + Jahresmittel
+- id: scripps-co2-mlo
+  label: Scripps, Monatsmittel
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+zusatz_panel:
+  titel: Wärmewirkung der langlebigen Treibhausgase (W/m²)
+  datensaetze:
+  - noaa-aggi
+  typ: gestapelte Balken je Gas
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1958-linear
+    label: Ab 1958
+    modus: linear
+    t_min: 1958
+    t_max: maxYear
+  - id: 2000-linear
+    label: Ab 2000
+    modus: linear
+    t_min: 2000
+    t_max: maxYear
+  standard_preset: 1958-linear
+y_achse:
+  einheit: ppm
+  beginnt_bei_null: false
+  y_min: 280
+  achsenbruch_markiert: true
+  referenzlinie:
+    wert: 280
+    label: vorindustriell ≈ 280 ppm (Eisbohrkerne)
+baseline: keine (Absolutkonzentration)
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+unsicherheit_erklaerung: Die Messunsicherheit der Monatsmittel ist kleiner als die Linienbreite. Deshalb
+  zeigt die Grafik kein Band.
+leicht_falsch_verstanden:
+- Die senkrechte Achse beginnt bei 280 ppm statt bei 0. So ist die Veränderung klar zu sehen. Von 280
+  auf über 426 ppm ist ein Plus von über 52 Prozent.
+- Das Auf und Ab in jedem Jahr kommt vom Pflanzenwachstum im Norden. Es ist kein Messfehler.
+- ppm heisst Teile pro Million. 426 ppm sind 0,0426 Prozent. Der kleine Anteil sagt nichts über die Wirkung;
+  die untere Ansicht zeigt die Wärmewirkung.
+no_js_fallback:
+  svg_datei: public/grafiken/co2-mauna-loa-1958.svg
+  tabelle_aggregat: Jahresmittel NOAA und Scripps je 5 Jahre
+p3_ids:
+- noaa-aggi
+- noaa-gml-co2-mlo
+- scripps-co2-mlo
+p7_status:
+  noaa-aggi:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-gml-co2-mlo:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  scripps-co2-mlo:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

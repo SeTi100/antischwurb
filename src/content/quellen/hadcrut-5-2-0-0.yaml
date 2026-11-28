@@ -1,0 +1,43 @@
+id: hadcrut-5-2-0-0
+quellentyp: datensatz
+titel: Globale Oberflächentemperatur HadCRUT5 (Met Office / CRU)
+titel_original: HadCRUT5 Global Surface Temperature Analysis (Version 5.2.0.0)
+institution: Met Office Hadley Centre & Climatic Research Unit (UEA)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Morice, C. P. et al. (2021), J. Geophys. Res. Atmos. 126; Met Office Hadley Centre (2026), HadCRUT.5.2.0.0.
+doi: 10.1029/2019JD032361
+landing_url: https://www.metoffice.gov.uk/hadobs/hadcrut5/
+download_url: https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv
+lizenz: UK Open Government Licence v3.0 (OGL v3.0)
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1961-1990
+einfache_erklaerung: Messwerte von Wetterstationen an Land und von Schiffen und Bojen auf dem Meer ergeben
+  ein globales Monatsmittel seit 1850. Die Datei enthält für jeden Wert einen 95-%-Unsicherheitsbereich.
+rohdaten_basis:
+- CRUTEM5-Landstationen
+- HadSST4 / ICOADS-Meeresdaten
+unabhaengigkeit_hinweis: Unabhaengige Land-Stationsbasis CRUTEM5 (eigenes Stationsnetzwerk/Homogenisierung)
+  + HadSST4 (Ozean) mit Gauß-Kriging-Interpolation. Ueberlappung bei ICOADS-Schiffsdaten mit GISTEMP/NOAA.
+update_intervall: monatlich
+update_intervall_tage: 31
+karenz_tage: 20
+stand_erkennen: Letzter Time-Wert (YYYY-MM) sowie Versionspfad HadCRUT.5.x.x.x im Verzeichnis /data/
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: ci-95
+  abschnitt: HadCRUT.5.2.0.0…global.monthly.csv, Spalten Lower/Upper confidence limit (2,5 %/97,5 %)
+  kernaussage: Zu jedem Monatswert seit 1850 gibt es einen 95-%-Unsicherheitsbereich; er ist im 19. Jahrhundert
+    breiter als heute.
+  dynamisch: true
+- id: trend-ab-1850
+  abschnitt: HadCRUT.5.2.0.0…global.monthly.csv, Reihe 1850–2026
+  kernaussage: Die globale Mitteltemperatur steigt seit dem späten 19. Jahrhundert deutlich an, mit Schwankungen
+    von Jahr zu Jahr.
+  dynamisch: true

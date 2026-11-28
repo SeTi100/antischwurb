@@ -1,0 +1,36 @@
+id: dwd-regional-averages-de
+quellentyp: datensatz
+titel: Temperatur-Gebietsmittel Deutschland (DWD)
+titel_original: DWD Regionale Gebietsmittel Deutschland (Jahresmittel Temperatur)
+institution: Deutscher Wetterdienst (DWD Climate Data Center)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Deutscher Wetterdienst (2026): Zeitreihen fuer Gebietsmittel Deutschland (air_temperature_mean),
+  DWD CDC.'
+doi: n/a
+landing_url: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/
+download_url: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/air_temperature_mean/regional_averages_tm_year.txt
+lizenz: DWD Open Data (GeoNutzV / CC-BY-4.0-kompatibel mit Quellenvermerk)
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutwerte in Grad C; Norm 1961-1990 ableitbar)
+einfache_erklaerung: Der Deutsche Wetterdienst berechnet aus seinem Stationsnetz ein Jahresmittel für
+  ganz Deutschland seit 1881.
+rohdaten_basis:
+- DWD-Stationsnetz
+unabhaengigkeit_hinweis: Nationale Primaermessung DWD; eigenstaendige Rasterinterpolation auf deutschem
+  Stationsnetz.
+update_intervall: jaehrlich / monatlich (Last-Modified 2026-11-02)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: Letzte Jahreszeile in regional_averages_tm_year.txt
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: jahresmittel-de
+  abschnitt: regional_averages_tm_year.txt, Spalte Deutschland, 1881–2025
+  kernaussage: Das Jahresmittel der Temperatur in Deutschland steigt seit 1881 deutlich an.

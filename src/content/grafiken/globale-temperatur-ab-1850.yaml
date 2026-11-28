@@ -1,0 +1,112 @@
+id: globale-temperatur-ab-1850
+titel: Globale Temperatur seit 1850
+untertitel: Abweichung von 1850–1900 in °C
+seiten:
+- klima-erwaermungspause
+- klima-es-wird-kaelter-wetter
+- globale-temperatur
+datenarten:
+- messung
+datensaetze:
+- id: hadcrut-5-2-0-0
+  label: HadCRUT5 mit 95-%-Bereich
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: true
+  lttb_erlaubt: false
+  zweischichtig: Einzeljahre opacity 0.35 + 10-Jahres-Mittel
+- id: nasa-gistemp-v4
+  label: GISTEMP v4
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+- id: noaa-globaltemp-v6
+  label: NOAAGlobalTemp v6
+  datenart: messung
+  farbe: '#009E73'
+  linienstil: dotted
+  hat_fehlerband: false
+  lttb_erlaubt: true
+- id: noaa-star-msu-v5-tlt
+  label: Satellit, untere Lufthülle (ab 1979, optional)
+  datenart: messung
+  farbe: '#CC79A7'
+  linienstil: dashdot
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  optional: true
+  hinweis: eigene Baseline 1981–2010 → für die Anzeige auf das Mittel der Bodenreihen 1981–2010 verschoben;
+    als unabhängiges Messsystem gekennzeichnet
+interaktion:
+  startjahr_vergleich: true
+  beschreibung: 'Nutzende wählen ein Start- und Endjahr. Das Chart zeichnet die Trendgerade für diesen
+    Zeitraum und daneben den Trend 1970–heute. Voreinstellungen: 1998–2012 und 2016–2023 (kurze Fenster)
+    gegen 1975–heute.'
+  mindestfenster_hinweis: 'Unter 15 Jahren erscheint der Hinweis: «Kurze Zeiträume zeigen vor allem Schwankungen
+    von Jahr zu Jahr.»'
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1850-linear
+    label: Ab 1850
+    modus: linear
+    t_min: 1850
+    t_max: maxYear
+  - id: 1970-linear
+    label: Ab 1970
+    modus: linear
+    t_min: 1970
+    t_max: maxYear
+  standard_preset: 1850-linear
+ueberlappungen: []
+baseline: 1850–1900 = 0,0 °C (Re-Basing in process_data.py, Offset im JSON-Header)
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+unsicherheit_erklaerung: Das graue Band zeigt den 95-%-Unsicherheitsbereich von HadCRUT5. Vor 1900 ist
+  es breiter, weil es weniger Messstationen gab.
+leicht_falsch_verstanden:
+- Die Grafik zeigt keine absoluten Temperaturen. Gezeigt wird die Abweichung vom Durchschnitt der Jahre
+  1850–1900.
+- Einzelne Jahre springen stark, etwa durch El Niño im Pazifik. Ein kühleres Jahr bedeutet keinen Trendbruch.
+  Die dicke Linie zeigt den Durchschnitt über 10 Jahre.
+- Die drei Bodenkurven nutzen zum grossen Teil dieselben Wetterstationen. Die Übereinstimmung prüft deshalb
+  vor allem die Rechenwege. Die Satellitenkurve ist ein zweites, eigenes Messsystem.
+no_js_fallback:
+  svg_datei: public/grafiken/globale-temperatur-ab-1850.svg
+  tabelle_aggregat: Jahresmittel je 10 Jahre für alle Reihen, HadCRUT5 mit unterer/oberer Grenze
+p3_ids:
+- hadcrut-5-2-0-0
+- nasa-gistemp-v4
+- noaa-globaltemp-v6
+- noaa-star-msu-v5-tlt
+p7_status:
+  hadcrut-5-2-0-0:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  nasa-gistemp-v4:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-globaltemp-v6:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-star-msu-v5-tlt:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

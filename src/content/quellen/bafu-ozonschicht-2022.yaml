@@ -1,0 +1,34 @@
+id: bafu-ozonschicht-2022
+quellentyp: amt
+titel: 'BAFU: Zustand der Ozonschicht'
+institution: Bundesamt für Umwelt BAFU
+rang: 4
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'BAFU (18.12.2022): Chemikalien – Zustand der Ozonschicht.'
+doi: null
+landing_url: https://www.bafu.admin.ch/de/zustand-chemikalien
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Das Bundesamt für Umwelt beschreibt den Zustand der Ozonschicht und die Wirkung des
+  FCKW-Verbots.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: verschwinden-2060-2075
+  abschnitt: Zustand der Ozonschicht
+  kernaussage: Das Ozonloch wird voraussichtlich zwischen 2060 und 2075 verschwinden; FCKW bleiben 50
+    bis über 100 Jahre in der Luft.
+  herkunft: P2 (ozonloch-schrumpft-nicht-verbot-nutzlos)

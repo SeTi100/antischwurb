@@ -1,0 +1,101 @@
+id: rohdaten-vs-homogenisiert
+titel: Rohdaten und korrigierte Daten im Vergleich
+untertitel: Landmittel aus Stationsdaten; °C gegenüber 1850–1900 bzw. dem verfügbaren Teil davon
+seiten:
+- klima-daten-manipuliert
+- waermeinseleffekt-messdaten
+datenarten:
+- messung
+datensaetze:
+- id: noaa-ghcnm-v4-qcu-qcf
+  label: Unbearbeitete Stationsdaten (qcu)
+  datenart: messung
+  farbe: '#D55E00'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: qcu
+  pipeline: 'Landmittel aus allen Stationen, flächengewichtet auf 5°-Gitter [UNGEPRÜFT: Methode in P10
+    festlegen und gegen NOAA-Landmittel prüfen]'
+- id: noaa-ghcnm-v4-qcu-qcf
+  label: Korrigierte Stationsdaten (qcf)
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: qcf
+- id: meteoschweiz-ogd-nbcn
+  label: 'Schweiz: Basel, homogene Reihe'
+  datenart: messung
+  farbe: '#009E73'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  optional: true
+  ansicht: Umschalter «Welt-Land / Basel»
+  hinweis: Originalreihe Basel als Vergleich nur, wenn OGD sie ausliefert; sonst Verweis auf MeteoSchweiz-Seite
+    Original vs. homogen
+zusatz_panel:
+  titel: 'Ohne Thermometer-Korrektur: Wärmeinhalt der Ozeane'
+  datensaetze:
+  - noaa-ncei-ohc
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 1880-linear
+    label: Ab 1880
+    modus: linear
+    t_min: 1880
+    t_max: maxYear
+  - id: 1950-linear
+    label: Ab 1950
+    modus: linear
+    t_min: 1950
+    t_max: maxYear
+  standard_preset: 1880-linear
+baseline: 1850–1900 = 0,0 °C (Re-Basing in process_data.py, Offset im JSON-Header) (Landmittel; wo 1850–1900
+  unvollständig, Baseline-Zeitraum im Untertitel nennen)
+tooltip_felder:
+- jahr (CE / v. h.)
+- wert ± unsicherheit
+- datenart (E-002)
+- effektive zeitliche Auflösung
+- änderungsrate im Kontext
+- differenz qcf − qcu
+unsicherheit_erklaerung: Die Kurven zeigen keine Bänder. Die Differenz zwischen den beiden Linien ist
+  die Wirkung der Korrekturen.
+leicht_falsch_verstanden:
+- Die beiden Linien liegen fast übereinander. Kleine Unterschiede zeigen, wo Messbrüche korrigiert wurden,
+  etwa nach einem Gerätewechsel oder einem Umzug der Station.
+- Korrigiert werden dokumentierte Sprünge, nicht der Trend. Auch die unbearbeiteten Daten zeigen eine
+  starke Erwärmung. Die Korrekturen ändern vor allem frühe Jahrzehnte.
+- Die Ozean-Ansicht nutzt kein einziges Landthermometer. Das ist eine zweite, unabhängige Prüfung.
+no_js_fallback:
+  svg_datei: public/grafiken/rohdaten-vs-homogenisiert.svg
+  tabelle_aggregat: Jahrzehntmittel qcu und qcf sowie Differenz
+offene_punkte:
+- '[UNGEPRÜFT] Landmittel-Berechnung aus GHCNm (Gitter, Gewichtung) in P10 festlegen'
+p3_ids:
+- meteoschweiz-ogd-nbcn
+- noaa-ghcnm-v4-qcu-qcf
+- noaa-ncei-ohc
+p7_status:
+  meteoschweiz-ogd-nbcn:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-ghcnm-v4-qcu-qcf:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+  noaa-ncei-ohc:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

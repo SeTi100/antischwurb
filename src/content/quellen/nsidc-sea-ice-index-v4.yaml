@@ -1,0 +1,40 @@
+id: nsidc-sea-ice-index-v4
+quellentyp: datensatz
+titel: Meereisausdehnung Arktis und Antarktis (NSIDC Sea Ice Index v4)
+titel_original: NSIDC Sea Ice Index Version 4.0 (Arktis & Antarktis)
+institution: National Snow and Ice Data Center (NSIDC / NOAA@NSIDC)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Fetterer, F. et al. (2017/2025): Sea Ice Index, Version 4.0, NSIDC Boulder.'
+doi: 10.7265/N5K072F8
+landing_url: https://nsidc.org/data/g02135
+download_url: https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_09_extent_v4.0.csv
+lizenz: NASA/NOAA NSIDC Open Data (frei mit Quellenangabe / Public Domain)
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1981-2010 (Standard-Anomalie auf NSIDC)
+einfache_erklaerung: Satelliten messen seit 1978, wie viel Meeresfläche mit Eis bedeckt ist – in der Arktis
+  und rund um die Antarktis.
+rohdaten_basis:
+- Passive Mikrowellen-Satelliten (NASA-Team-Verfahren)
+unabhaengigkeit_hinweis: Eigenes NASA-Team-Algorithmus-Retrieval aus passiven Mikrowellendaten (SMMR/SSM-I/SSMIS);
+  unabhaengig vom europaeischen OSI-SAF-Algorithmus.
+update_intervall: taeglich / monatlich (Last-Modified 2026-11-02)
+update_intervall_tage: 1
+karenz_tage: 10
+stand_erkennen: Letzte year/mo-Zeile in den v4.0-CSVs
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: arktis-september
+  abschnitt: N_09_extent_v4.0.csv, 1979–2026
+  kernaussage: Die Meereisfläche der Arktis im September nimmt seit 1979 deutlich ab.
+- id: antarktis-schwankung
+  abschnitt: S_02_extent_v4.0.csv und S_09_extent_v4.0.csv, 1979–2026
+  kernaussage: Das antarktische Meereis nahm bis etwa 2014 leicht zu und fiel in den letzten Jahren auf
+    Tiefstwerte.
+  herkunft: P2 (klima-antarktis-eis-waechst)

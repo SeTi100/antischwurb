@@ -1,0 +1,76 @@
+id: china-strom-mix
+titel: 'Strom in China und Indien: Kohle, Sonne, Wind'
+untertitel: Jährliche Stromerzeugung in TWh nach Quelle
+seiten:
+- china-baut-kohlekraftwerke
+datenarten:
+- messung
+datensaetze:
+- id: ember-yearly-electricity
+  label: Kohle
+  datenart: messung
+  farbe: '#000000'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: coal
+- id: ember-yearly-electricity
+  label: Sonne
+  datenart: messung
+  farbe: '#E69F00'
+  linienstil: solid
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: solar
+  flaeche: true
+  decal: diagonal
+  hinweis: Orange nur als konturierte Fläche
+- id: ember-yearly-electricity
+  label: Wind
+  datenart: messung
+  farbe: '#0072B2'
+  linienstil: dashed
+  hat_fehlerband: false
+  lttb_erlaubt: true
+  serie: wind
+umschalter:
+- China
+- Indien
+x_achse:
+  typ: zeit_linear
+  presets:
+  - id: 2000-linear
+    label: Ab 2000
+    modus: linear
+    t_min: 2000
+    t_max: maxYear
+  standard_preset: 2000-linear
+baseline: keine (Absolutwerte)
+tooltip_felder:
+- land
+- jahr
+- TWh je Quelle
+- Anteil am Strommix
+- datenart (E-002)
+unsicherheit_erklaerung: Statistische Energiedaten haben kein Fehlerband. Das letzte Jahr kann vorläufig
+  sein und wird so markiert.
+leicht_falsch_verstanden:
+- Die Grafik zeigt erzeugten Strom, nicht gebaute oder genehmigte Kraftwerke. Ein genehmigtes Kohlekraftwerk
+  kann als Reserve dienen und wenig laufen.
+- Strom ist nur ein Teil der Emissionen eines Landes. Industrie, Verkehr und Heizen kommen hinzu.
+- Die Fläche für Sonnenstrom wächst von einem tiefen Niveau aus. Ein steiler Anstieg heisst deshalb nicht,
+  dass Kohle schon kleiner ist.
+no_js_fallback:
+  svg_datei: public/grafiken/china-strom-mix.svg
+  tabelle_aggregat: TWh je Quelle, je Jahr ab 2000
+p3_ids:
+- ember-yearly-electricity
+p7_status:
+  ember-yearly-electricity:
+    mirror: ja
+    nc: false
+    ephemer: false
+    import_modus: automatisch
+nc_hinweis: null
+dach_umschalter: false
+lttb_regel: 'lttb_erlaubt: false für alle Serien mit Fehlerband und für Übergangszonen'

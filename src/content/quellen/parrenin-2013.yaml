@@ -1,0 +1,35 @@
+id: parrenin-2013
+quellentyp: fachartikel
+titel: Gleichzeitigkeit von CO₂ und Antarktis-Temperatur (Parrenin et al. 2013)
+institution: LGGE Grenoble u. a.
+rang: 2
+datenart: null
+datenart_label: Literatur / Bericht
+zitat: 'Parrenin, F. et al. (2013): Synchronous change of atmospheric CO2 and Antarctic temperature during
+  the last deglacial warming. Science 339, 1060–1063.'
+doi: 10.1126/science.1226368
+landing_url: https://doi.org/10.1126/science.1226368
+download_url: null
+lizenz: Zitat (Urheberrecht beim Verlag/Herausgeber)
+lizenz_pflichten:
+- nur Zitat und Link, keine Übernahme von Abbildungen
+mirror_erlaubt: nein
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: statisch
+baseline: null
+einfache_erklaerung: Mit einer genaueren Datierung der Luftblasen zeigt die Studie, dass CO₂ und Antarktis-Temperatur
+  fast gleichzeitig stiegen.
+rohdaten_basis: []
+unabhaengigkeit_hinweis: null
+update_intervall: null
+update_intervall_tage: null
+karenz_tage: null
+stand_erkennen: null
+aktualitaet_status_regel: statisch
+zitatstellen:
+- id: verzug-klein
+  abschnitt: Abstract
+  kernaussage: Der früher genannte Verzug von rund 800 Jahren schrumpft mit besserer Datierung auf unter
+    etwa 200 Jahre.
+  herkunft: P4 (eisbohrkerne-gasblasen)

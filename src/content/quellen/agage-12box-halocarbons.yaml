@@ -1,0 +1,35 @@
+id: agage-12box-halocarbons
+quellentyp: datensatz
+titel: FCKW und andere Spurengase (AGAGE, mit Jungfraujoch)
+titel_original: AGAGE Global Emissions and Abundances (12-Box-Modell & Jungfraujoch u. a.)
+institution: AGAGE Consortium (inkl. Empa Schweiz / Jungfraujoch, MIT, Scripps, Bristol)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Rigby, M. et al. (2026): AGAGE Global Emissions and Abundances, Zenodo.'
+doi: 10.5281/zenodo.21924959
+landing_url: https://zenodo.org/records/21924959
+download_url: https://zenodo.org/api/records/21924959/files/agage_release_20260814.zip/content
+lizenz: CC-BY-4.0
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutwerte ppt / Gg/yr)
+einfache_erklaerung: Ein zweites, unabhängiges Messnetz misst dieselben Gase – unter anderem die Empa
+  auf dem Jungfraujoch.
+rohdaten_basis:
+- AGAGE-Messnetz (inkl. Empa Jungfraujoch)
+unabhaengigkeit_hinweis: Vollstaendig unabhaengiges zweites globales Spurenstoff-Messnetz neben NOAA HATS
+  (mit Schweizer Beteiligung der Empa auf dem Jungfraujoch).
+update_intervall: jaehrlich (Release 2026-08-14)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: Zenodo Concept-DOI / Record-API 21924959 (aktualisierte Nachfolge von 15372480)
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: fckw-gegenprobe
+  abschnitt: agage_release_20260814.zip, CFC-11/CFC-12
+  kernaussage: Das AGAGE-Netz bestätigt unabhängig den Rückgang der FCKW.

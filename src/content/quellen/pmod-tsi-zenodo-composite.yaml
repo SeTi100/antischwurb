@@ -1,0 +1,37 @@
+id: pmod-tsi-zenodo-composite
+quellentyp: datensatz
+titel: Sonnenstrahlung, Komposit aus Davos (PMOD/WRC)
+titel_original: PMOD/WRC Davos TSI-Komposit (via offene Zenodo-Archive CC-BY)
+institution: PMOD/WRC Davos / Richardson (2021) & Montillet/PMOD (2025)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Froehlich, C. (2006), Space Sci. Rev. 125; Richardson, M. (2021, Zenodo 5773280); PMOD/WRC Time
+  Variance Composite (2025, DOI 10.5281/zenodo.14976890).
+doi: 10.5281/zenodo.14976890
+landing_url: https://www.pmodwrc.ch/en/research-development/solar-physics/tsi-composite/
+download_url: https://zenodo.org/api/records/5773280/files/TSI.txt/content
+lizenz: CC-BY-4.0 (beide Zenodo-Records 5773280 & 14976890)
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (~1361 W/m^2)
+einfache_erklaerung: Das Physikalisch-Meteorologische Observatorium in Davos verbindet die Messungen mehrerer
+  Satelliten seit 1978 zu einer Reihe.
+rohdaten_basis:
+- VIRGO/SOHO und weitere Radiometer, PMOD-Kalibrierung
+unabhaengigkeit_hinweis: Eigenstaendige Schweizer/europaeische Radiometer-Kalibrierung (VIRGO/SOHO, PMOD
+  Davos) unabhaengig von US-NRLTSI2.
+update_intervall: unregelmaessig ueber PMOD-Forschungsreleases (Stand 2025 im Zenodo-Record 14976890)
+update_intervall_tage: 365
+karenz_tage: 90
+stand_erkennen: Zenodo API 14976890 / PMOD-Website pruefen; ab 2018 nahtlos nasa-lasp-tsis1-tsi nutzen
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: komposit-1978
+  abschnitt: TSI.txt (Zenodo 5773280), 1978–2021
+  kernaussage: 'Das Davoser Komposit bestätigt: keine Zunahme der Sonnenstrahlung seit 1978.'
+  herkunft: P3 (sonne-ist-schuld)

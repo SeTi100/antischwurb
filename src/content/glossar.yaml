@@ -1,0 +1,96 @@
+- id: anomalie
+  begriff: Anomalie
+  erklaerung: Abweichung eines Werts von einem Durchschnitt über einen Bezugszeitraum, hier meist 1850–1900.
+- id: argo
+  begriff: Argo
+  erklaerung: Weltweites Netz von über 3 000 Tauchbojen, die Temperatur und Salzgehalt bis 2 000 m Tiefe
+    messen.
+- id: baseline
+  begriff: Baseline
+  erklaerung: Bezugszeitraum, gegen den Abweichungen berechnet werden. Auf dieser Seite meist 1850–1900.
+- id: co2-kohlendioxid
+  begriff: CO₂ (Kohlendioxid)
+  erklaerung: Gas, das beim Verbrennen von Kohle, Öl und Gas entsteht und Wärmestrahlung zurückhält.
+- id: datenart
+  begriff: Datenart
+  erklaerung: 'Etikett jeder Grafik: Messung, Rekonstruktion, Reanalyse oder Modell.'
+- id: eisbohrkern
+  begriff: Eisbohrkern
+  erklaerung: Eiszylinder aus einem Gletscher oder Eisschild. Eingeschlossene Luftblasen zeigen die Luft
+    von früher.
+- id: el-nino
+  begriff: El Niño
+  erklaerung: Natürliche, alle paar Jahre auftretende Erwärmung im tropischen Pazifik, die die Welttemperatur
+    kurzzeitig erhöht.
+- id: fckw
+  begriff: FCKW
+  erklaerung: Fluorchlorkohlenwasserstoffe; künstliche Gase, die Ozon zerstören und seit dem Montreal-Protokoll
+    verboten sind.
+- id: fehlerband
+  begriff: Fehlerband
+  erklaerung: Bereich um eine Kurve, in dem der wahre Wert mit hoher Wahrscheinlichkeit liegt.
+- id: fussabdruck-konsumbasiert
+  begriff: Fussabdruck (konsumbasiert)
+  erklaerung: Emissionen, die für den Konsum eines Landes entstehen, auch wenn sie im Ausland anfallen.
+- id: holozan
+  begriff: Holozän
+  erklaerung: Die aktuelle Warmzeit seit rund 11 700 Jahren.
+- id: homogenisierung
+  begriff: Homogenisierung
+  erklaerung: Korrektur von Messreihen um Sprünge durch Standort- oder Gerätewechsel.
+- id: landeis
+  begriff: Landeis
+  erklaerung: Eis, das auf Land liegt, etwa der antarktische Eisschild. Schmilzt es ins Meer, steigt der
+    Meeresspiegel.
+- id: massenbilanz
+  begriff: Massenbilanz
+  erklaerung: Unterschied zwischen Schneezuwachs und Schmelze eines Gletschers in einem Jahr.
+- id: meereis
+  begriff: Meereis
+  erklaerung: Gefrorenes Meerwasser, das auf dem Ozean schwimmt.
+- id: milankovic-zyklen
+  begriff: Milanković-Zyklen
+  erklaerung: Langsame Schwankungen der Erdbahn, die Eiszeiten auslösen.
+- id: modell
+  begriff: Modell
+  erklaerung: Berechnung nach physikalischen Gesetzen im Computer.
+- id: montreal-protokoll
+  begriff: Montreal-Protokoll
+  erklaerung: Abkommen von 1987, mit dem die Staaten den Ausstieg aus FCKW beschlossen.
+- id: nullgradgrenze
+  begriff: Nullgradgrenze
+  erklaerung: Höhe, ab der die Lufttemperatur unter 0 °C liegt.
+- id: ozonloch
+  begriff: Ozonloch
+  erklaerung: Starke Abnahme des Ozons über der Antarktis, jedes Jahr im Südfrühling.
+- id: ppm
+  begriff: ppm
+  erklaerung: 'Teile pro Million. 426 ppm CO₂ heisst: 426 von einer Million Luftteilchen sind CO₂.'
+- id: proxy-rekonstruktion
+  begriff: Proxy / Rekonstruktion
+  erklaerung: Indirekter Wert aus Naturarchiven wie Eis, Baumringen oder Sedimenten.
+- id: reanalyse
+  begriff: Reanalyse
+  erklaerung: Kombination aus Messungen und einem Wettermodell; nicht unabhängig von den eingeflossenen
+    Messungen.
+- id: ruckkopplung
+  begriff: Rückkopplung
+  erklaerung: Wirkung, die eine Veränderung verstärkt oder abschwächt, etwa CO₂ aus wärmeren Meeren.
+- id: senke
+  begriff: Senke
+  erklaerung: Speicher, der CO₂ aus der Luft aufnimmt, etwa Ozeane und Wälder.
+- id: stratosphare
+  begriff: Stratosphäre
+  erklaerung: Luftschicht in etwa 10 bis 50 km Höhe.
+- id: suess-effekt
+  begriff: Suess-Effekt
+  erklaerung: Abnahme von Kohlenstoff-13 und Kohlenstoff-14 in der Luft durch fossiles CO₂.
+- id: tsi
+  begriff: TSI
+  erklaerung: Gesamte Sonnenstrahlung, die oberhalb der Lufthülle ankommt; rund 1 361 W/m².
+- id: warmeinseleffekt
+  begriff: Wärmeinseleffekt
+  erklaerung: Höhere Temperatur in Städten durch Beton, Asphalt und Abwärme.
+- id: wasseraquivalent
+  begriff: Wasseräquivalent
+  erklaerung: Menge Wasser, die beim Schmelzen von Eis oder Schnee entsteht.

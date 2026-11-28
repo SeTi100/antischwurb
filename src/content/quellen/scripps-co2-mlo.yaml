@@ -1,0 +1,36 @@
+id: scripps-co2-mlo
+quellentyp: datensatz
+titel: CO₂-Messung am Mauna Loa (Scripps, Keeling-Kurve)
+titel_original: Scripps CO2 Program – Mauna Loa Monthly Record
+institution: Scripps Institution of Oceanography (UC San Diego)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Keeling, C. D., Keeling, R. F. et al. (2026): Atmospheric CO2 Records at Mauna Loa, Scripps Institution
+  of Oceanography.'
+doi: n/a
+landing_url: https://scrippso2.ucsd.edu/data/mauna-loa-observatory-hawaii/
+download_url: https://keelinglabsites.ucsd.edu/websitedatao2/monthly_co2_mlo.csv
+lizenz: CC-BY-4.0
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutkonzentration in ppm)
+einfache_erklaerung: Das Scripps-Institut misst am selben Ort mit eigenen Geräten und eigenen Referenzgasen.
+  So lassen sich die NOAA-Werte unabhängig prüfen.
+rohdaten_basis:
+- Mauna-Loa-Keeling-Lab (Scripps)
+unabhaengigkeit_hinweis: Eigenes Keeling-Lab-Messgeraet & eigenes Referenzgas-System unabhaengig von NOAA
+  auf Mauna Loa.
+update_intervall: monatlich / quartalsweise
+update_intervall_tage: 31
+karenz_tage: 20
+stand_erkennen: Letzte nicht-NaN-Zeile bzw. Verzeichnis keelinglabsites.ucsd.edu/websitedatao2/
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: parallelmessung
+  abschnitt: monthly_co2_mlo.csv, gesamte Reihe ab 1958
+  kernaussage: Eine zweite, unabhängige Messgruppe misst am Mauna Loa denselben Anstieg.

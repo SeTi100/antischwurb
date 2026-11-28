@@ -1,0 +1,38 @@
+id: noaa-globaltemp-v6
+quellentyp: datensatz
+titel: Globale Oberflächentemperatur NOAAGlobalTemp v6 (NOAA)
+titel_original: NOAA Global Surface Temperature Dataset (NOAAGlobalTemp v6.0.0)
+institution: NOAA National Centers for Environmental Information (NCEI)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Huang, B. et al. (2024), NOAA Global Surface Temperature Dataset (NOAAGlobalTemp), Version 6.0.0,
+  NOAA NCEI.
+doi: 10.25921/rzxg-p717
+landing_url: https://www.ncei.noaa.gov/products/land-based-station/noaa-global-temp
+download_url: https://www.ncei.noaa.gov/data/noaa-global-surface-temperature/v6/access/timeseries/aravg.mon.land_ocean.90S.90N.v6.0.0.202512.asc
+lizenz: US Public Domain / CC0
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1971-2000
+einfache_erklaerung: Die US-Wetterbehörde NOAA berechnet mit einem dritten Verfahren ein globales Mittel
+  seit 1850.
+rohdaten_basis:
+- GHCNm v4 (Land)
+- ERSST v5 / ICOADS (Meer)
+unabhaengigkeit_hinweis: Eigenes Rekonstruktionsverfahren (EOT-Moden) auf GHCNm v4 + ERSST v5; teilt Rohdaten
+  mit GISTEMP.
+update_intervall: monatlich (Verzeichnisindex pruefen; ASCII-Snapshot stand 2025-12, Last-Modified 2026-01-07)
+update_intervall_tage: 31
+karenz_tage: 20
+stand_erkennen: Scraper liest Verzeichnisindex .../v6/access/timeseries/ auf neuestes aravg.mon.land_ocean.90S.90N.v6.0.0.*.asc
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: trend-ab-1850
+  abschnitt: aravg.mon.land_ocean.90S.90N.v6.0.0.YYYYMM.asc
+  kernaussage: NOAAGlobalTemp zeigt denselben Langzeitanstieg; die Rohdaten überschneiden sich mit GISTEMP.
+  dynamisch: true

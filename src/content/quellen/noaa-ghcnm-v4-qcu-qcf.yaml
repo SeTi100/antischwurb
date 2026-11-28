@@ -1,0 +1,37 @@
+id: noaa-ghcnm-v4-qcu-qcf
+quellentyp: datensatz
+titel: 'Wetterstationen weltweit: Rohdaten und bereinigte Daten (GHCNm v4)'
+titel_original: NOAA Global Historical Climatology Network Monthly (GHCNm v4, QCU & QCF)
+institution: NOAA NCEI
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Menne, M. J. et al. (2018), J. Climate 31, 9835-9854; NOAA NCEI GHCNm v4.
+doi: 10.1175/JCLI-D-18-0094.1
+landing_url: https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-monthly
+download_url: https://www.ncei.noaa.gov/pub/data/ghcn/v4/ghcnm.tavg.latest.qcu.tar.gz
+lizenz: US Public Domain
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutwerte in 0.01 Grad C)
+einfache_erklaerung: 'Diese Datenbank enthält die Monatswerte zehntausender Wetterstationen zweimal: einmal
+  unbearbeitet (Rohdaten) und einmal mit korrigierten Messbrüchen. So lässt sich jede Korrektur nachprüfen.'
+rohdaten_basis:
+- GHCN-Stationen (Land)
+unabhaengigkeit_hinweis: Direkte Primaer-Stationsdatenbasis fuer GISTEMP/NOAA GlobalTemp; erlaubt direkten
+  Vergleich von unbereinigten Rohdaten (qcu) gegen homogenisierte Daten (qcf) zur Pruefung von Manipulationsvorwuerfen.
+update_intervall: taeglich / monatlich
+update_intervall_tage: 1
+karenz_tage: 10
+stand_erkennen: status.txt bzw. Last-Modified auf ghcnm.tavg.latest.qcu.tar.gz & .qcf.tar.gz
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: qcu-vs-qcf
+  abschnitt: ghcnm.tavg.latest.qcu / .qcf, globales Landmittel (Pipeline-Berechnung)
+  kernaussage: Unbearbeitete und bereinigte Stationsdaten liegen nebeneinander vor und zeigen beide eine
+    starke Erwärmung.
+  herkunft: P3 (unabhaengigkeit) + Hausfather et al. 2017

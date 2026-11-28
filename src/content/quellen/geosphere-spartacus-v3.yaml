@@ -1,0 +1,36 @@
+id: geosphere-spartacus-v3
+quellentyp: datensatz
+titel: Temperatur-Raster Österreich (GeoSphere Austria, SPARTACUS)
+titel_original: GeoSphere Austria SPARTACUS v3 (Raeumliches Oesterreich-Gitter)
+institution: GeoSphere Austria
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Hiebl, J. & Frei, C. (2016), Theor. Appl. Climatol. 124; GeoSphere Austria SPARTACUS v3.
+doi: 10.1007/s00704-015-1411-4
+landing_url: https://data.hub.geosphere.at/dataset/spartacus-v3-1y-1km
+download_url: https://dataset.api.hub.geosphere.at/v1/timeseries/historical/spartacus-v3-1y-1km?parameters=TM&lat_lon=47.5,14.5&start=1961-01-01T00:00&end=2025-12-31T00:00&output_format=csv
+lizenz: CC-BY-4.0 (GeoSphere Austria)
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutwerte)
+einfache_erklaerung: SPARTACUS rechnet die Stationsmessungen Österreichs auf ein Gitter von 1 km um. So
+  lässt sich die Temperatur auch zwischen den Stationen ablesen.
+rohdaten_basis:
+- GeoSphere-Stationsnetz Österreich
+unabhaengigkeit_hinweis: Nationale hochaufgeloeste Oesterreich-Messinterpolation; ergaenzt HISTALP bis
+  in die Gegenwart.
+update_intervall: jaehrlich / laufend
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: /metadata Endpunkt der API
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: raster-1961-2025
+  abschnitt: spartacus-v3-1y-1km, Parameter TM, 1961–2025
+  kernaussage: Auch das österreichische Messraster zeigt seit 1961 eine deutliche Erwärmung.
+  herkunft: P3; Flächenmittel statt Einzelpunkt in P10 klären

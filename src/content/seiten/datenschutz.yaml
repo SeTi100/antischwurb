@@ -1,0 +1,33 @@
+pfad: /datenschutz/
+titel_h1: Datenschutz
+grundlage: Art. 19 DSG (CH) und Art. 13 DSGVO (für Lesende in der EU)
+abschnitte:
+- titel: Verantwortliche Stelle
+  text: Siehe Impressum.
+- titel: Hosting
+  text: Die Seite wird über Cloudflare Workers (Static Assets) der Cloudflare, Inc., USA, ausgeliefert.
+    Beim Aufruf verarbeitet Cloudflare technisch nötige Daten wie IP-Adresse, Zeitpunkt und angefragte
+    Seite. Das dient der Auslieferung und der Sicherheit. Cloudflare handelt als Auftragsbearbeiter auf
+    Grundlage des Customer Data Processing Addendum.
+- titel: Übermittlung in die USA
+  text: Cloudflare, Inc. ist unter dem EU-U.S. Data Privacy Framework und dem Swiss-U.S. Data Privacy
+    Framework zertifiziert. Die Zertifizierung ist laut Prüfung vom 28.11.2026 bis 15.09.2027 gültig.
+- titel: Keine Analyse und kein Tracking
+  text: Die Seite nutzt keine Webanalyse. Cloudflare Web Analytics ist deaktiviert. Es gibt keine Cookies
+    zu Werbe- oder Analysezwecken.
+- titel: Keine fremden Dienste
+  text: Schriften, Skripte und Grafikbibliotheken werden von der eigenen Domain geladen. Es werden keine
+    externen Schriftdienste und keine fremden CDNs eingebunden.
+- titel: Speicherung im Browser
+  text: Die Seite speichert im lokalen Speicher des Browsers (localStorage) nur Einstellungen der Oberfläche,
+    etwa das gewählte Land im Umschalter oder den Hell-/Dunkelmodus. Diese Daten verlassen das Gerät nicht.
+- titel: Offline-Nutzung
+  text: Für die Nutzung ohne Internet speichert der Browser Seiten und Daten im eigenen Zwischenspeicher.
+    Diese Daten werden nicht übertragen.
+- titel: Links zu Quellen
+  text: Beim Klick auf eine externe Quelle gelten die Datenschutzregeln des jeweiligen Anbieters.
+- titel: Rechte
+  text: Auskunft, Berichtigung und Löschung lassen sich über die Kontaktadresse im Impressum verlangen.
+stand: '2026-11-28'
+pruefhinweis: P9 prüft DPF-Gültigkeit und DPA-Verweis gegen 07-recht.md; Ablaufdatum 2027-09-15 in Launch-Checkliste
+  aufnehmen

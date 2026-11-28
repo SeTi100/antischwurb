@@ -1,0 +1,35 @@
+id: geosphere-histalp-at
+quellentyp: datensatz
+titel: Lange Stationsreihen im Alpenraum (GeoSphere Austria, HISTALP)
+titel_original: GeoSphere Austria HISTALP Stationsreihen (1-Jahres-Aufloesung)
+institution: GeoSphere Austria (ehem. ZAMG)
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Auer, I. et al. (2007), Int. J. Climatol. 27; GeoSphere Austria (2026): HISTALP v1 API.'
+doi: 10.1002/joc.1377
+landing_url: https://data.hub.geosphere.at/dataset/histalp-v1-1y
+download_url: https://dataset.api.hub.geosphere.at/v1/station/historical/histalp-v1-1y?parameters=T01&station_ids=152&start=1775-01-01T00:00&end=2025-01-01T00:00&output_format=csv
+lizenz: CC-BY-4.0 (GeoSphere Austria Data Hub)
+lizenz_pflichten:
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: n/a (Absolutwerte)
+einfache_erklaerung: HISTALP enthält sehr lange, geprüfte Messreihen aus dem Alpenraum, etwa Wien seit
+  1775.
+rohdaten_basis:
+- HISTALP-Stationen (alpenweit)
+unabhaengigkeit_hinweis: Eigenstaendige alpenweite Homogenisierung (CH/DE/AT/IT/FR/SI), ideal fuer historischen
+  Kontext vor 1850.
+update_intervall: jaehrlich / unregelmaessig (aktuell bis 2022)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: end_time im /metadata Endpunkt der API
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: wien-ab-1775
+  abschnitt: histalp-v1-1y, Station 152 (Wien), Parameter T01, 1775–2022
+  kernaussage: Die Wiener Reihe zeigt seit dem späten 19. Jahrhundert einen deutlichen Anstieg.

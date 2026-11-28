@@ -1,0 +1,37 @@
+id: noaa-odgi
+quellentyp: datensatz
+titel: Index der ozonschädlichen Gase (NOAA ODGI)
+titel_original: NOAA Ozone Depleting Gas Index (ODGI)
+institution: NOAA Global Monitoring Laboratory
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: 'Montzka, S. A. et al. (2024): The NOAA Ozone Depleting Gas Index (ODGI), NOAA GML.'
+doi: n/a
+landing_url: https://gml.noaa.gov/odgi/
+download_url: https://gml.noaa.gov/odgi/odgi_table1.csv
+lizenz: US Public Domain / NOAA GML
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: Peak 1992/1994 = 100%, vor-Ozonloch 1980 = 0%
+einfache_erklaerung: Der Index zeigt, wie weit die Menge ozonschädlicher Gase schon vom Höchststand der
+  1990er-Jahre zurück Richtung 1980 gesunken ist.
+rohdaten_basis:
+- NOAA-HATS-Messdaten
+unabhaengigkeit_hinweis: Basiert auf NOAA-HATS-Gaschromatographie-Daten; quantifiziert eindeutig den bisher
+  erreichten Abbau (~25-50% Rueckgang seit dem Hoechststand).
+update_intervall: jaehrlich (aktuell Stand bis 2023, Last-Modified 2024-09-30)
+update_intervall_tage: 365
+karenz_tage: 60
+stand_erkennen: Letztes Jahr in odgi_table1.csv
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: rueckgang-seit-hoechststand
+  abschnitt: odgi_table1.csv (Antarktis), 1992–2023
+  kernaussage: Seit dem Höchststand ist ein Teil des Weges zurück zum Stand von 1980 geschafft; P3 nennt
+    etwa 25–50 % je nach Region.
+  herkunft: P3 (unabhaengigkeit)

@@ -1,0 +1,40 @@
+id: noaa-ncei-ohc
+quellentyp: datensatz
+titel: Wärmeinhalt der Ozeane (NOAA NCEI)
+titel_original: NOAA NCEI Global Ocean Heat Content (0-2000m 3-Monthly & 0-700m Pentadal)
+institution: NOAA NCEI Ocean Climate Laboratory
+rang: 1
+datenart: messung
+datenart_label: Messung
+zitat: Levitus, S. et al. (2012), Geophys. Res. Lett. 39, L10603; NOAA NCEI Ocean Heat Content (2026).
+doi: 10.1029/2012GL051106
+landing_url: https://www.ncei.noaa.gov/access/global-ocean-heat-content/
+download_url: https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/3month/h22-w0-2000m1-3.dat
+lizenz: US Public Domain / NOAA NCEI
+lizenz_pflichten:
+- keine Pflicht; Zitat als gute Praxis
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1955-2006 (Mittelwert Ocean Climate Lab)
+einfache_erklaerung: Messsonden auf Schiffen und seit den 2000er-Jahren tausende Argo-Tauchbojen messen
+  die Temperatur des Meeres bis 2 000 m Tiefe. Daraus ergibt sich, wie viel Wärme die Ozeane speichern.
+rohdaten_basis:
+- Argo-Bojen
+- XBT/CTD-Schiffssonden (World Ocean Database)
+unabhaengigkeit_hinweis: Vollstaendig unabhaengiges Messsystem gegenueber Land-/Luftthermometern und Satelliten
+  (Argo-Tauchbojennetzwerk + XBT/CTD im gesamten Weltmeer).
+update_intervall: quartalsweise (Last-Modified 2026-10-06)
+update_intervall_tage: 92
+karenz_tage: 30
+stand_erkennen: Letzter YEAR-Wert in h22-w0-2000m1-3.dat
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: anstieg-0-2000m
+  abschnitt: h22-w0-2000m1-3.dat (0–2000 m, ab 2005) und 0–700-m-Pentaden ab 1955
+  kernaussage: Der Wärmeinhalt der Ozeane steigt seit Jahrzehnten ohne Pause.
+  dynamisch: true
+- id: fehler-frueh-breiter
+  abschnitt: Spalte WOse (Standardfehler)
+  kernaussage: Vor dem Ausbau des Argo-Netzes ist der Standardfehler deutlich grösser als heute.

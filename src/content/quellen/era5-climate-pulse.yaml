@@ -1,0 +1,44 @@
+id: era5-climate-pulse
+quellentyp: datensatz
+titel: Globale Lufttemperatur täglich (ERA5, Copernicus Climate Pulse)
+titel_original: ERA5 Global 2m Air Temperature Daily Series (Copernicus Climate Pulse)
+institution: ECMWF / Copernicus Climate Change Service (C3S)
+rang: 1
+datenart: reanalyse
+datenart_label: Reanalyse
+zitat: Hersbach, H. et al. (2020), QJRMS 146; Copernicus Climate Change Service / ECMWF (2026), Climate
+  Pulse.
+doi: 10.1002/qj.3803
+landing_url: https://pulse.climate.copernicus.eu/
+download_url: https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+lizenz: Copernicus Licence (CC-BY-kompatibel mit Namensnennung/Aenderungsvermerk)
+lizenz_pflichten:
+- Copernicus-Pflichttext unter jeder Grafik und auf der Quellenseite
+- Namensnennung mit Zitat und Link
+mirror_erlaubt: ja
+nc_ausnahme: false
+ephemeral_filter: false
+import_modus: automatisch
+baseline: 1991-2020
+einfache_erklaerung: Eine Reanalyse verbindet Millionen Messwerte mit einem Wettermodell zu einem lückenlosen
+  Bild. ERA5 ist keine unabhängige Prüfung der Messdaten, die in sie einfliessen.
+rohdaten_basis:
+- Assimilierte Stationen, Bojen, Radiosonden, Satelliten (ECMWF-Modell)
+unabhaengigkeit_hinweis: 'REANALYSE (E-002): NICHT unabhaengig von eingespeisten Messdaten! Assimiliert
+  Wetterstationen, Bojen, Radiosonden und Satelliten in ein ECMWF-Modell. Methode (4D-Var Datenassimilation)
+  ist jedoch eigenstaendig gegenueber rein statistischen Stationsprodukten.'
+update_intervall: taeglich
+update_intervall_tage: 1
+karenz_tage: 10
+stand_erkennen: Letztes Datum & status-Spalte (FINAL/PRELIMINARY) in era5_daily_series_2t_global.csv
+aktualitaet_status_regel: aktuell|ueberfaellig|fehler
+zitatstellen:
+- id: tageswerte
+  abschnitt: era5_daily_series_2t_global.csv, Status FINAL/PRELIMINARY
+  kernaussage: ERA5 liefert tägliche globale Werte seit 1940; die jüngsten Tage sind vorläufig.
+pflichttext: Contains modified Copernicus Climate Change Service information [Jahr]. Neither the European
+  Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data
+  it contains.
+copernicus_pflichttext: Contains modified Copernicus Climate Change Service information [Jahr]. Neither
+  the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information
+  or data it contains.
