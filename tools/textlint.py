@@ -6,7 +6,10 @@ Harte Fehler (Exit-Code 1, CI rot):
   - Wort aus sperrwoerter_und_ersatz.hart_gesperrt im Text
   - Pflichtabschnitt aus seiten_vorlage_widerlegung fehlt (nur Widerlegungs-Seiten)
 
-  - Genderzeichen/Binnen-I (sprachregeln.gender_sonderzeichen_verboten, F-15)
+  - Genderzeichen/Binnen-I (sprachregeln.gender_sonderzeichen_verboten, F-15,
+    dazu die Muster aus sprachregeln.gender_sonderzeichen_muster, E-027/A-P8-07)
+  - Anrede «du»/«Sie» (sprachregeln.anrede_verboten, E-026/A-P8-07);
+    «Sie»/«Ihr»/«Ihnen» am Satzanfang nur als Warnung (meist «sie» = 3. Person)
 
 Warnungen (CI bleibt grün, Hinweis im PR):
   - „ß“ und „…“-Anführungszeichen bei sprachregeln.rechtschreibung: CH (F-13)
@@ -154,6 +157,29 @@ GENDER_RE = re.compile(
     r"|[A-Za-zÄÖÜäöüß]*[a-zäöüß]{3}In(?:nen)?\b"
 )
 GENDER_AUSNAHMEN = ("linkedin",)
+# E-026: Höflichkeitsformen, die am Satzanfang nur gewarnt werden (dort meist 3. Person «sie»)
+SIE_RE = re.compile(r"\b(Sie|Ihnen|Ihr|Ihre[nmrs]?)\b")
+SATZENDE_ZEICHEN = ".!?:»…"
+
+
+def am_satzanfang(text: str, pos: int) -> bool:
+    davor = text[:pos]
+    rest = davor.rstrip()
+    if not rest or rest[-1] in SATZENDE_ZEICHEN:
+        return True
+    return bool(re.search(r"\n[ \t]*\n[ \t]*$", davor))  # neuer Absatz (z. B. nach Überschrift)
+
+
+def yaml_muster(liste) -> list[re.Pattern]:
+    aus = []
+    for m in liste or []:
+        try:
+            aus.append(re.compile(m))
+        except re.error as exc:
+            raise SystemExit(f"rules/05-kommunikation.yaml: ungültiges Muster {m!r}: {exc}")
+    return aus
+
+
 # F-13 Option A (CH): ss statt ß, «…» statt „…“
 CH_RE = re.compile(r"[A-Za-zÄÖÜäöü]*ß[A-Za-zÄÖÜäöüß]*|[„“]")
 
@@ -161,21 +187,49 @@ CH_RE = re.compile(r"[A-Za-zÄÖÜäöü]*ß[A-Za-zÄÖÜäöüß]*|[„“]")
 def pruefe_sprachregeln(datei, texte, regeln) -> list[Befund]:
     """texte: Liste (text_mit_hervorhebung, zeilenversatz, herkunft)."""
     sr = regeln.get("sprachregeln", {}) or {}
+    gender_muster = yaml_muster(sr.get("gender_sonderzeichen_muster"))
+    anrede_muster = yaml_muster(sr.get("anrede_verboten"))
     befunde = []
     for text, versatz, herkunft in texte:
-        if sr.get("gender_sonderzeichen_verboten"):
-            for m in GENDER_RE.finditer(text):
-                if m.group(0).lower() in GENDER_AUSNAHMEN:
+        def zeile(pos: int) -> int:
+            return zeile_von(text, pos, versatz) if versatz >= 0 else 1
+
+        if sr.get("gender_sonderzeichen_verboten") or gender_muster:
+            gesehen: set[int] = set()
+            treffer = list(GENDER_RE.finditer(text)) if sr.get("gender_sonderzeichen_verboten") else []
+            for muster in gender_muster:
+                treffer += muster.finditer(text)
+            for m in sorted(treffer, key=lambda m: m.start()):
+                if m.group(0).lower() in GENDER_AUSNAHMEN or any(m.start() <= g < m.end() for g in gesehen):
                     continue
-                befunde.append(Befund(datei, zeile_von(text, m.start(), versatz) if versatz >= 0 else 1, "error",
+                gesehen.add(m.start())
+                befunde.append(Befund(datei, zeile(m.start()), "error",
                                       f"Genderzeichen „{m.group(0)}“{herkunft} → neutrale Form verwenden "
                                       f"(z. B. „Forschende“, „Lesende“, „skeptische Menschen“)"))
+        if anrede_muster:
+            gesehen = set()
+            for muster in anrede_muster:
+                for m in muster.finditer(text):
+                    if m.start() in gesehen:
+                        continue
+                    gesehen.add(m.start())
+                    if SIE_RE.fullmatch(m.group(0)) and am_satzanfang(text, m.start()):
+                        continue  # unten als Warnung
+                    befunde.append(Befund(datei, zeile(m.start()), "error",
+                                          f"Anrede „{m.group(0)}“{herkunft}: keine direkte Anrede (E-026), "
+                                          f"neutral formulieren"))
+            for m in SIE_RE.finditer(text):
+                if am_satzanfang(text, m.start()):
+                    befunde.append(Befund(datei, zeile(m.start()), "warning",
+                                          f"„{m.group(0)}“ am Satzanfang{herkunft}: prüfen, ob Anrede (E-026) "
+                                          f"oder 3. Person gemeint ist"))
         if str(sr.get("rechtschreibung", "")).upper() == "CH":
             for m in CH_RE.finditer(text):
                 hinweis = "„ß“ → „ss“ (Schweizer Rechtschreibung)" if "ß" in m.group(0) else "„…“ → «…» (Schweizer Anführungszeichen)"
-                befunde.append(Befund(datei, zeile_von(text, m.start(), versatz) if versatz >= 0 else 1, "warning",
+                befunde.append(Befund(datei, zeile(m.start()), "warning",
                                       f"„{m.group(0)}“{herkunft}: {hinweis}"))
     return befunde
+
 
 def wort_muster(wort: str) -> re.Pattern:
     teile = [re.escape(t) for t in wort.split()]

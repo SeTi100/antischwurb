@@ -130,3 +130,75 @@ def test_ch_rechtschreibung_warnt(tmp_path):
     assert any("großer" in x for x in w)
     assert sum("Anführungszeichen" in x for x in w) == 2
     assert not any("gross" in x and "ß" not in x for x in w)
+
+
+# ---------------------------------------------------------------- WP-002 / A-P8-07
+
+def test_gender_muster_aus_yaml_sind_fehler(tmp_path):
+    for wort in ["Leser:innen", "Leser*innen", "Leser_innen", "LeserInnen"]:
+        d = schreibe(tmp_path, "g.md", f"Das wissen viele {wort} schon.\n")
+        fehler = stufen(pruefe_datei(d, REGELN), "error")
+        assert len([f for f in fehler if "Genderzeichen" in f]) == 1, wort  # kein Doppelbefund
+
+
+def test_gender_muster_greifen_ohne_altregel(tmp_path):
+    regeln = {**REGELN, "sprachregeln": {**REGELN["sprachregeln"], "gender_sonderzeichen_verboten": False}}
+    d = schreibe(tmp_path, "g.md", "Das wissen viele Leser*innen schon.\n")
+    assert any("Genderzeichen" in f for f in stufen(pruefe_datei(d, regeln), "error"))
+
+
+def test_forschende_ok(tmp_path):
+    d = schreibe(tmp_path, "g.md", "Das wissen viele Forschende schon.\n")
+    befunde = pruefe_datei(d, REGELN)
+    assert not stufen(befunde, "error")
+    assert not any("Anrede" in w for w in stufen(befunde, "warning"))
+
+
+def test_du_dein_euch_sind_fehler(tmp_path):
+    for satz in ["Das weisst du schon.", "Das ist dein Fehler.", "Das zeigt euch die Kurve.", "Wie Du siehst, stimmt es."]:
+        d = schreibe(tmp_path, "a.md", satz + "\n")
+        assert any("Anrede" in f for f in stufen(pruefe_datei(d, REGELN), "error")), satz
+
+
+def test_sie_mitten_im_satz_ist_fehler(tmp_path):
+    for satz in ["Hier sehen Sie die Kurve.", "Die Daten zeigen Ihnen den Trend.", "Das ist Ihre Wahl."]:
+        d = schreibe(tmp_path, "a.md", satz + "\n")
+        assert any("Anrede" in f for f in stufen(pruefe_datei(d, REGELN), "error")), satz
+
+
+def test_sie_am_satzanfang_ist_warnung(tmp_path):
+    for text in ["Sie messen seit 1958.\n", "Die Stationen sind alt. Sie messen seit 1958.\n",
+                 "## Messstationen\n\nIhre Daten sind öffentlich.\n"]:
+        d = schreibe(tmp_path, "a.md", text)
+        befunde = pruefe_datei(d, REGELN)
+        assert not [f for f in stufen(befunde, "error") if "Anrede" in f], text
+        assert any("am Satzanfang" in w for w in stufen(befunde, "warning")), text
+
+
+def test_kleines_sie_ist_ok(tmp_path):
+    d = schreibe(tmp_path, "a.md", "Die Forschenden messen, weil sie es genau wissen wollen.\n")
+    befunde = pruefe_datei(d, REGELN)
+    assert not stufen(befunde, "error")
+    assert not any("Satzanfang" in w for w in stufen(befunde, "warning"))
+
+
+def _ohne_kommentare(pfad: str) -> list[str]:
+    aus = []
+    for z in Path(pfad).read_text(encoding="utf-8").splitlines():
+        if z.lstrip().startswith("#"):
+            continue
+        z = z.split(" #", 1)[0].rstrip()  # Kommentar am Zeilenende (Muster enthalten kein " #")
+        if z.strip():
+            aus.append(z)
+    return aus
+
+
+def test_rules_entspricht_research():
+    """A-P10-02: rules/ ist eine Kopie von research/; Unterschiede nur in Kommentarzeilen."""
+    research = Path("research/05-kommunikation.yaml")
+    if not research.exists():
+        import pytest
+        pytest.skip("research/ noch nicht im Repo (WP-001)")
+    assert _ohne_kommentare("rules/05-kommunikation.yaml") == _ohne_kommentare(str(research))
+    assert yaml.safe_load(Path("rules/05-kommunikation.yaml").read_text(encoding="utf-8")) == \
+        yaml.safe_load(research.read_text(encoding="utf-8"))
