@@ -1,0 +1,4191 @@
+meta:
+  projekt: antischwurb
+  rolle: P3 Daten-Kurator:in
+  stand: '2026-11-28'
+  bezugsdokumente:
+  - research/00-entscheidungen.md
+  - research/01-themen.yaml
+  - research/02-behauptungen.yaml
+  laender_scope:
+    regional-dach-klima-gletscher:
+    - CH
+    - DE
+    - AT
+    nationale_phase2_fokus: CH (mit knappen Verweisen auf EU/DACH)
+  cors_fazit: Rund die Haelfte der primaeren Datenserver (u. a. NASA GISTEMP, Met Office HadCRUT5, Berkeley Earth,
+    NSIDC, GLAMOS, DWD, Scripps CO2/O2, ClimatePulse ERA5, Ember) setzt keinen Access-Control-Allow-Origin-Header.
+    Fuer den Browser ist gemaess E-005 daher zwingend eine server-/buildseitige Abrufpipeline (GitHub Actions) erforderlich.
+  hinweis_ausschluss: Alle gemaess E-008 ausgeschlossenen Themen bleiben unberuecksichtigt; der Titelbegriff der
+    Projektnotizen erscheint nirgends als redaktionelle Bezeichnung.
+datensaetze:
+- id: nasa-gistemp-v4
+  name: NASA GISS Surface Temperature Analysis (GISTEMP v4)
+  institution: NASA Goddard Institute for Space Studies (GISS)
+  bereiche:
+  - globale-temperatur
+  - methoden-datenarten
+  - regional-dach-klima-gletscher
+  belegt_behauptungen:
+  - klima-gab-es-schon-immer
+  - klima-es-wird-kaelter-wetter
+  - klima-erwaermungspause
+  - klima-eiszeit-1970er
+  - klima-mittelalterliche-warmzeit
+  - dach-erwaermt-sich-kaum
+  - klimamodelle-liegen-immer-falsch
+  - wettervorhersage-keine-woche
+  - erwaermung-ist-angenehm
+  art: messung
+  variable: Globale Oberflaechentemperatur-Anomalie (Land + Ozean), Grad C
+  abdeckung:
+    zeit_von: 1880-01
+    zeit_bis: 2026-10
+    raum: global
+  aufloesung:
+    zeitlich: monatlich / saisonal / jaehrlich
+    raeumlich: global, 2x2 Grad Gitter
+  baseline: 1951-1980
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Die Standard-CSV GLB.Ts+dSST.csv enthaelt keine Konfidenzspalten; der NASA-Endpunkt .../uncertainty/v2.0/GISTEMP_annual_CI95.csv
+      lieferte am 28.11.2026 HTTP 401. Als offenes Ensemble (1880-2020) dient das Zenodo-Begleitarchiv nasa-gistemp-v4-ensemble.
+  zugang:
+    landing_url: https://data.giss.nasa.gov/gistemp/
+    download_url: https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv
+    format: csv
+    spalten:
+    - Year
+    - Jan..Dec
+    - J-D
+    - D-N
+    - DJF
+    - MAM
+    - JJA
+    - SON
+    fehlende_werte: '***'
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich
+    verzoegerung: ca. 10-15 Tage nach Monatsende (Last-Modified 2026-11-10)
+    stand_erkennen: Letzte nicht-***-Monatsspalte in GLB.Ts+dSST.csv sowie HTTP Last-Modified Header
+  lizenz: US Public Domain (NASA Open Data)
+  mirror_erlaubt: ja
+  zitat: Lenssen, N. et al. (2019), J. Geophys. Res. Atmos. 124(12); GISTEMP Team (2026), NASA GISS.
+  doi: 10.1029/2018JD029522
+  unabhaengigkeit: Eigene 1200-km-Raeumlichkeits-Interpolation (Hansen/Lebedeff) auf Basis von GHCN v4 (Land) und
+    ERSST v5 (Ozean). Teilt Rohdatenbasis GHCN/ICOADS mit HadCRUT5, NOAA GlobalTemp und Berkeley Earth.
+  bekannte_probleme: Erste CSV-Zeile ist Metadaten-Titel (beim Parsen skiprows=1). Polare Interpolation ohne Messstationen
+    hat hoehere Unsicherheit vor 1950; Skeptiker kritisieren staedtische Stationsanpassungen (durch USCRN/BEST widerlegt).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: nasa-gistemp-v4-ensemble
+  name: NASA GISTEMP v4 Uncertainty Ensemble (Lenssen et al.)
+  institution: NASA GISS / Columbia University (via Zenodo)
+  bereiche:
+  - globale-temperatur
+  - methoden-datenarten
+  belegt_behauptungen:
+  - klima-es-wird-kaelter-wetter
+  - klima-erwaermungspause
+  art: messung
+  variable: Ensemble-Unsicherheit der globalen Temperaturanomalie, Grad C
+  abdeckung:
+    zeit_von: 1880-01
+    zeit_bis: 2020-12
+    raum: global
+  aufloesung:
+    zeitlich: jaehrlich / Ensemble
+    raeumlich: global
+  baseline: 1951-1980
+  unsicherheit:
+    vorhanden: ja
+    form: ensemble
+    details: Vollstaendiger 200-Mitglieder-Ensemble-Output zur Quantifizierung von Mess-, Stichproben- und Homogenisierungsunsicherheit.
+  zugang:
+    landing_url: https://zenodo.org/records/13343336
+    download_url: https://zenodo.org/api/records/13343336/files/FinalEnsembleOutput.zip/content
+    format: zip
+    spalten:
+    - Ensemble-Dateien im ZIP-Archiv (12.46 GB)
+    fehlende_werte: n/a
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch (Methoden-Snapshot)
+    verzoegerung: Publikationsstand 1880-2020
+    stand_erkennen: Zenodo-Record-Version (13343336)
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'Lenssen, N. et al. (2024): Raw Data and Full Ensemble Output (1880-2020) for GISTEMP v4, Zenodo.'
+  doi: 10.5281/zenodo.13343335
+  unabhaengigkeit: Identische Rohdatenbasis wie nasa-gistemp-v4; liefert explizite Fehlerspannen fuer GISTEMP.
+  bekannte_probleme: Archiv FinalEnsembleOutput.zip ist 12.46 GB gross und endet 2020; nicht als Rohdatei ins Git-Repo
+    spiegeln, sondern nur fuer einmalige Kalibrierung oder HadCRUT5-CI als laufende Bandbreite nutzen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: hadcrut-5-2-0-0
+  name: HadCRUT5 Global Surface Temperature Analysis (Version 5.2.0.0)
+  institution: Met Office Hadley Centre & Climatic Research Unit (UEA)
+  bereiche:
+  - globale-temperatur
+  - waermeinseleffekt-messdaten
+  - methoden-datenarten
+  belegt_behauptungen:
+  - klima-gab-es-schon-immer
+  - klima-es-wird-kaelter-wetter
+  - klima-erwaermungspause
+  - klima-waermeinseleffekt
+  - klima-daten-manipuliert
+  - klima-eiszeit-1970er
+  - klimamodelle-liegen-immer-falsch
+  - wettervorhersage-keine-woche
+  art: messung
+  variable: Globale Luft-/Meeresoberflaechentemperatur-Anomalie, Grad C
+  abdeckung:
+    zeit_von: 1850-01
+    zeit_bis: 2026-09
+    raum: global
+  aufloesung:
+    zeitlich: monatlich (auch jaehrlich verfuegbar)
+    raeumlich: global, 5x5 Grad Gitter
+  baseline: 1961-1990
+  unsicherheit:
+    vorhanden: ja
+    form: band
+    details: Direkte 95%-Konfidenzgrenzen in Spalten Lower confidence limit (2.5%) und Upper confidence limit (97.5%)
+      aus 200 Ensemble-Realisierungen.
+  zugang:
+    landing_url: https://www.metoffice.gov.uk/hadobs/hadcrut5/
+    download_url: https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv
+    format: csv
+    spalten:
+    - Time
+    - Anomaly (deg C)
+    - Lower confidence limit (2.5%)
+    - Upper confidence limit (97.5%)
+    fehlende_werte: keine in globaler Analyse-Reihe
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich
+    verzoegerung: ca. 3-4 Wochen nach Monatsende (Last-Modified 2026-10-23)
+    stand_erkennen: Letzter Time-Wert (YYYY-MM) sowie Versionspfad HadCRUT.5.x.x.x im Verzeichnis /data/
+  lizenz: UK Open Government Licence v3.0 (OGL v3.0)
+  mirror_erlaubt: ja
+  zitat: Morice, C. P. et al. (2021), J. Geophys. Res. Atmos. 126; Met Office Hadley Centre (2026), HadCRUT.5.2.0.0.
+  doi: 10.1029/2019JD032361
+  unabhaengigkeit: Unabhaengige Land-Stationsbasis CRUTEM5 (eigenes Stationsnetzwerk/Homogenisierung) + HadSST4
+    (Ozean) mit Gauß-Kriging-Interpolation. Ueberlappung bei ICOADS-Schiffsdaten mit GISTEMP/NOAA.
+  bekannte_probleme: URL enthaelt die Punktversion (5.2.0.0 statt veraltet 5.0.x); Baseline 1961-1990 muss fuer
+    Vergleiche mit GISTEMP (1951-1980) oder vorindustriell (1850-1900) re-basiert werden.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-globaltemp-v6
+  name: NOAA Global Surface Temperature Dataset (NOAAGlobalTemp v6.0.0)
+  institution: NOAA National Centers for Environmental Information (NCEI)
+  bereiche:
+  - globale-temperatur
+  - methoden-datenarten
+  belegt_behauptungen:
+  - klima-es-wird-kaelter-wetter
+  - klima-erwaermungspause
+  - klima-daten-manipuliert
+  art: messung
+  variable: Globale Land-/Ozeantemperatur-Anomalie + Fehlervarianz-Komponenten, K (= Grad C Differenz)
+  abdeckung:
+    zeit_von: 1850-01
+    zeit_bis: 2025-12
+    raum: global
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: global
+  baseline: 1971-2000
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Enthaelt total error variance sowie Teilvarianzen (high/low frequency, bias) ab Spalte 4.
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/products/land-based-station/noaa-global-temp
+    download_url: https://www.ncei.noaa.gov/data/noaa-global-surface-temperature/v6/access/timeseries/aravg.mon.land_ocean.90S.90N.v6.0.0.202512.asc
+    format: txt
+    spalten:
+    - year
+    - month
+    - anomaly_degK
+    - total_var
+    - hf_var
+    - lf_var
+    - bias_var
+    - cov_var
+    fehlende_werte: '-999.000000'
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich (Verzeichnisindex pruefen; ASCII-Snapshot stand 2025-12, Last-Modified 2026-01-07)
+    verzoegerung: Dateiname traegt Zeitstempel YYYYMM
+    stand_erkennen: Scraper liest Verzeichnisindex .../v6/access/timeseries/ auf neuestes aravg.mon.land_ocean.90S.90N.v6.0.0.*.asc
+  lizenz: US Public Domain / CC0
+  mirror_erlaubt: ja
+  zitat: Huang, B. et al. (2024), NOAA Global Surface Temperature Dataset (NOAAGlobalTemp), Version 6.0.0, NOAA
+    NCEI.
+  doi: 10.25921/rzxg-p717
+  unabhaengigkeit: Eigenes Rekonstruktionsverfahren (EOT-Moden) auf GHCNm v4 + ERSST v5; teilt Rohdaten mit GISTEMP.
+  bekannte_probleme: Baseline 1971-2000 ist waermer als 1951-1980/1850-1900; statischer Dateiname aendert sich bei
+    jedem Release.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: berkeley-earth-hr
+  name: Berkeley Earth High-Resolution Global Surface Temperature (BEST-HR Beta)
+  institution: Berkeley Earth
+  bereiche:
+  - globale-temperatur
+  - waermeinseleffekt-messdaten
+  - methoden-datenarten
+  belegt_behauptungen:
+  - klima-es-wird-kaelter-wetter
+  - klima-erwaermungspause
+  - klima-waermeinseleffekt
+  - klima-daten-manipuliert
+  art: messung
+  variable: Globale Land-/Ozeantemperatur-Anomalie (Air-over-Sea-Ice-Variante), Grad C
+  abdeckung:
+    zeit_von: 1850-01
+    zeit_bis: 2026-10
+    raum: global
+  aufloesung:
+    zeitlich: monatlich / gleitende Mittel 1, 5, 10, 20 Jahre
+    raeumlich: global
+  baseline: 1951-1980
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Eigene 95%-Konfidenzspalten (Unc.) fuer Monats-, Jahres-, 5-, 10- und 20-Jahres-Mittel.
+  zugang:
+    landing_url: https://berkeleyearth.org/data/
+    download_url: https://storage.googleapis.com/berkeley-earth-temperature-hr/global/Global_TAVG_monthly.txt
+    format: txt
+    spalten:
+    - Year
+    - Month
+    - Monthly Anomaly
+    - Monthly Unc.
+    - Annual Anomaly
+    - Annual Unc.
+    - 5y/10y/20y Anom+Unc
+    fehlende_werte: NaN
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich
+    verzoegerung: ca. 2 Wochen (Last-Modified 2026-11-14 bis 2026-10)
+    stand_erkennen: Letzte nicht-NaN-Zeile nach '%'-Kommentarheader
+  lizenz: CC-BY-NC 4.0 (Non-Commercial laut berkeleyearth.org/data/)
+  mirror_erlaubt: pruefung_p7
+  zitat: Rohde, R. A. & Hausfather, Z. (2020), Earth Syst. Sci. Data 12, 3469-3479; Berkeley Earth (2026).
+  doi: 10.5194/essd-12-3469-2020
+  unabhaengigkeit: Geostatistisches Kriging-Verfahren und automatische Scalpel-Bruchstellenerkennung (>40'000 Stationssegmente);
+    historisch hervorgegangen aus skeptisch motivierter Zweitpruefung (Richard Muller). Teilt GHCN/HadSST/ICOADS-Rohdaten.
+  bekannte_probleme: Alte S3-URL (berkeley-earth-temperature.s3.amazonaws.com) endet 2024-12! Aktuell ist GCS-Bucket
+    berkeley-earth-temperature-hr. CC-BY-NC 4.0 erfordert P7-Freigabe vor Git-Mirroring.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: era5-climate-pulse
+  name: ERA5 Global 2m Air Temperature Daily Series (Copernicus Climate Pulse)
+  institution: ECMWF / Copernicus Climate Change Service (C3S)
+  bereiche:
+  - globale-temperatur
+  - methoden-datenarten
+  - extremwetter-attribution
+  - wasserdampf-wolken
+  belegt_behauptungen:
+  - klima-es-wird-kaelter-wetter
+  - extremwetter-nimmt-nicht-zu
+  - wettervorhersage-keine-woche
+  - wasserdampf-wichtiger
+  art: reanalyse
+  variable: Globale 2m-Lufttemperatur & Anomalie (taeglich), Grad C
+  abdeckung:
+    zeit_von: '1940-01-01'
+    zeit_bis: '2026-11-26'
+    raum: global
+  aufloesung:
+    zeitlich: taeglich
+    raeumlich: global
+  baseline: 1991-2020
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Die Climate-Pulse-Tages-CSV liefert keinen Ensemble-Spread; Status-Flag (FINAL vs. PRELIMINARY) kennzeichnet
+      vorlaeufige Tage.
+  zugang:
+    landing_url: https://pulse.climate.copernicus.eu/
+    download_url: https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
+    format: csv
+    spalten:
+    - date
+    - 2t
+    - anom_91-20
+    - status
+    fehlende_werte: keine
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: taeglich
+    verzoegerung: ca. 2 Tage (am 28.11.2026 Stand bis 26.11.2026; Last-Modified 2026-11-28 04:17 GMT)
+    stand_erkennen: Letztes Datum & status-Spalte (FINAL/PRELIMINARY) in era5_daily_series_2t_global.csv
+  lizenz: Copernicus Licence (CC-BY-kompatibel mit Namensnennung/Aenderungsvermerk)
+  mirror_erlaubt: pruefung_p7
+  zitat: Hersbach, H. et al. (2020), QJRMS 146; Copernicus Climate Change Service / ECMWF (2026), Climate Pulse.
+  doi: 10.1002/qj.3803
+  unabhaengigkeit: 'REANALYSE (E-002): NICHT unabhaengig von eingespeisten Messdaten! Assimiliert Wetterstationen,
+    Bojen, Radiosonden und Satelliten in ein ECMWF-Modell. Methode (4D-Var Datenassimilation) ist jedoch eigenstaendig
+    gegenueber rein statistischen Stationsprodukten.'
+  bekannte_probleme: Baseline 1991-2020 liegt bereits ~0.88 Grad C ueber 1850-1900; die letzten ~2-3 Monate tragen
+    Status PRELIMINARY (ERA5T).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-star-msu-v5-tlt
+  name: NOAA STAR MSU/AMSU Layer Mean Temperature CDR v5.0 (TLT & TLS)
+  institution: NOAA NESDIS Center for Satellite Applications and Research (STAR)
+  bereiche:
+  - globale-temperatur
+  - waermeinseleffekt-messdaten
+  - atmosphaerische-fingerabdruecke
+  - methoden-datenarten
+  - sonnenaktivitaet
+  belegt_behauptungen:
+  - klima-es-wird-kaelter-wetter
+  - klima-erwaermungspause
+  - klima-waermeinseleffekt
+  - sonne-ist-schuld
+  - co2-saettigung
+  art: messung
+  variable: Mikrowellen-Helligkeitstemperatur der unteren Troposphaere (TLT) & unteren Stratosphaere (TLS), K (=
+    Grad C)
+  abdeckung:
+    zeit_von: 1978-12 (TLS) / 1981-01 (TLT)
+    zeit_bis: 2025-07
+    raum: global / zonal
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: global, Tropen, Nord-/Suedhemisphaere
+  baseline: 1981-2010
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Regionale Mittel-TXT enthaelt keine Fehlerspalte (strukturelle Unsicherheit ueber Vergleich STAR vs.
+      UAH/RSS).
+  zugang:
+    landing_url: https://www.star.nesdis.noaa.gov/smcd/emb/mscat/
+    download_url: https://www.star.nesdis.noaa.gov/data/mscat/MSU_AMSU_v5.0/Monthly_Atmospheric_Layer_Mean_Temperature/Global_Mean_Anomaly_Time_Series/NESDIS-STAR_TCDR_TLT_Combined_With_TMT_TUT_TLS_Monthly_S198101-E202507_V5.0_Regional_Means_Anomaly.txt
+    format: txt
+    spalten:
+    - Year
+    - Month
+    - Global
+    - NH
+    - SH
+    - Tropics (Zonenmittel)
+    fehlende_werte: -999.9 / NaN
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: unregelmaessig (v5.0 Stand E202507, Last-Modified 2025-08-05)
+    verzoegerung: monatelanger Nachlauf bei CDR-Releases
+    stand_erkennen: Verzeichnislisting .../Global_Mean_Anomaly_Time_Series/ auf Enddatum EYYYYMM pruefen (fuer TLS
+      eigene Datei S197812-E202507)
+  lizenz: US Public Domain (NOAA CDR)
+  mirror_erlaubt: ja
+  zitat: Zou, C.-Z. et al. (2023), NOAA STAR MSU/AMSU TCDR v5.0, NOAA NESDIS.
+  doi: 10.7289/V5057D0D
+  unabhaengigkeit: VOLLSTAENDIG UNABHAENGIGES MESSSYSTEM gegenueber Bodenstationen (Satelliten-Mikrowellenradiometer
+    MSU/AMSU statt Thermometer). Beweist gleichzeitig Erwaermung der Troposphaere UND Abkuehlung der Stratosphaere
+    (Treibhausgas-Fingerabdruck vs. Sonne).
+  bekannte_probleme: Dateiname aendert sich bei Updates (E202507); Satelliten-Orbit-Drift-Korrekturen haben in aelteren
+    Versionen historische Brueche verursacht.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: uah-msu-v6-1-tlt
+  name: UAH Satellite Lower Troposphere Temperature (Version 6.1)
+  institution: University of Alabama in Huntsville (UAH)
+  bereiche:
+  - globale-temperatur
+  - methoden-datenarten
+  belegt_behauptungen:
+  - klima-erwaermungspause
+  - klima-daten-manipuliert
+  art: messung
+  variable: Satelliten-Troposphaerentemperatur-Anomalie (Lower Troposphere TLT), Grad C
+  abdeckung:
+    zeit_von: 1978-12
+    zeit_bis: 2026-10
+    raum: global
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: global & Subregionen
+  baseline: 1991-2020
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Reine Tabellenwerte ohne Fehlerspalte.
+  zugang:
+    landing_url: https://www.nsstc.uah.edu/data/msu/v6.1/
+    download_url: https://www.nsstc.uah.edu/data/msu/v6.1/tlt/uahncdc_lt_6.1.txt
+    format: txt
+    spalten:
+    - Year
+    - Mo
+    - Globe
+    - Land
+    - Ocean
+    - NH
+    - SH
+    - Trpcs
+    - u.a.
+    fehlende_werte: leer / Textfusszeile am Dateiende
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich
+    verzoegerung: ca. 2-5 Tage (Last-Modified 2026-11-03)
+    stand_erkennen: Letzte numerische Zeile vor der Text-Zusammenfassung am Dateiende
+  lizenz: Oeffentlich abrufbar (keine formelle Open-Data-Lizenz angegeben)
+  mirror_erlaubt: pruefung_p7
+  zitat: Spencer, R. W., Christy, J. R. & Braswell, W. D. (2017/2025), UAH MSU/AMSU v6.1.
+  doi: 10.1007/s13143-017-0010-y
+  unabhaengigkeit: Eigenes Satelliten-Retrieval auf denselben NOAA-MSU/AMSU-Rohradianzen wie STAR v5.0.
+  bekannte_probleme: In der Skeptiker-Szene oft bevorzugt, zeigt historisch geringere Erwaermungsrate als STAR/Oberflaechendaten
+    wegen anderer Diurnal-Drift-Korrektur (trotzdem klar positiver Erwaermungstrend seit 1979). Textfusszeile bricht
+    naive Parser.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-ghcnm-v4-qcu-qcf
+  name: NOAA Global Historical Climatology Network Monthly (GHCNm v4, QCU & QCF)
+  institution: NOAA NCEI
+  bereiche:
+  - waermeinseleffekt-messdaten
+  - methoden-datenarten
+  - globale-temperatur
+  belegt_behauptungen:
+  - klima-waermeinseleffekt
+  - klima-daten-manipuliert
+  art: messung
+  variable: Stationsweise Monatstemperatur roh (QCU) vs. homogenisiert (QCF), 0.01 Grad C
+  abdeckung:
+    zeit_von: '1701'
+    zeit_bis: 2026-10
+    raum: global
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: '>27''000 Landstationen'
+  baseline: n/a (Absolutwerte in 0.01 Grad C)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Stationsflags fuer Quelle/Homogenisierung vorhanden.
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-monthly
+    download_url: https://www.ncei.noaa.gov/pub/data/ghcn/v4/ghcnm.tavg.latest.qcu.tar.gz
+    format: tar.gz (Festbreiten-ASCII)
+    spalten:
+    - ID
+    - YEAR
+    - ELEMENT
+    - VALUE1..VALUE12
+    - FLAGS
+    fehlende_werte: '-9999'
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: taeglich / monatlich
+    verzoegerung: status.txt Stand 2026-10-06
+    stand_erkennen: status.txt bzw. Last-Modified auf ghcnm.tavg.latest.qcu.tar.gz & .qcf.tar.gz
+  lizenz: US Public Domain
+  mirror_erlaubt: ja
+  zitat: Menne, M. J. et al. (2018), J. Climate 31, 9835-9854; NOAA NCEI GHCNm v4.
+  doi: 10.1175/JCLI-D-18-0094.1
+  unabhaengigkeit: Direkte Primaer-Stationsdatenbasis fuer GISTEMP/NOAA GlobalTemp; erlaubt direkten Vergleich von
+    unbereinigten Rohdaten (qcu) gegen homogenisierte Daten (qcf) zur Pruefung von Manipulationsvorwuerfen.
+  bekannte_probleme: 'Wichtig gegen Manipulations-Mythen: Ohne Homogenisierung (qcu) wirken globale Landtrends durch
+    Ozean-Bucket-Effekte/Beobachtungszeitwechsel teils anders; Hausfather et al. (2017) zeigen bei SST sogar Abflachung
+    durch Bereinigung statt Kuenstlicher Erhoehung.'
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-uscrn-monthly
+  name: NOAA U.S. Climate Reference Network (USCRN) Monthly Products
+  institution: NOAA NCEI
+  bereiche:
+  - waermeinseleffekt-messdaten
+  - globale-temperatur
+  belegt_behauptungen:
+  - klima-waermeinseleffekt
+  - klima-daten-manipuliert
+  art: messung
+  variable: Monatliche Lufttemperatur (T_MONTHLY_MEAN, MIN, MAX) an laendlichen Referenzstationen, Grad C
+  abdeckung:
+    zeit_von: '2001'
+    zeit_bis: 2026-10
+    raum: USA (Kontinental + AK/HI)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: '>110 geschuetzte ländliche Standorte'
+  baseline: n/a (Absolutwerte)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Dreifach redundante Platin-Thermometer mit Kalibrierprotokoll.
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/access/crn/
+    download_url: https://www.ncei.noaa.gov/pub/data/uscrn/products/monthly01/CRNM0102-AK_Aleknagik_1_NNE.txt
+    format: txt
+    spalten:
+    - WBANNO
+    - LST_YRMO
+    - CRX_VN
+    - LONGITUDE
+    - LATITUDE
+    - T_MONTHLY_MAX
+    - T_MONTHLY_MIN
+    - T_MONTHLY_MEAN
+    - u.a.
+    fehlende_werte: '-9999.0'
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich (Last-Modified 2026-11-02)
+    verzoegerung: ca. 2-5 Tage
+    stand_erkennen: Verzeichnis .../products/monthly01/ bzw. letzte vollstaendige LST_YRMO-Zeile
+  lizenz: US Public Domain
+  mirror_erlaubt: ja
+  zitat: Diamond, H. J. et al. (2013), BAMS 94, 489-498; NOAA USCRN Monthly.
+  doi: 10.1175/BAMS-D-12-00170.1
+  unabhaengigkeit: Vollstaendig unabhaengiges Referenznetzwerk ohne Staedte und ohne nachtraegliche Homogenisierung.
+  bekannte_probleme: Kurze Zeitreihe erst ab ca. 2001-2005 und raeumlich auf USA beschraenkt; zeigt dort praktisch
+    identischen Erwaermungstrend wie das konventionelle GHCN-Netz.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: meteoschweiz-ogd-nbcn
+  name: MeteoSchweiz Homogene Klimamessreihen (NBCN OGD)
+  institution: Bundesamt fuer Meteorologie und Klimatologie (MeteoSchweiz)
+  bereiche:
+  - regional-dach-klima-gletscher
+  - waermeinseleffekt-messdaten
+  - globale-temperatur
+  - hitze-gesundheit
+  - extremwetter-attribution
+  belegt_behauptungen:
+  - dach-erwaermt-sich-kaum
+  - klima-es-wird-kaelter-wetter
+  - klima-waermeinseleffekt
+  - klima-daten-manipuliert
+  - alpengletscher-waren-frueher-schon-klein
+  - erwaermung-ist-angenehm
+  - extremwetter-nimmt-nicht-zu
+  art: messung
+  variable: Homogene Lufttemperatur (ths200m0/y0), Norm-Abweichung 9120 (th9120mv/yv), Hitzetage >=30 C (ths30xy0),
+    Grad C / Anzahl
+  abdeckung:
+    zeit_von: 1755 (Basel) / 1864 (Altdorf u. a.)
+    zeit_bis: 2026-08
+    raum: CH
+  aufloesung:
+    zeitlich: monatlich / jaehrlich
+    raeumlich: 29 homogene NBCN-Stationen Schweiz
+  baseline: 1991-2020 (fuer Abweichungs-Parameter th9120*) bzw. Absolutwerte
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Dokumentierte Homogenisierung gegen Standort-/Instrumentenwechsel.
+  zugang:
+    landing_url: https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-nbcn
+    download_url: https://data.geo.admin.ch/ch.meteoschweiz.ogd-nbcn/bas/ogd-nbcn_bas_m.csv
+    format: csv (Semikolon-getrennt)
+    spalten:
+    - station_abbr
+    - reference_timestamp
+    - ths200m0
+    - th9120mv
+    - ths30xm0
+    - u.w. (Parameterliste ogd-nbcn_meta_parameters.csv)
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich / jaehrlich (Meta-Files 2026-11-28)
+    verzoegerung: ca. 1-3 Monate bei homogenen Reihen
+    stand_erkennen: STAC Collection Asset-Metadata oder letzter reference_timestamp
+  lizenz: Open Government Data Schweiz (CC-BY-4.0 / Quellennachweis MeteoSchweiz)
+  mirror_erlaubt: ja
+  zitat: 'MeteoSchweiz (2026): Homogene Messreihen des Nationalen Basis-Klimanetzes (ch.meteoschweiz.ogd-nbcn).'
+  doi: n/a
+  unabhaengigkeit: Unabhaengige nationale Behoerdenmessung Schweiz; ermoeglicht direkten Vergleich laendlicher/alpiner
+    Stationen (z. B. Saentis, Jungfraujoch, Altdorf) mit Staedten (Basel, Genf) gegen UHI-Einwaende.
+  bekannte_probleme: 'Aeltere Direktlinks (/product/output/climate-data/homogenous-data-processing/...txt) liefern
+    404! Zwingend neues OGD-STAC-Portal data.geo.admin.ch nutzen. Fuer rohe unhomogenisierte Stationen: ch.meteoschweiz.ogd-smn.'
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: glamos-massbalance
+  name: GLAMOS Swiss Glacier Mass Balance (Release 2026)
+  institution: GLAMOS (ETH Zuerich, Universitaeten Fribourg & Zuerich)
+  bereiche:
+  - regional-dach-klima-gletscher
+  - gebirgsgletscher
+  - waermeinseleffekt-messdaten
+  belegt_behauptungen:
+  - alpengletscher-waren-frueher-schon-klein
+  - dach-erwaermt-sich-kaum
+  - klima-waermeinseleffekt
+  art: messung
+  variable: Jaehrliche, Winter- und Sommer-Massenbilanz Schweizer Gletscher, mm w.e. (Wasseräquivalent)
+  abdeckung:
+    zeit_von: 1885 (Clariden)
+    zeit_bis: 2025/2026
+    raum: CH
+  aufloesung:
+    zeitlich: jaehrlich / saisonal
+    raeumlich: '>20 Einzelgletscher + massbalance_swisswide'
+  baseline: n/a (jaehrliche Bilanz / kumulativ)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Enthaelt Unsicherheitsangaben fuer geodaetisch kalibrierte Bilanzen.
+  zugang:
+    landing_url: https://glamos.ch/downloads
+    download_url: https://doi.glamos.ch/data/massbalance/massbalance_2026_r2026.zip
+    format: zip (CSV/TXT)
+    spalten:
+    - glacier_name
+    - year
+    - winter_balance
+    - summer_balance
+    - annual_balance (im ZIP-Paket)
+    fehlende_werte: NaN / -9999
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (Herbst, Last-Modified 2026-11-25)
+    verzoegerung: ca. 2 Monate nach hydrologischem Jahr (30. Sept.)
+    stand_erkennen: DOI-Landingpage bzw. Jahreszahl im ZIP-Pfad (massbalance_YYYY_rYYYY.zip)
+  lizenz: Scientific and non-commercial use only (laut Datei-Header GLAMOS)
+  mirror_erlaubt: pruefung_p7
+  zitat: 'GLAMOS (2026): Swiss Glacier Mass Balance, Release 2026, Glacier Monitoring Switzerland.'
+  doi: 10.18750/massbalance.2026.r2026
+  unabhaengigkeit: Vollstaendig unabhaengiges physikalisches Messsystem (Ablationspegel, Schneeproben, Laserscanning/Geodaesie)
+    im Hochgebirge ohne Staedte.
+  bekannte_probleme: Header enthaelt explizit 'scientific and non-commercial use'; P7 muss Klaerung fuer oeffentliche
+    Website/GitHub-Mirror pruefen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: dwd-regional-averages-de
+  name: DWD Regionale Gebietsmittel Deutschland (Jahresmittel Temperatur)
+  institution: Deutscher Wetterdienst (DWD Climate Data Center)
+  bereiche:
+  - regional-dach-klima-gletscher
+  - globale-temperatur
+  belegt_behauptungen:
+  - dach-erwaermt-sich-kaum
+  - klima-es-wird-kaelter-wetter
+  art: messung
+  variable: Flaechenmittel Lufttemperatur Deutschland & Bundeslaender, Grad C
+  abdeckung:
+    zeit_von: '1881'
+    zeit_bis: '2025'
+    raum: DE
+  aufloesung:
+    zeitlich: jaehrlich (auch monatlich/saisonal im CDC)
+    raeumlich: Deutschland gesamt + 16 Bundeslaender
+  baseline: n/a (Absolutwerte in Grad C; Norm 1961-1990 ableitbar)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Flaechengewichtetes Rastermittel ueber DWD-Messnetz.
+  zugang:
+    landing_url: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/
+    download_url: https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/annual/air_temperature_mean/regional_averages_tm_year.txt
+    format: txt (Semikolon-CSV)
+    spalten:
+    - Jahr
+    - annual
+    - Brandenburg/Berlin
+    - Brandenburg
+    - Baden-Wuerttemberg
+    - Bayern
+    - '...'
+    - Deutschland
+    fehlende_werte: '-999'
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich / monatlich (Last-Modified 2026-11-02)
+    verzoegerung: ca. 1-2 Wochen
+    stand_erkennen: Letzte Jahreszeile in regional_averages_tm_year.txt
+  lizenz: DWD Open Data (GeoNutzV / CC-BY-4.0-kompatibel mit Quellenvermerk)
+  mirror_erlaubt: ja
+  zitat: 'Deutscher Wetterdienst (2026): Zeitreihen fuer Gebietsmittel Deutschland (air_temperature_mean), DWD CDC.'
+  doi: n/a
+  unabhaengigkeit: Nationale Primaermessung DWD; eigenstaendige Rasterinterpolation auf deutschem Stationsnetz.
+  bekannte_probleme: Erste Zeile ist Kommentar; Deutschland zeigt staerkere Erwaermung (>+1.8 Grad C seit 1881)
+    als der globale Schnitt wegen Land-Ozean-Kontrast.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: geosphere-histalp-at
+  name: GeoSphere Austria HISTALP Stationsreihen (1-Jahres-Aufloesung)
+  institution: GeoSphere Austria (ehem. ZAMG)
+  bereiche:
+  - regional-dach-klima-gletscher
+  - globale-temperatur
+  - gebirgsgletscher
+  belegt_behauptungen:
+  - dach-erwaermt-sich-kaum
+  - alpengletscher-waren-frueher-schon-klein
+  art: messung
+  variable: Homogenisiertes Temperaturmittel (T01, Grad C) & Niederschlagssumme (R01, mm) im Alpenraum
+  abdeckung:
+    zeit_von: 1753/1775 (Wien)
+    zeit_bis: '2022'
+    raum: AT / Grossraum Alpen
+  aufloesung:
+    zeitlich: jaehrlich (auch monatlich histalp-v1-1m)
+    raeumlich: Alpenraum-Stationen
+  baseline: n/a (Absolutwerte)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Bruchkorrigierte (homogenisierte) Reihen.
+  zugang:
+    landing_url: https://data.hub.geosphere.at/dataset/histalp-v1-1y
+    download_url: https://dataset.api.hub.geosphere.at/v1/station/historical/histalp-v1-1y?parameters=T01&station_ids=152&start=1775-01-01T00:00&end=2025-01-01T00:00&output_format=csv
+    format: csv (REST API)
+    spalten:
+    - time
+    - station
+    - T01
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich / unregelmaessig (aktuell bis 2022)
+    verzoegerung: mehrjaehriger Nachlauf bei HISTALP; fuer 2023-2025 mit SPARTACUS v3 kombinieren
+    stand_erkennen: end_time im /metadata Endpunkt der API
+  lizenz: CC-BY-4.0 (GeoSphere Austria Data Hub)
+  mirror_erlaubt: ja
+  zitat: 'Auer, I. et al. (2007), Int. J. Climatol. 27; GeoSphere Austria (2026): HISTALP v1 API.'
+  doi: 10.1002/joc.1377
+  unabhaengigkeit: Eigenstaendige alpenweite Homogenisierung (CH/DE/AT/IT/FR/SI), ideal fuer historischen Kontext
+    vor 1850.
+  bekannte_probleme: HISTALP v1 endet aktuell 2022; aktuelle Jahre bis 2025 liefert geosphere-spartacus-v3.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: geosphere-spartacus-v3
+  name: GeoSphere Austria SPARTACUS v3 (Raeumliches Oesterreich-Gitter)
+  institution: GeoSphere Austria
+  bereiche:
+  - regional-dach-klima-gletscher
+  - globale-temperatur
+  belegt_behauptungen:
+  - dach-erwaermt-sich-kaum
+  - klima-es-wird-kaelter-wetter
+  art: messung
+  variable: Oesterreichisches Temperatur-Gittermittel (1 km Raster, jaehrlich), Grad C
+  abdeckung:
+    zeit_von: '1961'
+    zeit_bis: '2025'
+    raum: AT
+  aufloesung:
+    zeitlich: jaehrlich (sowie monatlich/taeglich)
+    raeumlich: 1x1 km Gitter Oesterreich
+  baseline: n/a (Absolutwerte)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Rasterinterpolation mit Hoehenkorrektur.
+  zugang:
+    landing_url: https://data.hub.geosphere.at/dataset/spartacus-v3-1y-1km
+    download_url: https://dataset.api.hub.geosphere.at/v1/timeseries/historical/spartacus-v3-1y-1km?parameters=TM&lat_lon=47.5,14.5&start=1961-01-01T00:00&end=2025-12-31T00:00&output_format=csv
+    format: csv (REST API)
+    spalten:
+    - time
+    - TM (oder Gebietsabfrage per bbox)
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich / laufend
+    verzoegerung: aktuell bis 2025
+    stand_erkennen: /metadata Endpunkt der API
+  lizenz: CC-BY-4.0 (GeoSphere Austria)
+  mirror_erlaubt: ja
+  zitat: Hiebl, J. & Frei, C. (2016), Theor. Appl. Climatol. 124; GeoSphere Austria SPARTACUS v3.
+  doi: 10.1007/s00704-015-1411-4
+  unabhaengigkeit: Nationale hochaufgeloeste Oesterreich-Messinterpolation; ergaenzt HISTALP bis in die Gegenwart.
+  bekannte_probleme: API liefert Punkt-/BBox-Abfragen; fuer Oesterreich-Mittel mehrere Repraesentativpunkte oder
+    Grid-Endpunkt mitteln.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: wgms-fog-2026
+  name: WGMS Fluctuations of Glaciers (FoG) Database 2026
+  institution: World Glacier Monitoring Service (WGMS, Universitaet Zuerich)
+  bereiche:
+  - regional-dach-klima-gletscher
+  - gebirgsgletscher
+  belegt_behauptungen:
+  - alpengletscher-waren-frueher-schon-klein
+  - dach-erwaermt-sich-kaum
+  art: messung
+  variable: Globale & alpine Gletscher-Massenbilanzen (m w.e.) und Hoehen-/Volumenaenderungen
+  abdeckung:
+    zeit_von: '1885'
+    zeit_bis: '2025'
+    raum: global (inkl. CH, DE, AT)
+  aufloesung:
+    zeitlich: jaehrlich / mehrjaehrig
+    raeumlich: Einzelgletscher weltweit
+  baseline: n/a (jaehrliche Bilanz)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Explizite Spalten annual_balance_unc, winter_balance_unc, summer_balance_unc in data/mass_balance.csv
+      sowie volume_change_unc in change.csv.
+  zugang:
+    landing_url: https://wgms.ch/data_exploration/
+    download_url: https://wgms.ch/downloads/DOI-WGMS-FoG-2026-02-10.zip
+    format: zip (Frictionless Data Package mit CSVs, 39.1 MB)
+    spalten:
+    - country
+    - glacier_name
+    - glacier_id
+    - year
+    - winter_balance
+    - summer_balance
+    - annual_balance
+    - annual_balance_unc
+    fehlende_werte: leer
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (Release 2026-02-10)
+    verzoegerung: ca. 5 Monate nach Bilanzjahr
+    stand_erkennen: Versions-ZIP-Name mit Datum unter wgms.ch
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'WGMS (2026): Fluctuations of Glaciers Database, World Glacier Monitoring Service, Zurich.'
+  doi: 10.5904/wgms-fog-2026-02-10
+  unabhaengigkeit: Konsolidiertes globales Referenznetz; integriert GLAMOS (CH) sowie oesterreichische/bayerische/globale
+    Gletscherreihen.
+  bekannte_probleme: Das Gesamt-ZIP ist 39.1 MB gross (change.csv hat >1.1 Mio Zeilen) - im Repo nur gefilterte
+    DACH- und globale Mittel ablegen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-gml-co2-mlo
+  name: NOAA GML Atmospheric CO2 at Mauna Loa Observatory
+  institution: NOAA Global Monitoring Laboratory (GML)
+  bereiche:
+  - treibhausgase
+  - isotopen-kohlenstoffbudget
+  - strahlungsantrieb
+  belegt_behauptungen:
+  - co2-nur-004-prozent
+  - co2-mensch-anteil-winzig
+  - co2-folgt-temperatur
+  - co2-ist-pflanzennahrung
+  art: messung
+  variable: CO2-Mischungsverhaeltnis in trockener Luft, ppm (Molanteil)
+  abdeckung:
+    zeit_von: 1958-03
+    zeit_bis: 2026-10
+    raum: Mauna Loa (globales Hintergrundsignal Nordhemisphaere)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Einzelstation (3397 m u. M.)
+  baseline: n/a (Absolutkonzentration in ppm)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Monats-CSV liefert Standardabweichung sdev (Tagesschwankungen) und Messunsicherheit unc.
+  zugang:
+    landing_url: https://gml.noaa.gov/ccgg/trends/
+    download_url: https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv
+    format: csv
+    spalten:
+    - year
+    - month
+    - decimal date
+    - average
+    - deseasonalized
+    - ndays
+    - sdev
+    - unc
+    fehlende_werte: -9.99 / -0.99 / -1
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich
+    verzoegerung: 'ca. 1-2 Wochen (am 28.11.2026 bis 2026-10: 426.69 ppm)'
+    stand_erkennen: Letzte Datenzeile nach '#' Kommentarheader sowie Last-Modified (2026-11-19)
+  lizenz: CC0 1.0 / US Public Domain
+  mirror_erlaubt: ja
+  zitat: Lan, X., Tans, P. & Thoning, K. W. (2026), NOAA GML Mauna Loa CO2 Monthly Data.
+  doi: 10.15138/9N0H-ZH07
+  unabhaengigkeit: Eigenes NOAA-Kalibrierlabor & NDIR/CRDS-Messgeraete; arbeitet parallel/unabhaengig zum Scripps-CO2-Programm
+    auf demselben Vulkanstandort.
+  bekannte_probleme: Vulkanische Ausgasung wird sauber herausgefiltert; kurzzeitiger Ausbruch 2022/2023 am Mauna
+    Loa wurde mit Messungen am Nachbarberg Maunakea ueberbrueckt.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-gml-ghg-global
+  name: NOAA GML Globally Averaged Marine Surface CO2, CH4 & N2O
+  institution: NOAA Global Monitoring Laboratory (GML)
+  bereiche:
+  - treibhausgase
+  - strahlungsantrieb
+  belegt_behauptungen:
+  - co2-nur-004-prozent
+  - co2-saettigung
+  - co2-mensch-anteil-winzig
+  art: messung
+  variable: Globale Mischungsverhaeltnisse CO2 (ppm), CH4 (ppb), N2O (ppb)
+  abdeckung:
+    zeit_von: 1979-01 (CO2) / 1983-07 (CH4) / 2001-01 (N2O)
+    zeit_bis: 2026-08
+    raum: global
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: global mariner Hintergrund
+  baseline: n/a (Absolutkonzentrationen)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Spalten average_unc und trend_unc in jeder CSV.
+  zugang:
+    landing_url: https://gml.noaa.gov/ccgg/trends/global.html
+    download_url: https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_gl.csv
+    format: csv (parallel auch ch4/ch4_mm_gl.csv und n2o/n2o_mm_gl.csv geprueft)
+    spalten:
+    - year
+    - month
+    - decimal
+    - average
+    - average_unc
+    - trend
+    - trend_unc
+    fehlende_werte: '-9.99'
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich
+    verzoegerung: ca. 2-3 Monate wegen globalem Flask-Netzwerk (Stand 2026-08)
+    stand_erkennen: Letzte Zeile der jeweiligen CSV (Last-Modified 2026-11-19)
+  lizenz: CC0 1.0 / US Public Domain
+  mirror_erlaubt: ja
+  zitat: 'Lan, X. et al. (2026): Global Marine Boundary Layer CO2, CH4, N2O Trends, NOAA GML.'
+  doi: 10.15138/P86W-1391
+  unabhaengigkeit: Eigenes weltweites Flaschenproben-Netzwerk (Cooperative Global Air Sampling Network), unabhaengig
+    von Mauna-Loa-Daueranalysatoren.
+  bekannte_probleme: Nachlauf von ca. 2-3 Monaten gegenueber Mauna Loa wegen Laborauswertung weltweiter Luftproben.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: scripps-co2-mlo
+  name: Scripps CO2 Program – Mauna Loa Monthly Record
+  institution: Scripps Institution of Oceanography (UC San Diego)
+  bereiche:
+  - treibhausgase
+  belegt_behauptungen:
+  - co2-nur-004-prozent
+  - co2-mensch-anteil-winzig
+  art: messung
+  variable: CO2-Konzentration Mauna Loa (seit Keeling 1958), ppm
+  abdeckung:
+    zeit_von: 1958-03
+    zeit_bis: '2026'
+    raum: Mauna Loa
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Einzelstation
+  baseline: n/a (Absolutkonzentration in ppm)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Monats-CSV enthaelt Mess- und geglaettete Werte ohne Unsicherheitsspalte.
+  zugang:
+    landing_url: https://scrippso2.ucsd.edu/data/mauna-loa-observatory-hawaii/
+    download_url: https://keelinglabsites.ucsd.edu/websitedatao2/monthly_co2_mlo.csv
+    format: csv
+    spalten:
+    - Yr
+    - Mn
+    - Date
+    - CO2_conc (Header nach Kommentarblock)
+    fehlende_werte: -99.99 / NaN
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich / quartalsweise
+    verzoegerung: Last-Modified 2026-07-02 (Archiv-Snapshots bis 2026)
+    stand_erkennen: Letzte nicht-NaN-Zeile bzw. Verzeichnis keelinglabsites.ucsd.edu/websitedatao2/
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'Keeling, C. D., Keeling, R. F. et al. (2026): Atmospheric CO2 Records at Mauna Loa, Scripps Institution
+    of Oceanography.'
+  doi: n/a
+  unabhaengigkeit: Eigenes Keeling-Lab-Messgeraet & eigenes Referenzgas-System unabhaengig von NOAA auf Mauna Loa.
+  bekannte_probleme: Alte URL scrippsco2.ucsd.edu/.../monthly_in_situ_co2_mlo.csv liefert 404! Aktiver Spiegel ist
+    keelinglabsites.ucsd.edu/websitedatao2/.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-aggi
+  name: NOAA Annual Greenhouse Gas Index (AGGI)
+  institution: NOAA Global Monitoring Laboratory (GML)
+  bereiche:
+  - treibhausgase
+  - strahlungsantrieb
+  - wasserdampf-wolken
+  belegt_behauptungen:
+  - co2-nur-004-prozent
+  - co2-saettigung
+  - wasserdampf-wichtiger
+  art: messung
+  variable: Direkter Strahlungsantrieb langlebiger Treibhausgase (CO2, CH4, N2O, CFCs, HCFCs/HFCs), W/m^2 & Index
+    (1990=1.0)
+  abdeckung:
+    zeit_von: '1979'
+    zeit_bis: '2025'
+    raum: global
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: global
+  baseline: 1750 (vorindustrieller Strahlungsantrieb = 0 W/m^2) bzw. Index 1990=1.0
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Jaehrliche Strahlungsantriebs-Tabelle nach Gasgruppen (ca. +-10% Methodenunsicherheit im Begleitartikel).
+  zugang:
+    landing_url: https://gml.noaa.gov/aggi/aggi.html
+    download_url: https://gml.noaa.gov/aggi/AGGI_Table.csv
+    format: csv
+    spalten:
+    - Year
+    - CO2
+    - CH4
+    - N2O
+    - CFCs
+    - HCFCs
+    - HFCs
+    - Total
+    - AGGI
+    - Change
+    fehlende_werte: keine
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (Herbst, Last-Modified 2026-10-21)
+    verzoegerung: ca. 6-10 Monate fuer Vorjahr
+    stand_erkennen: Letztes Year in AGGI_Table.csv
+  lizenz: US Public Domain / CC0
+  mirror_erlaubt: ja
+  zitat: 'Butler, J. H. & Montzka, S. A. (2026): The NOAA Annual Greenhouse Gas Index (AGGI), NOAA GML.'
+  doi: 10.25925/20201016
+  unabhaengigkeit: Basiert auf NOAA-GML-Oberflaechenmessungen und IPCC-Strahlungstransfer-Formeln; belegt direkt
+    warum 0.04% CO2 den staerksten Antrieb liefern.
+  bekannte_probleme: Keine direkte Fehlerbandspalte in der CSV; Ozon & Wasserdampf als Feedbacks nicht enthalten
+    (nur langlebige Gase).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: agage-12box-halocarbons
+  name: AGAGE Global Emissions and Abundances (12-Box-Modell & Jungfraujoch u. a.)
+  institution: AGAGE Consortium (inkl. Empa Schweiz / Jungfraujoch, MIT, Scripps, Bristol)
+  bereiche:
+  - treibhausgase
+  - ozonloch-erfolgsgeschichte
+  - regional-dach-klima-gletscher
+  belegt_behauptungen:
+  - ozonloch-war-panikmache
+  - ozonloch-schrumpft-nicht-verbot-nutzlos
+  - co2-nur-004-prozent
+  art: messung
+  variable: Atmosphaerische Konzentrationen (ppt) & Emissionen (Gg/yr) von FCKW, HFCKW, HFKW, SF6, N2O, CH4
+  abdeckung:
+    zeit_von: '1978'
+    zeit_bis: 2025/2026
+    raum: global & 4 Boxen (inkl. Empa Jungfraujoch)
+  aufloesung:
+    zeitlich: monatlich / jaehrlich
+    raeumlich: global / Hemisphaeren
+  baseline: n/a (Absolutwerte ppt / Gg/yr)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Inversionen im Archiv enthalten Standardabweichungs-/Unsicherheitsdateien.
+  zugang:
+    landing_url: https://zenodo.org/records/21924959
+    download_url: https://zenodo.org/api/records/21924959/files/agage_release_20260814.zip/content
+    format: zip (NetCDF / CSV / TXT, 8.26 MB)
+    spalten:
+    - Zeitreihen pro Substanz im agage_release_20260814.zip
+    fehlende_werte: NaN
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (Release 2026-08-14)
+    verzoegerung: ca. 6-8 Monate
+    stand_erkennen: Zenodo Concept-DOI / Record-API 21924959 (aktualisierte Nachfolge von 15372480)
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'Rigby, M. et al. (2026): AGAGE Global Emissions and Abundances, Zenodo.'
+  doi: 10.5281/zenodo.21924959
+  unabhaengigkeit: Vollstaendig unabhaengiges zweites globales Spurenstoff-Messnetz neben NOAA HATS (mit Schweizer
+    Beteiligung der Empa auf dem Jungfraujoch).
+  bekannte_probleme: Zenodo Record-ID aendert sich bei jedem Jahresrelease; Skript sollte Concept-DOI bzw. Zenodo-API
+    abfragen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: epica-bereiter-800kyr-co2
+  name: Antarctic Ice Cores Revised 800KYr CO2 Data (Bereiter et al. 2015)
+  institution: NOAA NCEI Paleoclimatology / Universitaet Bern
+  bereiche:
+  - eiszeiten-milankovic
+  - treibhausgase
+  - methoden-datenarten
+  belegt_behauptungen:
+  - klima-gab-es-schon-immer
+  - co2-folgt-temperatur
+  art: proxy-rekonstruktion
+  variable: Rekonstruierte atmosphaerische CO2-Konzentration aus eingeschlossenen Eis-Luftblasen, ppmv
+  abdeckung:
+    zeit_von: 798893 yr BP
+    zeit_bis: 805 yr BP (ca. 1145 CE)
+    raum: Antarktis (globales Hintergrundsignal)
+  aufloesung:
+    zeitlich: unregelmaessig (Jahrzehnte bis wenige Jahrhunderte)
+    raeumlich: Eiskernverbund (EPICA Dome C, Vostok u. a.)
+  baseline: n/a (Absolutkonzentration in ppmv; Zeitachse yr BP 1950)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Enthaelt analytische 1-sigma Unsicherheit co2_1s_ppm (~1-2 ppm) + Altersskala-Unsicherheiten (AICC2012).
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/access/paleo-search/study/17975
+    download_url: https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/antarctica2015co2domec-noaa.txt
+    format: txt (Tab-getrennt mit NOAA-Paleo-Header '#')
+    spalten:
+    - age_gas_calBP
+    - co2_ppm
+    - co2_1s_ppm
+    fehlende_werte: leer / NaN
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch (kanonischer Referenzdatensatz)
+    verzoegerung: abgeschlossen
+    stand_erkennen: NOAA Study 17975 / DOI
+  lizenz: US Public Domain / NOAA Paleoclimatology Open Data
+  mirror_erlaubt: ja
+  zitat: Bereiter, B. et al. (2015), Geophys. Res. Lett. 42, 542-549 (NOAA Study 17975).
+  doi: 10.25921/n8y4-bp27
+  unabhaengigkeit: Direkte Luftblasen-Messung in Eisbohrkernen auf AICC2012-Altersmodell; unabhaengig von instrumentellen
+    Thermometern und Meeressedimenten.
+  bekannte_probleme: Altersdifferenz zwischen Eis und eingeschlossenem Gas (delta-age) muss fuer CO2-vs-Temperatur-Phasing
+    sauber beruecksichtigt werden (Parrenin 2013; Shakun 2012).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: epica-jouzel-800kyr-temp
+  name: EPICA Dome C 800KYr Deuterium & Temperature Estimates (Jouzel et al. 2007)
+  institution: NOAA NCEI Paleoclimatology / LSCE
+  bereiche:
+  - eiszeiten-milankovic
+  - methoden-datenarten
+  belegt_behauptungen:
+  - klima-gab-es-schon-immer
+  - co2-folgt-temperatur
+  art: proxy-rekonstruktion
+  variable: Delta-Deuterium (dD, Permille) & Antarktische Temperatur-Anomalie (Grad C)
+  abdeckung:
+    zeit_von: 801662 yr BP
+    zeit_bis: 38 yr BP
+    raum: Antarktis (Dome C)
+  aufloesung:
+    zeitlich: unregelmaessig
+    raeumlich: Punkt (EPICA Dome C)
+  baseline: Mittelwert der letzten 1000 Jahre (Antarktis-Anomalie)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Temperaturrekonstruktion aus dD unterliegt ~+-10-20% Kalibrierunsicherheit (im Paper beschrieben).
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/access/paleo-search/study/6090
+    download_url: https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/epica_domec/edc3deuttemp2007-noaa.txt
+    format: txt (Tab-getrennt)
+    spalten:
+    - Bag
+    - ztop
+    - age_calBP
+    - Deuterium
+    - Temperature
+    fehlende_werte: leer / NaN
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch
+    verzoegerung: abgeschlossen
+    stand_erkennen: NOAA Study 6090
+  lizenz: US Public Domain / NOAA Paleoclimatology Open Data
+  mirror_erlaubt: ja
+  zitat: Jouzel, J. et al. (2007), Science 317(5839), 793-796 (NOAA Study 6090).
+  doi: 10.1126/science.1141038
+  unabhaengigkeit: Wasserisotop im Eis selbst (andere Messgroesse und anderes Altersregister als Gasblasen-CO2);
+    zeigt antarktische Polarempfindlichkeit (~2x global).
+  bekannte_probleme: Lokale antarktische Abkuehlung/Erwaermung ist ~2x groesser als der globale Mittelwert; Verwechslung
+    mit globaler Mitteltemperatur ist haeufiger Fehlschluss.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: lr04-benthic-stack
+  name: LR04 Global Pliocene-Pleistocene Benthic d18O Stack (Lisiecki & Raymo 2005)
+  institution: NOAA NCEI Paleoclimatology
+  bereiche:
+  - eiszeiten-milankovic
+  - methoden-datenarten
+  belegt_behauptungen:
+  - klima-gab-es-schon-immer
+  - co2-folgt-temperatur
+  art: proxy-rekonstruktion
+  variable: Benthisches Foraminiferen-d18O (Globales Eisvolumen + Tiefseetemperatur), Permille
+  abdeckung:
+    zeit_von: 5320 kyr BP (5.32 Mio Jahre)
+    zeit_bis: 0 kyr BP
+    raum: global (Stack aus 57 Bohrkernen)
+  aufloesung:
+    zeitlich: 1000-5000 Jahre
+    raeumlich: globaler Tiefsee-Stack
+  baseline: VPDB (Permille)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Spalte d18O_err (Standardfehler des Stacks).
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/access/paleo-search/study/5847
+    download_url: https://www.ncei.noaa.gov/pub/data/paleo/contributions_by_author/lisiecki2005/lisiecki2005-d18o-stack-noaa.txt
+    format: txt (Tab-getrennt)
+    spalten:
+    - age_calkaBP
+    - d18O
+    - d18O_err
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch
+    verzoegerung: abgeschlossen
+    stand_erkennen: NOAA Study 5847
+  lizenz: US Public Domain / NOAA Paleoclimatology Open Data
+  mirror_erlaubt: ja
+  zitat: Lisiecki, L. E. & Raymo, M. E. (2005), Paleoceanography 20, PA1003.
+  doi: 10.1029/2004PA001071
+  unabhaengigkeit: Vollstaendig unabhaengiges Klimaarchiv (Meeresbohrkerne aus 57 Tiefseekernen) gegenueber antarktischen
+    Eisbohrkernen.
+  bekannte_probleme: d18O kombiniert globales Eisvolumen und Tiefseetemperatur; belegt aber unabhaengig die Milankovic-Zyklen
+    ueber 5.3 Mio Jahre.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: pages2k-neukom-2019
+  name: PAGES 2k Consortium Global Mean Surface Temperature Reconstruction (Neukom et al. 2019)
+  institution: PAGES 2k Network / NOAA NCEI Paleoclimatology (Universitaet Bern u. a.)
+  bereiche:
+  - holozaen-2000-jahre
+  - regional-dach-klima-gletscher
+  - globale-temperatur
+  belegt_behauptungen:
+  - klima-mittelalterliche-warmzeit
+  - alpengletscher-waren-frueher-schon-klein
+  art: proxy-rekonstruktion
+  variable: Globale Mitteltemperatur-Anomalie der letzten 2000 Jahre (Ensemble Median & 2.5%/97.5% Band), Grad C
+  abdeckung:
+    zeit_von: 0001 CE
+    zeit_bis: 2017 CE
+    raum: global
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: global (Multi-Methoden-Ensemble)
+  baseline: 1961-1990 (bzw. 1850-1900 / 1951-1980 re-basierbar)
+  unsicherheit:
+    vorhanden: ja
+    form: band
+    details: Direkte Spalten fuer Full-Ensemble Median sowie 2.5.- und 97.5.-Perzentile und 31-Jahres-Filter.
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/access/paleo-search/study/26872
+    download_url: https://www.ncei.noaa.gov/pub/data/paleo/pages2k/neukom2019temp/recons/Full_ensemble_median_and_95pct_range.txt
+    format: txt
+    spalten:
+    - Year
+    - Full ensemble median
+    - 2.5th percentile
+    - 97.5th percentile
+    - 31-year filtered (Mittel/Perzentile)
+    fehlende_werte: NaN
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch
+    verzoegerung: abgeschlossen
+    stand_erkennen: NOAA Study 26872
+  lizenz: US Public Domain / NOAA Paleoclimatology
+  mirror_erlaubt: ja
+  zitat: PAGES 2k Consortium (2019), Nature Geoscience 12, 643-649.
+  doi: 10.1038/s41561-019-0400-0
+  unabhaengigkeit: Multi-Proxy-Netzwerk (Baumringe, Korallen, Seesedimente, Eiskerne, historische Dokumente) mit
+    7 statistischen Rekonstruktionsmethoden.
+  bekannte_probleme: 'Widerlegt direkt den Mythos einer global einheitlichen waermeren Mittelalterlichen Warmzeit:
+    mittelalterliche Waerme war regional/asynchron.'
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: kaufman-temp12k-2020
+  name: Temp12k Holocene Global Temperature Reconstruction (Kaufman et al. 2020)
+  institution: NOAA NCEI Paleoclimatology
+  bereiche:
+  - holozaen-2000-jahre
+  belegt_behauptungen:
+  - klima-mittelalterliche-warmzeit
+  art: proxy-rekonstruktion
+  variable: Globale Holozaen-Temperaturanomalie (Multi-Methoden-Perzentile), Grad C
+  abdeckung:
+    zeit_von: 12000 yr BP
+    zeit_bis: 0 yr BP
+    raum: global
+  aufloesung:
+    zeitlich: 100 Jahre
+    raeumlich: global (679 Standorte)
+  baseline: 1800-1900 CE
+  unsicherheit:
+    vorhanden: ja
+    form: band
+    details: Enthaelt Median sowie 5%- und 95%-Perzentile ueber 5 Rekonstruktionsmethoden.
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/access/paleo-search/study/29712
+    download_url: https://www.ncei.noaa.gov/pub/data/paleo/reconstructions/kaufman2020/temp12k_allmethods_percentiles.csv
+    format: csv
+    spalten:
+    - age_yr_BP
+    - median_global
+    - p5_global
+    - p95_global
+    - methodenspezifische Spalten
+    fehlende_werte: NaN
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch
+    verzoegerung: abgeschlossen
+    stand_erkennen: NOAA Study 29712
+  lizenz: US Public Domain / NOAA Paleoclimatology
+  mirror_erlaubt: ja
+  zitat: Kaufman, D. et al. (2020), Scientific Data 7, 201.
+  doi: 10.1038/s41597-020-0530-7
+  unabhaengigkeit: Unabhaengiges globales Holozaen-Multi-Proxy-Kompendium (Pollen, Foraminiferen, Alkenone, Eisbohrkerne)
+    zur Brueckenbildung zwischen Eiszeit und letzten 2000 Jahren.
+  bekannte_probleme: Saisonale Biases in Proxies werden im IPCC AR6 (Holocene temperature conundrum) offen diskutiert;
+    gerade deshalb wichtig fuer ehrliche Fehlerbaender.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: gcb-2025-global-budget
+  name: Global Carbon Budget 2025 (Global Budget v1.0)
+  institution: Global Carbon Project / ICOS Carbon Portal
+  bereiche:
+  - isotopen-kohlenstoffbudget
+  - vulkanismus
+  - kosten-klimaschutz
+  belegt_behauptungen:
+  - co2-mensch-anteil-winzig
+  - vulkane-mehr-co2
+  - deutschland-nur-zwei-prozent
+  - china-baut-kohlekraftwerke
+  - technologie-loest-problem-spaeter
+  - individuelle-massnahmen-nutzlos
+  art: messung
+  variable: Globale CO2-Emissionen (fossil, Landnutzung), atmosphaerischer Zuwachs, Ozean- und Landsenken, GtC/yr
+    & GtCO2/yr
+  abdeckung:
+    zeit_von: 1959 (Budget) / 1750 (Fossil)
+    zeit_bis: 2025 (Projektion)
+    raum: global
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: global
+  baseline: n/a (jaehrliche Fluesse)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Dokumentierte Budgetschaetzfehler (~+-5% fossil, +-0.7 GtC/yr Landnutzung, Budget-Ungleichgewicht).
+  zugang:
+    landing_url: https://www.icos-cp.eu/impact/science/global-carbon-budget/2025
+    download_url: https://data.icos-cp.eu/licence?ids=%5B%22qSjPBsV1drZnYdH-yCJMmkGn%22%5D
+    format: xlsx (hinter interaktivem CC-BY-Lizenz-Klick auf ICOS; Direkt-API lieferte ohne Cookie HTTP 400)
+    spalten:
+    - 'Sheets: Global Carbon Budget, Historical Budget, Fossil Emissions by Category, Land Sink, Ocean Sink'
+    fehlende_werte: NaN
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (jeweils im November, COP-Release)
+    verzoegerung: Endgueltig bis Vorjahr + Projektion laufendes Jahr
+    stand_erkennen: DOI 10.18160/gcp-2025 bzw. ICOS-CP-Landingpage
+  lizenz: CC-BY-4.0 (mit Click-Through-Lizenzbestaetigung auf ICOS-CP)
+  mirror_erlaubt: ja
+  zitat: 'Friedlingstein, P. et al. (2025/2026): Global Carbon Budget 2025, ESSD / ICOS-CP.'
+  doi: 10.18160/gcp-2025
+  unabhaengigkeit: Synthese aus Energiestatistiken (CDIAC/UN/BP/EI), atmosphärischen CO2-Messungen (NOAA/Scripps),
+    Ozean-CO2-Produkten (SOCAT) und Biosphaeren-Modellen.
+  bekannte_probleme: 'KRITISCHER PIPELINE-HINWEIS (P6): data.icos-cp.eu verlangt beim Download einen Session-Cookie
+    aus der Lizenz-Annahme (HTML-Gate); direkter headless GET liefert HTML bzw. HTTP 400. Entweder Cookie-Handshake
+    im Scraper oder ESSD-Supplement/einmaliger Download pro Jahresrelease!'
+  geprueft_am: '2026-11-28'
+  geprueft: '[UNGEPRÜFT] Landingpage, Metadaten & ICOS-Objekt-ID geprüft; automatischer XLSX-Download scheiterte
+    ohne interaktive ICOS-Lizenzcookie-Bestätigung.'
+- id: gcb-2025-national-fossil
+  name: Global Carbon Budget 2025 – National Fossil Carbon Emissions v1.0
+  institution: Global Carbon Project / ICOS Carbon Portal
+  bereiche:
+  - isotopen-kohlenstoffbudget
+  - kosten-klimaschutz
+  belegt_behauptungen:
+  - deutschland-nur-zwei-prozent
+  - china-baut-kohlekraftwerke
+  art: messung
+  variable: Territoriale & konsumbasierte CO2-Emissionen pro Land (inkl. CH, DE, AT, China, USA), MtC/yr & MtCO2/yr
+  abdeckung:
+    zeit_von: 1850 / 1990 (Konsum)
+    zeit_bis: 2024/2025
+    raum: global (alle Laender)
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: Laenderebene
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Methodische Unsicherheit laenderspezifisch (~5-10%) im Begleitpapier.
+  zugang:
+    landing_url: https://meta.icos-cp.eu/objects/loCXyssaalv6DPdO6Qdj90qQ
+    download_url: https://data.icos-cp.eu/licence?ids=%5B%22loCXyssaalv6DPdO6Qdj90qQ%22%5D
+    format: xlsx (hinter ICOS-Lizenz-Gate)
+    spalten:
+    - Territorial Emissions, Consumption Emissions (pro Land & Jahr)
+    fehlende_werte: NaN / leer
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich
+    verzoegerung: ca. 1 Jahr (Konsumemissionen ~2 Jahre)
+    stand_erkennen: ICOS Objekt-ID loCXyssaalv6DPdO6Qdj90qQ / GCP DOI
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'Andrew, R. M. & Peters, G. P. (2025): National Fossil Carbon Emissions 2025 v1.0, ICOS-CP.'
+  doi: 10.18160/gcp-2025
+  unabhaengigkeit: Eigenstaendige Zusammenfuehrung nationaler Energie-, Zement- und Handelsdatenbanken (UNFCCC,
+    IEA, EI, Zementstatistiken).
+  bekannte_probleme: Gleiches ICOS-Lizenz-Gate wie gcb-2025-global-budget; alternative vollautomatische Open-Data-Reihe
+    fuer Laender-Stromemissionen liefert ember-yearly-electricity.
+  geprueft_am: '2026-11-28'
+  geprueft: '[UNGEPRÜFT] ICOS-Metadaten & Objekt-ID geprüft; direkter automatischer XLSX-Abruf hinter ICOS-Lizenz-Cookie-Gate.'
+- id: scripps-o2-mlo
+  name: Scripps Atmospheric O2/N2 Ratio – Mauna Loa Monthly Record
+  institution: Scripps Institution of Oceanography (UC San Diego)
+  bereiche:
+  - isotopen-kohlenstoffbudget
+  - treibhausgase
+  belegt_behauptungen:
+  - co2-mensch-anteil-winzig
+  - vulkane-mehr-co2
+  art: messung
+  variable: Relative Aenderung des atmosphaerischen O2/N2-Verhaeltnisses, per meg (10^-6)
+  abdeckung:
+    zeit_von: '1991'
+    zeit_bis: '2026'
+    raum: Mauna Loa (globales Signal)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Einzelstation
+  baseline: SIO O2 Reference Scale (per meg)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Monats-CSV aus Doppelproben-Interferometrie / Paramagnetismus.
+  zugang:
+    landing_url: https://scrippso2.ucsd.edu/data/mauna-loa-observatory-hawaii/
+    download_url: https://keelinglabsites.ucsd.edu/websitedatao2/monthly_o2_mlo.csv
+    format: csv
+    spalten:
+    - Yr
+    - Mn
+    - Date
+    - O2/N2_conc (per meg)
+    fehlende_werte: -999 / NaN
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich / quartalsweise
+    verzoegerung: Last-Modified 2026-07-02 (Archive bis 2026)
+    stand_erkennen: Letzte nicht-NaN-Zeile bzw. Archive_O2CO2 Verzeichnislisting
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'Keeling, R. F. & Manning, A. C. (2014/2026): Atmospheric O2/N2 Records at Mauna Loa, Scripps Institution
+    of Oceanography.'
+  doi: n/a
+  unabhaengigkeit: 'VOLLSTAENDIG UNABHAENGIGES STOECHIOMETRISCHES MESSSYSTEM (Interferometrie / Paramagnetismus):
+    beweist direkt O2-Verbrauch durch fossile Verbrennung (Vulkane oder Ozean-Ausgasung wuerden O2 nicht entsprechend
+    senken).'
+  bekannte_probleme: Alte Links muessen auf keelinglabsites.ucsd.edu/websitedatao2/ verweisen; O2-Abnahme verlaeuft
+    mit -19 per meg/Jahr (~4 ppm/Jahr), was fuer Laien eine klare Erklaerung der Einheit 'per meg' erfordert.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-sil-d13c-mlo
+  name: NOAA GML / INSTAAR Stable Carbon Isotope (d13C in CO2) – Mauna Loa
+  institution: NOAA GML & INSTAAR Stable Isotope Lab (University of Colorado)
+  bereiche:
+  - isotopen-kohlenstoffbudget
+  - treibhausgase
+  belegt_behauptungen:
+  - co2-mensch-anteil-winzig
+  - vulkane-mehr-co2
+  art: messung
+  variable: Kohlenstoff-Isotopenverhaeltnis delta-13C im atmosphaerischen CO2, Permille (VPDB)
+  abdeckung:
+    zeit_von: 1990-01
+    zeit_bis: 2014-12
+    raum: Mauna Loa (globales Signal)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Einzelstation
+  baseline: VPDB-CO2 Referenzskala (Permille)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Massenspektrometrische Praezision ~0.01 Permille im README dokumentiert.
+  zugang:
+    landing_url: https://gml.noaa.gov/aftp/data/trace_gases/co2c13/flask/README_surface_flask_co2c13.html
+    download_url: https://gml.noaa.gov/aftp/data/trace_gases/co2c13/flask/surface/co2c13_mlo_surface-flask_1_sil_month.txt
+    format: txt (70 Headerzeilen '#')
+    spalten:
+    - site
+    - year
+    - month
+    - value
+    fehlende_werte: '-999.999'
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: historisch eingefroren (Stand 2014-12, Last-Modified 2015-10-26)
+    verzoegerung: keine weiteren Updates in diesem Standalone-Verzeichnis
+    stand_erkennen: Letzte Datenzeile (MLO 2014 12 -8.429)
+  lizenz: US Public Domain / NOAA GML
+  mirror_erlaubt: ja
+  zitat: 'White, J. W. C. et al. (2015): Stable Isotopic Composition of Atmospheric CO2 (1990-2014), INSTAAR / NOAA
+    ESRL GML.'
+  doi: n/a
+  unabhaengigkeit: Eigenes Isotopen-Massenspektrometrie-Verfahren (Suess-Effekt); zeigt direkten Rueckgang des schweren
+    13C-Isotops durch fossile (biogene) Kohlenstoffquellen.
+  bekannte_probleme: Diese oeffentliche NOAA-AFTP-Datei endet bereits im Dezember 2014 (-8.429 Permille); fuer eine
+    durchlaufende Grafik bis 2026 muss entweder auf neuere ObsPack-/INSTAAR-Publikationen oder auf scripps-o2-mlo
+    (bis 2026) abgestuetzt werden.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: bfs-bafu-thg-fussabdruck-ch
+  name: BFS / BAFU Treibhausgas-Fussabdruck der Schweiz (konsumbasiert)
+  institution: Bundesamt fuer Statistik (BFS) & Bundesamt fuer Umwelt (BAFU)
+  bereiche:
+  - isotopen-kohlenstoffbudget
+  - kosten-klimaschutz
+  belegt_behauptungen:
+  - deutschland-nur-zwei-prozent
+  - individuelle-massnahmen-nutzlos
+  art: modell
+  variable: Inland- und konsumbasierte Treibhausgasemissionen Schweiz (Endnachfrage), kt CO2-Aequivalente
+  abdeckung:
+    zeit_von: '2000'
+    zeit_bis: '2023'
+    raum: CH
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: Schweiz gesamt
+  baseline: n/a (kt CO2eq bzw. t CO2eq pro Kopf)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Umweltgesamtrechnung + MRIO-Handelsmodellierung.
+  zugang:
+    landing_url: https://opendata.swiss/de/dataset/treibhausgas-fussabdruck-tausend-tonnen-co2-aquivalente
+    download_url: https://dam-api.bfs.admin.ch/hub/api/dam/assets/36327098/master
+    format: csv
+    spalten:
+    - Jahr
+    - Treibhausgas-Fussabdruck Inland/Ausland (kt CO2eq)
+    fehlende_werte: keine
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (Last-Modified 2025-12-03; Verursachergruppen-XLSX 36768503 Stand 2026-09-01)
+    verzoegerung: ca. 2 Jahre fuer vollstaendige Aussenhandelsmatrizen
+    stand_erkennen: BFS DAM Asset API bzw. letztes Jahr in der CSV
+  lizenz: 'Open Government Data Schweiz (opendata.swiss terms_by: freie Nutzung mit Quellenangabe)'
+  mirror_erlaubt: ja
+  zitat: 'Bundesamt fuer Statistik BFS / BAFU (2025/2026): Treibhausgas-Fussabdruck der Schweiz, Asset 36327098.'
+  doi: n/a
+  unabhaengigkeit: Eigenstaendige Schweizer Umwelt-Volkswirtschaftliche Gesamtrechnung (inkl. grauer Importemissionen,
+    im Gegensatz zu reinen Territorialbilanzen).
+  bekannte_probleme: Beweist den hohen Schweizer Importanteil (~70% im Ausland); DAM-Asset-ID 36327098 kann sich
+    bei Folgeeditionen aendern -> stabilen opendata.swiss CKAN-Slug abfragen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: bafu-thg-inventar-ch
+  name: BAFU Treibhausgasinventar der Schweiz (Ausgabe 2026)
+  institution: Bundesamt fuer Umwelt (BAFU)
+  bereiche:
+  - isotopen-kohlenstoffbudget
+  - kosten-klimaschutz
+  belegt_behauptungen:
+  - deutschland-nur-zwei-prozent
+  - co2-mensch-anteil-winzig
+  art: messung
+  variable: Territoriale THG-Emissionen Schweiz nach Gasen (CO2, CH4, N2O, F-Gase) & Sektoren, Mio t CO2eq
+  abdeckung:
+    zeit_von: '1990'
+    zeit_bis: '2024'
+    raum: CH
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: Schweiz gesamt & Sektoren
+  baseline: 1990 (Klimaziel-Referenzjahr)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: UNFCCC-Inventar-Unsicherheiten im begleitenden NID-Bericht.
+  zugang:
+    landing_url: https://www.bafu.admin.ch/de/treibhausgasinventar
+    download_url: https://www.bafu.admin.ch/dam/de/sd-web/C71YhQGTyfR7/Tabelle-Inventar-2026_DE.xlsx
+    format: xlsx
+    spalten:
+    - 'Sheets: Total, CO2, CH4, N2O, HFC, PFC, SF6, NF3'
+    fehlende_werte: n/a
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (jeweils April fuer Jahr t-2)
+    verzoegerung: ca. 16 Monate
+    stand_erkennen: BAFU Landingpage /de/treibhausgasinventar auf aktuelle Tabelle-Inventar-YYYY_DE.xlsx pruefen
+  lizenz: Bundescopyright (Quellenverweis Pflicht, keine explizite OGD-Kennzeichnung in DAM)
+  mirror_erlaubt: pruefung_p7
+  zitat: 'BAFU (2026): Treibhausgasinventar der Schweiz 1990-2024 (Tabelle-Inventar-2026_DE.xlsx).'
+  doi: n/a
+  unabhaengigkeit: Offizielles nationales UNFCCC-Inventar der Schweiz nach IPCC-Leitlinien (Territorialprinzip inkl.
+    Brennstoff-/Treibstoffabsatz).
+  bekannte_probleme: SD-Web-Hash in der DAM-URL wechselt jaehrlich bei Neuausgabe; erfasst nur Inlandemissionen
+    ohne Importgueter (dazu bfs-bafu-thg-fussabdruck-ch).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: ember-yearly-electricity
+  name: Ember Yearly Global Electricity Data
+  institution: Ember Energy
+  bereiche:
+  - isotopen-kohlenstoffbudget
+  - erneuerbare-energien
+  - kosten-klimaschutz
+  belegt_behauptungen:
+  - china-baut-kohlekraftwerke
+  - technologie-loest-problem-spaeter
+  - deutschland-nur-zwei-prozent
+  art: messung
+  variable: Stromerzeugung nach Traegern (Kohle, Gas, Solar, Wind, Wasser, Kernkraft), TWh, % Anteil, Emissionsintensitaet
+    gCO2/kWh
+  abdeckung:
+    zeit_von: '2000'
+    zeit_bis: '2025'
+    raum: global (ueber 200 Laender inkl. CH, DE, AT, China, Indien)
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: Laenderebene
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Konsolidierung nationaler Elektrizitaetsstatistiken & EIA/Eurostat/IEA.
+  zugang:
+    landing_url: https://ember-energy.org/data/yearly-electricity-data/
+    download_url: https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv
+    format: csv
+    spalten:
+    - Area
+    - ISO 3 code
+    - Year
+    - Area type
+    - Category
+    - Subcategory
+    - Variable
+    - Unit
+    - Value
+    - YoY absolute/pct
+    fehlende_werte: leer
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich + monatliche Ergaenzungen (Last-Modified 2026-11-17)
+    verzoegerung: ca. 3-6 Monate fuer vollstaendige Weltbilanz
+    stand_erkennen: Max Year je Land + Last-Modified Header
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'Ember (2026): Yearly Electricity Data (release_generation_yearly_global.csv), Ember Energy.'
+  doi: n/a
+  unabhaengigkeit: Eigenstaendige Zusammenfuehrung nationaler Netzbetreiber- & Statistikdaten (z. B. NBS China,
+    CEA Indien, Eurostat, BFE).
+  bekannte_probleme: 'Erlaubt direkte Gegenueberstellung: China baut zwar weiterhin Kohlekraftwerke als Backup/Kapazitaet,
+    deckt aber inzwischen den Zuwachs massiv durch rekordhohen Solar-/Windausbau mit fallender Kohle-Auslastung.'
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: nasa-lasp-tsis1-tsi
+  name: NASA/LASP TSIS-1 Total Solar Irradiance (24h, V04)
+  institution: University of Colorado LASP / NASA Goddard Space Flight Center
+  bereiche:
+  - sonnenaktivitaet
+  belegt_behauptungen:
+  - sonne-ist-schuld
+  art: messung
+  variable: Totale Sonnenbestrahlungsstaerke an 1 AE (tsi_1au), W/m^2 + 1-sigma Messunsicherheit
+  abdeckung:
+    zeit_von: '2018-01-11'
+    zeit_bis: 2026-11
+    raum: global (Weltraum an 1 AE)
+  aufloesung:
+    zeitlich: taeglich (24h)
+    raeumlich: Sonnenintegral
+  baseline: n/a (Absolutwerte in W/m^2 ~1361 W/m^2)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Direkte Spalte measurement_uncertainty_1au (W/m^2) + instrument_accuracy.
+  zugang:
+    landing_url: https://lasp.colorado.edu/lisird/data/tsis_tsi_24hr/
+    download_url: https://lasp.colorado.edu/lisird/latis/dap/tsis_tsi_24hr.csv
+    format: csv (LASP LISIRD LaTiS API)
+    spalten:
+    - time (Julian Date)
+    - tsi_1au (W/m^2)
+    - instrument_accuracy_1au
+    - measurement_precision_1au
+    - measurement_uncertainty_1au
+    fehlende_werte: NaN / -9999
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: taeglich / laufend
+    verzoegerung: wenige Tage (Stand Nov 2026)
+    stand_erkennen: Letzter time-Wert in tsis_tsi_24hr.csv (oder LISIRD-Parameter ?format_time(yyyy-MM-dd))
+  lizenz: NASA Open Data / US Public Domain
+  mirror_erlaubt: ja
+  zitat: 'Richard, E. et al. (2020/2026): TSIS-1 TIM Level 3 24-Hour Total Solar Irradiance, LASP LISIRD.'
+  doi: 10.25810/93zt-nr31
+  unabhaengigkeit: Hochgenaues direktes Radiometer auf der ISS (Nachfolger von SORCE/TIM) unabhaengig von historischen
+    Proxy-Rekonstruktionen.
+  bekannte_probleme: 'Zeitachse im Default-CSV als Julian Date (P6 kann per URL ?&format_time(yyyy-MM-dd) ISO-Datum
+    anfordern). Zeigt klar: Sonnenzyklus-Amplitude nur ~1 W/m^2 (~0.1%) ohne Aufwaertstrend.'
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-ncei-tsi-cdr-v03
+  name: NOAA NCEI Total Solar Irradiance Climate Data Record v03r00
+  institution: NOAA NCEI / NRL / LASP
+  bereiche:
+  - sonnenaktivitaet
+  - methoden-datenarten
+  belegt_behauptungen:
+  - sonne-ist-schuld
+  art: messung
+  variable: Rekonstruierte/gemessene Totale Sonnenbestrahlungsstaerke (TSI) seit 1610 bzw. Satellitenkomposit, W/m^2
+  abdeckung:
+    zeit_von: 1610 (jaehrlich) / 1882 (monatlich)
+    zeit_bis: 2025 (Jahr) / 2026-09 (Monat)
+    raum: global (1 AE)
+  aufloesung:
+    zeitlich: jaehrlich / monatlich
+    raeumlich: Sonnenintegral
+  baseline: n/a (~1361 W/m^2 Absolutwert)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: NetCDF enthaelt TSI_UNC-Variable fuer Modell-/Messunsicherheit.
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/products/climate-data-records/total-solar-irradiance
+    download_url: https://www.ncei.noaa.gov/data/total-solar-irradiance/access/yearly/tsi_v03r00_yearly_s1610_e2025_c20260305.nc
+    format: netcdf (auch .../monthly/ bis 2026-09 geprueft)
+    spalten:
+    - time
+    - TSI
+    - TSI_UNC
+    fehlende_werte: NetCDF _FillValue
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich / jaehrlich
+    verzoegerung: ca. 2 Monate (Monatsdatei Stand 2026-09)
+    stand_erkennen: Verzeichnisindex .../access/monthly/ bzw. .../yearly/ (Enddatum eYYYY im Dateinamen)
+  lizenz: US Public Domain (NOAA CDR)
+  mirror_erlaubt: ja
+  zitat: 'Coddington, O. et al. (2023/2026): NOAA CDR of Total Solar Irradiance (NRLTSI2 v03r00), NOAA NCEI.'
+  doi: 10.25921/k2ff-p712
+  unabhaengigkeit: NRLTSI2-Modell kombiniert mit modernen Radiometer-Messungen; unabhaengiges Verfahren gegenueber
+    dem PMOD/Davos-Komposit.
+  bekannte_probleme: Vor 1978 Proxy-basiertes Modell (Sonnenflecken/Fackeln), ab 1978 satellitengestuetzt; Dateiname
+    traegt Erstellungsdatum cYYYYMMDD (Index parsen!).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: pmod-tsi-zenodo-composite
+  name: PMOD/WRC Davos TSI-Komposit (via offene Zenodo-Archive CC-BY)
+  institution: PMOD/WRC Davos / Richardson (2021) & Montillet/PMOD (2025)
+  bereiche:
+  - sonnenaktivitaet
+  belegt_behauptungen:
+  - sonne-ist-schuld
+  art: messung
+  variable: Satelliten-Komposit der Totalen Sonnenbestrahlungsstaerke (PMOD + SORCE + TSIS), W/m^2
+  abdeckung:
+    zeit_von: 1978-11
+    zeit_bis: 2021-05 (TSI.txt) bzw. 2025 (.sav)
+    raum: global (1 AE)
+  aufloesung:
+    zeitlich: monatlich (TSI.txt) / taeglich (.sav)
+    raeumlich: Sonnenintegral
+  baseline: n/a (~1361 W/m^2)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Time-Variance-Komposit 14976890 enthaelt Unsicherheitsschaetzung; TSI.txt (5773280) nur Monatswert.
+  zugang:
+    landing_url: https://www.pmodwrc.ch/en/research-development/solar-physics/tsi-composite/
+    download_url: https://zenodo.org/api/records/5773280/files/TSI.txt/content
+    format: 'txt (5773280) / IDL .sav (14976890: tv_tsi_composite_v00_c20251105.sav)'
+    spalten:
+    - Year
+    - Month
+    - TSI (W/m^2)
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: unregelmaessig ueber PMOD-Forschungsreleases (Stand 2025 im Zenodo-Record 14976890)
+    verzoegerung: ftp.pmodwrc.ch Zeitueberschreitung beim Live-Test am 28.11.2026
+    stand_erkennen: Zenodo API 14976890 / PMOD-Website pruefen; ab 2018 nahtlos nasa-lasp-tsis1-tsi nutzen
+  lizenz: CC-BY-4.0 (beide Zenodo-Records 5773280 & 14976890)
+  mirror_erlaubt: ja
+  zitat: Froehlich, C. (2006), Space Sci. Rev. 125; Richardson, M. (2021, Zenodo 5773280); PMOD/WRC Time Variance
+    Composite (2025, DOI 10.5281/zenodo.14976890).
+  doi: 10.5281/zenodo.14976890
+  unabhaengigkeit: Eigenstaendige Schweizer/europaeische Radiometer-Kalibrierung (VIRGO/SOHO, PMOD Davos) unabhaengig
+    von US-NRLTSI2.
+  bekannte_probleme: Direkter FTP-Server ftp.pmodwrc.ch lieferte am 28.11.2026 einen Timeout; Zenodo-Record 5773280
+    (TSI.txt) endet 2021-05, waehrend 14976890 (.sav bis 2025) IDL-Binary nutzt -> ab 2018 empfiehlt sich direkt
+    nasa-lasp-tsis1-tsi.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: silso-sunspot-v2
+  name: SILSO International Sunspot Number v2.0 (Monthly)
+  institution: Royal Observatory of Belgium (WDC SILSO)
+  bereiche:
+  - sonnenaktivitaet
+  belegt_behauptungen:
+  - sonne-ist-schuld
+  art: messung
+  variable: Monatliche Sonnenfleckenzahl (SNtot), dimensionslos
+  abdeckung:
+    zeit_von: 1749-01
+    zeit_bis: 2026-10
+    raum: Sonne
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Sonnenintegral
+  baseline: n/a
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Spalte Standardabweichung + Stationsanzahl n_obs + provisorisch/definitiv Flag.
+  zugang:
+    landing_url: https://www.sidc.be/SILSO/datafiles
+    download_url: https://www.sidc.be/SILSO/DATA/SN_m_tot_V2.0.csv
+    format: csv (Semikolon-getrennt)
+    spalten:
+    - year
+    - month
+    - decimal_date
+    - sn_mean
+    - std_dev
+    - n_obs
+    - provisional_flag
+    fehlende_werte: '-1.0'
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich (am 1. jedes Monats, Last-Modified 2026-11-01)
+    verzoegerung: 1 Tag nach Monatsende
+    stand_erkennen: Letzte Zeile von SN_m_tot_V2.0.csv
+  lizenz: CC-BY-NC 4.0 (WDC-SILSO)
+  mirror_erlaubt: pruefung_p7
+  zitat: Clette, F. & Lefevre, L. (2016), Solar Physics 291; WDC-SILSO (2026), Royal Observatory of Belgium.
+  doi: 10.1007/s11207-016-1014-y
+  unabhaengigkeit: Längste direkte astronomische Beobachtungsreihe der Sonnenaktivitaet seit 1749 (unabhaengig von
+    Satellitenradiometern).
+  bekannte_probleme: CC-BY-NC 4.0 erfordert P7-Pruefung fuer GitHub-Mirroring; fuer direkte energetische Antriebsberechnungen
+    TSI-Datensaetze bevorzugen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: oulu-cosmic-rays-phi
+  name: University of Oulu Solar Modulation Potential (Phi)
+  institution: University of Oulu / Sodankylae Geophysical Observatory
+  bereiche:
+  - sonnenaktivitaet
+  belegt_behauptungen:
+  - sonne-ist-schuld
+  art: messung
+  variable: Heliosphaerisches Modulationspotenzial Phi (galaktische kosmische Strahlung via Neutronenmonitore),
+    MV
+  abdeckung:
+    zeit_von: 1936-07
+    zeit_bis: 2025-12
+    raum: global (Neutronenmonitor-Netzwerk)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: global
+  baseline: n/a (Absolutwert in MV)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Monats-Tabelle ohne separate Fehlerspalte.
+  zugang:
+    landing_url: https://cosmicrays.oulu.fi/phi/phi.html
+    download_url: https://cosmicrays.oulu.fi/phi/Phi_mon.txt
+    format: txt (Whitespace-getrennt)
+    spalten:
+    - Year
+    - Month
+    - Phi (MV)
+    fehlende_werte: leer / 0
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich / unregelmaessig (Last-Modified 2026-04-03 bis 2025-12)
+    verzoegerung: ca. 3-4 Monate
+    stand_erkennen: Letzte Zeile in Phi_mon.txt
+  lizenz: Akademisch / Zitierpflicht Usoskin et al. (keine Standard-Open-Data-Lizenz angegeben)
+  mirror_erlaubt: pruefung_p7
+  zitat: Usoskin, I. G. et al. (2017), J. Geophys. Res. Space Physics 122, 3875-3887.
+  doi: 10.1002/2016JA023819
+  unabhaengigkeit: Vollstaendig unabhaengig von TSI/Thermometern (Neutronenmonitore); widerlegt Svensmark-Hypothese
+    (kein Langzeittrend der kosmischen Strahlung zugunsten Erwaermung seit ~1960).
+  bekannte_probleme: Fehlende explizite Weiterverbreitungslizenz -> Mirroring durch P7 pruefen lassen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-ncei-ohc
+  name: NOAA NCEI Global Ocean Heat Content (0-2000m 3-Monthly & 0-700m Pentadal)
+  institution: NOAA NCEI Ocean Climate Laboratory
+  bereiche:
+  - ozeanwaerme
+  - meeresspiegel
+  - globale-temperatur
+  belegt_behauptungen:
+  - ozeane-kuehlen-ab
+  - klima-erwaermungspause
+  - meeresspiegel-steigt-kaum
+  art: messung
+  variable: Anomalie des globalen Ozean-Waermeinhalts (0-2000m & 0-700m), 10^22 Joule
+  abdeckung:
+    zeit_von: 1955 (0-700m Pentade) / 2005.125 (0-2000m 3M)
+    zeit_bis: '2026.125'
+    raum: global / NH / SH
+  aufloesung:
+    zeitlich: quartalsweise (0-2000m) / 5-Jahres-Pentaden (0-700m)
+    raeumlich: Weltmeer, Nord-, Suedhemisphaere
+  baseline: 1955-2006 (Mittelwert Ocean Climate Lab)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Standardfehler-Spalten WOse, NHse, SHse direkt in den .dat-Dateien.
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/access/global-ocean-heat-content/
+    download_url: https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/3month/h22-w0-2000m1-3.dat
+    format: txt (Whitespace-getrennt; zudem pent_h22-w0-700m.dat ab 1955)
+    spalten:
+    - YEAR
+    - WO
+    - WOse
+    - NH
+    - NHse
+    - SH
+    - SHse
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: quartalsweise (Last-Modified 2026-10-06)
+    verzoegerung: ca. 2 Quartale (bis 2026.125 im Okt 2026)
+    stand_erkennen: Letzter YEAR-Wert in h22-w0-2000m1-3.dat
+  lizenz: US Public Domain / NOAA NCEI
+  mirror_erlaubt: ja
+  zitat: Levitus, S. et al. (2012), Geophys. Res. Lett. 39, L10603; NOAA NCEI Ocean Heat Content (2026).
+  doi: 10.1029/2012GL051106
+  unabhaengigkeit: Vollstaendig unabhaengiges Messsystem gegenueber Land-/Luftthermometern und Satelliten (Argo-Tauchbojennetzwerk
+    + XBT/CTD im gesamten Weltmeer).
+  bekannte_probleme: Argo-Vollausbau erst ab ca. 2005 (daher tiefere 0-2000m-Quartalsreihe ab 2005; vorher ab 1955
+    als 0-700m Pentade mit breiterem Fehlerband).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: iap-cas-ohc-v4-2
+  name: IAP/CAS Global Ocean Heat Content v4.2 (0-2000m)
+  institution: Institute of Atmospheric Physics (IAP), Chinese Academy of Sciences
+  bereiche:
+  - ozeanwaerme
+  - globale-temperatur
+  - meeresspiegel
+  belegt_behauptungen:
+  - ozeane-kuehlen-ab
+  - klima-erwaermungspause
+  - meeresspiegel-steigt-kaum
+  art: messung
+  variable: Anomalie des globalen Ozean-Waermeinhalts (0-2000m & Teil-Schichten), 10^22 Joule
+  abdeckung:
+    zeit_von: 1940-01
+    zeit_bis: 2025-12
+    raum: global
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: global
+  baseline: 2006-2015
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Monats-Textdatei enthaelt eigene Unsicherheitsspalten pro Tiefenband.
+  zugang:
+    landing_url: http://www.ocean.iap.ac.cn/
+    download_url: http://www.ocean.iap.ac.cn/ftp/images_files/IAPv4.2_OHC_estimate_update.txt
+    format: txt (Whitespace-getrennt, HTTP ohne TLS-Pflicht)
+    spalten:
+    - Year
+    - Month
+    - OHC_0_2000m
+    - OHC_unc
+    - Teil-Schichten
+    fehlende_werte: NaN
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich / unregelmaessig (Last-Modified 2026-01-08 bis 2025-12)
+    verzoegerung: ca. 1-2 Monate nach Jahresende
+    stand_erkennen: Letzte Monatszeile in IAPv4.2_OHC_estimate_update.txt
+  lizenz: Wissenschaftlich frei zugaenglich ueber IAP/CAS-FTP (keine Standard-SPDX-Lizenz im TXT-Header)
+  mirror_erlaubt: pruefung_p7
+  zitat: Cheng, L. et al. (2024), Earth Syst. Sci. Data 16, 3517-3546 (IAPv4).
+  doi: 10.5194/essd-16-3517-2024
+  unabhaengigkeit: Eigenstaendiges XBT-Bias-Korrektur- und Ensemble-Mapping-Verfahren (Ensemble Optimal Interpolation)
+    unabhaengig von NOAA Levitus-Methodik.
+  bekannte_probleme: Server nutzt unverschluesseltes HTTP (ocean.iap.ac.cn); unklare Weiterverbreitungslizenz des
+    Roh-TXT -> P7 pruefen lassen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: nasa-ceres-ebaf-ed4-2
+  name: NASA CERES Energy Balanced and Filled (EBAF) TOA Edition 4.2
+  institution: NASA Langley Research Center
+  bereiche:
+  - ozeanwaerme
+  - strahlungsantrieb
+  - wasserdampf-wolken
+  belegt_behauptungen:
+  - ozeane-kuehlen-ab
+  - co2-saettigung
+  - wasserdampf-wichtiger
+  art: messung
+  variable: Erd-Energieungleichgewicht am Oberrand der Atmosphaere (TOA Net Radiation Flux), W/m^2
+  abdeckung:
+    zeit_von: 2000-03
+    zeit_bis: 2025/2026 (laufend)
+    raum: global
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: 1x1 Grad Gitter & global
+  baseline: n/a (Absolutfluss W/m^2)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Instrumenten- und Kalibrierunsicherheit im NetCDF-Produkt dokumentiert.
+  zugang:
+    landing_url: https://ceres.larc.nasa.gov/data/
+    download_url: https://opendap.larc.nasa.gov/opendap/CERES/EBAF/Edition4.2/TOA/CERES_EBAF-TOA_Ed4.2_200003-202407.nc
+    format: netcdf (erfordert Earthdata Login -> HTTP 403 ohne Token)
+    spalten:
+    - toa_net_all_mon
+    - toa_sw_all_mon
+    - toa_lw_all_mon
+    fehlende_werte: NetCDF _FillValue
+    cors: nein
+    api_key_noetig: ja
+  aktualisierung:
+    rhythmus: monatlich / quartalsweise
+    verzoegerung: ca. 2-3 Monate
+    stand_erkennen: Earthdata CMR API / Dateiname im CERES-OPeNDAP-Verzeichnis
+  lizenz: US Public Domain (NASA Earthdata)
+  mirror_erlaubt: ja
+  zitat: 'Loeb, N. G. et al. (2018/2024): CERES EBAF TOA Edition 4.2, NASA Langley ASDC.'
+  doi: 10.5067/TERRA-AQUA-NOAA20/CERES/EBAF-TOA_L3B004.2
+  unabhaengigkeit: Vollstaendig unabhaengiges Weltraum-Strahlungsbudget (Direktmessung ein-/ausgehender Strahlung),
+    bestaetigt unabhaengig die Ozean-Waermezunahme (~+0.9 bis +1.3 W/m^2).
+  bekannte_probleme: Automatisierter Abruf auf opendap.larc.nasa.gov scheitert ohne kostenloses NASA Earthdata Bearer-Token
+    (HTTP 403) -> Frage an Projektinhaber bezueglich Token in GitHub Actions Secrets.
+  geprueft_am: '2026-11-28'
+  geprueft: '[UNGEPRÜFT] DOI und Landingpage geprüft; direkter NetCDF-Abruf ohne NASA-Earthdata-Account HTTP 403.'
+- id: nsidc-sea-ice-index-v4
+  name: NSIDC Sea Ice Index Version 4.0 (Arktis & Antarktis)
+  institution: National Snow and Ice Data Center (NSIDC / NOAA@NSIDC)
+  bereiche:
+  - meereis
+  belegt_behauptungen:
+  - klima-antarktis-eis-waechst
+  - eisbaeren-nehmen-zu
+  art: messung
+  variable: Meereis-Ausdehnung (extent) und -Flaeche (area), Mio km^2
+  abdeckung:
+    zeit_von: 1978-11 / 1979
+    zeit_bis: 2026-09 (N) / 2026-02 (S Sept/Feb-Serie)
+    raum: Nordhemisphaere (N) & Suedhemisphaere (S)
+  aufloesung:
+    zeitlich: monatlich (pro Kalendermonat-Datei oder gesamt)
+    raeumlich: Hemisphaerisch
+  baseline: 1981-2010 (Standard-Anomalie auf NSIDC)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Monats-CSVs ohne eigene Spalte; Methodenvergleich mit OSI SAF v3.0 zeigt typisch <5% Differenz.
+  zugang:
+    landing_url: https://nsidc.org/data/g02135
+    download_url: https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_09_extent_v4.0.csv
+    format: csv (analog .../south/monthly/data/S_02_extent_v4.0.csv usw.)
+    spalten:
+    - year
+    - mo
+    - data-type
+    - region
+    - extent
+    - area
+    fehlende_werte: '-9999'
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: taeglich / monatlich (Last-Modified 2026-11-02)
+    verzoegerung: wenige Tage
+    stand_erkennen: Letzte year/mo-Zeile in den v4.0-CSVs
+  lizenz: NASA/NOAA NSIDC Open Data (frei mit Quellenangabe / Public Domain)
+  mirror_erlaubt: ja
+  zitat: 'Fetterer, F. et al. (2017/2025): Sea Ice Index, Version 4.0, NSIDC Boulder.'
+  doi: 10.7265/N5K072F8
+  unabhaengigkeit: Eigenes NASA-Team-Algorithmus-Retrieval aus passiven Mikrowellendaten (SMMR/SSM-I/SSMIS); unabhaengig
+    vom europaeischen OSI-SAF-Algorithmus.
+  bekannte_probleme: Aktualisiert von veralteter v3.0 auf v4.0! Antarktis zeigte bis ~2014 leicht steigendes Meereis
+    und danach historischen Einbruch -> beide Reihen getrennt darstellen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: eumetsat-osisaf-sea-ice-v3
+  name: EUMETSAT OSI SAF Sea Ice Index v3.0 (NH & SH)
+  institution: EUMETSAT Ocean and Sea Ice SAF / MET Norway
+  bereiche:
+  - meereis
+  belegt_behauptungen:
+  - klima-antarktis-eis-waechst
+  - eisbaeren-nehmen-zu
+  art: messung
+  variable: Meereis-Ausdehnung (ice_extent) und -Flaeche, km^2
+  abdeckung:
+    zeit_von: 1978-10
+    zeit_bis: '2026-11-16'
+    raum: Nordhemisphaere (nh) & Suedhemisphaere (sh)
+  aufloesung:
+    zeitlich: monatlich (auch taeglich verfuegbar)
+    raeumlich: Hemisphaerisch
+  baseline: n/a (Absolutwerte in km^2)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Enthaelt Flags zu Datenabdeckung/qualitaet.
+  zugang:
+    landing_url: https://osisaf-hl.met.no/v3p0-sea-ice-index
+    download_url: https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_extent_nh_sii-v3p0_monthly.txt
+    format: txt (parallel .../sh/ice_extent_sh_sii-v3p0_monthly.txt)
+    spalten:
+    - date
+    - year
+    - month
+    - ice_extent
+    - data_type
+    fehlende_werte: '-999'
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: taeglich / monatlich (Last-Modified 2026-11-28 10:22 GMT)
+    verzoegerung: ca. 1-2 Wochen
+    stand_erkennen: Letzte Datenzeile in der TXT-Datei
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'Lavergne, T. et al. / EUMETSAT OSI SAF (2025/2026): Sea Ice Index v3.0 (OSI-420-b).'
+  doi: 10.15770/EUM_SAF_OSI_0026
+  unabhaengigkeit: Eigenstaendiges europaeisches Retrieval-Verfahren (Hybrid/Bristol-Algorithmus auf SSMIS/AMSR2)
+    unabhaengig von NSIDC NASA-Team.
+  bekannte_probleme: Keine direkte Unsicherheitsspalte im TXT; extrem aktuell (tages-/monatsaktuell).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: piomas-sea-ice-volume
+  name: PIOMAS Arctic Sea Ice Volume Reanalysis v2.1
+  institution: Polar Science Center, Applied Physics Laboratory, University of Washington
+  bereiche:
+  - meereis
+  - methoden-datenarten
+  belegt_behauptungen:
+  - klima-antarktis-eis-waechst
+  - eisbaeren-nehmen-zu
+  art: reanalyse
+  variable: Arktisches Meereis-Volumen, 10^3 km^3
+  abdeckung:
+    zeit_von: 1979-01
+    zeit_bis: 2026-02
+    raum: Arktis (Nordhemisphaere)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Arktis-Integral
+  baseline: n/a (Absolutwert in 1000 km^3)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Validierung gegen CryoSat-2/ICESat im Fachartikel (+-~1.35 * 10^3 km^3).
+  zugang:
+    landing_url: https://psc.apl.uw.edu/research/projects/arctic-sea-ice-volume-anomaly/
+    download_url: https://psc.apl.uw.edu/wordpress/wp-content/uploads/schweiger/ice_volume/PIOMAS.2sst.monthly.Current.v2.1.txt
+    format: 'txt (Whitespace-Tabelle: Jahr + 12 Monate)'
+    spalten:
+    - Year
+    - Jan
+    - Feb
+    - Mar
+    - Apr
+    - May
+    - Jun
+    - Jul
+    - Aug
+    - Sep
+    - Oct
+    - Nov
+    - Dec
+    fehlende_werte: '-1.000'
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich / halbjährlich (Last-Modified 2026-03-05 bis 2026-02)
+    verzoegerung: ca. 1-6 Monate
+    stand_erkennen: Letzte nicht-(-1.000)-Zelle in PIOMAS.2sst.monthly.Current.v2.1.txt
+  lizenz: Akademisch frei abrufbar (keine SPDX-Lizenz angegeben)
+  mirror_erlaubt: pruefung_p7
+  zitat: Schweiger, A. et al. (2011), J. Geophys. Res. 116, C00D06; Zhang & Rothrock (2003), MWR 131.
+  doi: 10.1029/2011JC007084
+  unabhaengigkeit: 'REANALYSE (E-002): NICHT unabhaengig von eingespeisten Messdaten! Assimiliert NSIDC-Meereiskonzentration
+    und NCEP/NCAR-Reanalyse-Atmosphaerendaten in ein gekoppeltes Eis-Ozean-Modell. Zeigt aber das dreidimensionale
+    Eisvolumen (Rueckgang noch steiler als Eisflaeche).'
+  bekannte_probleme: Unklare Weiterverbreitungslizenz -> P7 pruefen; monatliche Updates erscheinen schubweise.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: imbie-ice-sheets
+  name: IMBIE Ice Sheet Mass Balance Inter-comparison (Antarktis & Groenland)
+  institution: IMBIE Consortium / British Antarctic Survey (BAS) & ESA/NASA
+  bereiche:
+  - eisschilde
+  - meereis
+  - meeresspiegel
+  belegt_behauptungen:
+  - klima-antarktis-eis-waechst
+  - meeresspiegel-steigt-kaum
+  art: messung
+  variable: Kumulativer Massenverlust Antarktis & Groenland (Gt) und Meeresspiegel-Beitrag (mm) inkl. 1-sigma Unsicherheit
+  abdeckung:
+    zeit_von: 1992-01
+    zeit_bis: 2020-12
+    raum: Antarktis & Groenland
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Eisschild gesamt & Subregionen
+  baseline: 1992-01 (kumulativer Start = 0)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Direkte 1-sigma-Unsicherheitsspalten fuer Massenrate, kumulierte Masse und Meeresspiegelbeitrag.
+  zugang:
+    landing_url: https://ramadda.data.bas.ac.uk/repository/entry/show?entryid=77b64c55-7166-4a06-9def-2e400398e452
+    download_url: https://ramadda.data.bas.ac.uk/repository/entry/get/imbie_antarctica_2021_Gt.csv?entryid=synth%3A77b64c55-7166-4a06-9def-2e400398e452%3AL2ltYmllX2FudGFyY3RpY2FfMjAyMV9HdC5jc3Y%3D
+    format: csv (parallel imbie_greenland_2021_Gt.csv)
+    spalten:
+    - Year
+    - Mass balance (Gt/yr)
+    - Mass balance uncertainty (Gt/yr)
+    - Cumulative mass balance (Gt)
+    - Cumulative mass balance uncertainty (Gt)
+    fehlende_werte: keine
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: alle ca. 3-5 Jahre (Otosaka et al. 2023; Erweiterung 2026 unter BAS entry 128c5e33-5224-4197-82f0-19dcc95b80a0)
+    verzoegerung: Mehrjahres-Konsortium
+    stand_erkennen: IMBIE/BAS Repository Entry-ID bzw. Nachfolge-DOI
+  lizenz: CC-BY-4.0 / UK Open Government Licence
+  mirror_erlaubt: ja
+  zitat: Otosaka, I. N. et al. (2023), Earth Syst. Sci. Data 15, 1597-1616.
+  doi: 10.5285/77b64c55-7166-4a06-9def-2e400398e452
+  unabhaengigkeit: 'Kombiniert drei physisch unabhaengige Satellitenverfahren: Gravimetrie (GRACE), Altimetrie (CryoSat/ICESat)
+    und Input-Output-Massenbilanz (InSAR).'
+  bekannte_probleme: 2021er-Konsensreihe endet 2020-12; fuer aktuelle Jahre bis 2026-07 direkt gfz-gravis-ice-sheets
+    verwenden! Widerlegt Mythos 'Antarktis legt zu' durch Unterscheidung von Meereis vs. Festlandeismasse (Gt).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: gfz-gravis-ice-sheets
+  name: GFZ COST-G GravIS Level-3 GRACE/GRACE-FO Ice Sheet Mass Changes (AIS & GIS)
+  institution: GFZ Helmholtz-Zentrum Potsdam & Alfred-Wegener-Institut (AWI)
+  bereiche:
+  - eisschilde
+  - meereis
+  - meeresspiegel
+  belegt_behauptungen:
+  - klima-antarktis-eis-waechst
+  - meeresspiegel-steigt-kaum
+  art: messung
+  variable: Becken- und Gesamtmassenaenderung der Antarktis (AIS) und Groenlands (GIS) in Gt inkl. kalibrierter
+    1-sigma Unsicherheiten
+  abdeckung:
+    zeit_von: 2002-04
+    zeit_bis: 2026-07
+    raum: Antarktis & Groenland (inkl. Einzugsgebiete)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Eisschild gesamt + Becken
+  baseline: Mittelwert 2002-04 bis 2020-03
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Kalibrierte 1-sigma Unsicherheiten direkt je Gesamt- und Beckenspalte in den ASCII-Dateien.
+  zugang:
+    landing_url: https://gravis.gfz.de/
+    download_url: https://isdc-data.gfz.de/grace/GravIS/COST-G/Level-3/ICE/AIS/GRAVIS-3_COSTG_0200_AIS_BAVE_AWI_0001.asc
+    format: asc (parallel .../GIS/GRAVIS-3_COSTG_0200_GIS_BAVE_AWI_0001.asc)
+    spalten:
+    - decimal_year
+    - total_mass_Gt
+    - basin_masses_Gt...
+    - total_unc_Gt
+    - basin_uncs_Gt...
+    fehlende_werte: Luecke zwischen GRACE (2017) & GRACE-FO (2018)
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich (Last-Modified 2026-10-08 bis 2026-07)
+    verzoegerung: ca. 2-3 Monate
+    stand_erkennen: '#time_coverage_end im Dateiheader bzw. letzte Dezimaljahr-Zeile (2026.5384)'
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'Sasgen, I. / GFZ COST-G GravIS (2026): Basin-averaged AIS & GIS Ice Mass Changes (RL02), GFZ ISDC.'
+  doi: 10.5880/COST-G.GRAVIS_02_L3_ICE
+  unabhaengigkeit: Eigenstaendiges Gravimetrie-Verfahren (Schwerfeldmessung aus dem All via GRACE/GRACE-FO mit GIA-Korrektur
+    ICE-6G_D).
+  bekannte_probleme: Content-Type des Servers lautet application/pgp-keys (ist aber Klartext-ASCII mit '#'-Header);
+    11-monatige Missionsluecke 2017-2018 nicht linear wegerklaeren sondern als Luecke darstellen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: nasa-ozone-watch
+  name: NASA Ozone Watch – Antarctic Ozone Hole Annual Statistics
+  institution: NASA Goddard Space Flight Center
+  bereiche:
+  - ozonloch-erfolgsgeschichte
+  belegt_behauptungen:
+  - ozonloch-war-panikmache
+  - ozonloch-schrumpft-nicht-verbot-nutzlos
+  art: messung
+  variable: Mittlere Ozonlochflaeche (Mio km^2) & Minimum-Gesamtozon (Dobson Units, DU) ueber der Antarktis
+  abdeckung:
+    zeit_von: '1979'
+    zeit_bis: '2025'
+    raum: Antarktis
+  aufloesung:
+    zeitlich: jaehrlich (Fruehjahrs-Maxima/-Minima Sept-Dez)
+    raeumlich: Antarktis-Integral
+  baseline: n/a (Absolutflaeche & DU; Schwelle <220 DU)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Satelliten-Komposit aus TOMS / OMI / OMPS.
+  zugang:
+    landing_url: https://ozonewatch.gsfc.nasa.gov/statistics/annual_data.html
+    download_url: https://ozonewatch.gsfc.nasa.gov/meteorology/annual_data.txt
+    format: txt
+    spalten:
+    - Year
+    - Mean_Hole_Area_mil_km2
+    - Min_Ozone_DU
+    fehlende_werte: 1995 (TOMS-Luecke)
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (nach Ende der Antarktis-Saison, Oktober/Dezember; Last-Modified 2025-10-20)
+    verzoegerung: ca. 1 Jahr im Annual Summary (taegliche Werte laufend)
+    stand_erkennen: Letztes Jahr in annual_data.txt
+  lizenz: NASA Open Data / US Public Domain
+  mirror_erlaubt: ja
+  zitat: 'NASA Ozone Watch Team (2025/2026): Antarctic Ozone Hole Annual Area and Minimum Ozone Data, NASA GSFC.'
+  doi: n/a
+  unabhaengigkeit: Eigenstaendiges UV-/Backscatter-Satellitenverfahren unabhaengig von bodengestuetzten FCKW-Gaschromatographen.
+  bekannte_probleme: Einzelne Ausreisserjahre (z. B. 2020-2023 durch Polarwirbel-Dynamik oder Hunga-Tonga-Wasserdampf)
+    werden oft als Beleg fuer Wirkungslosigkeit des Montreal-Protokolls missdeutet -> Langzeitverlauf mit ODGI erklaeren.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-hats-cfc
+  name: NOAA GML HATS Combined CFC-11 & CFC-12 Global Monthly Means
+  institution: NOAA Global Monitoring Laboratory (Halocarbons & other Atmospheric Trace Species)
+  bereiche:
+  - ozonloch-erfolgsgeschichte
+  - treibhausgase
+  belegt_behauptungen:
+  - ozonloch-war-panikmache
+  - ozonloch-schrumpft-nicht-verbot-nutzlos
+  art: messung
+  variable: Atmosphaerische Mischungsverhaeltnisse CFC-11 & CFC-12 global & nach Breitengraden, ppt
+  abdeckung:
+    zeit_von: '1977'
+    zeit_bis: 2026-06
+    raum: global & Hemisphaeren
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: global + 15 Stationen
+  baseline: n/a (Absolutwerte ppt)
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Direkte sd-Spalte fuer Global-, NH-, SH- und Stationsmittel.
+  zugang:
+    landing_url: https://gml.noaa.gov/hats/combined/CFC11.html
+    download_url: https://gml.noaa.gov/aftp/data/hats/cfcs/cfc11/combined/HATS_global_F11.txt
+    format: txt (parallel .../cfc12/combined/HATS_global_F12.txt)
+    spalten:
+    - Year
+    - Month
+    - HATS_NH_F11
+    - sd
+    - HATS_SH_F11
+    - sd
+    - HATS_Global_F11
+    - sd
+    - Stationsspalten...
+    fehlende_werte: nan
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: halbjaehrlich / jaehrlich (Last-Modified 2026-06-11 bis 2026-06)
+    verzoegerung: ca. 1-5 Monate
+    stand_erkennen: 'Letzte Year/Month-Zeile & Date-Header (# Date: 2026-06-11)'
+  lizenz: US Public Domain / NOAA GML
+  mirror_erlaubt: ja
+  zitat: 'Montzka, S. A. / Dutton, G. S. et al. (2026): NOAA HATS Combined CFC-11 and CFC-12 Data, NOAA GML.'
+  doi: n/a
+  unabhaengigkeit: Eigenes globales Boden-GC-MS/ECD-Netzwerk unabhaengig von NASA-Satelliten und AGAGE.
+  bekannte_probleme: F11/F12-Konzentrationen sinken dank Montreal-Protokoll stetig, aber die atmosphaerische Lebensdauer
+    betraegt 50-100 Jahre (daher verzoegerte Erholung des Ozonlochs bis ca. 2066).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-odgi
+  name: NOAA Ozone Depleting Gas Index (ODGI)
+  institution: NOAA Global Monitoring Laboratory
+  bereiche:
+  - ozonloch-erfolgsgeschichte
+  belegt_behauptungen:
+  - ozonloch-war-panikmache
+  - ozonloch-schrumpft-nicht-verbot-nutzlos
+  art: messung
+  variable: Aequivalentes effektives Chlor (EESC, ppt) & ODGI-Erholungsindex (Antarktis & mittlere Breiten)
+  abdeckung:
+    zeit_von: '1992'
+    zeit_bis: '2023'
+    raum: Antarktis (table1) & mittlere Breiten (table2)
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: 2 Referenzregionen
+  baseline: Peak 1992/1994 = 100%, vor-Ozonloch 1980 = 0%
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Integrierter Index aus allen ozonabbauenden Gasen.
+  zugang:
+    landing_url: https://gml.noaa.gov/odgi/
+    download_url: https://gml.noaa.gov/odgi/odgi_table1.csv
+    format: csv (parallel odgi_table2.csv)
+    spalten:
+    - Year
+    - CFCs
+    - Halons
+    - Methyl_Chloroform
+    - CCl4
+    - HCFCs
+    - EESC_ppt
+    - ODGI
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (aktuell Stand bis 2023, Last-Modified 2024-09-30)
+    verzoegerung: ca. 1-2 Jahre
+    stand_erkennen: Letztes Jahr in odgi_table1.csv
+  lizenz: US Public Domain / NOAA GML
+  mirror_erlaubt: ja
+  zitat: 'Montzka, S. A. et al. (2024): The NOAA Ozone Depleting Gas Index (ODGI), NOAA GML.'
+  doi: n/a
+  unabhaengigkeit: Basiert auf NOAA-HATS-Gaschromatographie-Daten; quantifiziert eindeutig den bisher erreichten
+    Abbau (~25-50% Rueckgang seit dem Hoechststand).
+  bekannte_probleme: Fuer die letzten 1-2 Jahre hinkt die ODGI-Zusammenfassung den rohen HATS-CFC-Dateien etwas
+    hinterher.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: hausfather-oldmodels-2020
+  name: Hausfather et al. (2020) Historical Climate Model Projections vs. Observations
+  institution: University of California Berkeley / NASA GISS / MIT
+  bereiche:
+  - modell-trefferquote
+  - methoden-datenarten
+  - globale-temperatur
+  belegt_behauptungen:
+  - klimamodelle-liegen-immer-falsch
+  - wettervorhersage-keine-woche
+  art: modell
+  variable: Historische Klimamodell-Projektionen (1970-2007) im direkten Vergleich zu Beobachtungen, Grad C
+  abdeckung:
+    zeit_von: '1970'
+    zeit_bis: '2019'
+    raum: global
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: global
+  baseline: Startjahr der jeweiligen historischen Projektion
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Enthaelt 5 Beobachtungsreihen (NASA, HadCRUT, NOAA, Cowtan&Way, BEST) + 17 historische Modelllaeufe.
+  zugang:
+    landing_url: https://github.com/hausfath/OldModels
+    download_url: https://raw.githubusercontent.com/hausfath/OldModels/master/data/raw/obs_temp_data/combined_temps_Jan_2019.csv
+    format: csv (plus Model obs trends.xlsx im Repo)
+    spalten:
+    - Year
+    - HadCRUT4
+    - NOAA
+    - GISTEMP
+    - Cowtan_Way
+    - Berkeley_Earth (u.w.)
+    fehlende_werte: NaN
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch (Publikations-Repository zu GRL 2020)
+    verzoegerung: abgeschlossen (Beobachtungen koennen live mit GISTEMP/HadCRUT5 verlaengert werden)
+    stand_erkennen: GitHub Repo Commit / Release
+  lizenz: MIT License
+  mirror_erlaubt: ja
+  zitat: Hausfather, Z., Drake, H. F., Abbott, T. & Schmidt, G. A. (2020), Geophys. Res. Lett. 47.
+  doi: 10.1029/2019GL085378
+  unabhaengigkeit: Stellt fruehere Modellvorhersagen aus der Zeit VOR der Erwaermung (out-of-sample, 1970-2007)
+    echten Messungen gegenueber; 14 von 17 Projektionen trafen die beobachtete Erwaermungsrate innerhalb der Unsicherheit
+    (oder nach Antriebs-Korrektur).
+  bekannte_probleme: Original-Repo endet 2019; fuer die Grafik bis heute einfach mit aktuellen GISTEMP/HadCRUT5-Werten
+    verlaengern (Randwertproblem 'Wetter vs. Klima' sauber erklaeren).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: noaa-star-slr
+  name: NOAA STAR Satellite Radar Altimetry Global Mean Sea Level
+  institution: NOAA NESDIS Laboratory for Satellite Altimetry
+  bereiche:
+  - meeresspiegel
+  belegt_behauptungen:
+  - meeresspiegel-steigt-kaum
+  art: messung
+  variable: Globaler mittlerer Meeresspiegel (TOPEX/Jason/Sentinel-6), mm
+  abdeckung:
+    zeit_von: 1992-12
+    zeit_bis: 2025-02 (2025.1268)
+    raum: global (66S-66N)
+  aufloesung:
+    zeitlich: ca. 10 Tage (zyklisch)
+    raeumlich: globaler Ozean
+  baseline: Referenz-Mittelwert Altimeterreihe
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Mehrere Satellitenmissionen einzeln als Spalten fuer Inter-Kalibration.
+  zugang:
+    landing_url: https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/LSA_SLR_timeseries.php
+    download_url: https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_keep_ref_90.csv
+    format: csv (auch slr_sla_gbl_free_all_66.csv ohne GIA/Saisonbereinigung)
+    spalten:
+    - year
+    - TOPEX/Poseidon
+    - Jason-1
+    - Jason-2
+    - Jason-3
+    - Sentinel-6MF (mm)
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich / quartalsweise
+    verzoegerung: ca. 2-6 Monate (Stand 2025.1268)
+    stand_erkennen: Letzte year-Zeile in slr_sla_gbl_keep_ref_90.csv
+  lizenz: US Public Domain / NOAA
+  mirror_erlaubt: ja
+  zitat: 'Leuliette, E. / NOAA Laboratory for Satellite Altimetry (2025/2026): Global Sea Level Time Series.'
+  doi: n/a
+  unabhaengigkeit: Vollstaendig unabhaengiges Satelliten-Radaraltimetrie-Verfahren; belegt Anstieg plus Beschleunigung
+    (~3.4 -> >4.5 mm/Jahr) unabhaengig von Kuestenpegeln und Landsenkung.
+  bekannte_probleme: GIA-Korrektur (Postglaziale Landhebung ~0.3 mm/yr) ist separat dokumentiert; CSV hat mehrere
+    Missionsspalten pro Zeile (jeweils aktive Spalte auslesen).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: psmsl-rlr-monthly
+  name: PSMSL Permanent Service for Mean Sea Level (Revised Local Reference Monthly)
+  institution: National Oceanography Centre (NOC) / PSMSL Liverpool
+  bereiche:
+  - meeresspiegel
+  belegt_behauptungen:
+  - meeresspiegel-steigt-kaum
+  art: messung
+  variable: Monatliche Pegelstaende weltweit (in mm ueber Revised Local Reference)
+  abdeckung:
+    zeit_von: '1807'
+    zeit_bis: '2026'
+    raum: global (>1500 Kuestenpegel)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Einzelpegel
+  baseline: RLR Datum je Station (7000 mm Offset)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Qualitaetsflags fuer Luecken/Spruenge je Monat.
+  zugang:
+    landing_url: https://psmsl.org/data/obtaining/
+    download_url: https://psmsl.org/data/obtaining/rlr.monthly.data/rlr_monthly.zip
+    format: zip (18.97 MB; Semikolon-TXT je Station)
+    spalten:
+    - decimal_year
+    - mean_sea_level_mm
+    - missing_days_flag
+    - quality_flag
+    fehlende_werte: '-99999'
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: laufend / monatlich (Last-Modified 2026-11-23)
+    verzoegerung: stationsabhaengig (Wochen bis Jahre)
+    stand_erkennen: Last-Modified auf rlr_monthly.zip
+  lizenz: CC-BY-4.0 (PSMSL / UKRI)
+  mirror_erlaubt: ja
+  zitat: Holgate, S. J. et al. (2013), J. Coastal Res. 29(3); Permanent Service for Mean Sea Level (PSMSL, 2026).
+  doi: 10.2112/JCOASTRES-D-12-00175.1
+  unabhaengigkeit: Unabhaengiges direktes In-situ-Pegelmessnetz an Kuesten seit dem 19. Jh.
+  bekannte_probleme: Einzelne Pegel in Skandinavien zeigen durch postglaziale Landhebung fallende Relativwerte ->
+    Skeptiker picken solche Einzelpegel heraus (Cherry-Picking).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: hot-aloha-surface-co2
+  name: Hawaii Ocean Time-series (HOT) Station ALOHA Surface CO2 & pH
+  institution: University of Hawaii at Manoa / SOEST
+  bereiche:
+  - ozeanversauerung
+  - korallenriffe
+  belegt_behauptungen:
+  - ozeanversauerung-mythos
+  art: messung
+  variable: In-situ Meerwasser-pH, DIC, Alkalinitaet, pCO2 und Aragonit-Saettigung (Omega_arag)
+  abdeckung:
+    zeit_von: 1988-10
+    zeit_bis: 2024-12
+    raum: Subtropischer Nordpazifik (22.75N, 158W)
+  aufloesung:
+    zeitlich: monatlich / Fahrt-basiert
+    raeumlich: Einzel-Langzeitstation
+  baseline: n/a (Absolutwerte pH auf Total Scale)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Hochpraezise Labor-Titration & Spektrophotometrie.
+  zugang:
+    landing_url: https://hahana.soest.hawaii.edu/hot/hotco2/hotco2.html
+    download_url: https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2.txt
+    format: txt (Tab-getrennt mit Kommentarheader)
+    spalten:
+    - cruise
+    - days
+    - date
+    - temp
+    - sal
+    - TA
+    - DIC
+    - pHcalc_insitu
+    - pCO2calc_insitu
+    - aragonite
+    fehlende_werte: '-999'
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (Last updated 2026-01-01 bis Dez 2024)
+    verzoegerung: ca. 1 Jahr wegen Laborqualitaetskontrolle
+    stand_erkennen: Header-Zeile / letztes Datum in HOT_surface_CO2.txt
+  lizenz: Akademisch / NSF-gefoerdert (Zitierpflicht; keine formelle CC-Lizenz im Header)
+  mirror_erlaubt: pruefung_p7
+  zitat: Dore, J. E. et al. (2009/2026), PNAS 106(30); Hawaii Ocean Time-series (HOT-DOGS).
+  doi: 10.1073/pnas.0906044106
+  unabhaengigkeit: Direkte Schiffsmessungen auf hoher See (laengste ozeanische CO2/pH-Zeitreihe); korreliert direkt
+    1:1 mit NOAA Mauna Loa CO2.
+  bekannte_probleme: 'Header enthaelt viele Metadatenzeilen und fehlende Werte (-999); pH-Skala (logarithmisch:
+    -0.04 bis -0.06 Einheiten = +15-20% H+-Ionen-Zunahme) muss im Text einfach erklaert werden.'
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: socat-v2026
+  name: Surface Ocean CO2 Atlas Database Version 2026 (SOCATv2026)
+  institution: SOCAT / NOAA NCEI
+  bereiche:
+  - ozeanversauerung
+  - isotopen-kohlenstoffbudget
+  belegt_behauptungen:
+  - ozeanversauerung-mythos
+  - co2-mensch-anteil-winzig
+  art: messung
+  variable: Oberflaechenwasser-CO2-Fugazitaet (fCO2), mikromol/mol (Global Ozean)
+  abdeckung:
+    zeit_von: '1957'
+    zeit_bis: 2025/2026
+    raum: globaler Ozean
+  aufloesung:
+    zeitlich: einzelne Fahrten / Monatsgitter
+    raeumlich: global
+  baseline: n/a
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Qualitaets-Flags A-E nach Messunsicherheit (<2 bis <10 uatm).
+  zugang:
+    landing_url: https://www.ncei.noaa.gov/archive/accession/0315110
+    download_url: https://www.ncei.noaa.gov/archive/accession/0315110
+    format: html-portal (NCEI Accession mit NetCDF/TSV-Archiven)
+    spalten:
+    - fCO2_recommended
+    - longitude
+    - latitude
+    - time
+    - WOCE_flag
+    fehlende_werte: NaN
+    cors: unbekannt
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (SOCATv2026 im Jahr 2026 erschienen)
+    verzoegerung: ca. 6 Monate
+    stand_erkennen: DataCite DOI / NCEI Accession Nummer
+  lizenz: CC-BY-4.0 / Fair Data Use (SOCAT)
+  mirror_erlaubt: ja
+  zitat: Bakker, D. C. E. et al. (2016/2026), Earth Syst. Sci. Data 8; SOCATv2026 (NCEI Accession 0315110).
+  doi: 10.25921/8dba-fr90
+  unabhaengigkeit: Weltweite Forschungs- & Frachtschiff-Messungen (>35 Mio Einzelbeobachtungen); unabhaengig von
+    Station ALOHA.
+  bekannte_probleme: Rohdateien umfassen mehrere GB; P6 waehlt aus dem NCEI-Manifest das globale Monatsgitter (gridded
+    NetCDF) statt der Einzelfahrten.
+  geprueft_am: '2026-11-28'
+  geprueft: '[UNGEPRÜFT] DataCite-DOI und NCEI-Accession-Metadaten (2026) geprüft; Einzeldatei-URL (.nc/.tsv) im
+    NCEI-Ordner bei Implementierung zu wählen.'
+- id: gfed5-1-fire-emissions
+  name: Global Fire Emissions Database version 5.1 (GFED5)
+  institution: VU Amsterdam / University of California Irvine / NASA (via Zenodo)
+  bereiche:
+  - waldbraende
+  - aerosole-verdunkelung
+  belegt_behauptungen:
+  - waldbrand-nur-brandstiftung
+  art: messung
+  variable: Verbrannte Flaeche, Feuer-Kohlenstoff- und Aerosol-Emissionen, GtC / km^2
+  abdeckung:
+    zeit_von: 1997 / 2001
+    zeit_bis: '2024'
+    raum: global & Biom-aufgeloest
+  aufloesung:
+    zeitlich: monatlich / jaehrlich
+    raeumlich: 0.25 Grad Gitter & oekoregionen
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Satelliten-Burned-Area (MODIS/VIIRS/Landsat) kombiniert mit Brennstoffmodell.
+  zugang:
+    landing_url: https://zenodo.org/records/16794692
+    download_url: https://zenodo.org/api/records/16794692/files/GFED5.1_ecosystem.zip/content
+    format: zip (GFED5.1_ecosystem.zip 304 MB; GFED5.1_monthly.zip 1.74 GB)
+    spalten:
+    - Region/Oekosystem, Jahr, Monat, Burned Area, C-Emissionen
+    fehlende_werte: NaN
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: unregelmaessig / Versionsreleases
+    verzoegerung: ca. 1 Jahr
+    stand_erkennen: Zenodo API 16794692 / Concept-DOI
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'van der Werf, G. R. et al. (2025/2026): Global Fire Emissions Database version 5 (GFED5), Zenodo.'
+  doi: 10.5281/zenodo.16794692
+  unabhaengigkeit: Satellitengestuetzte Brandflaechenmessung + biophysikalisches Brennstoffmodell; zeigt sinkende
+    Gesamtflaeche in afrikanischen Savannen vs. stark steigende extreme Waldbraende in borealen & mediterranen Waeldern
+    (Jones et al. 2022, DOI 10.1029/2020RG000726).
+  bekannte_probleme: Dateien sind sehr gross (304 MB bzw. 1.74 GB) - nicht ins Repo spiegeln, nur aggregierte Wald-/Boreal-Zeitreihen
+    extrahieren! Wichtige Differenzierung gegen den Mythos 'Global brennt weniger'.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: ceds-v2025-emissions
+  name: Community Emissions Data System (CEDS v_2025_03_18 Aggregate Data)
+  institution: PNNL / Joint Global Change Research Institute (via Zenodo)
+  bereiche:
+  - aerosole-verdunkelung
+  - vulkanismus
+  - saurer-regen-erfolgsgeschichte
+  - luftqualitaet
+  belegt_behauptungen:
+  - klima-eiszeit-1970er
+  - vulkane-mehr-co2
+  - luft-ist-heute-sauber-genug
+  art: messung
+  variable: Historische anthropogene Emissionen von SO2, NOx, BC, OC, CO2, CH4 nach Sektoren, kt/yr
+  abdeckung:
+    zeit_von: '1750'
+    zeit_bis: '2023'
+    raum: global & Laender
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: global / Laender / Sektoren
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Konsolidiertes IPCC/CMIP7-Emissionsinventar.
+  zugang:
+    landing_url: https://zenodo.org/records/15059443
+    download_url: https://zenodo.org/api/records/15059443/files/CEDS_v_2025_03_18_aggregate.zip/content
+    format: zip (62.7 MB CSV-Tabellen)
+    spalten:
+    - country
+    - sector
+    - em
+    - units
+    - X1750..X2023
+    fehlende_werte: 0 / NA
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich / Release-basiert (Stand 2025-03-18)
+    verzoegerung: ca. 1-2 Jahre
+    stand_erkennen: Zenodo Record API 15059443
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: 'Hoesly, R. M. / O''Rourke, P. et al. (2025): CEDS v_2025_03_18 Aggregate Data, Zenodo.'
+  doi: 10.5281/zenodo.15059443
+  unabhaengigkeit: Eigenstaendiges historisches Sektor-Inventar (Energie, Industrie, Schiffahrt, Landwirtschaft);
+    erklaert die Abkuehlungsphase ca. 1945-1975 ueber Schwefeldioxid-Aerosole vor den Luftreinhaltegesetzen.
+  bekannte_probleme: 62.7 MB ZIP nur gefiltert (SO2, BC, CH4) ins Repo uebernehmen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: faostat-crops-livestock
+  name: FAOSTAT Crops and Livestock Products Bulk Archive
+  institution: Food and Agriculture Organization of the United Nations (FAO)
+  bereiche:
+  - landwirtschaft-ernten
+  belegt_behauptungen:
+  - co2-ist-pflanzennahrung
+  art: messung
+  variable: Erntemengen, Ertraege (hg/ha bzw. 100 g/ha) und Anbauflaechen pro Land & Kulturart
+  abdeckung:
+    zeit_von: '1961'
+    zeit_bis: '2024'
+    raum: global (inkl. CH, DE, AT)
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: Laenderebene
+  baseline: n/a (Absolutwerte)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Flag-Spalte (Offiziell / FAO-Schaetzung / Imputation).
+  zugang:
+    landing_url: https://www.fao.org/faostat/en/#data/QCL
+    download_url: https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip
+    format: zip (normalisierte CSV)
+    spalten:
+    - Area Code
+    - Area
+    - Item
+    - Element
+    - Year
+    - Unit
+    - Value
+    - Flag
+    fehlende_werte: leer
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (Last-Modified 2025-12-31)
+    verzoegerung: ca. 1 Jahr
+    stand_erkennen: Last-Modified auf bulks-faostat.fao.org + Max Year in der CSV
+  lizenz: CC-BY-NC-SA 3.0 IGO (FAOSTAT Terms of Use)
+  mirror_erlaubt: nein
+  zitat: 'FAO (2025/2026): FAOSTAT Production: Crops and Livestock Products, Rome.'
+  doi: n/a
+  unabhaengigkeit: Offizielle globale Agrarstatistik der UN; zeigt zwar Ertragszuwachs durch Zuechtung/Duengung,
+    widerlegt aber mit IPCC AR6 WG2 Kap. 5 die Gleichsetzung 'mehr CO2 = gesunde Ernten' (Hitzestress, Duerre &
+    Naehrstoffverduennung).
+  bekannte_probleme: CC-BY-NC-SA 3.0 IGO enthaelt ShareAlike + Non-Commercial -> Roh-ZIP nicht ins Git-Repo spiegeln
+    (Abruf-Skript + Link/abgeleitete Werte, P7 pruefen).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: bfe-ogd35-elektrizitaet-monat
+  name: BFE Schweizerische Elektrizitaetsbilanz (Monatswerte, OGD35)
+  institution: Bundesamt fuer Energie (BFE)
+  bereiche:
+  - erneuerbare-energien
+  - elektromobilitaet
+  belegt_behauptungen:
+  - erneuerbare-nicht-grundlastfaehig
+  - e-autos-schlechter-als-verbrenner
+  art: messung
+  variable: Schweizer Stromerzeugung nach Typ (Laufwasser, Speicherwasser, KKW, Thermisch/PV/Wind), Import/Export
+    & Verbrauch, GWh
+  abdeckung:
+    zeit_von: 2000-01
+    zeit_bis: 2026-09
+    raum: CH
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Schweiz gesamt
+  baseline: n/a (Absolutwerte GWh)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Vollstaendige Bilanzwerte (letzte Monate provisorisch).
+  zugang:
+    landing_url: https://opendata.swiss/de/organization/bundesamt-fur-energie-bfe
+    download_url: https://www.bfe-ogd.ch/ogd35/ogd35_schweizerische_elektrizitaetsbilanz_monatswerte.csv
+    format: csv
+    spalten:
+    - Jahr
+    - Monat
+    - Erzeugung/Verbrauch/Import/Export in GWh
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich (Last-Modified 2026-11-06 bis 2026-09)
+    verzoegerung: ca. 5 Wochen
+    stand_erkennen: Letzte Jahr/Monat-Zeile & HTTP Last-Modified
+  lizenz: Open Government Data Schweiz (opendata.swiss terms_by)
+  mirror_erlaubt: ja
+  zitat: 'Bundesamt fuer Energie BFE (2026): Schweizerische Elektrizitaetsbilanz – Monatswerte (OGD35).'
+  doi: n/a
+  unabhaengigkeit: Offizielle Schweizer Energiestatistik; belegt Winter-/Saisonalitaet der CH-Stromversorgung (~60%
+    Wasserkraft + PV/Wind-Wachstum) und dient als Basis fuer E-Auto-Strommix.
+  bekannte_probleme: Keine direkte Netz-Ausfallstatistik (SAIDI liefert nur das ElCom-PDF ohne CSV).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: bfe-ogd32-ogd123-erneuerbare-ch
+  name: BFE Elektrizitaetsbilanz Jahreswerte (OGD32) & Energiebilanz Erneuerbare Energien (OGD123)
+  institution: Bundesamt fuer Energie (BFE)
+  bereiche:
+  - erneuerbare-energien
+  - kosten-klimaschutz
+  belegt_behauptungen:
+  - erneuerbare-nicht-grundlastfaehig
+  - technologie-loest-problem-spaeter
+  - klimaschutz-zerstoert-wirtschaft
+  art: messung
+  variable: Jaehrliche Strombilanz seit 1960 (GWh) sowie gesamte erneuerbare Waerme-/Stromproduktion CH (TJ/GWh)
+  abdeckung:
+    zeit_von: 1960 (OGD32) / 1990 (OGD123)
+    zeit_bis: '2025'
+    raum: CH
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: Schweiz gesamt
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Offizielle Jahres-Vollstatistik.
+  zugang:
+    landing_url: https://www.bfe.admin.ch/bfe/de/home/versorgung/statistik-und-geodaten/energiestatistiken.html
+    download_url: https://www.bfe-ogd.ch/ogd32/ogd32_elektrizitaetbilanz_jahreswerte.csv
+    format: csv (ergaenzend https://www.uvek-gis.admin.ch/BFE/ogd/123/ogd123_Energiebilanz_erneuerbareEnergien.csv)
+    spalten:
+    - Jahr
+    - Rubrik/Energietraeger
+    - Einheit
+    - Wert
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (Sommer/Herbst fuer Vorjahr)
+    verzoegerung: ca. 6-9 Monate
+    stand_erkennen: Letztes Jahr in beiden CSVs
+  lizenz: Open Government Data Schweiz (opendata.swiss terms_by)
+  mirror_erlaubt: ja
+  zitat: 'Bundesamt fuer Energie BFE (2026): Elektrizitaetsbilanz (OGD32) & Erneuerbare Energien (OGD123).'
+  doi: n/a
+  unabhaengigkeit: Offizielle Schweizer Gesamtenergie- und Stromstatistik ueber 65 Jahre.
+  bekannte_probleme: OGD123 liegt auf uvek-gis.admin.ch statt bfe-ogd.ch (beide Endpunkte HTTP 200 & CORS=*).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: energy-charts-ch-api
+  name: Fraunhofer ISE Energy-Charts API – Oeffentliche Stromerzeugung (CH / DE / AT)
+  institution: Fraunhofer-Institut fuer Solare Energiesysteme (ISE)
+  bereiche:
+  - erneuerbare-energien
+  belegt_behauptungen:
+  - erneuerbare-nicht-grundlastfaehig
+  - windraeder-toeten-voegel-insekten
+  art: messung
+  variable: Hochaufgeloeste Stromerzeugung nach Traegern (inkl. Solar/Wind/Speicher/Pumpspeicher/Flusswasser), MW
+  abdeckung:
+    zeit_von: ca. 2015
+    zeit_bis: 2026-11 (echtzeitnah)
+    raum: CH (auch DE, AT u. EU via country-Parameter)
+  aufloesung:
+    zeitlich: 15 Minuten / stuendlich
+    raeumlich: Gebotszone / Land
+  baseline: n/a (Absolutleistung MW)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: ENTSO-E Transparenzplattform + Uebertragungsnetzbetreiber.
+  zugang:
+    landing_url: https://api.energy-charts.info/
+    download_url: https://api.energy-charts.info/public_power?country=ch&start=2026-11-01&end=2026-11-27
+    format: json (REST API)
+    spalten:
+    - unix_seconds
+    - production_types[{name, data}]
+    fehlende_werte: 'null'
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: echtzeitnah (stuendlich)
+    verzoegerung: ca. 1-3 Stunden
+    stand_erkennen: Letzter unix_seconds Zeitstempel in der JSON-Antwort
+  lizenz: CC-BY-4.0 (Fraunhofer ISE / ENTSO-E Daten)
+  mirror_erlaubt: ja
+  zitat: 'Burger, B. / Fraunhofer ISE (2026): Energy-Charts API (public_power?country=ch).'
+  doi: n/a
+  unabhaengigkeit: Eigenstaendige Netzbetreiber-/ENTSO-E-Live-Telemetrie unabhaengig von der BFE-Monatsbilanz; zeigt
+    u. a. die Flexibilitaet von Speicher-/Pumpspeicherkraftwerken.
+  bekannte_probleme: API akzeptiert Parameter start/end (ohne Datumsfenster nur die juengsten Tage); fuer Wind/Vogel-Mythos
+    separat durch Literatur einzuordnen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: psi-vehicle-lca-ch
+  name: PSI Oekobilanzen fuer Strassenfahrzeuge (Life Cycle Inventories & LCIA Scores)
+  institution: Paul Scherrer Institut (PSI) – Laboratory for Energy Systems Analysis
+  bereiche:
+  - elektromobilitaet
+  belegt_behauptungen:
+  - e-autos-schlechter-als-verbrenner
+  art: modell
+  variable: Lebenszyklus-THG-Emissionen (gCO2eq/km) fuer BEV, PHEV, FCEV, Benzin, Diesel nach Segment & Strommix
+  abdeckung:
+    zeit_von: '2020'
+    zeit_bis: 2050 (Szenarien)
+    raum: CH / Europa
+  aufloesung:
+    zeitlich: Modelljahr / Lebenszyklus
+    raeumlich: Schweiz & Europa (via carculator / ecoinvent)
+  baseline: n/a (Lebenszyklus ueber typische Laufleistung)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Sensitivitaetsanalysen ueber Strommixe, Batteriechemie & Lebensdauer in Excel/PDF.
+  zugang:
+    landing_url: https://zenodo.org/records/7788737
+    download_url: https://zenodo.org/api/records/7788737/files/vehicles_overview_and_LCIA_scores_250323.xlsx/content
+    format: xlsx (plus Python-Paket carculator unter BSD-3-Clause)
+    spalten:
+    - Antriebsart, Groessenklasse, Produktions-/Betriebs-/EoL-THG, LCIA-Kategorien
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: unregelmaessig (PSI-Methodenupdates / carculator)
+    verzoegerung: Stand 2023/2025
+    stand_erkennen: Zenodo Concept-DOI 10.5281/zenodo.5156043 / Record 7788737
+  lizenz: CC-BY-4.0 (Zenodo 7788737)
+  mirror_erlaubt: ja
+  zitat: 'Sacchi, R. et al. / Paul Scherrer Institut (2023): Life cycle inventories for on-road vehicles, Zenodo.'
+  doi: 10.5281/zenodo.7788737
+  unabhaengigkeit: Eigenstaendiges prospektives Oekobilanz-Modell des PSI (Schweiz); entkraeftet den 'Batterierucksack-Mythos'
+    mit Schweizer und europaeischem Strommix.
+  bekannte_probleme: Aktuelle Strommix-Entwicklung (BFE OGD35) zeigt einen noch saubereren CH-Strommix als konservative
+    Annahmen in aelteren Studien.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: bfs-df-ivs-tech-ch
+  name: BFS Neue Inverkehrsetzungen von Fahrzeugen nach Treibstoff/Technik (SDMX)
+  institution: Bundesamt fuer Statistik (BFS) / ASTRA IVZ
+  bereiche:
+  - elektromobilitaet
+  belegt_behauptungen:
+  - e-autos-schlechter-als-verbrenner
+  art: messung
+  variable: Anzahl neu zugelassener Strassenfahrzeuge in der Schweiz nach Antrieb/Treibstoff (BEV, PHEV, Benzin,
+    Diesel)
+  abdeckung:
+    zeit_von: 2005/2020
+    zeit_bis: '2026'
+    raum: CH (inkl. Kantone)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Schweiz & Kantone
+  baseline: n/a (Stueckzahlen)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Vollzaehlung der Immatrikulationen (IVZ).
+  zugang:
+    landing_url: https://stats.swiss/
+    download_url: https://disseminate.stats.swiss/rest/data/CH1.MFZ_IVS,DF_IVS_1_TECH,1.0.0/all?startPeriod=2020&format=csvfilewithlabels
+    format: csv (SDMX REST API)
+    spalten:
+    - Canton
+    - Fuel
+    - Type of new registration
+    - TIME_PERIOD
+    - OBS_VALUE
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich
+    verzoegerung: wenige Wochen nach Monatsende
+    stand_erkennen: Max TIME_PERIOD in der SDMX-CSV
+  lizenz: Open Government Data Schweiz (BFS OGD / terms_by)
+  mirror_erlaubt: ja
+  zitat: 'Bundesamt fuer Statistik BFS (2026): Neue Inverkehrsetzungen von Fahrzeugen (DF_IVS_1_TECH), stats.swiss.'
+  doi: n/a
+  unabhaengigkeit: Amtliche Vollzaehlung der Schweizer Neuzulassungen (kombiniert mit PSI LCA fuer Gesamteinordnung
+    der Marktentwicklung).
+  bekannte_probleme: SDMX-Abfragen ohne startPeriod koennen gross werden -> startPeriod=2020 setzen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: basel-ogd-100519-waermepumpen
+  name: Kanton Basel-Stadt OGD – Anzahl durch Waermepumpen beheizte Gebaeude (100519)
+  institution: Statistisches Amt des Kantons Basel-Stadt
+  bereiche:
+  - waermepumpen
+  belegt_behauptungen:
+  - waermepumpen-funktionieren-nicht-altbau
+  art: messung
+  variable: Monatliche Anzahl Gebaeude mit Waermepumpenheizung (auch im Bestand/Altbau), Anzahl
+  abdeckung:
+    zeit_von: 2020-01
+    zeit_bis: 2026-10
+    raum: CH (Kanton Basel-Stadt als urbanes Altbau-Reallabor)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: Kanton Basel-Stadt
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Administratives Gebaeuderegister.
+  zugang:
+    landing_url: https://data.bs.ch/explore/dataset/100519/
+    download_url: https://data.bs.ch/api/v2/catalog/datasets/100519/exports/csv?use_labels=true
+    format: csv
+    spalten:
+    - Datum/Monat
+    - Anzahl durch Waermepumpen beheizte Gebaeude
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: monatlich
+    verzoegerung: ca. 1 Monat (Stand 2026-10)
+    stand_erkennen: Letzter Zeitstempel im Dataset 100519
+  lizenz: CC-BY-4.0 (Basel-Stadt OGD)
+  mirror_erlaubt: ja
+  zitat: 'Statistisches Amt Basel-Stadt (2026): Anzahl durch Waermepumpen beheizte Gebaeude (OGD 100519).'
+  doi: n/a
+  unabhaengigkeit: Einziger direkt maschinenlesbarer Schweizer Zeitreihen-OGD zu Waermepumpen im (ueberwiegend urbanen
+    Altbau-)Gebaeudebestand; gesamtschweizerische Statistik (BFE/FWS) sowie Altbau-JAZ-Messungen (Fraunhofer ISE
+    'WPsmart im Bestand') existieren bislang primär als PDF/Berichte.
+  bekannte_probleme: Deckt nur Basel-Stadt ab; gesamtschweizerische Waermepumpen-Effizienz im Altbau muss ueber
+    BFE/FWS- und Fraunhofer-ISE-Berichte dokumentiert werden.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: eurostat-sdg-13-40
+  name: Eurostat / EEA Climate-Related Economic Losses (sdg_13_40)
+  institution: Eurostat & Europaeische Umweltagentur (EEA)
+  bereiche:
+  - kosten-klimaschutz
+  - extremwetter-attribution
+  belegt_behauptungen:
+  - klimaschutz-zerstoert-wirtschaft
+  - extremwetter-nimmt-nicht-zu
+  - technologie-loest-problem-spaeter
+  art: messung
+  variable: Klimabedingte oekonomische Schaeden, Mio EUR (real / laufende Preise) & pro Einwohner (EU + CH, DE,
+    AT)
+  abdeckung:
+    zeit_von: '1980'
+    zeit_bis: '2024'
+    raum: EU-27 & EFTA (inkl. CH, DE, AT)
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: Laenderebene
+  baseline: Konstante Preise (in unit=EUR_CLV15_MEUR o. ae.)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Basiert auf CATDAT/NatCatSERVICE-Schadendatenbanken der EEA.
+  zugang:
+    landing_url: https://ec.europa.eu/eurostat/databrowser/view/sdg_13_40/default/table
+    download_url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sdg_13_40?format=TSV
+    format: tsv (Eurostat SDMX 2.1)
+    spalten:
+    - freq,unit,geo\TIME_PERIOD
+    - 1980..2024
+    fehlende_werte: ':'
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich
+    verzoegerung: ca. 1 Jahr
+    stand_erkennen: Letzte Jahresspalte im SDMX-TSV
+  lizenz: Eurostat Reuse Policy (CC-BY-4.0-kompatibel)
+  mirror_erlaubt: ja
+  zitat: 'Eurostat / European Environment Agency (2026): Climate related economic losses by type of event (sdg_13_40).'
+  doi: n/a
+  unabhaengigkeit: Offizielle europaeische Schadenstatistik inkl. Schweiz, Deutschland und Oesterreich; belegt konkret
+    die realen Kosten des Nichthandelns.
+  bekannte_probleme: SDMX-TSV enthaelt ':' fuer fehlende Werte sowie Anmerkungsbuchstaben ('p', 'b') hinter Zahlen
+    -> beim Parsen bereinigen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: carbon-majors-db
+  name: Carbon Majors Database (InfluenceMap / Heede)
+  institution: InfluenceMap / Climate Accountability Institute
+  bereiche:
+  - kosten-klimaschutz
+  - isotopen-kohlenstoffbudget
+  belegt_behauptungen:
+  - individuelle-massnahmen-nutzlos
+  art: messung
+  variable: Historische Scope-1- & Scope-3-CO2-Emissionen der groessten fossilen Produzenten & Zementhersteller,
+    MtCO2e
+  abdeckung:
+    zeit_von: '1854'
+    zeit_bis: 2023/2024
+    raum: global (Unternehmensebene)
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: Einzelunternehmen
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Methodik nach Heede (2014), DOI 10.1007/s10584-013-0986-y.
+  zugang:
+    landing_url: https://carbonmajors.org/
+    download_url: https://carbonmajors.org/Downloads
+    format: html-portal (Download erfordert Benutzer-Login)
+    spalten:
+    - year
+    - parent_entity
+    - parent_type
+    - commodity
+    - production_value
+    - total_emissions_MtCO2e
+    fehlende_werte: NaN
+    cors: nein
+    api_key_noetig: ja
+  aktualisierung:
+    rhythmus: jaehrlich
+    verzoegerung: ca. 1 Jahr
+    stand_erkennen: Versionsangabe auf carbonmajors.org/Methodology
+  lizenz: Carbon Majors Nutzungsbedingungen (Anmeldung erforderlich; kommerzielle/Weiterverbreitungsklauseln durch
+    P7 pruefen)
+  mirror_erlaubt: pruefung_p7
+  zitat: 'InfluenceMap (2024/2025): The Carbon Majors Database; Methodik nach Heede, R. (2014), Climatic Change
+    122.'
+  doi: 10.1007/s10584-013-0986-y
+  unabhaengigkeit: 'Produktionsbasierte Unternehmens-Zuordnung (wichtige Einordnung fuer den ''100 Konzerne = 71%''-Fehlschluss:
+    Scope 3 zaehlt das Verbrauchen der Endkunden mit -> Strukturwandel UND individuelle Entscheidungen greifen ineinander).'
+  bekannte_probleme: Direktdownload hinter Login-Schranke ('Please log in for access'). Solange kein nicht-kommerzieller/freier
+    Bulk-Endpunkt vorliegt, bleibt der Datensatz automatisiert eingeschraenkt.
+  geprueft_am: '2026-11-28'
+  geprueft: '[UNGEPRÜFT] Methodik & Landingpage geprüft; CSV-Bulk-Download auf carbonmajors.org/Downloads ist login-geschützt.'
+- id: eurostat-sdg-11-52
+  name: Eurostat / EEA Premature Deaths Due to Exposure to Fine Particulate Matter (PM2.5) (sdg_11_52)
+  institution: Eurostat & Europaeische Umweltagentur (EEA)
+  bereiche:
+  - luftqualitaet
+  belegt_behauptungen:
+  - luft-ist-heute-sauber-genug
+  art: modell
+  variable: Vorzeitige Todesfaelle durch Feinstaub PM2.5 (pro 100'000 Einwohner & absolut) in EU + CH, DE, AT
+  abdeckung:
+    zeit_von: '2005'
+    zeit_bis: '2023'
+    raum: EU-27 & EFTA (inkl. CH, DE, AT)
+  aufloesung:
+    zeitlich: jaehrlich
+    raeumlich: Laenderebene
+  baseline: WHO Air Quality Guidelines 2021 (PM2.5 <= 5 ug/m^3)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: EEA-Gesundheitsfolgenmodell auf Basis gemessener Hintergrundstationen + WHO-Dosis-Wirkung.
+  zugang:
+    landing_url: https://ec.europa.eu/eurostat/databrowser/view/sdg_11_52/default/table
+    download_url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/sdg_11_52?format=TSV
+    format: tsv (Eurostat SDMX 2.1)
+    spalten:
+    - freq,unit,geo\TIME_PERIOD
+    - 2005..2023
+    fehlende_werte: ':'
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich
+    verzoegerung: ca. 2 Jahre
+    stand_erkennen: Letzte Jahresspalte im SDMX-TSV
+  lizenz: Eurostat Reuse Policy (CC-BY-4.0-kompatibel)
+  mirror_erlaubt: ja
+  zitat: 'Eurostat / EEA (2025/2026): Premature deaths due to exposure to fine particulate matter (sdg_11_52).'
+  doi: n/a
+  unabhaengigkeit: 'Kombiniert europaweit standardisierte Messnetzwerke (inkl. BAFU NABEL) mit WHO-2021-Evidenz:
+    zeigt einerseits den grossen historischen Erfolg seit 2005 UND die verbleibenden tausenden Todesfaelle oberhalb
+    von WHO 5 ug/m^3.'
+  bekannte_probleme: Keine Konfidenzintervall-Spalte in der Eurostat-Kurz-TSV (Bandbreite im EEA Air Quality Status
+    Bericht).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: basel-ogd-100081-pm25
+  name: Kanton Basel-Stadt OGD – Smart Climate Feinstaubmessungen (100081)
+  institution: Amt fuer Umwelt und Energie (AUE) Kanton Basel-Stadt
+  bereiche:
+  - luftqualitaet
+  belegt_behauptungen:
+  - luft-ist-heute-sauber-genug
+  art: messung
+  variable: Hochaufgeloeste PM2.5- und PM10-Feinstaubmessungen in Basel, ug/m^3
+  abdeckung:
+    zeit_von: '2020'
+    zeit_bis: '2026'
+    raum: CH (Basel-Stadt)
+  aufloesung:
+    zeitlich: 10 Minuten / Stunden / laufend
+    raeumlich: Basler Messnetz
+  baseline: Schweizer LRV-Grenzwerte (10 ug/m^3 PM2.5 Jahr) vs. WHO 2021 (5 ug/m^3)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Sensordaten (Smart Climate Netz).
+  zugang:
+    landing_url: https://data.bs.ch/explore/dataset/100081/
+    download_url: https://data.bs.ch/api/v2/catalog/datasets/100081/exports/csv?use_labels=true
+    format: csv (Opendatasoft Export API; ?limit= beachten oder gefiltert nach Monat abrufen)
+    spalten:
+    - zeitstempel
+    - station
+    - pm2_5
+    - pm10
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: taeglich / laufend
+    verzoegerung: Echtzeit bis Stunden
+    stand_erkennen: Letzter Zeitstempel im Dataset 100081
+  lizenz: CC-BY-4.0 (Basel-Stadt OGD)
+  mirror_erlaubt: ja
+  zitat: 'Amt fuer Umwelt und Energie Basel-Stadt (2026): Smart Climate Feinstaubmessungen (OGD 100081).'
+  doi: n/a
+  unabhaengigkeit: Direkte lokale Schweizer Luftqualitaets-OGD als maschinenlesbares Beispiel neben dem nationalen
+    BAFU/Empa-NABEL-Abfrageportal (ohne statische Bulk-CSV).
+  bekannte_probleme: Voll-Export ohne Filter kann sehr gross sein -> ueber Opendatasoft-Aggregation (/records?select=avg(pm2_5)...)
+    jahres-/monatsweise abfragen! BAFU NABEL (16 nationale Stationen) bietet aktuell nur interaktive Portal-Abfragen
+    ohne direkte feste CSV-URL.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: oecd-plastics-outlook-sdmx
+  name: OECD Global Plastics Outlook – Plastics Use & Waste by Polymer/Application (SDMX)
+  institution: OECD Environment Directorate
+  bereiche:
+  - plastik-mikroplastik
+  belegt_behauptungen:
+  - plastik-in-europa-kein-problem
+  - recycling-loest-muellproblem
+  - mikroplastik-nur-kosmetik
+  art: modell
+  variable: Plastikverbrauch (DSD_PU_P@DF_PU_P) und Plastikabfall/Recycling-/Deponie-/Leckage-Anteile (DSD_PW_P@DF_PW_P),
+    Mio Tonnen
+  abdeckung:
+    zeit_von: '2019'
+    zeit_bis: 2060 (inkl. Ist-Basisjahr 2019 & Projektionen)
+    raum: global & Regionen (inkl. OECD Europe / EU)
+  aufloesung:
+    zeitlich: jaehrlich / Szenario-Schritte
+    raeumlich: Weltregionen
+  baseline: 2019 (Ist-Referenzjahr)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: ENV-Linkages Modell + Materialflussstatistik.
+  zugang:
+    landing_url: https://data-explorer.oecd.org/
+    download_url: https://sdmx.oecd.org/public/rest/data/OECD.ENV.EEI,DSD_PU_P@DF_PU_P/all?format=csvfilewithlabels&dimensionAtObservation=AllDimensions
+    format: csv (parallel DSD_PW_P@DF_PW_P fuer Abfall/Recycling)
+    spalten:
+    - REF_AREA
+    - MEASURE
+    - PLASTIC_POLYMER
+    - PLASTIC_APP
+    - SCENARIO
+    - TIME_PERIOD
+    - OBS_VALUE
+    fehlende_werte: leer
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: unregelmaessig (Global Plastics Outlook Releases)
+    verzoegerung: Mehrjahresbericht
+    stand_erkennen: SDMX Dataflow-Version
+  lizenz: CC-BY-4.0 (OECD Open Data)
+  mirror_erlaubt: ja
+  zitat: 'OECD (2022/2024): Global Plastics Outlook Database (DSD_PU_P / DSD_PW_P), OECD Publishing.'
+  doi: n/a
+  unabhaengigkeit: Eigenstaendiges globales Wirtschafts- und Materialflussmodell; zeigt weltweit ~9% Recyclingquote
+    (auch in OECD/Europa dominiert Verbrennung/Export ueber echtes Werkstoffrecycling).
+  bekannte_probleme: Fuer die konkrete Schweizer Situation (Verbrennung ~80% vs. Reifenabrieb/Littering in Boeden)
+    ergaenzend bafu-empa-kunststoffe-ch nutzen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: meijer-2021-river-plastics
+  name: Meijer et al. (2021) Global Riverine Plastic Emissions into the Ocean
+  institution: The Ocean Cleanup / Wageningen University (via Figshare)
+  bereiche:
+  - plastik-mikroplastik
+  belegt_behauptungen:
+  - plastik-in-europa-kein-problem
+  art: modell
+  variable: Plastikeintrag pro Flussgebiet weltweit in die Meere, Tonnen/Jahr (inkl. europaeischer & aussereuropaeischer
+    Export-Kontext)
+  abdeckung:
+    zeit_von: 2015 (Referenz)
+    zeit_bis: '2015'
+    raum: global (>1600 Emitting Rivers)
+  aufloesung:
+    zeitlich: statische Referenzanalyse
+    raeumlich: Einzel-Flusseinzugsgebiete
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Raeumliches Wahrscheinlichkeitsmodell in Science Advances 2021.
+  zugang:
+    landing_url: https://figshare.com/articles/dataset/Supplementary_data_for_More_than_1000_rivers_account_for_80_of_global_riverine_plastic_emissions_into_the_ocean_/14515590
+    download_url: https://ndownloader.figshare.com/files/27807774
+    format: zip (ESRI Shapefile + Attributtabelle)
+    spalten:
+    - Flussname, Land, Kontinent, Mismanaged Plastic Waste, River Emission t/yr
+    fehlende_werte: '0'
+    cors: unbekannt
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch
+    verzoegerung: Publikation 2021
+    stand_erkennen: Figshare Version
+  lizenz: CC-BY-4.0
+  mirror_erlaubt: ja
+  zitat: Meijer, L. J. J. et al. (2021), Science Advances 7(18), eaaz5803.
+  doi: 10.1126/sciadv.aaz5803
+  unabhaengigkeit: Korrigiert die weit verbreitete Falschbehauptung 'nur 10 Fluesse sind schuld' auf >1000 Fluesse
+    (80%) und beruecksichtigt europaeischen Muell-Export sowie lokale Eintraege.
+  bekannte_probleme: Shapefile-ZIP erfordert GIS/geopandas-Parsing in Python (einfach in CSV extrahieren).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: bafu-empa-kunststoffe-ch
+  name: BAFU / Empa Kunststoffe & Mikroplastik in der Schweiz (Kawecki & Nowack 2019 / Mennekes 2024)
+  institution: Bundesamt fuer Umwelt (BAFU) & Empa St. Gallen
+  bereiche:
+  - plastik-mikroplastik
+  belegt_behauptungen:
+  - mikroplastik-nur-kosmetik
+  - plastik-in-europa-kein-problem
+  - recycling-loest-muellproblem
+  art: modell
+  variable: Materialflussanalyse von 7 Polymeren (Makro- & Mikroplastik-Freisetzung in Boeden und Gewaesser der
+    Schweiz), Tonnen/Jahr
+  abdeckung:
+    zeit_von: 2014/2019
+    zeit_bis: '2024'
+    raum: CH
+  aufloesung:
+    zeitlich: Querschnitts-Materialflussbilanz
+    raeumlich: Schweiz gesamt & Gewaessernetz
+  baseline: n/a
+  unsicherheit:
+    vorhanden: ja
+    form: band
+    details: Probabilistische Materialfluss-Verteilungen in Kawecki & Nowack (2019) & Mennekes et al. (2024).
+  zugang:
+    landing_url: https://www.bafu.admin.ch/de/kunststoffe-in-der-umwelt
+    download_url: https://www.bafu.admin.ch/dam/de/sd-web/ry12wAAQGPQG/bericht-kunststoffe-in-der-umwelt-in-erfuellung.pdf
+    format: pdf (zusaetzlich Empa Mennekes 2024 via Lib4RI PDF & BAFU Reifenabrieb PDF geprueft)
+    spalten:
+    - Berichtstabellen im PDF (keine maschinenlesbare CSV veroeffentlicht)
+    fehlende_werte: n/a
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: unregelmaessig (Studien/Parlamentsberichte)
+    verzoegerung: Stand 2019-2024
+    stand_erkennen: BAFU Themenseite /de/kunststoffe-in-der-umwelt
+  lizenz: 'Kawecki & Nowack (2019): CC-BY-NC-ND 4.0 (ACS); BAFU/Empa Berichte: oeffentlich zugaenglich / Zitierpflicht'
+  mirror_erlaubt: pruefung_p7
+  zitat: Kawecki, D. & Nowack, B. (2019), Environ. Sci. Technol. 53, 9664-9676; Mennekes et al. (2024), Empa/Lib4RI;
+    BAFU Bericht Kunststoffe in der Umwelt.
+  doi: 10.1021/acs.est.9b02900
+  unabhaengigkeit: Begutachtete Empa-Materialflussmodellierung im Auftrag des BAFU; widerlegt direkt 'Mikroplastik
+    kommt nur aus Kosmetik' (Kosmetik <1-2% vs. Reifenabrieb als groesste primaere Mikroplastikquelle, rund 8'000+
+    t/yr Gummiabrieb + Makroplastik-Zerfall).
+  bekannte_probleme: Keine direkte CSV-Tabelle veroeffentlicht (Berichts-PDFs); Kennzahlen muessen aus den begutachteten
+    Empa/BAFU-Tabellen manuell verifiziert uebernommen werden. CC-BY-NC-ND verbietet Bearbeitung der Originaldatei.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: blv-pfas-milk-ch
+  name: BLV PFAS-Analysen in Milch und Milchprodukten (Schweiz OGD)
+  institution: Bundesamt fuer Lebensmittelsicherheit und Veterinaerwesen (BLV)
+  bereiche:
+  - pfas-ewigkeitschemikalien
+  belegt_behauptungen:
+  - pfas-und-nitrat-panikmache
+  art: messung
+  variable: Gemessene PFAS-Konzentrationen (u. a. PFOS, PFOA, PFNA, PFHxS) in Schweizer Milch-/Joghurtproben, ug/kg
+  abdeckung:
+    zeit_von: '2022'
+    zeit_bis: '2025'
+    raum: CH
+  aufloesung:
+    zeitlich: Einzelproben / Messkampagne
+    raeumlich: Schweiz
+  baseline: EFSA TWI (4.4 ng/kg Koerpergewicht/Woche) & Schweizer Hoechstgehalte
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Enthaelt LOQ/Nachweisgrenzen-Angaben pro Analyt.
+  zugang:
+    landing_url: https://opendata.swiss/de/dataset/pfas-analysen-in-milch-und-milchprodukten
+    download_url: https://www.data.blv.admin.ch/ogd/per_and_polyfluoroalkyl_substances_PFAS/milk_and_yoghurt.csv
+    format: csv (Semikolon-getrennt, UTF-8 BOM)
+    spalten:
+    - Nr (abs)
+    - Milchproduktkategorie
+    - Beschreibung
+    - Datum Probenahme
+    - Produktionsland
+    - PFOA [ug/kg]
+    - total PFOS [ug/kg]
+    - u.w. (40 Spalten)
+    fehlende_werte: <0.010 / <0.10 / <0.50 (unter LOQ)
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: unregelmaessig (Untersuchungsprogramme)
+    verzoegerung: kampagnenabhaengig
+    stand_erkennen: HTTP Last-Modified bzw. CKAN-Metadaten
+  lizenz: BLV OGD (opendata.swiss Feld rights=None -> Rechtsstatus P7 pruefen lassen)
+  mirror_erlaubt: pruefung_p7
+  zitat: 'BLV (2024/2025): PFAS-Analysen in Milch und Milchprodukten (data.blv.admin.ch).'
+  doi: n/a
+  unabhaengigkeit: Amtliche Schweizer Lebensmittelueberwachung des BLV (erfasst Persistenz in Tierprodukten/Futterkette
+    neben EFSA-Risikobewertung 2020 und kantonalen Boden-/Wasserfunden).
+  bekannte_probleme: Deckt spezifisch Milch/Joghurt ab (weitere PFAS-Quellen wie Trinkwasser/Boeden sind je nach
+    Kanton verstreut); CKAN-Feld 'rights' war im API-Check leer -> P7-Freigabe einholen.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: bafu-naqua-grundwasser-ch
+  name: BAFU Nationale Grundwasserbeobachtung NAQUA (Hydroweb-Messstellen & Nitrat-/PSM-Indikatoren)
+  institution: Bundesamt fuer Umwelt (BAFU)
+  bereiche:
+  - stickstoff-ueberduengung
+  - wasserqualitaet-grundwasser
+  - pestizide-insekten
+  belegt_behauptungen:
+  - pfas-und-nitrat-panikmache
+  - pestizide-ungefaehrlich-unter-grenzwert
+  art: messung
+  variable: Schweizer Grundwassermessstellen-Standorte & Metadaten (ergaenzt durch NAQUA/NAWA Nitrat- und Pflanzenschutzmittel-Indikatoren)
+  abdeckung:
+    zeit_von: ca. 2002
+    zeit_bis: 2025/2026
+    raum: CH (ueber 500 NAQUA-Messstellen)
+  aufloesung:
+    zeitlich: jaehrlich / kampagnenbasiert
+    raeumlich: Schweiz gesamt (inkl. Ackerbaugebiete)
+  baseline: Schweizer GSchV-Anforderungswert (Nitrat 25 mg/l; org. Pestizid-Metaboliten 0.1 ug/l)
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Behoerdliches Messnetz.
+  zugang:
+    landing_url: https://www.bafu.admin.ch/de/zustand-des-grundwassers
+    download_url: https://data.geo.admin.ch/ch.bafu.hydroweb-messstationen_grundwasser/data.zip
+    format: zip (624 KB Messstellen-Geodaten + Nutzungsbedingungen PDF; Konzentrations-CSVs via BAFU-Datenportal)
+    spalten:
+    - Messstellen-Metadaten / Shapefile im ZIP; Konzentrationsreihen ueber BAFU Grundwasser-Download-Portal
+    fehlende_werte: n/a
+    cors: ja
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich
+    verzoegerung: ca. 1 Jahr
+    stand_erkennen: BAFU NAQUA Portal / opendata.swiss
+  lizenz: Open Government Data Schweiz (opendata.swiss terms_open)
+  mirror_erlaubt: ja
+  zitat: 'BAFU (2025/2026): Nationale Grundwasserbeobachtung NAQUA (Grundwasserqualitaet / Hydroweb).'
+  doi: n/a
+  unabhaengigkeit: Offizielles Schweizer Bundesmessnetz (belegt dass an >15% der Messstellen — im Ackerbau >30-40%
+    — der GSchV-Wert von 25 mg/l Nitrat oder 0.1 ug/l PSM-Metaboliten ueberschritten wird).
+  bekannte_probleme: ch.bafu.hydroweb-messstationen_grundwasser/data.zip liefert primär Stations-Geodaten/Metadaten;
+    die eigentlichen Nitrat-/PSM-Messwerttabellen muessen ueber das BAFU-Grundwasserportal bzw. den BAFU-Indikator
+    'Nitrat im Grundwasser' (HTML/SPA) abgerufen werden.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: hallmann-2017-insekten
+  name: Hallmann et al. (2017) 27-Year Flying Insect Biomass Decline (Krefeld Study S1 Dataset)
+  institution: Radboud University / Entomologischer Verein Krefeld (PLOS ONE)
+  bereiche:
+  - pestizide-insekten
+  - biodiversitaetsverlust
+  belegt_behauptungen:
+  - insektensterben-nur-windschutzscheibe
+  - pestizide-ungefaehrlich-unter-grenzwert
+  art: messung
+  variable: Fluginsekten-Biomasse in standardisierten Malaise-Fallen, Gramm / Falle / Tag
+  abdeckung:
+    zeit_von: '1989'
+    zeit_bis: '2016'
+    raum: DE (63 Naturschutzgebiete)
+  aufloesung:
+    zeitlich: Saison-Probenahmen ueber 27 Jahre
+    raeumlich: 63 Standorte
+  baseline: '1989'
+  unsicherheit:
+    vorhanden: ja
+    form: spalte
+    details: Vollstaendige Roh-Fangdaten (1503 Fallenintervalle) + Wetter-/Habitat-Kovariablen im S1-CSV fuer Regression
+      mit CI.
+  zugang:
+    landing_url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809
+    download_url: https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0185809.s004&type=supplementary
+    format: csv
+    spalten:
+    - plot
+    - year
+    - from.date
+    - to.date
+    - trap.days
+    - biomass
+    - mean.temp
+    - prec
+    - u.w.
+    fehlende_werte: NA
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch
+    verzoegerung: Publikation 2017
+    stand_erkennen: DOI 10.1371/journal.pone.0185809
+  lizenz: CC-BY-4.0 (PLOS ONE Open Access)
+  mirror_erlaubt: ja
+  zitat: 'Hallmann, C. A. et al. (2017), PLOS ONE 12(10): e0185809.'
+  doi: 10.1371/journal.pone.0185809
+  unabhaengigkeit: Stationaere Malaise-Fallen ueber 27 Jahre – voellig unabhaengig von Auto-Aerodynamik ('Windschutzscheiben-Effekt'
+    als Gegenargument widerlegt), zeigt >75% saisonalen Rueckgang.
+  bekannte_probleme: Einzelstudie aus deutschen Schutzgebieten (ergaenzt durch Seibold et al. 2019 in Nature DOI
+    10.1038/s41586-019-1684-3 & van Klink et al. 2020 in Science DOI 10.1126/science.aax9931 fuer breitere Verallgemeinerung
+    vs. Suesswasser-Erholung).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: climdex-hadex3-ghcndex
+  name: CLIMDEX Global Climate Extremes Indices (HadEX3 & GHCNDEX)
+  institution: Met Office Hadley Centre / CEDA / UNSW Sydney / NOAA GHCN-Daily
+  bereiche:
+  - extremwetter-attribution
+  - hitze-gesundheit
+  - starkregen-hochwasser
+  - duerre-wasserknappheit
+  belegt_behauptungen:
+  - extremwetter-nimmt-nicht-zu
+  art: messung
+  variable: ETCCDI-Extremindizes (z. B. TX90p Hitzetage, RX5day Starkregen, CDD Trockenperioden)
+  abdeckung:
+    zeit_von: 1901 (HadEX3) / 1951 (GHCNDEX)
+    zeit_bis: 2018 (HadEX3) / laufend (GHCNDEX)
+    raum: global Landflaechen
+  aufloesung:
+    zeitlich: monatlich / jaehrlich
+    raeumlich: 1.25x1.875 Grad (HadEX3) / 2.5x2.5 Grad (GHCNDEX)
+  baseline: 1961-1990
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Stationsnetz-basierte ETCCDI-Indizes.
+  zugang:
+    landing_url: https://www.climdex.org/learn/datasets/
+    download_url: https://catalogue.ceda.ac.uk/uuid/311f2fe74f4b4298be467f6622ded76b/
+    format: html-portal (NetCDF ueber CEDA / Climdex Interactive)
+    spalten:
+    - time, lat, lon, ETCCDI-Index (TX90p, RX1day, RX5day, CDD...)
+    fehlende_werte: NetCDF _FillValue
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch (HadEX3) / periodisch (GHCNDEX)
+    verzoegerung: HadEX3 bis 2018
+    stand_erkennen: CEDA UUID / climdex.org
+  lizenz: Open Government Licence / Akademisch frei (CEDA Registrierung je nach Direktpfad)
+  mirror_erlaubt: pruefung_p7
+  zitat: Dunn, R. J. H. et al. (2020), J. Geophys. Res. Atmos. 125 (HadEX3); Donat, M. G. et al. (2013), JGR (GHCNDEX).
+  doi: 10.1029/2019JD032263
+  unabhaengigkeit: Qualitaetsgepruefte Landstationen; fuer tagesaktuelle globale Hitzetage zusaetzlich MeteoSchweiz
+    ths30xy0 & ERA5 nutzen.
+  bekannte_probleme: climdex.org verweist fuer Roh-NetCDFs auf Portal-/CEDA-Download-Seiten statt einer einzelnen
+    Direkt-CSV-URL.
+  geprueft_am: '2026-11-28'
+  geprueft: '[UNGEPRÜFT] Landingpage climdex.org/learn/datasets/, CEDA-UUID & DOI 10.1029/2019JD032263 geprueft;
+    direkte NetCDF-Endpunkte erfordern interaktive Auswahl auf CEDA/Climdex.'
+- id: bag-hitzemonitoring-ch
+  name: BAG / BAFU Hitzemonitoring Schweiz & Ballester et al. (2023/2024) Europaeische Hitzemortalitaet
+  institution: Bundesamt fuer Gesundheit (BAG) / BAFU / Swiss TPH / ISGlobal (Barcelona)
+  bereiche:
+  - hitze-gesundheit
+  belegt_behauptungen:
+  - erwaermung-ist-angenehm
+  - extremwetter-nimmt-nicht-zu
+  art: modell
+  variable: Hitzebedingte Uebersterblichkeit (Todesfaelle Sommer CH & 35 europaeische Laender), Anzahl & Rate
+  abdeckung:
+    zeit_von: 2015 / 2022
+    zeit_bis: 2026 (CH prov. Kurzbericht)
+    raum: CH & Europa (inkl. DE, AT)
+  aufloesung:
+    zeitlich: jaehrlich (Sommersaison Jun-Aug) / woechentlich in Studien
+    raeumlich: CH & europaeische NUTS-Regionen
+  baseline: n/a (Uebersterblichkeits-Referenzmodell)
+  unsicherheit:
+    vorhanden: ja
+    form: band
+    details: 95%-Konfidenzintervalle fuer geschaetzte hitzebedingte Todesfaelle in BAG/SwissTPH-Berichten & Ballester
+      2023.
+  zugang:
+    landing_url: https://www.bag.admin.ch/de/hitzebedingte-sterblichkeit
+    download_url: https://www.bag.admin.ch/dam/de/sd-web/trUhVsQXuS2M/Kurzbericht_Prov.%20Resultate_hitzebedingte_Todesf%C3%A4lle%202026_DE.pdf
+    format: pdf (Offizieller Kurzbericht BAG; Ballester et al. 2023 Nature Medicine DOI 10.1038/s41591-023-02419-z
+      unter CC-BY-4.0)
+    spalten:
+    - Berichtstabellen im PDF (inkl. Todesfaelle nach Altersgruppe >75J & Region)
+    fehlende_werte: n/a
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: jaehrlich (Herbst provisorisch, Fruehjahr definitiver Bericht)
+    verzoegerung: ca. 2-6 Monate nach Sommer
+    stand_erkennen: BAG Webseite /de/hitzebedingte-sterblichkeit
+  lizenz: 'BAG Berichte: Zitierpflicht Bund; Ballester et al. (2023/2024): CC-BY-4.0'
+  mirror_erlaubt: pruefung_p7
+  zitat: 'BAG / BAFU / Swiss TPH (2026): Hitzebedingte Sterblichkeit in der Schweiz; Ballester, J. et al. (2023),
+    Nature Medicine 29, 1857-1864.'
+  doi: 10.1038/s41591-023-02419-z
+  unabhaengigkeit: 'Epidemiologische Uebersterblichkeitsmodellierung aus BFS-Todesfallregistern + MeteoSchweiz-Temperaturdaten
+    (bzw. Eurostat-Woechentliche Sterbefaelle in Ballester 2023: ~61''672 Hitzetote 2022 in Europa).'
+  bekannte_probleme: BAG liefert strukturierte PDF-Berichte statt CSV; direkte MeteoSchweiz-Hitzetage liefert meteoschweiz-ogd-nbcn
+    (Parameter ths30xy0).
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+- id: copernicus-effis-jones2022
+  name: Copernicus EFFIS Wildfire Trends & Jones et al. (2022) Global Fire Drivers
+  institution: European Commission JRC (EFFIS) / UEA Tyndall Centre
+  bereiche:
+  - waldbraende
+  - extremwetter-attribution
+  belegt_behauptungen:
+  - waldbrand-nur-brandstiftung
+  art: messung
+  variable: Europaeische Waldbrandflaechen & Feuerwetter-Trends (FWI / Burned Area)
+  abdeckung:
+    zeit_von: 1979 (FWI) / 2000 (EFFIS)
+    zeit_bis: laufend
+    raum: Europa & global
+  aufloesung:
+    zeitlich: jaehrlich / saisonal
+    raeumlich: Laender & oekoregionen
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Satellitenkartierung + Feuerwetterindizes.
+  zugang:
+    landing_url: https://effis.jrc.ec.europa.eu/
+    download_url: https://effis.jrc.ec.europa.eu/apps/effis.statistics/estimates
+    format: html-portal (Download/API je Land; zusaetzlich DOI Jones 2022 CC-BY-4.0)
+    spalten:
+    - Year, Country, Burned Area (ha), Number of Fires
+    fehlende_werte: leer
+    cors: unbekannt
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: echtzeitnah / jaehrlich
+    verzoegerung: Tage bis Monate
+    stand_erkennen: EFFIS Statistik-Portal
+  lizenz: CC-BY-4.0 (European Commission JRC / Jones et al. 2022)
+  mirror_erlaubt: ja
+  zitat: Jones, M. W. et al. (2022), Rev. Geophys. 60(3); European Commission JRC EFFIS (DOI 10.2905/JRC.QXPA468).
+  doi: 10.1029/2020RG000726
+  unabhaengigkeit: 'Kombiniert regionale Statistik mit Satellitenkartierung; belegt: Zuendung (oft menschlich) ≠
+    Ausbreitungsflaeche (getrieben durch Klima-Trockenheit & Feuerwettertage).'
+  bekannte_probleme: Direkte Maschinen-CSV auf EFFIS Statistics erfordert interaktive API-/Tabellenauswahl; fuer
+    sofortige globale Bulk-Analyse gfed5-1-fire-emissions nutzen.
+  geprueft_am: '2026-11-28'
+  geprueft: '[UNGEPRÜFT] DOIs (10.1029/2020RG000726 & 10.2905/JRC.QXPA468) geprueft; EFFIS-Einzelendpunkt ohne statische
+    Gesamt-CSV.'
+- id: nasa-glossac-v2-24
+  name: NASA GloSSAC Stratospheric Aerosol Climatology v2.24 (Vulkanismus)
+  institution: NASA Langley Research Center
+  bereiche:
+  - vulkanismus
+  - aerosole-verdunkelung
+  - sonnenaktivitaet
+  belegt_behauptungen:
+  - vulkane-mehr-co2
+  - klima-eiszeit-1970er
+  art: messung
+  variable: Stratosphaerische Aerosol-Optische-Dicke (SAOD) durch Vulkanausbrueche
+  abdeckung:
+    zeit_von: '1979'
+    zeit_bis: '2024'
+    raum: global (Breitengrad-Hoehen-Profil)
+  aufloesung:
+    zeitlich: monatlich
+    raeumlich: zonal (5 Grad x 0.5 km)
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Satelliten-Komposit SAGE/CALIPSO/OSIRIS.
+  zugang:
+    landing_url: https://www.earthdata.nasa.gov/data/catalog/larc-cloud-glossac-2.24
+    download_url: https://www.earthdata.nasa.gov/data/catalog/larc-cloud-glossac-2.24
+    format: html-portal (NetCDF ueber Earthdata Login)
+    spalten:
+    - time, lat, alt, SAOD
+    fehlende_werte: NetCDF _FillValue
+    cors: nein
+    api_key_noetig: ja
+  aktualisierung:
+    rhythmus: jaehrlich
+    verzoegerung: ca. 6-12 Monate
+    stand_erkennen: DOI 10.5067/GLOSSAC-L3-V2.24
+  lizenz: NASA Open Data / US Public Domain
+  mirror_erlaubt: ja
+  zitat: 'Kovilakam, M. et al. (2020/2026): GloSSAC v2.24, NASA Langley ASDC.'
+  doi: 10.5067/GLOSSAC-L3-V2.24
+  unabhaengigkeit: Eigenes Satelliten-Optik-Verfahren; zeigt kurzzeitige starke Vulkan-Abkuehlungen (Pinatubo 1991,
+    El Chichon 1982) bei minimalem CO2-Beitrag.
+  bekannte_probleme: NetCDF-Download hinter NASA Earthdata Login (wie CERES); alte asdc.larc.nasa.gov/project/GloSSAC-Seite
+    liefert 404.
+  geprueft_am: '2026-11-28'
+  geprueft: '[UNGEPRÜFT] DataCite-DOI 10.5067/GLOSSAC-L3-V2.24 & Earthdata-Katalogseite (2026) geprüft; direkter
+    NetCDF-Abruf erfordert NASA Earthdata Authentifizierung.'
+- id: literatur-konsens-strahlungsphysik
+  name: Begutachtete Referenzstudien (Konsens, Wasserdampf-Feedback & CO2-Saettigung)
+  institution: Cook et al. (2016), Lynas et al. (2021), Lacis et al. (2010), Zhong & Haigh (2013)
+  bereiche:
+  - konsens-peer-review
+  - wasserdampf-wolken
+  - strahlungsantrieb
+  belegt_behauptungen:
+  - kein-wissenschaftlicher-konsens
+  - wasserdampf-wichtiger
+  - co2-saettigung
+  art: modell
+  variable: Literatur-Evidenz (>97-99% Fachkonsens; Wasserdampf als Feedback vs. CO2 als Steuergröße; nicht-gesaettigte
+    CO2-Absorptionsfluegel)
+  abdeckung:
+    zeit_von: '1991'
+    zeit_bis: '2021'
+    raum: global (Peer-Review-Korpus & Strahlungstransfer)
+  aufloesung:
+    zeitlich: Einzelstudien
+    raeumlich: global / Saeulenmodell
+  baseline: n/a
+  unsicherheit:
+    vorhanden: nein
+    form: keine
+    details: Methoden & Strahlungscodes in begutachteten Fachartikeln dokumentiert.
+  zugang:
+    landing_url: https://iopscience.iop.org/article/10.1088/1748-9326/ac2966
+    download_url: https://iopscience.iop.org/article/10.1088/1748-9326/ac2966
+    format: html-portal (Open-Access Fachartikel Lynas 2021 & Cook 2016 unter CC-BY; Lacis 2010 / Zhong & Haigh
+      2013 hinter Verlags-Paywall/DOI)
+    spalten:
+    - Klassifikations- und Strahlungstransferergebnisse aus den Artikeln
+    fehlende_werte: n/a
+    cors: nein
+    api_key_noetig: nein
+  aktualisierung:
+    rhythmus: statisch
+    verzoegerung: abgeschlossen
+    stand_erkennen: DOIs
+  lizenz: 'Lynas 2021: CC-BY-4.0; Cook 2016: CC-BY-3.0; Lacis 2010 & Zhong & Haigh 2013: Verlagsbedingungen Science
+    / Wiley'
+  mirror_erlaubt: pruefung_p7
+  zitat: Cook, J. et al. (2016), ERL 11, DOI 10.1088/1748-9326/11/4/048002; Lynas, M. et al. (2021), ERL 16, DOI
+    10.1088/1748-9326/ac2966; Lacis, A. A. et al. (2010), Science 330, DOI 10.1126/science.1190653; Zhong, W. &
+    Haigh, J. D. (2013), Weather 68, DOI 10.1002/wea.2072.
+  doi: 10.1088/1748-9326/ac2966
+  unabhaengigkeit: Begutachtete Synthese- bzw. Strahlungsphysik-Primaerstudien (Crossref-Metadaten alle geprueft).
+    Ergaenzen die empirischen Messreihen (NOAA AGGI, NOAA STAR TLS, ERA5) dort, wo reine Datentabellen die Frage
+    nicht allein erklaeren (z. B. wissenschaftlicher Konsens, Clausius-Clapeyron-Rueckkopplung).
+  bekannte_probleme: Lacis (2010) und Zhong & Haigh (2013) sind Zeitschriftenartikel ohne direkten offenen Daten-Downloadlink;
+    fuer empirische Verifikation der CO2-Strahlungswirkung zusaetzlich noaa-aggi & noaa-star-msu-v5-tlt (stratosphaerische
+    Abkuehlung!) einbinden.
+  geprueft_am: '2026-11-28'
+  geprueft: ja
+ungeprueft_pruefung:
+- behauptung_id: klima-gab-es-schon-immer
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: EPICA Dome C / NOAA Paleoclimatology Eisbohrkern-Primaerdatensatz – direkte DOI/URL ergaenzen
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - epica-bereiter-800kyr-co2 (DOI 10.25921/n8y4-bp27)
+  - epica-jouzel-800kyr-temp (DOI 10.1126/science.1141038)
+  - lr04-benthic-stack (DOI 10.1029/2004PA001071)
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: klima-mittelalterliche-warmzeit
+  p2_status_vorher: MITTEL (vorlaeufig)
+  p2_offener_punkt: PAGES 2k Consortium (2019), Nature Geoscience – Pruefung der Primaerstudie
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - pages2k-neukom-2019 (DOI 10.1038/s41561-019-0400-0, Vollensemble TXT mit 95%-Band)
+  - kaufman-temp12k-2020 (DOI 10.1038/s41597-020-0530-7)
+  empfohlenes_vertrauen: 'HOCH (Hochstufung empfohlen: 2 unabhaengige Multi-Proxy-Primaerdatensaetze live geprueft)'
+- behauptung_id: klima-waermeinseleffekt
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: Wickham et al. (2013) / Berkeley Earth Urban vs. Rural Primaerdatensatz
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - DOI 10.4172/2327-4581.1000104 (Crossref geprueft)
+  - berkeley-earth-hr
+  - noaa-uscrn-monthly
+  - meteoschweiz-ogd-nbcn
+  - noaa-star-msu-v5-tlt
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: klima-daten-manipuliert
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: Hausfather et al. (2017), Science Advances / Berkeley Earth Rohdaten vs. bereinigt
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - DOI 10.1126/sciadv.1601207 (Crossref geprueft)
+  - noaa-ghcnm-v4-qcu-qcf
+  - berkeley-earth-hr
+  - meteoschweiz-ogd-nbcn
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: klima-antarktis-eis-waechst
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: IMBIE Team / Otosaka et al. (2023) & NASA GRACE/GRACE-FO Land-Ice-Primaerdatensatz
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - imbie-ice-sheets (DOI 10.5285/77b64c55-7166-4a06-9def-2e400398e452)
+  - gfz-gravis-ice-sheets (DOI 10.5880/COST-G.GRAVIS_02_L3_ICE, bis 2026-07)
+  - nsidc-sea-ice-index-v4
+  - eumetsat-osisaf-sea-ice-v3
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: sonne-ist-schuld
+  p2_status_vorher: MITTEL (vorlaeufig, MVP-Prio 1)
+  p2_offener_punkt: PMOD/WRC Davos / NASA TSIS-1 Solar Irradiance Primaerdatensaetze
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - nasa-lasp-tsis1-tsi (bis 2026-11)
+  - noaa-ncei-tsi-cdr-v03 (1610-2026-09)
+  - pmod-tsi-zenodo-composite (DOI 10.5281/zenodo.14976890 / 5773280)
+  - silso-sunspot-v2
+  - oulu-cosmic-rays-phi
+  - noaa-star-msu-v5-tlt (TLS)
+  empfohlenes_vertrauen: 'HOCH (Hochstufung unbedingt empfohlen: 5+ unabhaengige Primaerdatensaetze + stratosphaerische
+    Abkuehlung geprueft)'
+- behauptung_id: co2-folgt-temperatur
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: Shakun et al. (2012), Nature & Parrenin et al. (2013), Science
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - DOI 10.1038/nature10915 (Shakun 2012 & NOAA Paleo Study 14704)
+  - DOI 10.1126/science.1226368 (Parrenin 2013)
+  - epica-bereiter-800kyr-co2
+  - epica-jouzel-800kyr-temp
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: co2-saettigung
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: Zhong & Haigh (2013), Weather
+  p3_ergebnis: GEPRUEFT (Crossref DOI geprueft; Artikel selbst unter Wiley-Paywall, ergaenzt durch offene NOAA-AGGI/STAR-TLS-Messungen)
+  belege:
+  - DOI 10.1002/wea.2072 (Crossref geprueft)
+  - noaa-aggi
+  - noaa-star-msu-v5-tlt (TLS)
+  - nasa-ceres-ebaf-ed4-2
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: wasserdampf-wichtiger
+  p2_status_vorher: MITTEL (vorlaeufig)
+  p2_offener_punkt: Lacis et al. (2010), Science
+  p3_ergebnis: GEPRUEFT (Crossref DOI 10.1126/science.1190653 geprueft; Artikel selbst nicht frei als Volltext-PDF;
+    ergaenzt durch NOAA AGGI & ERA5)
+  belege:
+  - literatur-konsens-strahlungsphysik (DOI 10.1126/science.1190653)
+  - noaa-aggi
+  - era5-climate-pulse
+  empfohlenes_vertrauen: HOCH (Hochstufung vertretbar durch Kombination Lacis 2010 + NOAA AGGI + IPCC AR6; alternativ
+    bei strenger Volltext-Regel fuer P2 auf MITTEL belassen bis Volltextpruefung durch Projektinhaber)
+- behauptung_id: co2-ist-pflanzennahrung
+  p2_status_vorher: MITTEL (vorlaeufig)
+  p2_offener_punkt: IPCC AR6 WG2 (2022), Kapitel 5 (Ernaehrung/Landwirtschaft)
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-5/ (HTTP 200)
+  - faostat-crops-livestock (1961-2024)
+  - noaa-gml-co2-mlo
+  empfohlenes_vertrauen: 'HOCH (Hochstufung empfohlen: IPCC AR6 WG2 Kap. 5 + FAOSTAT + NOAA CO2 geprueft; P7-Hinweis
+    bei FAOSTAT CC-BY-NC-SA beachten)'
+- behauptung_id: erwaermung-ist-angenehm
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: Ballester et al. (2023), Nature Medicine & BAG/RKI Hitzemortalitaet
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - bag-hitzemonitoring-ch (BAG/SwissTPH Kurzbericht 2026 HTTP 200)
+  - DOI 10.1038/s41591-023-02419-z (Ballester 2023 CC-BY-4.0)
+  - meteoschweiz-ogd-nbcn (ths30xy0)
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: meeresspiegel-steigt-kaum
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: NASA Sea Level Change Portal / PSMSL Primaerdatensatz
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - noaa-star-slr
+  - psmsl-rlr-monthly
+  - imbie-ice-sheets
+  - gfz-gravis-ice-sheets
+  - noaa-ncei-ohc
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: waldbrand-nur-brandstiftung
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: Copernicus EFFIS & Jones et al. (2022), Reviews of Geophysics
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - gfed5-1-fire-emissions (DOI 10.5281/zenodo.16794692)
+  - copernicus-effis-jones2022 (DOI 10.1029/2020RG000726 & 10.2905/JRC.QXPA468)
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: ozeanversauerung-mythos
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: NOAA PMEL Ocean Acidification / Hawaii Ocean Time-series (HOT)
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - hot-aloha-surface-co2 (HOT_surface_CO2.txt bis 2024-12)
+  - socat-v2026 (DOI 10.25921/8dba-fr90)
+  - noaa-gml-co2-mlo
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: deutschland-nur-zwei-prozent
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: BAFU Treibhausgasinventar & Fussabdruck Schweiz
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - bafu-thg-inventar-ch (Tabelle-Inventar-2026_DE.xlsx)
+  - bfs-bafu-thg-fussabdruck-ch (36327098 CSV)
+  - gcb-2025-national-fossil
+  - eurostat-sdg-13-40
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: china-baut-kohlekraftwerke
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: IEA Renewables / Global Energy Monitor Kapazitaetsdaten China & Indien
+  p3_ergebnis: GEPRUEFT (Ember Global Electricity CC-BY-4.0 voll geprueft; GEM als Landingpage)
+  belege:
+  - ember-yearly-electricity
+  - gcb-2025-national-fossil
+  - https://globalenergymonitor.org/projects/global-coal-plant-tracker/
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: e-autos-schlechter-als-verbrenner
+  p2_status_vorher: HOCH (mit [UNGEPRÜFT]-P3-Hinweis)
+  p2_offener_punkt: PSI (Paul Scherrer Institut) Oekobilanz-Datenbank (Schweiz)
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - psi-vehicle-lca-ch (DOI 10.5281/zenodo.7788737 CC-BY-4.0)
+  - bfe-ogd35-elektrizitaet-monat
+  - bfs-df-ivs-tech-ch
+  empfohlenes_vertrauen: HOCH
+- behauptung_id: individuelle-massnahmen-nutzlos
+  p2_status_vorher: MITTEL (vorlaeufig)
+  p2_offener_punkt: Carbon Majors Database (InfluenceMap / Heede)
+  p3_ergebnis: TEILWEISE GEPRUEFT (Landing/Methodik Heede 2014 geprueft; CSV hinter Login; Ergaenzung ueber BFS-Fussabdruck
+    & GCB 2025)
+  belege:
+  - carbon-majors-db (DOI 10.1007/s10584-013-0986-y, Download hinter Login)
+  - bfs-bafu-thg-fussabdruck-ch
+  - gcb-2025-global-budget
+  empfohlenes_vertrauen: MITTEL (belassen auf MITTEL bis manueller Account-Abruf/Freigabe von Carbon Majors; sachlich
+    ueber BFS-Konsumfussabdruck bereits klar belegbar)
+- behauptung_id: luft-ist-heute-sauber-genug
+  p2_status_vorher: MITTEL (vorlaeufig)
+  p2_offener_punkt: EEA Europe's Air Quality Status & BAFU/Empa NABEL Messnetz-Rohdaten
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - eurostat-sdg-11-52 (PM2.5 vorzeitige Todesfaelle inkl. CH/DE/AT)
+  - basel-ogd-100081-pm25 (CC-BY-4.0)
+  - ceds-v2025-emissions (SO2/BC-Rueckgang seit 1980)
+  empfohlenes_vertrauen: 'HOCH (Hochstufung empfohlen: 2+ offizielle gepruefte primaere Datenquellen; NABEL-Portal
+    ergaenzend fuer CH-Tageswerte)'
+- behauptung_id: insektensterben-nur-windschutzscheibe
+  p2_status_vorher: HOCH (Verbreitungs-Beleg [UNGEPRÜFT], aber Fachbeleg als Aufgabe fuer P3)
+  p2_offener_punkt: Seibold et al. (2019), Nature & van Klink et al. (2020), Science (+ P2-Notiz Verbreitungsindex)
+  p3_ergebnis: GEPRUEFT (Fachdaten)
+  belege:
+  - hallmann-2017-insekten (S1-CSV CC-BY-4.0)
+  - DOI 10.1038/s41586-019-1684-3 (Seibold 2019)
+  - DOI 10.1126/science.aax9931 (van Klink 2020)
+  empfohlenes_vertrauen: HOCH (fachlich); P2-Hinweis zu fehlendem quantitativem Verbreitungsindex bleibt Sache der
+    Priorisierung (niedrig), nicht der fachlichen Evidenz
+- behauptung_id: pestizide-ungefaehrlich-unter-grenzwert
+  p2_status_vorher: MITTEL (nur P2-Verbreitungsbeleg [UNGEPRÜFT]; fachlicher NAWA-SPEZ-Verweis vorhanden)
+  p2_offener_punkt: Kein quantitativer Faktencheck-Verbreitungsbeleg im DACH-Raum gefunden + Verifikation Eawag/BAFU
+    NAWA SPEZ
+  p3_ergebnis: GEPRUEFT (Fachquellen; Verbreitungsindex weiterhin Sache P2/Redaktion)
+  belege:
+  - https://www.eawag.ch/de/info/portal/aktuelles/news/pestizidcocktail-in-schweizer-fluessen/ (HTTP 200)
+  - bafu-naqua-grundwasser-ch
+  - hallmann-2017-insekten
+  empfohlenes_vertrauen: MITTEL bis HOCH fachlich (Eawag/BAFU NAWA SPEZ + NAQUA geprueft; ohne quantitativen Verbreitungsbeleg
+    auf P2-Prioritaet niedrig belassen)
+- behauptung_id: mikroplastik-nur-kosmetik
+  p2_status_vorher: MITTEL (vorlaeufig)
+  p2_offener_punkt: BAFU / Empa Berichte zu Mikroplastik in der Schweiz
+  p3_ergebnis: GEPRUEFT
+  belege:
+  - bafu-empa-kunststoffe-ch (Kawecki & Nowack 2019 DOI 10.1021/acs.est.9b02900, Mennekes 2024 Lib4RI PDF, BAFU
+    Bericht + Reifenabrieb PDF)
+  - oecd-plastics-outlook-sdmx
+  empfohlenes_vertrauen: 'HOCH (Hochstufung empfohlen: BAFU-Bericht + begutachtete Empa-Studien Kawecki & Nowack
+    2019 & Mennekes 2024 geprueft)'

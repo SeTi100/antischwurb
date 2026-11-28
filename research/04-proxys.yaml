@@ -1,0 +1,724 @@
+meta:
+  projekt: antischwurb
+  datei: research/04-proxys.yaml
+  rolle: P4 (Palaeoklimatologie)
+  stand: 2026-11-28
+  pruefstatus: "UNGEPRÜFT - kein Live-Webabruf in diesem Durchlauf; neu eingefuehrte Primaerdatensaetze, DOIs und URLs sind durchgaengig mit [UNGEPRÜFT] markiert und muessen durch P3 verifiziert werden. Bereits in P2 gepruefte Quellen sind entsprechend gekennzeichnet."
+  anzahl_eintraege: 12
+  referenz_taxonomie: "research/01-themen.yaml & research/02-behauptungen.yaml (E-002, E-003, E-004, E-006, E-007)"
+
+proxys:
+
+  - id: eisbohrkerne-gasblasen
+    name: "Eisbohrkerne: Eingeschlossene Gasblasen (CO2, CH4, N2O)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; Primaerdatensaetze im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Neuschnee in der Antarktis wird ueber Jahrzehnte durch darueberliegenden Schnee zu poroesem Firn
+      und schliesslich zu gasdichtem Eis zusammengepresst. In etwa 50 bis 120 Metern Tiefe schliessen
+      sich die Luftkanaele zu winzigen Blasen, die echte Proben der damaligen Luft einschliessen.
+      Im Labor werden diese Gase aus dem Eis geloest und direkt auf CO2, Methan und Lachgas gemessen.
+      Weil sich CO2 weltweit rasch in der Atmosphaere mischt, spiegelt ein staubarmer antarktischer
+      Eiskern den globalen CO2-Gehalt der Erde wider.
+    eichung: >
+      Direkte Laboranalyse (Gaschromatographie, Massenspektrometrie oder Laserspektroskopie) nach
+      trockener mechanischer Extraktion im Vakuum (vermeidet Karbonat-Reaktionen im Schmelzwasser).
+      Gegenprobe ueber direkten Ueberlappungszeitraum 1958–1978 zwischen schneereichen Kernen
+      (Law Dome) und direkten Luftmessungen (Mauna Loa / Suedpol): Uebereinstimmung auf ca. +/- 1 bis 2 ppm.
+    aufloesung: >
+      Stark abhaengig von der Schneefallrate: ca. 10–20 Jahre in kuestennahen Kernen mit viel Schnee
+      (Law Dome), ca. 20–50 Jahre in WAIS Divide, ca. 200–600 Jahre im extrem trockenen Inneren der
+      Ostantarktis (EPICA Dome C, Vostok) waehrend Eiszeiten.
+    datierung_genauigkeit: >
+      Eisalter ueber Jahreslagenzaehlung (junge Schichten), Vulkanhorizonte, 10Be-Spitzen und
+      Eisflussmodelle (Unsicherheit wenige Jahre im Spaetholozaen bis +/- 1 000–6 000 Jahre nahe 800 000 BP).
+      Entscheidend ist die Gas-Eis-Altersdifferenz (Delta-age: Gas ist juenger als umgebendes Eis,
+      ca. 30–40 Jahre in Law Dome bis 2 000–5 000 Jahre in Dome C waehrend Eiszeiten), eingegrenzt ueber
+      Stickstoffisotope (delta-15N) im Firn.
+    grenzen:
+      - "Firn-Glaettung: Offene Luftdiffusion im Firn mittelt jede Blase ueber Jahrzehnte bis Jahrhunderte; sehr kurze mehrjaehrige Spitzen werden in tiefen Ostantarktis-Kernen verwischt (nicht in Law Dome)."
+      - "Delta-age-Unsicherheit: Da Gas juenger ist als das umgebende Eis, erfordert der zeitliche Vergleich zwischen CO2 und Eistemperatur praezise Firn- und delta-15N-Korrekturen."
+      - "Staub-Artefakte in Groenland: Kalkhaltiger Staub im Groenland-Eis kann in-situ zusaetzliches CO2 erzeugen; belastbare CO2-Kurven stammen daher nur aus der Antarktis (CH4 ist in beiden Polen nutzbar)."
+      - "Clathrat-Umwandlung: Unter hohem Druck in grosser Tiefe bilden sich feste Gashydrate, was sorgfaeltige Probenbehandlung erfordert."
+    bestaetigt_durch:
+      - synthese-eiskerne-800k-co2
+      - meeressedimente
+      - eisbohrkerne-isotope
+    fehlinterpretationen:
+      - behauptung: co2-folgt-temperatur
+        erklaerung: >
+          Am Ende frueherer Eiszeiten stiessen Erdbahnzyklen zunaechst eine leichte Erwaermung an, woraufhin
+          CO2 aus den Ozeanen freigesetzt wurde. Der frueher oft zitierte 800-Jahres-Verzug war jedoch
+          grossenteils eine Folge von Delta-age-Unsicherheiten (neuere delta-15N-Datierungen zeigen in der
+          Antarktis einen Verzug unter ~200 Jahren), und ueber 90 Prozent der weltweiten Erwaermung folgten
+          erst nach dem CO2-Anstieg als Rueckkopplungs-Verstaerker.
+      - behauptung: klima-gab-es-schon-immer
+        erklaerung: >
+          Die Behauptung, schnelle natuerliche CO2-Spruenge auf ueber 420 ppm seien im Eis nur weggeglaettet
+          worden, widerspricht hochaufloesenden Kernen (Law Dome, WAIS Divide) sowie der Tatsache, dass
+          ein laengerer Anstieg auf heutige Werte (426,69 ppm im Okt. 2026) selbst in Dome C deutlich
+          sichtbar waere.
+    kombination_mit_messdaten:
+      baseline: "Absolute Einheit ppm (keine Anomalie-Umrechnung noetig)."
+      glaettung: "Messdaten (NOAA Mauna Loa / Global Mean) als Jahresmittel und optional Monatskurve; Eiskern-Aufloesung im Tooltip explizit anzeigen."
+      uebergang: "Zwei getrennte ECharts-Series; sichtbare Ueberlappung Law Dome (bis ~1978) und Mauna Loa (ab 1958) im Fenster 1958–1978 mit markArea hervorheben."
+      skalierung: "Stueckweise lineare 5-Segment-Achse (S1–S5, 800 000 BP bis heute) mit Pflicht-Toggle auf lineare Ansicht."
+      unsicherheitsband: "Analytische Unsicherheit (+/- 1–2 ppm) plus Altersunsicherheit im Tooltip erklaeren."
+    datensaetze:
+      - "epica-dome-c-co2 (EPICA Dome C, NOAA Paleoclimatology / PANGAEA) [UNGEPRÜFT]"
+      - "law-dome-co2 (Law Dome DE08/DE08-2/DSS, CSIRO / NOAA) [UNGEPRÜFT]"
+      - "wais-divide-co2 (WAIS Divide Ice Core, USAP-DC / NOAA) [UNGEPRÜFT]"
+      - "vostok-co2 (Vostok Ice Core, NOAA Paleoclimatology) [UNGEPRÜFT]"
+      - "noaa-gml-mauna-loa-co2 (Direktmessung ab 1958, P2-geprueft)"
+    quellen:
+      - "Bereiter, B. et al. (2015): Revision of the EPICA Dome C CO2 record from 800 to 600 kyr before present. Geophysical Research Letters 42(2). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Parrenin, F. et al. (2013): Synchronous Change of Atmospheric CO2 and Antarctic Temperature During the Last Deglacial Warming. Science 339(6123). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "NOAA Global Monitoring Laboratory (2026): Trends in Atmospheric Carbon Dioxide (Mauna Loa Okt. 2026 = 426,69 ppm), URL: https://gml.noaa.gov/ccgg/trends/ (in P2 am 2026-11-28 geprueft; im aktuellen Durchlauf nicht erneut live abgerufen)."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (in P2 am 2026-11-28 geprueft; im aktuellen Durchlauf nicht erneut live abgerufen)."
+
+  - id: eisbohrkerne-isotope
+    name: "Eisbohrkerne: Wasserisotope (delta-18O, delta-D) fuer Temperatur"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; Primaerdatensaetze im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Wassermolekuele mit den schwereren Isotopen Sauerstoff-18 oder Deuterium kondensieren auf dem Weg
+      vom warmen Meer zu den Polen frueher als leichteres Wasser und regnen unterwegs ab. Je kaelter
+      die Luft auf diesem Weg und ueber dem Eisschild ist, desto weniger schwere Isotope erreichen den
+      Pol und landen im Schnee. Misst man das Isotopenverhaeltnis in jeder Schicht eines Eisbohrkerns,
+      erhaelt man eine langfristige Temperaturkurve fuer die jeweilige Polarregion.
+    eichung: >
+      Raeumliche Eichung ueber heutige Oberflaechentemperaturen und Schnee-Isotopie entlang von
+      Polartransekten, unabhaengig ueberprueft und korrigiert durch Bohrloch-Thermometrie (gespeicherte
+      Waermeleitung tief im Eis) sowie Stickstoff-/Argon-Isotope (delta-15N, delta-40Ar) in Gasblasen
+      bei abrupten Klimaspruengen.
+    aufloesung: >
+      Saisonal bis 1 Jahr in jungen Schichten (obere Jahrhunderte bis Jahrtausende); wegen der starken
+      Eiskompression in grosser Tiefe mehrere Jahrzehnte bis Jahrhunderte im aeltesten Dome-C-Eis
+      (400 000–800 000 BP).
+    datierung_genauigkeit: >
+      Jahreslagenzaehlung in Groenland bis ca. 60 000 Jahre (GICC05, Unsicherheit < 1–3 Prozent);
+      in der Antarktis ueber Eisflussmodelle, Vulkanlagen, 10Be und CH4-Synchronisation auf AICC2012
+      (Unsicherheit typisch +/- 1 000 bis +/- 6 000 Jahre im mittleren Pleistozaen).
+    grenzen:
+      - "Regionales Signal & polare Verstaerkung: Ein Eiskern misst nur Antarktis oder Groenland; wegen polarer Verstaerkung (~1,8–2,2x) entspricht ein Eiszeit-Sprung von ~9–10 Grad C in Dome C nur ca. 4–6 Grad C global."
+      - "Niederschlags-Saisonalitaet: Temperatur wird nur aufgezeichnet, wenn es tatsaechlich schneit; verschobene Schneefall-Jahreszeiten verzerren das Jahresmittel."
+      - "Hoehen- und Quelleneffekte: Aenderungen der Eisschildhoehe, der Meereisgrenze und der Herkunftstemperatur der Luftmassen ueberlagern das lokale Temperatursignal."
+      - "Isotopen-Diffusion: In tiefem, altem Eis wandern Wassermolekuele langsam und glaetten kurzfristige Schwankungen."
+    bestaetigt_durch:
+      - meeressedimente
+      - tropfsteine
+      - synthese-holozaen-12k
+      - synthese-pages2k
+    fehlinterpretationen:
+      - behauptung: klima-gab-es-schon-immer
+        erklaerung: >
+          Abrupte Spruenge von 8–10 Grad C im Groenland-Eis (Dansgaard-Oeschger-Ereignisse) waren
+          regionale Umverteilungen von Waerme im Nordatlantik (waehrend die Antarktis leicht abkuehlte)
+          und kein gleichzeitiger weltweiter Temperaturanstieg wie heute.
+      - behauptung: klima-mittelalterliche-warmzeit
+        erklaerung: >
+          Der haeufig zitierte GISP2-Eiskern aus Zentralgroenland endet im Jahr 1855 (oft falsch als
+          'heute' beschriftet) und bildet zudem nur eine einzelne Polarregion ab, nicht den Weltdurchschnitt.
+      - behauptung: erwaermung-ist-angenehm
+        erklaerung: >
+          Antarktis-Werte (~9–10 Grad C Eiszeit-Differenz) duerfen nicht unskaliert als globale
+          Temperatur gelesen werden; global trennen Eiszeit und Warmzeit nur etwa 4–6 Grad C, was
+          zeigt, wie gravierend bereits +2 Grad C global sind.
+    kombination_mit_messdaten:
+      baseline: "Nicht 1:1 an globale Messreihen (HadCRUT5/GISTEMP) ankleben! Entweder auf eigener lokaler/polarer Y-Achse zeigen oder fuer globale Grafiken globale Synthesen (synthese-holozaen-12k, synthese-pages2k) verwenden."
+      glaettung: "Aufloesung der tiefen Eiskern-Abschnitte (Jahrzehnte bis Jahrhunderte) klar gegen lokale/globale Jahresmessungen abgrenzen."
+      uebergang: "Eigene Series mit eindeutigem Label 'Antarktis (EPICA Dome C, Proxy)' und Hinweis auf polare Verstaerkung."
+      skalierung: "Stueckweise lineare 5-Segment-Achse (S1–S5) oder getrennte Zoom-Ansicht."
+      unsicherheitsband: "Kalibrations- und Hoehenunsicherheit (typisch +/- 1 bis 2 Grad C fuer Eiszeit-Amplituden) als Band anzeigen."
+    datensaetze:
+      - "epica-dome-c-temp (Jouzel et al. 2007, NOAA Paleoclimatology / PANGAEA) [UNGEPRÜFT]"
+      - "ngrip-gisp2-greenland (NGRIP / GISP2, NOAA Paleoclimatology) [UNGEPRÜFT]"
+      - "vostok-temp (Petit et al. 1999, NOAA Paleoclimatology) [UNGEPRÜFT]"
+    quellen:
+      - "Jouzel, J. et al. (2007): Orbital and Millennial Antarctic Climate Variability over the Past 800,000 Years. Science 317(5839). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Veres, D. et al. / Bazin, L. et al. (2013): The Antarctic ice core chronology (AICC2012). Climate of the Past 9. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (in P2 am 2026-11-28 geprueft; im aktuellen Durchlauf nicht erneut live abgerufen)."
+
+  - id: meeressedimente
+    name: "Meeressedimente (Foraminiferen delta-18O, Mg/Ca, Alkenone)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; Primaerdatensaetze im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Auf dem Meeresboden lagern sich ueber Jahrhunderttausende winzige Kalkschalen abgestorbener
+      Mikroorganismen (Foraminiferen) und stabile Fettmolekuele von Kalkalgen (Alkenone) Schicht fuer
+      Schicht ab. Das Sauerstoffisotopenverhaeltnis (delta-18O) in den Schalen zeigt Wassertemperatur
+      und globales Eisvolumen an, waehrend das Magnesium-zu-Calcium-Verhaeltnis (Mg/Ca) fast rein von
+      der Wassertemperatur abhaengt. Alkenone bilden in kaltem Wasser mehr chemische Doppelbindungen,
+      wodurch sich fruehere Meeresoberflaechentemperaturen ueber Millionen Jahre ablesen lassen.
+    eichung: >
+      Kalibrierung anhand globaler moderner Oberflaechensedimente (Core-Tops) und Labor-Kulturen
+      lebender Organismen gegen direkt gemessene Meerwassertemperaturen (typischer Kalibrationsfehler
+      ca. +/- 1,0 bis 1,5 Grad C). Kombination aus Mg/Ca und delta-18O am selben Kern trennt
+      Wassertemperatur von globalem Eisvolumen und Salzgehalt.
+    aufloesung: >
+      In der offenen Tiefsee typisch 500 bis 2 000 Jahre (niedrige Ablagerungsrate von wenigen
+      Zentimetern pro Jahrtausend); in kuestennahen, sauerstoffarmen Becken mit hoher Sedimentation
+      (z. B. Cariaco-Becken) bis auf Jahre bis Jahrzehnte.
+    datierung_genauigkeit: >
+      Fuer die letzten ca. 45 000 Jahre ueber Radiokarbon (14C) mit Korrektur des marinen
+      Reservoireffekts (typisch +/- 100 bis 500 Jahre); fuer aeltere Kerne ueber Magnetfeld-Umkehrungen,
+      Aschelagen und Orbital-Tuning (typisch +/- 4 000 bis 10 000 Jahre).
+    grenzen:
+      - "Bioturbation: Bodenlebende Tiere durchwuehlen die obersten 5–10 cm Schlamm und glaetten schnelle Klimaspruenge unterhalb mehrerer Jahrhunderte komplett weg."
+      - "Mischsignal bei delta-18O: Ohne begleitendes Mg/Ca vermischen sich Temperatur, globales Eisvolumen und lokaler Salzgehalt."
+      - "Oekologische und chemische Stoereffekte: Organismen koennen ihre Lebenstiefe oder Bluetezeit verschieben; in grosser Wassertiefe loest sich Kalk teilweise wieder auf."
+      - "Regionale Meeresstroemungen: Einzelne Sedimentkerne zeigen lokale Auftriebs- oder Stroemungsmuster; erst weltweite Stacks bilden globale Trends ab."
+    bestaetigt_durch:
+      - eisbohrkerne-isotope
+      - eisbohrkerne-gasblasen
+      - tropfsteine
+      - korallen
+      - synthese-holozaen-12k
+    fehlinterpretationen:
+      - behauptung: klima-gab-es-schon-immer
+        erklaerung: >
+          Tiefzeit-Sedimentstacks zeigen tatsaechlich viel waermere Erdzeitalter mit hohem CO2, aber
+          gleichzeitig dutzende Meter hoehere Meeresspiegel, andere Kontinentallagen und geologische
+          Veraenderungsraten ueber Jahrhunderttausende statt Jahrzehnte.
+      - behauptung: ozeanversauerung-mythos
+        erklaerung: >
+          Geologisch langsame CO2-Anstiege wurden durch Gesteinsverwitterung abgepuffert; bei seltenen
+          raschen CO2-Pulsen (z. B. PETM vor 56 Mio. Jahren) dokumentieren Meeressedimente hingegen
+          starke Kalkaufloesung und Aussterbewellen am Meeresboden.
+    kombination_mit_messdaten:
+      baseline: "Fuer globale Vergleiche auf Spaetholozaen / 1850–1900 ueber globale Synthesen (synthese-holozaen-12k) angleichen; Tiefzeit-Stacks (LR04/CENOGRID) besser in eigener Grafik (Phase 3: fruehere-warmzeiten)."
+      glaettung: "Nie einzelne Messjahre ohne Hinweis direkt an einen 1 000-Jahres-Sedimentkern kleben; Aufloesung im Tooltip deutlich anzeigen."
+      uebergang: "Ueber hochaufloesende Holozän-/2000J-Synthesen bruecken, nicht direkt vom Tiefseekern ins 20. Jahrhundert springen."
+      skalierung: "Stueckweise lineare Achse oder logarithmische Tiefzeit-Skala (nur bei Millionen-Jahre-Grafik)."
+      unsicherheitsband: "Breites Band (+/- 1 bis 2 Grad C plus Altersunsicherheit) zwingend sichtbar rendern."
+    datensaetze:
+      - "lr04-benthic-stack (Lisiecki & Raymo 2005, 5,3 Mio. Jahre) [UNGEPRÜFT]"
+      - "snyder-2016-global-temp (Snyder 2016, 2 Mio. Jahre globale Rekonstruktion) [UNGEPRÜFT]"
+      - "cenogrid-westerhold-2020 (Westerhold et al. 2020, 66 Mio. Jahre) [UNGEPRÜFT]"
+      - "lgmr-osman-2021 (Osman et al. 2021, 24 000 Jahre) [UNGEPRÜFT]"
+    quellen:
+      - "Lisiecki, L. E. & Raymo, M. E. (2005): A Pliocene-Pleistocene stack of 57 globally distributed benthic d18O records. Paleoceanography 20(1). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Snyder, C. W. (2016): Evolution of global temperature over the past two million years. Nature 538(7624). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Westerhold, T. et al. (2020): An astronomically dated record of Earth's climate and its predictability over the last 66 million years. Science 369(6509). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+
+  - id: baumringe
+    name: "Baumringe (Ringbreite, maximale Spaetholzdichte MXD, stabile Isotope)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; Primaerdatensaetze im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Baeume in gemaessigten und kuehlen Regionen bilden jedes Jahr einen neuen Wachstumsring aus hellem
+      Fruehholz und dichterem, dunklem Spaetholz. An kalten Wald- oder Baumgrenzen (z. B. Alpen oder
+      hohe noerdliche Breiten) bestimmt vor allem die Sommertemperatur, wie breit der Ring wird und wie
+      dicht die Zellwaende im Spaetsommer ausfallen (MXD). An trockenen Standorten speichert die
+      Ringbreite stattdessen Niederschlag und Duerren.
+    eichung: >
+      Ueberlappende Muster lebender Baeume, historischer Bauhoelzer und subfossiler Staemme werden
+      jahrgenau kreuzdatiert (Cross-dating). Biologische Alterstrends (junge Baeume wachsen breiter)
+      werden statistisch entfernt (z. B. Regional Curve Standardisation, RCS, zum Erhalt langer Trends);
+      anschliessend Eichung und unabhaengige Verifikation an nahen Wetterstationen des 19./20. Jh.
+    aufloesung: "Exakt 1 Jahr (teilweise saisonal ueber Frueh-/Spaetholz und MXD)."
+    datierung_genauigkeit: "Praktisch +/- 0 Jahre durch Kreuzdatierung ueber mehrere Jahrtausende (in den Alpen und Mitteleuropa lueckenlos > 10 000 Jahre)."
+    grenzen:
+      - "Saisonalitaet: Bilden fast ausschliesslich die Vegetationsperiode (meist Mai–August) ab, kaum Wintertemperaturen."
+      - "Geografische Luecke: Konzentriert auf Nordhalbkugel-Landflaechen; fehlen auf Ozeanen und weitgehend in den immerfeuchten Tropen."
+      - "Stoerfaktoren & Alterstrend: Schaedlinge, Bodenfeuchte, Waldbau und Luftschadstoffe ueberlagern das Signal; ungeeignete Alterstrend-Entfernung kann Jahrtausendtrends daempfen (Segment Length Curse)."
+      - "Divergenzproblem: Ab ca. 1960 reagieren Ringbreiten an einigen noerdlichen Hochbreiten-Standorten schwaecher auf die gemessene Erwaermung (bei MXD deutlich geringer)."
+    bestaetigt_durch:
+      - historische-dokumente-phaenologie
+      - gletscher-ausdehnung
+      - korallen
+      - eisbohrkerne-isotope
+      - seesedimente-pollen
+      - synthese-pages2k
+    fehlinterpretationen:
+      - behauptung: klima-mittelalterliche-warmzeit
+        erklaerung: >
+          Der Vorwurf, Baumring-Studien haetten die Mittelalterliche Warmzeit weggerechnet, ist
+          widerlegt: Moderne RCS-Methoden bewahren Jahrhunderttrends, und globale Multi-Proxy-Synthesen
+          (PAGES 2k) zeigen auch ganz ohne Baumringe, dass die heutige globale Erwaermung das Mittelalter
+          uebertrifft.
+      - behauptung: klima-daten-manipuliert
+        erklaerung: >
+          Der aus gestohlenen E-Mails zitierte Labor-Jargon 'hide the decline' betraf keine gemessenen
+          Temperaturen, sondern das oeffentlich in Fachzeitschriften beschriebene Divergenzproblem
+          einzelner Hochbreiten-Baumringbreiten nach 1960, die die reale Erwaermung unterschaetzten.
+    kombination_mit_messdaten:
+      baseline: "Fuer regionale DACH- oder Nordhalbkugel-Sommergrafiken auf 1961–1990 oder 1850–1900 eichen; fuer globale Jahresmittel nur eingebettet in synthese-pages2k verwenden."
+      glaettung: "Da Baumringe Jahresaufloesung haben, sind sowohl Jahreswerte als auch 30-Jahres-Mittel direkt mit Sommer-Messreihen vergleichbar."
+      uebergang: "Ueberlappungsfenster (typisch 1850–2000) parallel zeigen; bei Verwendung einzelner Hochbreiten-Ringbreiten ab 1960 Divergenzproblem explizit vermerken oder MXD nutzen."
+      skalierung: "Lineare 2 000-Jahres-Achse oder Segment S3–S5 der 800k-Gesamtachse."
+      unsicherheitsband: "Kalibrations-Restfehler plus abnehmende Stichprobenzahl (EPS) in aelteren Jahrhunderten als Band zeigen."
+    datensaetze:
+      - "itrdb-noaa (International Tree-Ring Data Bank, NOAA NCEI) [UNGEPRÜFT]"
+      - "buentgen-alps-europe-2k (Buentgen et al. Alpen/Europa-Sommerrekonstruktion) [UNGEPRÜFT]"
+      - "pages2k-tree-ring-subset (PAGES 2k Consortium 2019) [UNGEPRÜFT]"
+    quellen:
+      - "PAGES 2k Consortium (2019): Consistent multidecadal variability in global temperature reconstructions and simulations over the Common Era. Nature Geoscience 12(8). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Buentgen, U. et al. (2011 / 2021): European summer temperatures from tree rings. Science / Nature Geoscience. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (in P2 am 2026-11-28 geprueft; im aktuellen Durchlauf nicht erneut live abgerufen)."
+
+  - id: korallen
+    name: "Tropische Korallen (Skelett-Geochemie: delta-18O, Sr/Ca, Jahresbaender)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; Primaerdatensaetze im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Steinkorallen in tropischen Flachmeeren bauen jedes Jahr geschichtete Kalkskelette mit sichtbaren
+      Dichtebaendern. Bei waermerem Meerwasser bauen sie weniger Strontium im Verhaeltnis zu Calcium
+      (Sr/Ca) in das Skelett ein. Das Sauerstoffisotopenverhaeltnis (delta-18O) reagiert zusaetzlich
+      auf den Salzgehalt des Wassers und erfasst so auch Niederschlaege und El-Nino-Zyklen.
+    eichung: >
+      Feinstbeprobung entlang der Wachstumsachse und direkte statistische Eichung gegen lokale
+      Meeresoberflaechentemperaturen (Bojen, Schiffe, Satelliten) und Salzgehaltsdaten der letzten
+      Jahrzehnte; gekoppeltes Sr/Ca + delta-18O trennt Temperatur und Hydroklima.
+    aufloesung: "Monatlich bis zweiwoechentlich (hoechste zeitliche Aufloesung unter den marinen Proxys)."
+    datierung_genauigkeit: "In lebenden Kolonien +/- 1 bis 2 Jahre ueber Dichtebaender und saisonale Zyklen; fossile Korallen ueber U-Th-Datierung auf Jahrzehnte bis wenige Jahrhunderte genau."
+    grenzen:
+      - "Kurze kontinuierliche Reihen: Lebende Kolonien decken meist nur 100 bis 400 Jahre lueckenlos ab; aeltere Zeiten nur als punktuelle Zeitfenster."
+      - "Geografische Beschraenkung: Nur tropische und subtropische Flachmeere (< 30 Grad Breite)."
+      - "Biologische und diagenetische Effekte: Individuelle Wachstumsraten ('Vitaleffekte'), nachtraegliche Umkristallisation (Diagenese) und Wachstumsstopps durch Korallenbleichen koennen Werte verfaelschen."
+    bestaetigt_durch:
+      - baumringe
+      - meeressedimente
+      - eisbohrkerne-isotope
+      - synthese-pages2k
+    fehlinterpretationen:
+      - behauptung: klima-mittelalterliche-warmzeit
+        erklaerung: >
+          Tropische Korallen schliessen die Datenluecke der Ozeane, wo Baumringe fehlen, und zeigen
+          als Teil von PAGES 2k, dass der tropische Ozean im Mittelalter nicht global waermer war als heute.
+    kombination_mit_messdaten:
+      baseline: "Ueber gemeinsame Referenzperiode (z. B. 1961–1990) an tropische SST-Messungen (HadISST/ERSST) koppeln oder eingebettet in synthese-pages2k zeigen."
+      glaettung: "Fuer Vergleiche mit Jahresmittel-Messungen saisonalen Zyklus herausrechnen (Anomalien) und auf Jahres- oder 10-Jahres-Mittel aggregieren."
+      uebergang: "Mehrjahrzehntige Ueberlappung im 20. Jahrhundert sichtbar darstellen."
+      skalierung: "Lineare Achse (letzte 400–2 000 Jahre)."
+      unsicherheitsband: "Kalibrations- und Replikationsunsicherheit zwischen Kolonien als Band abbilden."
+    datensaetze:
+      - "coralhydro2k (PAGES CoralHydro2k Database) [UNGEPRÜFT]"
+      - "pages2k-coral-subset (PAGES 2k Consortium 2019) [UNGEPRÜFT]"
+    quellen:
+      - "Walter, R. M. et al. / PAGES CoralHydro2k (2023): The CoralHydro2k database. Earth System Science Data 15. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "PAGES 2k Consortium (2019): Global temperature reconstructions over the Common Era. Nature Geoscience 12(8). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+
+  - id: tropfsteine
+    name: "Tropfsteine / Spelaeotheme (Stalagmiten: delta-18O, delta-13C, U-Th)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; Primaerdatensaetze im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Sickerndes Regenwasser loest Kalk im Gestein und scheidet ihn in Hoehlen Schicht fuer Schicht
+      als Stalagmit wieder ab. Die Sauerstoffisotope (delta-18O) im Kalk speichern Hinweise auf
+      Niederschlagsmenge, Herkunft der Luftmassen und Temperatur, waehrend Kohlenstoffisotope
+      (delta-13C) die Dichte der Vegetation ueber der Hoehle widerspiegeln. Durch radioaktiven
+      Zerfall von eingebautem Uran zu Thorium lassen sich Tropfsteine aussergewoehnlich genau datieren.
+    eichung: >
+      Mehrjaehriges Hoehlen-Monitoring (Regenwasser, Tropfwasser, Hoehlenklima, frische Kalkplaettchen)
+      zur Bestimmung lokaler Transferprozesse; Replikation mehrerer Stalagmiten derselben Hoehle prueft
+      auf kinetische Verdunstungsartefakte.
+    aufloesung: "1 Jahr (bei sichtbaren Jahreslagen) bis mehrere Jahrzehnte."
+    datierung_genauigkeit: >
+      Herausragend genau durch Uran-Thorium-Datierung (U-Th) bis ca. 600 000 Jahre: typisch 0,1 bis 1 Prozent
+      des Alters (unabhaengig von Eisfluss- oder Erdbahnmodellen).
+    grenzen:
+      - "Oft Hydroklima statt reines Thermometer: In vielen Regionen (z. B. Monsungebiete) dominiert die Regenmenge oder Zugbahn von Tiefs das delta-18O-Signal."
+      - "Wachstumsunterbrechungen (Hiatus): Bei extremer Trockenheit oder Permafrost waehrend Eiszeiten stoppt das Tropfsteinwachstum."
+      - "Karst-Glaettung & Kinetik: Wasserverweilzeit im Gestein glaettet kurze Spitzen; rasche Verdunstung in der Hoehle kann Isotope verfaelschen."
+    bestaetigt_durch:
+      - eisbohrkerne-isotope
+      - eisbohrkerne-gasblasen
+      - meeressedimente
+      - synthese-pages2k
+    fehlinterpretationen:
+      - behauptung: klima-gab-es-schon-immer
+        erklaerung: >
+          Der Einwand, alte Klimakurven beruhten bei der Datierung auf Zirkelschluessen, wird durch
+          U-Th-datierte Tropfsteine widerlegt: Sie liefern eine unabhaengige radiometrische Uhr ueber
+          hunderttausende Jahre, die Eiskerne und Meeressedimente bestaetigt.
+    kombination_mit_messdaten:
+      baseline: "Nur temperaturkalibrierte Spelaeotheme (oder im Multi-Proxy-Verbund PAGES 2k) auf Temperaturachsen plotten; hydroklimatische Reihen nicht als globales Thermometer ausgeben."
+      glaettung: "Karst-Speicherzeit (Jahre bis Jahrzehnte) beruecksichtigen."
+      uebergang: "In 800k-Grafiken primaer als unabhaengige Datierungs- und Monsun-/Hydroklima-Referenz oder Teil von PAGES 2k einbinden."
+      skalierung: "Linear (2 000 J.) oder stueckweise linear (S1–S3)."
+      unsicherheitsband: "U-Th-Altersfehler und Signal-Unsicherheit angeben."
+    datensaetze:
+      - "sisal-database (Speleothem Isotopes Synthesis and Analysis, SISAL v3) [UNGEPRÜFT]"
+      - "hululu-sanbao-cave-records (Chinesische Monsun-Spelaeotheme, NOAA Paleoclimatology) [UNGEPRÜFT]"
+    quellen:
+      - "Kaushal, N. et al. / SISAL Working Group (2024): SISALv3: a global speleothem stable isotope and trace element database. Earth System Science Data 16. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Cheng, H. et al. (2016): The Asian monsoon over the past 640,000 years and ice age terminations. Nature 534(7609). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+
+  - id: seesedimente-pollen
+    name: "Seesedimente & Pollen (Warven, Pollenprofile, Zuckmuecken-Larven)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; Primaerdatensaetze im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Am Grund ruhiger Seen lagern sich Jahr fuer Jahr Bluetenstaub (Pollen), mineralischer Schlamm und
+      winzige Kopfkapseln von Zuckmuecken-Larven (Chironomiden) ab. Da verschiedene Pflanzen- und
+      Mueckenarten feste Temperaturansprueche haben, verraten ihre Anteile in jeder Sedimentschicht
+      das damalige regionale Klima. In tiefen, sauerstoffarmen Seen entstehen dabei sogar abzuehlbare
+      Jahresschichten (Warven).
+    eichung: >
+      Statistische Transferfunktionen aus modernen Oberflaechenproben hunderten von Seen entlang
+      heutiger Temperatur- und Hoehengradienten (z. B. Alpenraum und Europa), geeicht an aktuellen
+      Sommertemperaturen (typischer Schaetzfehler ca. +/- 1,0 bis 1,5 Grad C).
+    aufloesung: "1 Jahr in gewarvten Seen; 20 bis 200 Jahre in ungewarvten Sedimentkernen."
+    datierung_genauigkeit: >
+      Warvenzaehlung auf wenige Jahre bis Jahrzehnte genau; sonst Radiokarbon (14C) an Landpflanzenresten
+      und Vulkanaschen (Tephra), typisch +/- 50 bis 300 Jahre im Holozän (Vorsicht vor Hartwassereffekt).
+    grenzen:
+      - "Vegetations-Traegheit (Migration Lag): Pflanzenarten wandern nach einer Erwaermung erst ueber Jahrzehnte bis Jahrhunderte ein und glaetten schnelle Spruenge."
+      - "Menschlicher Einfluss im Spaetholozaen: Rodung, Ackerbau und Weidewirtschaft ab der Jungsteinzeit veraendern Pollenbilder unabhaengig vom Klima."
+      - "Saisonalitaet: Pollen und Chironomiden zeigen vor allem Sommertemperaturen an (zentraler Faktor beim Holozän-Temperatur-Conundrum)."
+      - "Lokale Stoerungen: Hangrutsche, Seepegelschwankungen und Hartwassereffekt bei 14C-Datierung muessen herausgefiltert werden."
+    bestaetigt_durch:
+      - gletscher-ausdehnung
+      - baumringe
+      - tropfsteine
+      - meeressedimente
+      - synthese-holozaen-12k
+    fehlinterpretationen:
+      - behauptung: klima-gab-es-schon-immer
+        erklaerung: >
+          Eine hoehere alpine Waldgrenze im mittleren Holozän (vor ~6 000–9 000 Jahren) belegt
+          waermere Sommer auf der Nordhalbkugel infolge der damaligen Erdbahn, nicht jedoch ein
+          weltweit waermeres Jahresmittel als heute.
+      - behauptung: alpengletscher-waren-frueher-schon-klein
+        erklaerung: >
+          Pollen- und Chironomiden-Daten aus den Alpen ordnen fruehere Warmphasen sauber als langsame,
+          erdbahngetriebene Sommer-Schwankungen ueber Jahrtausende ein – im scharfen Kontrast zum
+          heutigen rasanten, ganzjaehrigen Erwaermungstrend.
+    kombination_mit_messdaten:
+      baseline: "Ueber globale/regionale Synthesen (Temperature 12k) auf Spaetholozaen / 1850–1900 beziehen; Sommer-Bias zwingend kennzeichnen."
+      glaettung: "Nur mit mehrdekadisch bis jahrhundertweise geglaetteten Messwerten oder klar getrennten Jahres-Markern vergleichen."
+      uebergang: "Spaetholozaene Pollenkerne mit starker menschlicher Rodung nicht unkommentiert ins 20. Jahrhundert weiterfuehren."
+      skalierung: "Lineare Holozän-Ansicht (12 000 J.) oder Segment S2 der 800k-Achse."
+      unsicherheitsband: "Transferfunktions-Fehler (+/- 1,0–1,5 Grad C) plus Altersfehler darstellen."
+    datensaetze:
+      - "temperature-12k-database (Kaufman et al. 2020, NOAA Paleoclimatology) [UNGEPRÜFT]"
+      - "neotoma-paleoecology-db (Neotoma Paleoecology Database) [UNGEPRÜFT]"
+      - "alpine-chironomid-holocene (Heiri et al. Alpen-Chironomiden) [UNGEPRÜFT]"
+    quellen:
+      - "Kaufman, D. et al. (2020): Holocene global mean surface temperature, a multi-method reconstruction approach. Scientific Data 7(201). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Heiri, O. et al. (2014 / 2015): Chironomid-based temperature reconstructions in the Alps. Quaternary Science Reviews. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+
+  - id: gletscher-ausdehnung
+    name: "Gletscher-Ausdehnung, Moraenen & subfossiles Holz (inkl. Alpengletscher)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig fuer Holozän-Proxys [UNGEPRÜFT] bis P3; HOCH fuer direkte Messungen ab 19./20. Jh. gemaess P2: GLAMOS 2026, MeteoSchweiz 2026, IPCC AR6 WGI)"
+    prinzip: >
+      Gebirgsgletscher wachsen bei schneereichen Wintern und kuehlen Sommern und schrumpfen bei warmen
+      Sommern. Bei Vorstoessen schieben sie Schuttwälle (Moraenen) auf, die ihren damaligen Hoechststand
+      anzeigen. Schmilzt das Eis heute stark zurueck, kommen oft alte Baumstaemme und Torfschichten
+      zum Vorschein, die belegen, dass diese Hoehenlage frueher zeitweise eisfrei war. Seit dem
+      16./17. Jahrhundert ergaenzen Gemaelde und Karten und ab dem spaeten 19. Jahrhundert direkte
+      Laengen- und Massenbilanzmessungen (in der Schweiz GLAMOS) dieses Archiv.
+    eichung: >
+      Verknuepfung moderner Gletscher-Massenbilanzen (GLAMOS) und Laengenreihen mit homogenisierten
+      alpinen Wetterstationen (MeteoSchweiz ab 1864, GeoSphere Austria Gipfel ab 1851) sowie
+      Gletscherfluss-Modellen; Datierung subfossiler Hoelzer ueber Jahrringe (baumringe) und 14C,
+      Datierung von Moraenenbloecken ueber kosmogene Nuklide (10Be).
+    aufloesung: "Direkte Messungen: 1 Jahr; historische Bildquellen: Jahrzehnte; Holozän-Moraenen und subfossile Hoelzer: punktuelle Zeitfenster (Jahrzehnte bis Jahrhunderte)."
+    datierung_genauigkeit: "Direkte Messungen exakt; subfossile Hoelzer +/- 0 bis 100 Jahre (Jahrringe / 14C); Moraenen ueber 10Be typisch +/- 200 bis 1 000 Jahre."
+    grenzen:
+      - "Reaktionszeit (Traegheit): Grosse Gletscher (z. B. Grosser Aletschgletscher) reagieren erst Jahrzehnte verzoegert auf Temperaturtrends; kleine Gletscher innerhalb weniger Jahre."
+      - "Mischsignal Temperatur + Niederschlag: Viel Winterschnee kann warme Sommer teilweise abfedern."
+      - "Bulldozer-Effekt (Ueberpraegung): Spaetere grosse Vorstoesse (v. a. Kleine Eiszeit um 1850) zerstoeren oder ueberdecken aeltere, kleinere Moraenen."
+      - "Keine kontinuierliche Jahresreihe vor ~1850: Subfossile Hoelzer liefern nur Mindest-Rueckzugsphasen einzelner Gletscher."
+    bestaetigt_durch:
+      - baumringe
+      - seesedimente-pollen
+      - historische-dokumente-phaenologie
+    fehlinterpretationen:
+      - behauptung: alpengletscher-waren-frueher-schon-klein
+        erklaerung: >
+          Einzelne Paesse und Gletscherzungen waren im mittleren Holozän und teils zur Roemerzeit
+          kleiner als im kuehlen 19. Jahrhundert. Entscheidend sind Tempo und Ursache: Natuerliche
+          Schwankungen dauerten Jahrhunderte, waehrend die Schweizer Gletscher heute durch die globale
+          CO2-Erwaermung allein seit 2021 fast 20 Prozent ihres Volumens verloren haben (GLAMOS 2026).
+      - behauptung: klima-waermeinseleffekt
+        erklaerung: >
+          Hochalpine Gletscher bis ueber 3 800 m ue. M. liegen weit abseits jeder Stadt – ihr rapider
+          Massenverlust bestaetigt die Erwaermung voellig unabhaengig von staedtischen Thermometern.
+    kombination_mit_messdaten:
+      baseline: "Fuer DACH-Grafik (MVP: regional-dach-klima-gletscher) kumulative Massenbilanz oder Gesamtvolumen (km3, z. B. relativ zu 1900 oder 2000) zeigen; Holozän-Stände nur als datierte Marker/Zeitfenster, nicht als durchgezogene Linie interpolieren."
+      glaettung: "Direkte Jahres-Massenbilanzen (GLAMOS) als Balken + kumulative Kurve; Holozän-Funde als diskrete Ereignis-Balken mit Alters-Fehlerbalken."
+      uebergang: "Klare Trennung zwischen 'Rekonstruktion (Moraenen/Holzfunde)' vor ~1850/1880 und 'Messung (GLAMOS / OeAV / WGMS)' ab spaetem 19. Jahrhundert."
+      skalierung: "Fuer MVP-DACH-Grafik lineare Achse ab 1850/1900; Holozän-Kontext als eigene Zusatz-Timeline oder umschaltbare 10 000-Jahres-Ansicht."
+      unsicherheitsband: "Volumen- und Massenbilanz-Unsicherheit (GLAMOS/WGMS) plus Altersfehler bei 14C/10Be-Funden darstellen."
+    datensaetze:
+      - "glamos-swiss-glaciers (GLAMOS Schweizer Gletschermessnetz, P2-geprueft)"
+      - "wgms-fluctuations-of-glaciers (World Glacier Monitoring Service, Univ. Zuerich) [UNGEPRÜFT]"
+      - "oeav-gletscherbericht (Oesterreichischer Alpenverein) [UNGEPRÜFT]"
+      - "holocene-alpine-glacier-wood (Holzhauser / Joerin / Nicolussi / Schimmelpfennig Alpen-Holozän) [UNGEPRÜFT]"
+    quellen:
+      - "GLAMOS / Schweizer Gletschermessnetz (23.09.2026): Annual mass balance of Swiss glaciers in 2025/2026 (fast 20 % Volumenverlust seit 2021; noch 42,6 km3 Eis; >30 km3 weniger als 2000), URL: https://doi.glamos.ch/pubs/annualrep/annualrep_2026.pdf (in P2 am 2026-11-28 geprueft; im aktuellen Durchlauf nicht erneut live abgerufen)."
+      - "MeteoSchweiz (2026): Homogene Messreihen ab 1864 & Nullgradgrenze (+200 bis +700 m seit >150 Jahren), URL: https://www.meteoschweiz.admin.ch/klima/grundlagen-fuer-die-klimaanalyse-daten-und-methoden/homogene-messreihen-ab-1864.html (in P2 am 2026-11-28 geprueft; im aktuellen Durchlauf nicht erneut live abgerufen)."
+      - "Joerin, U. E., Stocker, T. F., & Schluechter, C. (2006) / Holzhauser, H. et al. (2005): Holocene glacier fluctuations in the Swiss Alps. The Holocene. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+
+  - id: historische-dokumente-phaenologie
+    name: "Historische Dokumente & Phaenologie (Weinlese, Bluetezeiten, Chroniken)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; historische Primaerdatensaetze im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Lange vor der Erfindung moderner Wetterstationen notierten Menschen verlaesslich den Beginn der
+      Weinlese, die Vollbluete von Kirsch- oder Kastanienbaeumen sowie das Zufrieren von Seen und
+      Haefen. Da Pflanzenwachstum und Eisbildung direkt von den Temperaturen der vorangehenden Wochen
+      und Monate abhaengen, spiegeln diese historischen Kalenderdaten das fruehere Wetter und Klima wider.
+      Ergaenzend werden historische Witterungschroniken quellenkritisch in genormte Temperaturskalen
+      (z. B. Pfister-Indizes) uebersetzt.
+    eichung: >
+      Direkte Regression der dokumentierten Ereignisdaten (Tag des Jahres) oder Witterungsindizes
+      gegen instrumentelle Temperaturreihen ueber lange gemeinsame Ueberlappungsperioden von oft
+      100 bis 200 Jahren; Beruecksichtigung lokaler Urbanisierung (z. B. in Kyoto oder Genf).
+    aufloesung: "Exakt 1 Jahr (saisonal bzw. monatsgenau fuer das jeweilige Ereignis)."
+    datierung_genauigkeit: "Praktisch +/- 0 Jahre nach sorgfaeltiger Umrechnung zwischen Julianischem und Gregorianischem Kalender sowie Aussortierung spaeterer Abschreibfehler."
+    grenzen:
+      - "Kulturelle und landwirtschaftliche Faktoren: Veraenderte Rebsorten, Anbautechniken und Qualitaetsziele beeinflussen Weinlesetermine unabhaengig vom Klima."
+      - "Urbanisierung: Historische Stadtbaeume (z. B. Genf, Kyoto) erfordern Korrektur des lokalen Waermeinseleffekts."
+      - "Saisonalitaet & Selektivitaet: Erfassen meist Fruehjahr oder Sommer, nicht das Gesamtjahr; Chronisten berichten bevorzugt ueber Extreme."
+      - "Geografische Beschraenkung: Fast nur Europa und Ostasien mit jahrhundertelanger Schriftkultur."
+    bestaetigt_durch:
+      - baumringe
+      - gletscher-ausdehnung
+      - synthese-pages2k
+    fehlinterpretationen:
+      - behauptung: klima-mittelalterliche-warmzeit
+        erklaerung: >
+          Weinbau im mittelalterlichen England oder Norddeutschland beweist kein globales
+          Temperaturmaximum, sondern hing stark von Handel, klosterlichem Bedarf und anderen
+          Qualitaetsanspruechen ab; heute waechst dort erneut Wein, und die globale Temperatur liegt
+          deutlich hoeher.
+      - behauptung: klima-daten-manipuliert
+        erklaerung: >
+          Bluehende Kirsch-, Apfel- und Kastanienbaeume lassen sich nicht nachtraeglich 'manipulieren':
+          Die um zwei bis drei Wochen verfruehte Bluete und Weinlese bestaetigt die Erwaermung in
+          DACH und Ostasien voellig unabhaengig von Wetterstationen.
+      - behauptung: dach-erwaermt-sich-kaum
+        erklaerung: >
+          Mehr als hundertjaehrige Schweizer und deutsche phaenologische Reihen (z. B. Kastanie Genf,
+          Apfelbluete) belegen alltagsnah die deutliche Verschiebung der Jahreszeiten im Alpen- und DACH-Raum.
+    kombination_mit_messdaten:
+      baseline: "Entweder direkt in Original-Einheit 'Tag des Jahres' (intuitiv fuer Laien!) neben lokalen Fruehjahrs-/Sommertemperaturen (zweite Y-Achse) oder als geeichte Temperatur-Anomalie relativ zu 1850–1900."
+      glaettung: "Einzeljahre als Punkte plus 30-Jahres-Laufmittel, damit starke Jahres-Schwankungen (Wetter) vom Klimatrend getrennt bleiben."
+      uebergang: "Bei fortlaufenden Reihen (Genf, Kyoto, DWD-Apfelbluete) nahtlose Fortsetzung bis heute mit klarer Kennzeichnung von Sorten-/Urbanisierungs-Hinweisen."
+      skalierung: "Lineare Achse (z. B. ab 800 CE fuer Kyoto, ab 1500/1800 fuer Europa/CH)."
+      unsicherheitsband: "Streuung der Einzeljahre bzw. Kalibrations-Konfidenzband zeigen."
+    datensaetze:
+      - "kyoto-cherry-blossom (Aono & Kazui, ab 812 CE) [UNGEPRÜFT]"
+      - "meteoschweiz-phaenologie-genf (MeteoSchweiz, Kastanie Genf ab 1808 / Kirschbluete Liestal) [UNGEPRÜFT]"
+      - "dwd-phaenologie (DWD Phaenologisches Beobachtungsnetz) [UNGEPRÜFT]"
+      - "euro-climhist-pfister (Pfister / Euro-Climhist Mitteleuropa) [UNGEPRÜFT]"
+      - "burgundy-grape-harvest (Labbé et al. 2019, Beaune ab 1354) [UNGEPRÜFT]"
+    quellen:
+      - "Aono, Y. & Kazui, K. (2008): Phenological data series of cherry tree flowering in Kyoto, Japan, and its application to reconstruction of springtime temperatures since the 9th century. International Journal of Climatology 28(7). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Labbé, T. et al. (2019): The longest homogeneous series of grape harvest dates, Beaune 1354–2018. Climate of the Past 15. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Pfister, C. & Wanner, H. (2021): Climate and Society in Europe: The Last Thousand Years. Haupt Verlag. ISBN/DOI: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+
+  - id: synthese-eiskerne-800k-co2
+    name: "Synthese: Antarktisches 800 000-Jahre-CO2-Komposit (mehrere Eisbohrkerne)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; Komposit-Primärdatei im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Fuer eine lueckenlose 800 000-Jahre-CO2-Kurve fuehren Fachleute die jeweils genauesten Abschnitte
+      mehrerer antarktischer Eisbohrkerne (u. a. Law Dome, WAIS Divide, Siple Dome, TALDICE, EDML,
+      Vostok und EPICA Dome C) auf einer einheitlichen Zeitskala zusammen. So verbindet das Komposit
+      die extrem hohe zeitliche Aufloesung junger Kuestenkerne mit der gewaltigen Zeitspanne des
+      zentralantarktischen Eises.
+    eichung: >
+      Inter-Labor-Kalibrierung zwischen Messgruppen (Bern, Grenoble, Scripps u. a.), Synchronisation
+      auf die gemeinsame Zeitskala AICC2012 sowie direkte Kontrolle ueber das Ueberlappungsfenster
+      1958–1978 mit den instrumentellen NOAA-/Scripps-CO2-Messungen.
+    aufloesung: "Variabel ueber die Zeit: ~10–20 Jahre im Spaetholozaen (Law Dome), ~20–100 Jahre im letzten Eiszeit-Uebergang (WAIS/EDML), ~200–600 Jahre in den tiefsten Abschnitten (EPICA Dome C)."
+    datierung_genauigkeit: "Wenige Jahre im Spaetholozaen bis +/- 1 000–6 000 Jahre nahe 800 000 BP (AICC2012)."
+    grenzen:
+      - "Variable zeitliche Aufloesung: Aeltere Abschnitte sind staerker geglaettet als juengere; Datenpunkt-Abstand im Tooltip offenlegen."
+      - "Kleine systematische Offsets (1–2 ppm) zwischen verschiedenen Kernen und Extraktionsmethoden muessen im Komposit beruecksichtigt werden."
+    bestaetigt_durch:
+      - eisbohrkerne-gasblasen
+      - eisbohrkerne-isotope
+      - meeressedimente
+    fehlinterpretationen:
+      - behauptung: klima-gab-es-schon-immer
+        erklaerung: >
+          Das Komposit widerlegt die Behauptung, heutige CO2-Werte laegen im Rahmen natuerlicher
+          Eiszeit-Schwankungen: 800 000 Jahre lang bewegte sich CO2 zwischen ~170 und 300 ppm; heute
+          (426,69 ppm im Okt. 2026) liegt der Wert weit darueber und steigt ~100-mal schneller an.
+      - behauptung: co2-folgt-temperatur
+        erklaerung: >
+          Im Zusammenspiel mit globalen Temperatur-Synthesen (Shakun et al. 2012) zeigt das Komposit,
+          dass CO2 am Ende der Eiszeiten zwar nicht der Erstausloeser war, aber den Hauptteil der
+          weltweiten Erwaermung verstaerkte.
+    kombination_mit_messdaten:
+      baseline: "Absolute Einheit ppm – nahtloser Wertebereich ohne Offset-Umrechnung."
+      glaettung: "Eiskern-Komposit unveraendert bis 1978; direkte Messungen (Mauna Loa / Global Mean) ab 1958 als eigene Series mit Jahresmittel und optional Monatskurve."
+      uebergang: "Ueberlappungsfenster 1958–1978 sichtbar lassen + vertikale markLine 'Beginn direkter CO2-Messungen (1958)'."
+      skalierung: "Stueckweise lineare 5-Segment-Achse (S1–S5, exakt nach grafik_spezifikation_p6) + Ein-Klick-Toggle auf streng lineare 800k-Achse."
+      unsicherheitsband: "Mess- und Komposit-Spannweite (+/- 2 ppm) sowie Hinweis auf Altersunsicherheit in S1."
+    datensaetze:
+      - "antarctic-composite-co2-800k (Bereiter et al. 2015, NOAA NCEI Paleoclimatology) [UNGEPRÜFT]"
+      - "noaa-gml-mauna-loa-co2 (Direktmessung ab 1958, P2-geprueft)"
+    quellen:
+      - "Bereiter, B., Eggleston, S., Schmitt, J., Nehrbass-Ahles, C., Stocker, T. F., Fischer, H., Kipfstuhl, S., & Chappellaz, J. (2015): Revision of the EPICA Dome C CO2 record from 800 to 600 kyr before present. Geophysical Research Letters 42(2), 542–549. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Luethi, D. et al. (2008): High-resolution carbon dioxide concentration record 650,000–800,000 years before present. Nature 453(7193). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "NOAA Global Monitoring Laboratory (2026): Trends in Atmospheric Carbon Dioxide, URL: https://gml.noaa.gov/ccgg/trends/ (in P2 am 2026-11-28 geprueft; im aktuellen Durchlauf nicht erneut live abgerufen)."
+
+  - id: synthese-pages2k
+    name: "Synthese: PAGES 2k Globale Temperaturrekonstruktion (letzte 2 000 Jahre)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – Fachkonsens; PAGES-2k-Primaerdatensatz im aktuellen Lauf [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Das internationale PAGES-2k-Konsortium kombiniert 692 streng qualitaetsgepruefte Proxy-Reihen aus
+      aller Welt (Baumringe, Korallen, Eiskerne, Meeres- und Seesedimente, Tropfsteine, historische
+      Dokumente) zu einer weltweiten Temperaturkurve der letzten 2 000 Jahre. Um methodische
+      Abhaengigkeiten auszuschliessen, wurden sieben voellig unterschiedliche statistische
+      Rekonstruktionsverfahren (inklusive physikbasierter Datenassimilation) parallel angewendet.
+    eichung: >
+      Kalibrierung aller sieben Methoden gegen globale instrumentelle Temperaturdaten (z. B. HadCRUT/Cowtan-Way)
+      im 19. und 20. Jahrhundert mit Kreuzvalidierung; Unsicherheitsband bildet sowohl die Streuung
+      innerhalb jeder Methode als auch zwischen allen sieben Methoden ab.
+    aufloesung: "1 Jahr (mit multidekadischer/30-jaehriger Glättung fuer stabile Vergleiche)."
+    datierung_genauigkeit: "Ueberwiegend jahrgenau (+/- 0 bis wenige Jahre) dank dominanter Anteile aus Baumringen, Korallen, Eiskernen und historischen Reihen."
+    grenzen:
+      - "Raeumliche Unwucht: Mehr Daten auf den Landflaechen der Nordhalbkugel als auf der Suedhalbkugel und den Ozeanen (durch Gewichtung und Datenassimilation teilweise korrigiert)."
+      - "Abnehmende Datendichte rueckwaerts: Vor dem Jahr 1000 CE stehen weniger Reihen zur Verfuegung, wodurch das Unsicherheitsband sichtbar breiter wird."
+      - "Glaettung von Extremjahren: Das Ensemble-Mittel glaettet sehr kurze globale Spitzen staerker als direkte Einzeljahres-Messungen."
+    bestaetigt_durch:
+      - baumringe
+      - korallen
+      - eisbohrkerne-isotope
+      - meeressedimente
+      - seesedimente-pollen
+      - tropfsteine
+      - historische-dokumente-phaenologie
+    fehlinterpretationen:
+      - behauptung: klima-mittelalterliche-warmzeit
+        erklaerung: >
+          PAGES 2k (2019) und die raeumliche Auswertung (Neukom et al. 2019) belegen, dass weder die
+          Mittelalterliche Klimaanomalie noch die Kleine Eiszeit weltweit gleichzeitig stattfanden;
+          einzig die Erwaermung seit dem spaeten 20. Jahrhundert erfasst ueber 98 % der Erde synchron
+          und uebersteigt das Mittelalter klar.
+      - behauptung: klima-gab-es-schon-immer
+        erklaerung: >
+          Der direkte Vergleich von PAGES 2k mit Messreihen seit 1850 zeigt, dass sowohl das Niveau
+          als auch das Tempo der heutigen Erwaermung in den letzten 2 000 Jahren ohne Beispiel sind.
+    kombination_mit_messdaten:
+      baseline: "Einheitlich auf 1850–1900 = 0,0 Grad C umrechnen (Offset von PAGES-2k-Referenz 1961–1990 dokumentiert anwenden)."
+      glaettung: "PAGES 2k als Ensemble-Median + 5.–95.-Perzentil-Band (und optional 30-Jahres-Mittel); Messreihe (HadCRUT5/GISTEMP) zweischichtig mit transparenten Einzeljahren PLUS 30-Jahres-Mittel fuer fairen Vergleich."
+      uebergang: "Ueberlappungszone 1850–2000 sichtbar parallel zeichnen (kein stummes Abschneiden/Ankleben)."
+      skalierung: "Lineare 2 000-Jahres-Ansicht (Standard) sowie eingebettet in Segment S3–S5 der 800k-Gesamtachse."
+      unsicherheitsband: "Volles 5.–95.-Perzentil-Band aller 7 Rekonstruktionsmethoden sichtbar rendern."
+    datensaetze:
+      - "pages2k-2019-global-temp (PAGES 2k Consortium 2019, NOAA NCEI) [UNGEPRÜFT]"
+      - "hadcrut5-global-temp (Direktmessung ab 1850) [UNGEPRÜFT]"
+      - "gistemp-v4-global-temp (Direktmessung ab 1880, P2-geprueft)"
+    quellen:
+      - "PAGES 2k Consortium (2019): Consistent multidecadal variability in global temperature reconstructions and simulations over the Common Era. Nature Geoscience 12(8), 643–649. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Neukom, R. et al. (2019): No evidence for globally coherent warm and cold periods over the preindustrial Common Era. Nature 571(7766), 550–554. DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (in P2 am 2026-11-28 geprueft; im aktuellen Durchlauf nicht erneut live abgerufen)."
+
+  - id: synthese-holozaen-12k
+    name: "Synthese: Holozän- & Eiszeit-Uebergangs-Rekonstruktionen (Temperature 12k, LGMR, Shakun)"
+    datenart: "Rekonstruktion (Proxy)"
+    vertrauen: "MITTEL (vorlaeufig – laufende Fachdebatte zum Mittelholozän-Verlauf; Primaerdatensaetze [UNGEPRÜFT] bis P3-Pruefung)"
+    prinzip: >
+      Diese globalen Synthesen verbinden ueber tausend marine und terrestrische Proxy-Reihen (v. a.
+      Meeressedimente, Seesedimente, Pollen und Eiskerne), um die weltweite Temperatur vom Hoehepunkt
+      der letzten Eiszeit (vor ~21 000 Jahren) ueber die gesamte aktuelle Warmzeit (Holozän, letzte
+      12 000 Jahre) bis zur Industrialisierung nachzuzeichnen. Neuere Ansaetze (z. B. LGMR) koppeln
+      die Proxys zudem ueber Datenassimilation an physikalische Klimamodelle, um saisonale
+      Verzerrungen auszugleichen.
+    eichung: >
+      Kalibrierung der Einzelproxies nach jeweiligem Archiv (Mg/Ca, Alkenone, Pollen/Chironomiden,
+      Eisisotope) und flaechengewichtete globale Aggregation bzw. Datenassimilation mit Anschluss
+      an das Spaetholozaen (1800–1900 CE) und PAGES 2k.
+    aufloesung: "Typisch 100 bis 200 Jahre (Holozän-Mittelwerte in 100-Jahres-Schritten; LGMR 200-Jahres-Schritte)."
+    datierung_genauigkeit: "Typisch +/- 100 bis 500 Jahre (ueberwiegend 14C-datierte Kerne, im Spaetholozaen genauer)."
+    grenzen:
+      - "Holozän-Temperatur-Conundrum: Reine Proxy-Synthesen (Kaufman 2020, Marcott 2013) zeigen vor ~6 500 Jahren ein leicht waermeres Maximum (teils durch Nordhalbkugel-Sommer-Bias), waehrend Datenassimilation (Osman 2021) einen sanfteren Jahresmittel-Verlauf ergibt – diese Spannweite muss offen gezeigt werden."
+      - "Starke zeitliche Glaettung: Zeitschritte von 100–200 Jahren verwischen einzelne warme oder kalte Jahrzehnte."
+      - "Grosse Unsicherheitsbaender: Die globale Spanne betraegt im Mittelholozän und in der letzten Eiszeit mehrere Zehntelgrad bis ueber 1 Grad C."
+    bestaetigt_durch:
+      - meeressedimente
+      - seesedimente-pollen
+      - eisbohrkerne-isotope
+      - gletscher-ausdehnung
+      - synthese-pages2k
+    fehlinterpretationen:
+      - behauptung: klima-gab-es-schon-immer
+        erklaerung: >
+          Auch wenn einzelne reine Sommer-Proxys vor ~6 500 Jahren regional hohe Werte zeigen,
+          liegt das heutige globale Temperaturniveau bereits am oberen Rand oder ueber dem gesamten
+          Holozän – und erreicht diesen Wert um Groessenordnungen schneller als der natuerliche
+          Ausgang aus der letzten Eiszeit.
+      - behauptung: co2-folgt-temperatur
+        erklaerung: >
+          Shakun et al. (2012) zeigen anhand von 80 global verteilten Proxys, dass die weltweite
+          Durchschnittstemperatur beim Uebergang aus der letzten Eiszeit im Gegensatz zur isolierten
+          Antarktis-Kurve erst nach dem Anstieg des atmosphärischen CO2 stark zunahm.
+    kombination_mit_messdaten:
+      baseline: "Referenzperiode 1850–1900 = 0,0 Grad C (Anschluss ueber Spaetholozaen / PAGES 2k)."
+      glaettung: "100- bis 200-Jahres-Aufloesung der Synthese darf niemals direkt mit einem einzelnen Rekordjahr verwechselt werden; Messdaten als 30-Jahres-Mittel PLUS Endpunkt-Marker darstellen."
+      uebergang: "Ueber PAGES 2k (ab 1 CE) zur Messreihe (ab 1850) bruecken; wenn moeglich Kaufman 2020 (Proxy-Median) und Osman 2021 (Datenassimilation) gemeinsam im Unsicherheitsband abbilden."
+      skalierung: "Lineare 12 000-/24 000-Jahres-Ansicht oder Segment S2 der 800k-Gesamtachse."
+      unsicherheitsband: "Volles Konfidenzband (inkl. Methodenstreuung Proxy vs. Datenassimilation) zwingend anzeigen."
+    datensaetze:
+      - "temperature-12k-kaufman-2020 (Kaufman et al. 2020, NOAA Paleoclimatology) [UNGEPRÜFT]"
+      - "lgmr-osman-2021 (Osman et al. 2021, Last Glacial Maximum Reanalysis) [UNGEPRÜFT]"
+      - "shakun-2012-deglacial (Shakun et al. 2012, 80 Proxys 22–7 ka BP) [UNGEPRÜFT]"
+      - "marcott-2013-holocene (Marcott et al. 2013, 73 Proxys) [UNGEPRÜFT]"
+    quellen:
+      - "Kaufman, D. et al. (2020): Holocene global mean surface temperature, a multi-method reconstruction approach. Scientific Data 7(201). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Osman, M. B. et al. (2021): Globally resolved surface temperatures since the Last Glacial Maximum. Nature 599(7884). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+      - "Shakun, J. D. et al. (2012): Global warming preceded by increasing carbon dioxide concentrations during the last deglaciation. Nature 484(7392). DOI: [UNGEPRÜFT], URL: [UNGEPRÜFT], Abrufdatum: nicht abgerufen [UNGEPRÜFT]."
+
+grafik_spezifikation_p6:
+  bibliothek: "Apache ECharts v6.1.0 (gemaess E-005)"
+  zeitformat_intern: "Astronomisches Jahr CE (t = 1950 - BP; z. B. 800 000 BP = -798050, 2026 CE = 2026)"
+  achsen_typ: "Normierte ECharts value-Achse u in [0, 100] mit stueckweise linearer Transformation u = f(t)"
+  segmente_800k_uebersicht:
+    - id: S1
+      anzeige: "800 000 – 20 000 BP"
+      t_min: -798050
+      t_max: -18050
+      u_min: 0
+      u_max: 35
+      breite_prozent: 35
+    - id: S2
+      anzeige: "20 000 BP – 1000 CE"
+      t_min: -18050
+      t_max: 1000
+      u_min: 35
+      u_max: 55
+      breite_prozent: 20
+    - id: S3
+      anzeige: "1000 – 1850 CE"
+      t_min: 1000
+      t_max: 1850
+      u_min: 55
+      u_max: 72
+      breite_prozent: 17
+    - id: S4
+      anzeige: "1850 – 1958 CE"
+      t_min: 1850
+      t_max: 1958
+      u_min: 72
+      u_max: 84
+      breite_prozent: 12
+    - id: S5
+      anzeige: "1958 – maxYear (dynamisch, z. B. 2026)"
+      t_min: 1958
+      t_max: 2026
+      u_min: 84
+      u_max: 100
+      breite_prozent: 16
+  pflicht_presets_linear:
+    - "800 000 Jahre (gestreckte Uebersicht, S1–S5)"
+    - "800 000 Jahre (streng linear – Ehrlichkeitscheck fuer Steigungen)"
+    - "12 000 Jahre (linear, Holozän)"
+    - "2 000 Jahre (linear, PAGES 2k + Messungen)"
+    - "Ab 1850 (linear, instrumentelle Aera)"
+  regeln:
+    - "Kein stillschweigendes Splicing: Proxy- und Messreihen immer als getrennte ECharts-Series mit eigenem Datenart-Badge (E-002)."
+    - "Ueberlappungszonen (1958–1978 fuer CO2; 1850–2000 fuer PAGES 2k) parallel rendern und mit markArea kennzeichnen."
+    - "Jede Segmentgrenze (u = 35, 55, 72, 84) mit gestrichelter markLine, alternierender Segment-Toenung und Hinweis auf Massstabswechsel kennzeichnen."
+    - "LTTB-Sampling in ECharts NICHT auf Konfidenzband-Grenzen oder Uebergangszonen anwenden."
+    - "Tooltip zeigt zwingend: Jahr (CE / v. h.), Wert inkl. Unsicherheitsspanne, Datenart, effektive zeitliche Aufloesung und Kontext-Aenderungsrate."
+    - "Jede Grafik enthaelt das Pflichtmodul 'Was man hier leicht falsch versteht' (Massstabswechsel, Glaettung, Unsicherheitsband, polare Verstaerkung)."

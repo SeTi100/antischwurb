@@ -1,0 +1,1258 @@
+# research/02-behauptungen.yaml
+# Projekt: antischwurb (Arbeitspaket P2 – Korrekturrunde 1/2, Stand: 2026-11-28)
+# Verbindliche Taxonomie: bereich-IDs 100 % aus research/01-themen.yaml (E-003, E-006)
+# Entscheidungen umgesetzt: E-003, E-004, E-006, E-007, E-008, E-009
+# Umfang: 46 Kern-Behauptungen (alle 10 MVP-Bereiche + methoden-datenarten primär abgedeckt)
+# Regel B: vertrauen: HOCH nur bei >= 2 geprüften unabhängigen Fach-/Datenquellen unter quellen.
+#          Verbreitungsstudien (Coan et al., Lamb et al.) stehen ausschließlich in verbreitung.beleg.
+
+behauptungen:
+
+  - id: klima-gab-es-schon-immer
+    bereich: eiszeiten-milankovic
+    sekundaer_bereiche: [globale-temperatur]
+    kern_behauptung: "Das Klima hat sich auf der Erde schon immer gewandelt."
+    varianten:
+      - "Klimawandel ist völlig natürlich, es gab immer Warm- und Eiszeiten."
+      - "Früher war es auf der Erde auch schon wärmer als heute."
+      - "Der Mensch überschätzt seinen Einfluss auf natürliche Klimazyklen."
+    verbreitung:
+      stufe: hoch
+      beleg: "Coan et al. (2021), Scientific Reports 11:22320, DOI: 10.1038/s41598-021-01714-4 (häufigster Einzel-Sub-Claim außerhalb Kat. 4/5: 'natural cycles'), URL: https://ore.exeter.ac.uk/articles/journal_contribution/Computer-assisted_classification_of_contrarian_claims_about_climate_change/29783570; Skeptical Science Rang 1 (4,3 %), URL: https://skepticalscience.com/argument.php?f=percentage; CORRECTIV Klima-Faktenchecks, URL: https://correctiv.org/faktencheck/klima/; klimaaktiv.at Leitfaden Klima-Desinformation, URL: https://www.klimaaktiv.at/klimabildung/klimakommunikation/inhalte-argumente/klima/klima-desinformation-erkennen-und-entkraeften (Abruf: 2026-11-28)."
+    wahrer_kern: "Das Erdklima schwankt tatsächlich seit Millionen Jahren stark durch natürliche Ursachen wie Veränderungen der Erdbahn, Vulkanausbrüche und schwankende Sonnenaktivität."
+    fehlschluss:
+      typ: "Falsche Ursache / Falscher Maßstab"
+      erklaerung: "Dass es früher natürliche Ursachen für Klimawandel gab, schließt den Menschen heute nicht aus – genauso wie natürliche Waldbrände nicht beweisen, dass es keine Brandstiftung gibt. Zudem läuft die heutige Erwärmung viel schneller ab als frühere globale Übergänge."
+    antwort_ein_satz: "Frühere Klimawandel hatten natürliche Auslöser und dauerten meist Jahrtausende, während die heutige Erwärmung viel schneller abläuft und genau zu unseren Treibhausgasen passt."
+    benoetigte_belege:
+      - "Rekonstruktion (Proxy): Globale Temperatur- und CO2-Kurve über 800 000 Jahre aus Eisbohrkernen (z. B. EPICA Dome C) und Holozän-Rekonstruktionen."
+      - "Messung: Globale Temperaturreihen seit 1850 (HadCRUT5, NASA GISTEMP v4, NOAA, Berkeley Earth – Hinweis auf gemeinsame GHCN/ICOADS-Rohdatenbasis) im selben Maßstab."
+      - "Modell + Messung: Vergleich natürlicher Einflüsse allein vs. natürlicher plus menschlicher Einflüsse (IPCC AR6 WGI)."
+    gegen_gegenargumente:
+      - einwand: "Eisbohrkerne sind ungenau und glätten schnelle Sprünge weg."
+        antwort: "Die zeitliche Auflösung ist bekannt und wird als Unsicherheitsband gezeigt; zusätzlich belegen Baumringe, Korallen und Sedimente das schnelle heutige Tempo."
+      - einwand: "Am Ende der letzten Eiszeit gab es auch schnelle Sprünge."
+        antwort: "Bekannte schnelle Sprünge wie die Dansgaard-Oeschger-Ereignisse waren regional (vor allem Nordatlantik) und wurden durch plötzliche Umverteilungen von Wärme ausgelöst, nicht gleichzeitig weltweit."
+    vertrauen: HOCH
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), Summary Volume & Kap. 1, DOI: 10.1017/9781009157896.003, URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "WMO (2026): State of the Global Climate 2025 (2015–2025 wärmste 11 Jahre der Messgeschichte, höchste Energieimbalance seit 65 Jahren), URL: https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025 (Abruf: 2026-11-28)."
+      - "NOAA Global Monitoring Laboratory (2026): Trends in Atmospheric Carbon Dioxide (Mauna Loa, Okt. 2026 = 426,69 ppm), URL: https://gml.noaa.gov/ccgg/trends/ (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] EPICA Dome C / NOAA Paleoclimatology Eisbohrkern-Primärdatensatz – direkte DOI/URL durch P3 ergänzen."
+
+  - id: klima-es-wird-kaelter-wetter
+    bereich: globale-temperatur
+    sekundaer_bereiche: [regional-dach-klima-gletscher]
+    kern_behauptung: "Es schneit doch noch und dieser Sommer war kühl – wo bleibt die Erderwärmung?"
+    varianten:
+      - "Bei uns im April lag Schnee, von Klimaerwärmung merke ich nichts."
+      - "Ein kalter Winter widerlegt die globale Erwärmung."
+      - "Früher nannte man es Erderwärmung, jetzt Klimawandel, weil es nicht wärmer wird."
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 5 ('It's cooling', 3,1 %) und Rang 23 ('It's freaking cold!', 1,3 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 1 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4); CORRECTIV Klima-Faktenchecks, URL: https://correctiv.org/faktencheck/klima/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Einzelne Tage, Wochen oder Jahreszeiten in einer bestimmten Region können auch heute noch sehr kalt und schneereich sein."
+    fehlschluss:
+      typ: "Verwechslung von Wetter und Klima / Rosinenpickerei"
+      erklaerung: "Wetter beschreibt kurzfristige Zustände an einem Ort, Klima den Durchschnitt über mindestens 30 Jahre und große Räume. Ein kalter Tag in Mitteleuropa sagt nichts über den weltweiten Langzeittrend aus."
+    antwort_ein_satz: "Einzelne kalte Tage oder Wochen an einem Ort sind Wetter, während der Klimawandel beschreibt, dass die weltweite Durchschnittstemperatur über Jahrzehnte steigt."
+    benoetigte_belege:
+      - "Messung: Tägliche lokale Wetterdaten vs. 30-Jahres-Mittel (MeteoSchweiz, DWD, GeoSphere Austria)."
+      - "Messung + Reanalyse (nicht unabhängig von eingespeisten Messdaten): Globale Temperatur-Anomaliekarte (NASA GISTEMP / ERA5) an einem kalten Tag in Europa, die gleichzeitige Hitze anderswo zeigt."
+      - "Messung: Verhältnis neuer Hitzerekorde zu neuen Kälterekorden weltweit über Jahrzehnte."
+    gegen_gegenargumente:
+      - einwand: "Ihr habt den Begriff von Erderwärmung auf Klimawandel geändert, weil die Daten nicht passen."
+        antwort: "Beide Begriffe werden seit Jahrzehnten in der Fachliteratur verwendet; 'Klimawandel' fasst neben der Erwärmung auch Folgen wie veränderten Regen und Eisverlust zusammen."
+    vertrauen: HOCH
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "WMO (2026): State of the Global Climate 2025, URL: https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025 (Abruf: 2026-11-28)."
+      - "Umweltbundesamt (UBA) auf DWD-Basis (30.03.2026): Trends der Lufttemperatur (alle 10 wärmsten Jahre seit 1881 im 21. Jh.), URL: https://www.umweltbundesamt.de/daten/umweltzustand-trends/klima/trends-der-lufttemperatur (Abruf: 2026-11-28)."
+
+  - id: klima-mittelalterliche-warmzeit
+    bereich: holozaen-2000-jahre
+    sekundaer_bereiche: [globale-temperatur]
+    kern_behauptung: "Im Mittelalter war es wärmer als heute – Grönland war damals grün."
+    varianten:
+      - "Zur Römerzeit und im Mittelalter wuchs Wein in Nordeuropa, also ist heute nichts besonders."
+      - "Die Hockeyschläger-Kurve hat die Mittelalterliche Warmzeit einfach wegrechnen lassen."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 16 ('Hockey stick is broken', 1,6 %), Rang 27 ('Medieval Warm Period was warmer', 1,1 %) und Rang 40 ('Greenland was green', 0,8 %), URL: https://skepticalscience.com/argument.php?f=percentage (Abruf: 2026-11-28)."
+    wahrer_kern: "Zwischen etwa 950 und 1250 war es in einigen Regionen rund um den Nordatlantik zeitweise milder als in den darauffolgenden Jahrhunderten; Teile Südgrönlands waren damals wie heute im Sommer an der Küste grün."
+    fehlschluss:
+      typ: "Regionaler mit globalem Trend verwechselt"
+      erklaerung: "Regionale Wärme im Nordatlantik trat nicht überall auf der Welt gleichzeitig auf. Im weltweiten Durchschnitt war das Mittelalter kühler als die letzten Jahrzehnte."
+    antwort_ein_satz: "Die milde Phase im Mittelalter betraf vor allem Teile des Nordatlantiks zu unterschiedlichen Zeiten, während die Erde heute weltweit gleichzeitig wärmer ist als damals."
+    benoetigte_belege:
+      - "Rekonstruktion (Proxy): PAGES 2k globale Temperaturrekonstruktion der letzten 2000 Jahre mit Unsicherheitsband."
+      - "Messung: Instrumentelle globale Temperaturreihe seit 1850 direkt an PAGES 2k angeschlossen."
+      - "Rekonstruktion (Proxy, regional): Räumliche Karten, wann im Mittelalter welche Weltregion ihr Maximum erreichte."
+    gegen_gegenargumente:
+      - einwand: "Die bekannte Hockeyschläger-Studie von 1998 hatte Rechenfehler."
+        antwort: "Die ursprüngliche Studie war ein früher Meilenstein; dutzende spätere, unabhängige Rekonstruktionen mit viel mehr Daten (wie PAGES 2k) bestätigen das Grundbild sogar deutlicher."
+    vertrauen: MITTEL
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] PAGES 2k Consortium (2019), Nature Geoscience – vorläufig MITTEL bis P3-Prüfung der Primärstudie."
+
+  - id: klima-erwaermungspause
+    bereich: globale-temperatur
+    sekundaer_bereiche: [ozeanwaerme]
+    kern_behauptung: "Seit einigen Jahren erwärmt sich die Erde gar nicht mehr."
+    varianten:
+      - "Von 1998 bis 2012 gab es eine Erwärmungspause."
+      - "Seit 2016 steigen die Temperaturen nicht weiter."
+      - "Die globale Temperatur stagniert trotz steigendem CO2."
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 9 ('It hasn't warmed since 1998', 1,9 %) und Rang 51 ('Global warming stopped in 1998...', 0,6 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 1 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4) (Abruf: 2026-11-28)."
+    wahrer_kern: "Die jährliche globale Durchschnittstemperatur steigt nicht wie eine gerade Linie, sondern schwankt von Jahr zu Jahr deutlich, vor allem durch das Wetterphänomen El Niño und La Niña im Pazifik."
+    fehlschluss:
+      typ: "Rosinenpickerei (Startpunkt-Wahl)"
+      erklaerung: "Wählt man ein außergewöhnlich heißes El-Niño-Jahr (wie 1998 oder 2016) als Startpunkt und betrachtet nur wenige Jahre, entsteht scheinbar eine flache Linie – obwohl der langfristige Trend weiter nach oben zeigt und die Ozeane ununterbrochen Wärme aufnehmen."
+    antwort_ein_satz: "Wenn man gezielt ein besonders heißes Ausnahmejahr als Startpunkt wählt, wirkt ein kurzer Zeitraum flach, aber über Jahrzehnte und besonders in den Ozeanen steigt die Wärme stetig weiter."
+    benoetigte_belege:
+      - "Messung: Globale Jahresmitteltemperatur (NASA GISTEMP v4 / HadCRUT5 / NOAA – Hinweis auf gemeinsame GHCN/ICOADS-Basis), mit interaktivem Startjahr-Vergleich."
+      - "Messung (unabhängiges Messsystem): Wärmeinhalt der Ozeane 0–2000 m (Argo-Bojen / NOAA NCEI Ocean Heat Content) als kontinuierliche Kurve ohne Pause."
+    gegen_gegenargumente:
+      - einwand: "Aber Klimaforscher haben selbst über den 'Hiatus' diskutiert."
+        antwort: "Ja, die vorübergehend langsamere Erwärmung der Luftoberfläche um 2000–2012 wurde intensiv untersucht und durch Ozean-Wärmeaufnahme sowie Lücken in arktischen Messdaten erklärt; seitdem wurden die Rekorde deutlich übertroffen."
+    vertrauen: HOCH
+    quellen:
+      - "NOAA NCEI (2026): Global Ocean Heat and Salt Content (0–700 m & 0–2000 m, 1955–2025, Argo/World Ocean Database), URL: https://www.ncei.noaa.gov/access/global-ocean-heat-content/ und CDR: https://www.ncei.noaa.gov/products/climate-data-records/global-ocean-heat-content (Abruf: 2026-11-28)."
+      - "NASA GISS (14.06.2025): GISTEMP v4 Uncertainty Analysis (Observational Ensemble), URL: https://data.giss.nasa.gov/gistemp/uncertainty/ (Abruf: 2026-11-28)."
+      - "WMO (2026): State of the Global Climate 2025 (2015–2025 wärmste 11 Jahre der Messgeschichte), URL: https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025 (Abruf: 2026-11-28)."
+
+  - id: ozeane-kuehlen-ab
+    bereich: ozeanwaerme
+    sekundaer_bereiche: [globale-temperatur]
+    kern_behauptung: "Die Ozeane nehmen gar keine Wärme auf – Messungen zeigen, dass sich die Meere abkühlen."
+    varianten:
+      - "Die Argo-Bojen haben eine Abkühlung der Ozeane gemessen."
+      - "Die Energiebilanz der Erde ist stabil, es gibt keine gespeicherte Überschusswärme."
+    verbreitung:
+      stufe: niedrig
+      beleg: "Skeptical Science ('Oceans are cooling' / 'Mystery of the Vanishing Ocean Heat' auf Basis früher, 2007 korrigierter Drucksensor-Fehler), URL: https://skepticalscience.com/cooling-oceans-intermediate.htm und https://skepticalscience.com/Mystery-of-the-vanishing-ocean-heat.html (Abruf: 2026-11-28)."
+    wahrer_kern: "Eine frühe Auswertung von Ozean-Messdaten um 2006 (Lyman et al.) zeigte kurzzeitig eine scheinbare Abkühlung, und regionale Meeresoberflächen schwanken durch El Niño und Strömungen tatsächlich stark."
+    fehlschluss:
+      typ: "Veralteter Datenstand (korrigierter Messfehler als Beweis genutzt)"
+      erklaerung: "Die scheinbare Abkühlung um 2003–2005 beruhte auf fehlerhaften Tiefensensoren einzelner früher Bojen und XBT-Sonden – die Autoren korrigierten dies bereits 2007 selbst. Das heute über 3 000 Bojen umfassende globale Argo-Messnetz bis 2 000 m Tiefe misst einen ungebrochenen Anstieg des ozeanischen Wärmeinhalts; laut WMO (2026) nehmen die Meere jährlich etwa das 18-Fache des weltweiten menschlichen Energieverbrauchs an Überschusswärme auf."
+    antwort_ein_satz: "Die scheinbare Abkühlung in frühen Bojen-Daten war ein rasch behobener Sensorfehler: Tausende autonome Argo-Tauchbojen messen heute, dass die Weltmeere bis in 2 000 Meter Tiefe unaufhörlich riesige Mengen Wärme speichern."
+    benoetigte_belege:
+      - "Messung: Globaler Wärmeinhalt der Ozeane 0–700 m und 0–2000 m seit 1955 mit Fehlerbändern (NOAA NCEI World Ocean Database / Argo)."
+      - "Messung (unabhängig): Erd-Energieimbalance (WMO State of the Global Climate / NASA CERES) und thermosterischer Meeresspiegelanstieg."
+    gegen_gegenargumente:
+      - einwand: "Vor 2003 gab es doch gar keine Argo-Bojen – die alten Daten sind nur geraten!"
+        antwort: "Die älteren Schiffssonden (XBT, 0–700 m ab 1955) hatten tatsächlich größere Unsicherheitsbänder, die deshalb auch breiter eingezeichnet werden; seit dem vollen Ausbau von Argo ab ca. 2005 sind die Messfehler stark geschrumpft und der steile Anstieg hält an."
+    vertrauen: HOCH
+    quellen:
+      - "NOAA NCEI (2026): Global Ocean Heat and Salt Content (0–700 m & 0–2000 m, 1955–2025, mit Standardfehlern), URL: https://www.ncei.noaa.gov/access/global-ocean-heat-content/basin_heat_data.html und CDR: https://www.ncei.noaa.gov/products/climate-data-records/global-ocean-heat-content (Abruf: 2026-11-28)."
+      - "WMO (2026): State of the Global Climate 2025 (höchste Energieimbalance in 65 Jahren; Ozean absorbiert ca. 18× den jährlichen weltweiten menschlichen Energieverbrauch), URL: https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025 (Abruf: 2026-11-28)."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+
+  - id: klima-waermeinseleffekt
+    bereich: waermeinseleffekt-messdaten
+    sekundaer_bereiche: [globale-temperatur]
+    kern_behauptung: "Die steigenden Temperaturen kommen nur daher, dass Messstationen heute in wachsenden Städten stehen."
+    varianten:
+      - "Beton und Asphalt heizen die Thermometer auf, nicht das Klima."
+      - "Auf dem Land wird es gar nicht wärmer."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 26 ('It's Urban Heat Island effect', 1,2 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 5 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4) (Abruf: 2026-11-28)."
+    wahrer_kern: "Städte sind durch versiegelte Flächen, Gebäude und Abwärme tatsächlich oft spürbar wärmer als ihr ländliches Umland – besonders nachts (städtischer Wärmeinseleffekt)."
+    fehlschluss:
+      typ: "Falsche Ursache / Ausblenden unabhängiger Daten"
+      erklaerung: "Der städtische Wärmeinseleffekt ist seit Jahrzehnten bekannt und wird in Klimareihen korrigiert. Entscheidend ist: Reine Landstationen, Ozeanbojen, Alpengletscher (z. B. GLAMOS) und Satelliten weit weg von jeder Stadt zeigen praktisch denselben Erwärmungstrend."
+    antwort_ein_satz: "Städte sind tatsächlich wärmer als das Umland, aber Messstationen weit auf dem Land, Bojen auf dem Meer und schmelzende Gletscher zeigen genau denselben Erwärmungstrend."
+    benoetigte_belege:
+      - "Messung: Vergleich von nur ländlichen vs. städtischen Messstationen (Berkeley Earth / NOAA USCRN)."
+      - "Messung (unabhängiges Messsystem): Ozean-Wärmeinhalt (NOAA NCEI / Argo) und hochalpine Gletscher-Massenbilanzen (GLAMOS) fernab jeder Stadt."
+    gegen_gegenargumente:
+      - einwand: "Viele Wetterstationen stehen an Flughäfen mit heißen Triebwerken."
+        antwort: "Auch wenn man Flughafen- und Stadtstationen komplett aus dem Datensatz streicht, bleibt die weltweite Erwärmungskurve nahezu unverändert."
+    vertrauen: HOCH
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "NOAA NCEI (2026): Global Ocean Heat and Salt Content (stadtfreie Meeresmessungen 1955–2025), URL: https://www.ncei.noaa.gov/access/global-ocean-heat-content/ (Abruf: 2026-11-28)."
+      - "GLAMOS (23.09.2026): Annual mass balance of Swiss glaciers in 2025/2026 (hochalpiner, stadtfreier Indikator bis 3 800 m ü. M.), URL: https://doi.glamos.ch/pubs/annualrep/annualrep_2026.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] Wickham et al. (2013) / Berkeley Earth Urban vs. Rural Primärdatensatz – DOI/URL durch P3 ergänzen."
+
+  - id: klima-daten-manipuliert
+    bereich: waermeinseleffekt-messdaten
+    sekundaer_bereiche: [methoden-datenarten, globale-temperatur]
+    kern_behauptung: "Die Temperaturdaten werden nachträglich manipuliert, um eine Erwärmung zu erzeugen."
+    varianten:
+      - "Frühere Temperaturen werden künstlich heruntergerechnet."
+      - "Wetterdienste fälschen ihre Messreihen durch 'Homogenisierung'."
+      - "Die roten Wetterkarten im Fernsehen sind bloß Panikmache."
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 7 ('Temp record is unreliable', 2,3 %), URL: https://skepticalscience.com/argument.php?f=percentage; CCDH (2024): The New Climate Denial (Kat. 5 'Science/movement unreliable' +12 Prozentpunkte), URL: https://a.storyblok.com/f/295440642966683/59090f98a9/ccdh-the-new-climate-denial_final.pdf; CORRECTIV Jahresrückblick 2023 (TV-Wetterkarten unter Top-10-Faktenchecks), URL: https://correctiv.org/faktencheck/hintergrund/2023/12/22/klima-kriege-und-ki-das-waren-die-hartnaeckigsten-falschmeldungen-2023/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Historische Temperaturreihen werden tatsächlich nachträglich korrigiert (homogenisiert), wenn z. B. eine Station verlegt, ein Messgerät getauscht oder die Ablesezeit geändert wurde."
+    fehlschluss:
+      typ: "Unterstellung / Verwechslung von Fehlerkorrektur mit Fälschung"
+      erklaerung: "Korrekturen dokumentierter Messbrüche sind Standard in jeder Messtechnik, öffentlich dokumentiert (z. B. bei MeteoSchweiz als direkter Vergleich von Original- und homogenen Reihen ab 1864) und ergeben insgesamt weltweit praktisch dieselbe starke Erwärmung wie die unbearbeiteten Rohdaten."
+    antwort_ein_satz: "Messreihen werden korrigiert, wenn Geräte getauscht oder Stationen verlegt wurden, doch auch die völlig unbearbeiteten Rohdaten zeigen weltweit dieselbe starke Erwärmung."
+    benoetigte_belege:
+      - "Messung: Gegenüberstellung von unbereinigten Rohdaten vs. homogenisierten Daten (MeteoSchweiz Originale vs. homogene Reihen ab 1864; NOAA GHCNm / Berkeley Earth)."
+      - "Messung (unabhängiges Messsystem): Indikatoren ohne Thermometer-Homogenisierung (Gletscherrückgang GLAMOS, Ozean-Wärmeinhalt Argo, Meeresspiegel-Satellitenaltimetrie)."
+    gegen_gegenargumente:
+      - einwand: "Warum muss man alte Daten überhaupt anfassen?"
+        antwort: "Wenn ein Thermometer 1960 von einem sonnigen Dach auf eine schattige Wiese versetzt wurde, entsteht ein künstlicher Sprung, der nichts mit dem Klima zu tun hat – ohne Korrektur wäre die Reihe verzerrt."
+      - einwand: "Aber bei den Wetterkarten im Fernsehen wurden die Farben wirklich geändert!"
+        antwort: "Die Farbskalen mancher TV-Grafiken wurden tatsächlich überarbeitet, um lesbarer zu sein; die gemessenen Gradzahlen dahinter sind jedoch unverändert und frei prüfbar."
+    vertrauen: HOCH
+    quellen:
+      - "MeteoSchweiz (2026): Homogene Messreihen ab 1864 (inkl. Vergleich Original- vs. homogene Reihen), URL: https://www.meteoschweiz.admin.ch/klima/grundlagen-fuer-die-klimaanalyse-daten-und-methoden/homogene-messreihen-ab-1864.html (Abruf: 2026-11-28)."
+      - "NASA GISS (14.06.2025): GISTEMP v4 Uncertainty Analysis (Observational Ensemble), URL: https://data.giss.nasa.gov/gistemp/uncertainty/ (Abruf: 2026-11-28)."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] Hausfather et al. (2017), Science Advances / Berkeley Earth Rohdaten vs. bereinigt – DOI/URL durch P3 ergänzen."
+
+  - id: klima-eiszeit-1970er
+    bereich: aerosole-verdunkelung
+    sekundaer_bereiche: [globale-temperatur, konsens-peer-review]
+    kern_behauptung: "In den 1970er-Jahren haben die Wissenschaftler noch vor einer neuen Eiszeit gewarnt."
+    varianten:
+      - "Erst hieß es Eiszeit, dann Erderwärmung – die Wissenschaft ändert ständig ihre Meinung."
+      - "Damals stand auf dem Spiegel- oder Time-Cover die kommende Eiszeit."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 11 ('Ice age predicted in the 70s', 1,8 %), URL: https://skepticalscience.com/argument.php?f=percentage; Peterson, Connolley & Fleck (2008), BAMS 89(9):1325–1338, DOI: 10.1175/2008BAMS2370.1 (Abruf: 2026-11-28)."
+    wahrer_kern: "Zwischen etwa 1940 und 1970 stagnierten die Temperaturen auf der Nordhalbkugel leicht, und einzelne populäre Zeitschriftenartikel sowie wenige Fachaufsätze diskutierten eine mögliche Abkühlung durch starke Luftverschmutzung (Aerosole) oder langfristige Erdbahnzyklen."
+    fehlschluss:
+      typ: "Rosinenpickerei / Verwechslung von Medienberichten mit Forschungskonsens"
+      erklaerung: "Eine systematische Auswertung begutachteter Klimastudien aus den Jahren 1965 bis 1979 zeigte, dass es keinen wissenschaftlichen Abkühlungskonsens gab – schon damals dominierte die Erwartung einer menschengemachten Erwärmung; die zwischenzeitliche Abkühlung Mitte des 20. Jahrhunderts wird heute durch hohe Schwefelaerosol-Emissionen vor der Luftreinhaltung erklärt."
+    antwort_ein_satz: "Einzelne Zeitschriften schrieben in den 1970er-Jahren über eine mögliche Abkühlung, doch schon damals sagte die große Mehrheit der begutachteten Klimastudien eine Erwärmung voraus."
+    benoetigte_belege:
+      - "Literaturauswertung (Fachartikel): Verhältnis von Fachartikeln 1965–1979 mit Prognose Erwärmung vs. Abkühlung vs. neutral (Peterson et al. 2008)."
+      - "Messung + Modell: Einfluss kühlender Schwefelaerosole 1945–1975 und nachfolgende Aufhellung nach Luftreinhaltungsgesetzen (IPCC AR6 WGI)."
+    gegen_gegenargumente:
+      - einwand: "Aber bekannte Forscher wurden in den Magazinen doch zitiert."
+        antwort: "Einzelne Forscher wiesen auf den kühlenden Effekt von Luftschadstoffen hin, korrigierten ihre Einschätzung aber rasch, als bessere Messungen zeigten, dass der CO2-Effekt langfristig viel stärker wirkt."
+    vertrauen: HOCH
+    quellen:
+      - "Peterson, T. C., Connolley, W. M., & Fleck, J. (2008): The Myth of the 1970s Global Cooling Scientific Consensus. Bulletin of the American Meteorological Society 89(9), 1325–1338, DOI: 10.1175/2008BAMS2370.1, URL: https://journals.ametsoc.org/view/journals/bams/89/9/2008bams2370_1.xml (Abruf: 2026-11-28)."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI, Aerosol-Kühlung Mitte 20. Jh. & Treibhausgas-Antrieb), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+
+  - id: klima-antarktis-eis-waechst
+    bereich: meereis
+    sekundaer_bereiche: [eisschilde]
+    kern_behauptung: "Das Eis in der Antarktis nimmt zu – die Pole schmelzen gar nicht."
+    varianten:
+      - "Die Eismasse am Südpol wächst, also stimmt die Erderwärmung nicht."
+      - "Das Meereis in der Antarktis hatte sogar Rekordhöhen."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 10 ('Antarctica is gaining ice', 1,8 %), URL: https://skepticalscience.com/argument.php?f=percentage; CORRECTIV Klima-Faktenchecks zu Eisschilden, URL: https://correctiv.org/faktencheck/klima/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Das antarktische Meereis (gefrorenes Meerwasser rund um den Kontinent) nahm über einige Jahrzehnte bis etwa 2014 leicht zu, und durch wärmere, feuchtere Luft fällt in Teilen der Ostantarktis zeitweise mehr Schnee."
+    fehlschluss:
+      typ: "Verwechslung von Landeis und Meereis / veralteter Datenstand"
+      erklaerung: "Man muss zwischen schwimmendem Meereis und dem kilometerdicken Landeis auf dem Kontinent unterscheiden. Das antarktische Landeis verliert seit Jahrzehnten Netto-Masse (gemessen u. a. per Schwerkraftsatelliten) und lässt den Meeresspiegel steigen; zudem fiel auch das antarktische Meereis in den letzten Jahren auf historische Tiefstände."
+    antwort_ein_satz: "Während das schwimmende Meereis um die Antarktis lange schwankte und zuletzt stark schrumpfte, verliert der riesige Eispanzer an Land seit Jahrzehnten messbar große Mengen Eis."
+    benoetigte_belege:
+      - "Messung (Satellit): Meereisausdehnung Arktis und Antarktis seit 1979 (NSIDC Sea Ice Index / EUMETSAT OSI SAF)."
+      - "Messung (Satelliten-Gravimetrie): Eismassenbilanz Antarktis und Grönland (GRACE / GRACE-FO, IMBIE-Konsortium)."
+    gegen_gegenargumente:
+      - einwand: "Eine NASA-Studie von 2015 sagte doch, die Antarktis gewinnt Eis!"
+        antwort: "Die einzelne Studie von Zwally et al. (2015) widersprach anderen Messmethoden; neuere, zusammengeführte Auswertungen aller Satellitenmethoden (IMBIE) zeigen klar einen Netto-Eisverlust der gesamten Antarktis."
+    vertrauen: HOCH
+    quellen:
+      - "NSIDC (2026): Sea Ice Index (Satelliten-Zeitreihen Arktis & Antarktis seit 1979), URL: https://nsidc.org/data/seaice_index (Abruf: 2026-11-28)."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "WMO (2026): State of the Global Climate 2025, URL: https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025 (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] IMBIE Team / Otosaka et al. (2023) & NASA GRACE/GRACE-FO Land-Ice-Primärdatensatz – DOIs/URLs durch P3 ergänzen."
+
+  - id: co2-nur-004-prozent
+    bereich: treibhausgase
+    sekundaer_bereiche: [strahlungsantrieb]
+    kern_behauptung: "CO₂ macht nur 0,04 Prozent der Luft aus – das kann das Klima gar nicht beeinflussen."
+    varianten:
+      - "Ein Spurengas mit 0,04 Prozent Anteil ist physikalisch völlig bedeutungslos."
+      - "99,96 Prozent der Luft sind andere Gase, wie soll so wenig CO₂ die Erde erwärmen?"
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 30 ('Increasing CO2 has little to no effect', 1,0 %) und Rang 77 ('CO2 is just a trace gas', 0,3 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 2 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4) (Abruf: 2026-11-28)."
+    wahrer_kern: "Der Anteil von Kohlendioxid in der trockenen Luft beträgt tatsächlich nur gut 0,04 Prozent (Mauna-Loa-Monatsmittel Oktober 2026: 426,69 ppm), während rund 99 Prozent aus Stickstoff und Sauerstoff bestehen."
+    fehlschluss:
+      typ: "Falscher Maßstab (Anteil mit Wirksamkeit verwechselt)"
+      erklaerung: "Stickstoff und Sauerstoff lassen Wärmestrahlung praktisch ungehindert durch, sodass ihre große Menge hier keine Rolle spielt. Kleine Konzentrationen hochwirksamer Stoffe können enorme Effekte haben – wie ein halbes Promille Alkohol im Blut oder wenige Millionstel Ozon, die uns vor UV-Strahlung schützen."
+    antwort_ein_satz: "Stickstoff und Sauerstoff lassen Wärmestrahlung einfach durch, während schon winzige Mengen bestimmter Gase wie CO₂ Wärme wirksam zurückhalten – ähnlich wie schon kleinste Mengen Ozon UV-Licht blocken."
+    benoetigte_belege:
+      - "Messung: Mauna-Loa-CO2-Kurve (NOAA GML) von ca. 280 ppm vorindustriell auf 426,69 ppm (Oktober 2026, über +52 % Zuwachs)."
+      - "Messung (unabhängig): Zunahme der nach unten gerichteten Wärmestrahlung am Boden im exakten CO2-Wellenlängenbereich (Feldman et al. 2015)."
+      - "Messung (Satellit): Infrarot-Absorptionsspektren von N2, O2, H2O und CO2."
+    gegen_gegenargumente:
+      - einwand: "Aber 0,04 Prozent bleiben winzig."
+        antwort: "Entscheidend ist die absolute Zahl der CO2-Moleküle über jedem Quadratmeter Erdoberfläche – die Luftsäule ist viele Kilometer hoch, sodass Wärmestrahlung unterwegs auf unzählige CO2-Moleküle trifft."
+    vertrauen: HOCH
+    quellen:
+      - "NOAA Global Monitoring Laboratory (2026): Trends in Atmospheric Carbon Dioxide (Mauna Loa, Stand 19.11.2026: Okt. 2026 = 426,69 ppm), URL: https://gml.noaa.gov/ccgg/trends/ und Rohdaten: https://gml.noaa.gov/ccgg/trends/data.html (Abruf: 2026-11-28)."
+      - "Feldman, D. R., Collins, W. D., Gero, P. J., Torn, M. S., Mlawer, E. J., & Shippert, T. R. (2015): Observational determination of surface radiative forcing by CO2 from 2000 to 2010. Nature 519(7543), 339–343, DOI: 10.1038/nature14240, URL: https://pubmed.ncbi.nlm.nih.gov/25731165/ (Abruf: 2026-11-28)."
+
+  - id: co2-mensch-anteil-winzig
+    bereich: isotopen-kohlenstoffbudget
+    sekundaer_bereiche: [treibhausgase]
+    kern_behauptung: "Der Mensch verursacht nur etwa 3 bis 4 Prozent des gesamten CO₂-Ausstoßes – der Rest ist Natur."
+    varianten:
+      - "96 Prozent des CO₂ stammen aus Ozeanen und Pflanzen, nicht vom Menschen."
+      - "Selbst wenn wir sparen, ändert das an den natürlichen 96 Prozent nichts."
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 34 ('Human CO2 is a tiny % of CO2 emissions', 0,9 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 2 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4); CORRECTIV Faktencheck zur CO2-Bilanz des Waldes, URL: https://correctiv.org/faktencheck/klima/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Pflanzen, Böden und Ozeane geben jedes Jahr tatsächlich ein Vielfaches an CO₂ an die Luft ab, verglichen mit den menschlichen Emissionen."
+    fehlschluss:
+      typ: "Verwechslung von Bruttofluss und Nettobilanz"
+      erklaerung: "Die Natur gibt zwar gewaltige Mengen CO₂ ab, nimmt aber im selben Jahr sogar noch etwas mehr wieder auf – der natürliche Kreislauf ist im Gleichgewicht. Der Mensch kippt jedes Jahr zusätzlich rund 37,4 Milliarden Tonnen fossiles CO₂ obendrauf, ohne es wieder zurückzuholen, sodass der Füllstand in der Atmosphäre stetig steigt."
+    antwort_ein_satz: "Die Natur gibt zwar viel CO₂ ab, nimmt aber jedes Jahr genauso viel und sogar noch etwas mehr wieder auf, während der menschliche Zusatz ohne Ausgleich das Fass zum Überlaufen bringt."
+    benoetigte_belege:
+      - "Messung + Bilanzrechnung: Global Carbon Budget 2024 (Friedlingstein et al. 2025) – Gegenüberstellung fossiler Emissionen (37,4 GtCO2) sowie Land- und Ozeansenken."
+      - "Messung (unabhängig): Isotopen-Fingerabdruck (Verhältnis 13C/12C und 14C in der Luft) und paralleler leichter Rückgang des atmosphärischen Sauerstoffs (Scripps O2-Programm)."
+    gegen_gegenargumente:
+      - einwand: "Woher weiß man überhaupt, dass das zusätzliche CO2 von uns kommt und nicht aus dem Meer?"
+        antwort: "Fossile Brennstoffe enthalten keinen radioaktiven Kohlenstoff-14 mehr und weniger Kohlenstoff-13; genau diese Signatur zeigt sich in der Luft, und gleichzeitig sinkt der Sauerstoffgehalt exakt so stark, wie es bei Verbrennung zu erwarten ist."
+    vertrauen: HOCH
+    quellen:
+      - "Friedlingstein, P. et al. (2025): Global Carbon Budget 2024. Earth System Science Data 17(3), 965–1039, DOI: 10.5194/essd-17-965-2025 (Datensatz-DOI: 10.18160/GCP-2024), URL: https://essd.copernicus.org/articles/17/965/2025/ (Abruf: 2026-11-28)."
+      - "NOAA Global Monitoring Laboratory (2026): Trends in Atmospheric Carbon Dioxide, URL: https://gml.noaa.gov/ccgg/trends/ (Abruf: 2026-11-28)."
+
+  - id: sonne-ist-schuld
+    bereich: sonnenaktivitaet
+    sekundaer_bereiche: [atmosphaerische-fingerabdruecke]
+    kern_behauptung: "Die Sonne und kosmische Strahlung sind schuld an der Erwärmung, nicht der Mensch."
+    varianten:
+      - "Wenn die Sonne stärker scheint, wird es wärmer – das ist doch logisch."
+      - "Auf dem Mars und anderen Planeten wird es auch wärmer, also liegt es an der Sonne."
+      - "Sonnenfleckenzyklen steuern das Erdklima."
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 2 ('It's the sun', 4,2 %) und Rang 21 ('It's cosmic rays', 1,5 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 2 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4) (Abruf: 2026-11-28)."
+    wahrer_kern: "Die Sonne liefert fast die gesamte Energie für das Erdklima, und Schwankungen ihrer Aktivität haben in früheren Jahrhunderten tatsächlich zu leichten Temperaturänderungen beigetragen."
+    fehlschluss:
+      typ: "Falsche Ursache (widerspricht direkten Messungen)"
+      erklaerung: "Seit den 1970er-Jahren messen Satelliten die Sonnenstrahlung sehr genau: Sie schwankt leicht im 11-Jahres-Zyklus, zeigt aber über die letzten Jahrzehnte keinen steigenden Trend – während die Erdtemperatur stark anstieg."
+    antwort_ein_satz: "Die Sonne ist zwar unser wichtigster Energielieferant, aber Satelliten messen seit über 40 Jahren, dass ihre Strahlung nicht stärker wurde, während sich die Erde rasch erwärmt."
+    benoetigte_belege:
+      - "Messung (Satellit): Totale solare Bestrahlungsstärke (TSI, PMOD/WRC Davos & NASA TSIS-1/SORCE) parallel zur globalen Erdtemperatur seit 1978."
+      - "Messung (Wetterballons/Satelliten): Abkühlung der Stratosphäre bei gleichzeitiger Erwärmung der Troposphäre – Fingerabdruck von Treibhausgasen, nicht einer stärkeren Sonne."
+    gegen_gegenargumente:
+      - einwand: "Die Sonne steuert indirekt über kosmische Strahlung die Wolkenbildung!"
+        antwort: "Messungen der kosmischen Strahlung zeigen keinen Trend, der die Erwärmung seit 1970 erklärt, und Laborexperimente wie CLOUD am CERN ergaben, dass der Effekt viel zu schwach ist."
+    vertrauen: MITTEL
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] PMOD/WRC Davos / NASA TSIS-1 Solar Irradiance Primärdatensätze – vorläufig MITTEL bis P3-Prüfung (MVP-Priorität 1)."
+
+  - id: vulkane-mehr-co2
+    bereich: vulkanismus
+    sekundaer_bereiche: [isotopen-kohlenstoffbudget]
+    kern_behauptung: "Vulkane stoßen viel mehr CO₂ aus als alle Menschen zusammen."
+    varianten:
+      - "Ein einziger großer Vulkanausbruch stößt mehr CO₂ aus als die gesamte Menschheit."
+      - "Unterwasservulkane sind die wahre Quelle des CO₂-Anstiegs."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 74 ('Volcanoes emit more CO2 than humans', 0,4 %), URL: https://skepticalscience.com/argument.php?f=percentage; CORRECTIV Klima-Faktencheck ('Vulkane stoßen pro Jahr viel weniger CO2 aus als die Menschheit'), URL: https://correctiv.org/faktencheck/klima/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Vulkane an Land und unter Wasser setzen kontinuierlich Kohlendioxid frei und können über Millionen Jahre das Erdklima prägen."
+    fehlschluss:
+      typ: "Falscher Maßstab (Größenordnungen verwechselt)"
+      erklaerung: "Nach geologischen Messungen setzen alle Vulkane der Erde zusammen pro Jahr weniger als ein Prozent jener CO₂-Menge frei, die der Mensch durch Kohle, Öl, Gas und Zement verursacht (37,4 GtCO₂ im Jahr 2024). Große explosive Ausbrüche kühlen die Erde zudem durch Schwefelpartikel kurzfristig sogar ab."
+    antwort_ein_satz: "Alle Vulkane der Erde zusammen stoßen pro Jahr weniger als ein Prozent der CO₂-Menge aus, die Menschen durch fossile Brennstoffe freisetzen."
+    benoetigte_belege:
+      - "Messung + geologische Bilanz: Globale vulkanische CO2-Schätzungen (Deep Carbon Observatory, Werner/Fischer et al. 2019) im direkten Balkenvergleich zu menschlichen Emissionen (Global Carbon Budget 2024)."
+      - "Messung: Mauna-Loa-CO2-Kurve (NOAA) rund um große Ausbrüche (z. B. Pinatubo 1991) – kein sichtbarer Vulkan-Sprung nach oben."
+    gegen_gegenargumente:
+      - einwand: "Was ist mit unbekannten Unterwasservulkanen in der Tiefsee?"
+        antwort: "Die Größenordnung von Unterwasservulkanen lässt sich aus der Geschwindigkeit der Plattentektonik und der Chemie der Tiefsee gut eingrenzen; sie ist in den globalen Schätzungen bereits enthalten."
+    vertrauen: HOCH
+    quellen:
+      - "Werner, C., Fischer, T. P., Aiuppa, A. et al. (2019): Carbon dioxide emissions from subaerial volcanic regions: two decades in review. In: Deep Carbon: Past to Present, Cambridge University Press, S. 188–236, DOI: 10.1017/9781108677950, URL: https://hal.science/hal-04888349v1/file/Werner%20et%20al%202019%20DCO%20Chap.%208%20Carbon_dioxide_emissions_from_subaerial_volcanic_regions.pdf (Abruf: 2026-11-28)."
+      - "Friedlingstein, P. et al. (2025): Global Carbon Budget 2024. ESSD 17(3), 965–1039, DOI: 10.5194/essd-17-965-2025, URL: https://essd.copernicus.org/articles/17/965/2025/ (Abruf: 2026-11-28)."
+
+  - id: co2-folgt-temperatur
+    bereich: eiszeiten-milankovic
+    sekundaer_bereiche: [treibhausgase, isotopen-kohlenstoffbudget]
+    kern_behauptung: "In der Erdgeschichte stieg zuerst die Temperatur und erst danach das CO₂ – also verursacht CO₂ keine Erwärmung."
+    varianten:
+      - "Die Eisbohrkerne beweisen, dass Temperatur das CO₂ steuert und nicht umgekehrt."
+      - "Wärmere Meere gasen einfach CO₂ aus."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 12 ('CO2 lags temperature', 1,8 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 2 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4) (Abruf: 2026-11-28)."
+    wahrer_kern: "Am Ende vergangener Eiszeiten lösten tatsächlich kleine Änderungen der Erdbahn zunächst eine leichte Erwärmung aus, wodurch die Ozeane CO₂ abgaben – der CO₂-Anstieg folgte am Anfang mit Verzögerung."
+    fehlschluss:
+      typ: "Einbahnstraßen-Denken (Wechselwirkung ignoriert)"
+      erklaerung: "Dass Wärme CO₂ aus dem Meer freisetzen kann, widerspricht nicht dem Effekt, dass dieses CO₂ dann seinerseits die Erde stark weiter erwärmt. Tatsächlich fand der Großteil der globalen Erwärmung am Ende der Eiszeit erst statt, nachdem das CO₂ angestiegen war – als Verstärker. Heute starten wir den Prozess direkt mit dem CO₂."
+    antwort_ein_satz: "Nach früheren Eiszeiten startete die Erdbahn eine leichte Erwärmung, die CO₂ aus den Meeren freisetzte, und erst dieses CO₂ verstärkte die globale Erwärmung stark – heute drehen wir direkt am CO₂-Regler."
+    benoetigte_belege:
+      - "Rekonstruktion (Proxy): Hochaufgelöste globale Temperatur- vs. CO2-Kurve beim letzten Eiszeit-Übergang (Shakun et al. 2012, Parrenin et al. 2013)."
+      - "Messung + Bilanz: Global Carbon Budget 2024 (Ozeane sind heute Netto-Senke, keine Netto-Quelle)."
+    gegen_gegenargumente:
+      - einwand: "Wenn wärmere Ozeane CO2 ausgasen, kommt der heutige Anstieg doch einfach daher!"
+        antwort: "Heute nehmen die Ozeane im Gegenteil netto riesige Mengen unseres CO2 auf (laut Global Carbon Budget 2024 zusammen mit Land rund die Hälfte der menschlichen Emissionen); sie sind derzeit Senke, nicht Netto-Quelle."
+    vertrauen: HOCH
+    quellen:
+      - "Friedlingstein, P. et al. (2025): Global Carbon Budget 2024 (Ozean-CO2-Senke), ESSD 17(3), DOI: 10.5194/essd-17-965-2025, URL: https://essd.copernicus.org/articles/17/965/2025/ (Abruf: 2026-11-28)."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI, Paläo-CO2-Rückkopplung), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] Shakun et al. (2012), Nature & Parrenin et al. (2013), Science – DOIs/URLs durch P3 ergänzen."
+
+  - id: co2-saettigung
+    bereich: strahlungsantrieb
+    sekundaer_bereiche: [treibhausgase]
+    kern_behauptung: "Der Treibhauseffekt von CO₂ ist längst gesättigt – mehr CO₂ wärmt nicht weiter."
+    varianten:
+      - "Ab 100 ppm ist das Lichtspektrum von CO₂ dicht, zusätzliches CO₂ macht keinen Unterschied."
+      - "Eine zweite Schicht schwarzer Farbe auf einem Fenster macht es auch nicht dunkler."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 75 ('CO2 effect is saturated', 0,3 %) und Rang 30 ('Increasing CO2 has little to no effect', 1,0 %), URL: https://skepticalscience.com/argument.php?f=percentage (Abruf: 2026-11-28)."
+    wahrer_kern: "Im engsten Zentrum der Haupt-Absorptionsbande von CO₂ wird Wärmestrahlung in Bodennähe tatsächlich schon nach wenigen Metern Luftweg vollständig aufgenommen, und jede weitere Tonne CO₂ wirkt etwas weniger stark als die erste (logarithmische Kurve)."
+    fehlschluss:
+      typ: "Falsches physikalisches Modell (Atmosphäre als dünne Einzelschicht)"
+      erklaerung: "Die Atmosphäre besteht aus vielen Schichten übereinander und ist oben deutlich kälter als am Boden. Mehr CO₂ verschiebt die Höhe, aus der Wärme überhaupt ins All entweichen kann, weiter nach oben in kältere Luftschichten – und an den Rändern des CO₂-Spektrums ist die Aufnahme noch längst nicht voll."
+    antwort_ein_satz: "Die Luft besteht aus vielen Schichten übereinander: Mehr CO₂ verlagert die Wärmeabstrahlung ins All in höhere, kältere Luftschichten, sodass insgesamt weniger Wärme entweicht und es unten wärmer wird."
+    benoetigte_belege:
+      - "Messung: Bodenmessungen der zunehmenden Infrarot-Gegenstrahlung im CO2-Band 2000–2010 (Feldman et al. 2015)."
+      - "Messung (Satellit) + Modell (Strahlungstransfer): Spektrum der ausgehenden langwelligen Strahlung im Weltraum bei 280 vs. 420 vs. 560 ppm CO2."
+    gegen_gegenargumente:
+      - einwand: "Das Argument stammt von Nobelpreisträgern oder alten Physikbüchern!"
+        antwort: "Um 1900 vertrat Knut Ångström tatsächlich kurzzeitig diese Sättigungs-Idee, aber schon in den 1950er-Jahren widerlegten genauere Spektralmessungen und das Schichtmodell der Atmosphäre diesen Irrtum."
+    vertrauen: HOCH
+    quellen:
+      - "Feldman, D. R. et al. (2015): Observational determination of surface radiative forcing by CO2 from 2000 to 2010. Nature 519(7543), 339–343, DOI: 10.1038/nature14240, URL: https://pubmed.ncbi.nlm.nih.gov/25731165/ (Abruf: 2026-11-28)."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI, Strahlungsantrieb), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] Zhong & Haigh (2013), Weather – DOI/URL durch P3 ergänzen."
+
+  - id: wasserdampf-wichtiger
+    bereich: wasserdampf-wolken
+    sekundaer_bereiche: [strahlungsantrieb]
+    kern_behauptung: "Wasserdampf ist das viel stärkere Treibhausgas, nicht CO₂."
+    varianten:
+      - "Wasserdampf macht über 60 Prozent des Treibhauseffekts aus, CO₂ ist dagegen nebensächlich."
+      - "Warum reguliert niemand den Wasserdampf?"
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 36 ('Water vapor is the most powerful greenhouse gas', 0,9 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 2 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4) (Abruf: 2026-11-28)."
+    wahrer_kern: "Wasserdampf trägt tatsächlich den größten Anteil zum natürlichen Treibhauseffekt der Erde bei."
+    fehlschluss:
+      typ: "Verwechslung von Auslöser und Verstärker"
+      erklaerung: "Wasserdampf bleibt nur wenige Tage in der Luft und regnet ab, sobald die Luft zu kühl ist; seine Menge hängt direkt von der Temperatur ab. CO₂ hingegen bleibt Jahrhunderte in der Luft und bestimmt die Grundtemperatur – wird es durch CO₂ wärmer, nimmt die Luft mehr Wasserdampf auf, der die Erwärmung zusätzlich verstärkt."
+    antwort_ein_satz: "Wasserdampf hält zwar sehr viel Wärme fest, regnet aber binnen Tagen ab – erst langlebige Gase wie CO₂ heizen die Luft dauerhaft auf, sodass sie überhaupt mehr Wasserdampf aufnehmen kann."
+    benoetigte_belege:
+      - "Messung (Satelliten/Radiosonden): Weltweiter Anstieg der spezifischen Luftfeuchte parallel zur Erwärmung (Clausius-Clapeyron-Beziehung)."
+      - "Modell + Messung: Vergleich Verweildauer von Wasserdampf (Tage) vs. CO2 (Jahrhunderte) und Verstärkungsfaktor der Wasserdampf-Rückkopplung (IPCC AR6 WGI)."
+    gegen_gegenargumente:
+      - einwand: "Was ist mit Wasserdampf aus Kühltürmen von Kraftwerken?"
+        antwort: "Lokal ausgestoßener Wasserdampf kondensiert schnell wieder zu Wolken oder Regen und ändert die weltweite Luftfeuchte im Vergleich zur Verdunstung der Ozeane praktisch nicht."
+    vertrauen: MITTEL
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] Lacis et al. (2010), Science – vorläufig MITTEL bis P3-Prüfung der Primärstudie."
+
+  - id: alpengletscher-waren-frueher-schon-klein
+    bereich: regional-dach-klima-gletscher
+    sekundaer_bereiche: [gebirgsgletscher, holozaen-2000-jahre]
+    kern_behauptung: "Die Alpengletscher waren zur Römerzeit und im Mittelalter schon viel kleiner – der heutige Rückgang ist ganz normal."
+    varianten:
+      - "Unter einem geschmolzenen Schweizer Gletscher kam ein Römerpass zum Vorschein – damals war es also genauso warm."
+      - "Gletscher sind schon immer gewachsen und geschrumpft."
+    verbreitung:
+      stufe: hoch
+      beleg: "CORRECTIV Faktenchecks zu Tsanfleuronpass/'Römerpass' (28.11.2024), URL: https://correctiv.org/faktencheck/2024/11/28/roemerpass-unter-gletscher-widerspricht-nicht-dem-menschengemachten-klimawandel/ und zu Alpengletschern vor 1 000 Jahren (08.09.2022, >2 500 Shares), URL: https://correctiv.org/faktencheck/2022/09/08/abschmelzen-der-alpengletscher-vor-1-000-jahren-widerspricht-nicht-dem-menschengemachten-klimawandel/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Einzelne hochalpine Pässe und Gletscherzungen waren in früheren Warmphasen des Holozäns (z. B. vor mehreren tausend Jahren) tatsächlich zeitweise kleiner als im 19. Jahrhundert."
+    fehlschluss:
+      typ: "Falscher Maßstab / Ausblendung der Geschwindigkeit und Ursache"
+      erklaerung: "Frühere natürliche Gletscher-Rückgänge liefen über Jahrhunderte ab; heute verlieren die Schweizer Gletscher in wenigen Jahren enorme Eismassen. Laut GLAMOS-Messbericht 2025/2026 schrumpfte das Schweizer Gletschervolumen allein seit 2021 um fast 20 Prozent – und der Verlust zwischen 2022 und 2026 war mehr als doppelt so groß wie in jeder früheren 5-Jahres-Periode."
+    antwort_ein_satz: "Zwar schwankten Alpengletscher früher über Jahrhunderte auf natürliche Weise, doch heute verlieren allein die Schweizer Gletscher durch die rasche Erwärmung innerhalb weniger Jahre fast ein Fünftel ihres gesamten Eises."
+    benoetigte_belege:
+      - "Messung: Schweizer Gletscher-Massenbilanzen und Volumenreihe (GLAMOS 2025/2026: noch ca. 42,6 km³ Eis, >30 km³ weniger als im Jahr 2000; -5,5 % in 2026, -5,9 % in 2022, -4,4 % in 2023)."
+      - "Messung (DACH): Österreichischer Alpenverein (ÖAV) Gletscherbericht & MeteoSchweiz Nullgradgrenze (+200 bis +700 m seit über 150 Jahren)."
+    gegen_gegenargumente:
+      - einwand: "Aber unter dem Tsanfleuronpass haben doch die Römer Holz und Münzen hinterlassen!"
+        antwort: "Die Forschung zeigt, dass der Pass erst vor rund 2 000 Jahren wieder vergletscherte oder allenfalls ein Nebenübergang war – und selbst frühere eisfreie Phasen erklären nicht die heutige globale CO2-getriebene Rekordschmelze."
+    vertrauen: HOCH
+    quellen:
+      - "GLAMOS / Schweizer Gletschermessnetz (23.09.2026): Annual mass balance of Swiss glaciers in 2025/2026 (fast 20 % Volumenverlust seit 2021; noch 42,6 km³ Eis, >30 km³ Verlust seit 2000), URL: https://doi.glamos.ch/pubs/annualrep/annualrep_2026.pdf (Abruf: 2026-11-28)."
+      - "MeteoSchweiz (2026): Wetter und Klima von A bis Z (Nullgradgrenze seit >150 Jahren um 200–700 m angestiegen) & Homogene Messreihen ab 1864, URL: https://www.meteoschweiz.admin.ch/wetter/wetter-und-klima-von-a-bis-z.html und https://www.meteoschweiz.admin.ch/klima/grundlagen-fuer-die-klimaanalyse-daten-und-methoden/homogene-messreihen-ab-1864.html (Abruf: 2026-11-28)."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+
+  - id: dach-erwaermt-sich-kaum
+    bereich: regional-dach-klima-gletscher
+    sekundaer_bereiche: [globale-temperatur]
+    kern_behauptung: "Bei uns in der Schweiz, in Deutschland und Österreich wird es kaum wärmer – die paar Zehntelgrad merkt man nicht."
+    varianten:
+      - "Früher war es im Sommer in Mitteleuropa auch schon 35 Grad heiß."
+      - "Der Klimawandel betrifft höchstens ferne Länder, nicht den Alpenraum."
+    verbreitung:
+      stufe: mittel
+      beleg: "CORRECTIV Faktenchecks zu historischen Hitze-Schlagzeilen in Deutschland und Österreich, URL: https://correctiv.org/faktencheck/2022/09/08/abschmelzen-der-alpengletscher-vor-1-000-jahren-widerspricht-nicht-dem-menschengemachten-klimawandel/ und https://correctiv.org/faktencheck/klima/; klimaaktiv.at (Österreich) Übersicht zu Klima-Desinformation, URL: https://www.klimaaktiv.at/klimabildung/klimakommunikation/inhalte-argumente/klima/klima-desinformation-erkennen-und-entkraeften (Abruf: 2026-11-28)."
+    wahrer_kern: "Einzelne sehr heiße Tage mit über 35 Grad kamen in Mitteleuropa tatsächlich auch schon im 19. und 20. Jahrhundert vor, und regionale Jahresmittel schwanken stärker als der globale Durchschnitt."
+    fehlschluss:
+      typ: "Rosinenpickerei (Einzeltage statt Langzeittrend) / Unterschätzung der Land-Erwärmung"
+      erklaerung: "Landflächen – und besonders der Alpenraum – erwärmen sich etwa doppelt so stark wie das globale Mittel (das die langsamer erwärmenden Ozeane einschließt). In der Schweiz stieg die Temperatur seit vorindustrieller Zeit bereits um über 2 °C (MeteoSchweiz CH2025), in Deutschland lagen alle zehn wärmsten Jahre seit 1881 im 21. Jahrhundert (UBA/DWD 2026), und auch Österreich verzeichnet neue Rekorde in seiner 260-jährigen Messreihe (GeoSphere Austria 2026)."
+    antwort_ein_satz: "Einzelne heiße Tage gab es zwar schon immer, doch die Schweiz, Österreich und Deutschland erwärmen sich als Land- und Alpenregion deutlich stärker als der Weltdurchschnitt, mit stark steigenden Hitzetagen und steigender Nullgradgrenze."
+    benoetigte_belege:
+      - "Messung (CH): Homogenisierte Temperaturmessreihen ab 1864 & Klimaszenarien CH2025 (MeteoSchweiz)."
+      - "Messung (DE): DWD/UBA Jahresmitteltemperaturen und Sommertage seit 1881."
+      - "Messung (AT): GeoSphere Austria HISTALP / SPARTACUS Messreihe ab 1767."
+    gegen_gegenargumente:
+      - einwand: "Warum soll es ausgerechnet in der Schweiz schneller wärmer werden als weltweit?"
+        antwort: "Land erwärmt sich physikalisch schneller als Wasser (das 71 % der Erde bedeckt), und im Alpenraum schmelzen zusätzlich Schnee und Eis, sodass dunkler Boden mehr Sonnenlicht aufnimmt."
+    vertrauen: HOCH
+    quellen:
+      - "MeteoSchweiz (03.11.2025): Klimazukunft Schweiz (CH2025, bereits über +2,0 °C seit vorindustriell; 50-Jahres-Hitzeereignis in einer 1,5-Grad-Welt 2,6× und in einer 3-Grad-Welt 16,7× häufiger), URL: https://www.meteoschweiz.admin.ch/dam/jcr:eaf5e318-06ac-4448-9be1-2810ec867688/Broschuere_CH2025_DE_Spread.pdf (Abruf: 2026-11-28)."
+      - "Umweltbundesamt (UBA) auf DWD-Basis (30.03.2026): Trends der Lufttemperatur in Deutschland seit 1881 (alle 10 wärmsten Jahre im 21. Jh.), URL: https://www.umweltbundesamt.de/daten/umweltzustand-trends/klima/trends-der-lufttemperatur (Abruf: 2026-11-28)."
+      - "GeoSphere Austria (03.09.2026): Klimabilanz (Österreich-Messreihe Tiefland seit 1767, Gipfel seit 1851), URL: https://www.geosphere.at/de/dokumente/news/news_presse/klimabilanz_august-2026_final.pdf/@@download/file (Abruf: 2026-11-28)."
+
+  - id: co2-ist-pflanzennahrung
+    bereich: landwirtschaft-ernten
+    sekundaer_bereiche: [treibhausgase]
+    kern_behauptung: "Mehr CO₂ ist gut für die Natur, weil es Pflanzennahrung ist und die Erde grüner macht."
+    varianten:
+      - "In Gewächshäusern wird extra CO₂ eingeleitet, damit Tomaten besser wachsen."
+      - "Satelliten zeigen, dass die Erde grüner geworden ist – mehr CO₂ hilft gegen Hunger."
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 3 ('It's not bad', 3,9 %) und Rang 43 ('CO2 is plant food', 0,7 %), URL: https://skepticalscience.com/argument.php?f=percentage; CORRECTIV Faktencheck ('CO2 kann Pflanzenwachstum fördern, aber zu viel davon belastet das Klima', 25.04.2025), URL: https://correctiv.org/faktencheck/klima/; CCDH (2024) Kat. 3, URL: https://a.storyblok.com/f/295440642966683/59090f98a9/ccdh-the-new-climate-denial_final.pdf (Abruf: 2026-11-28)."
+    wahrer_kern: "Pflanzen brauchen tatsächlich CO₂ für die Fotosynthese, und Satellitenmessungen zeigen in den letzten Jahrzehnten in vielen Regionen eine Zunahme der Blattfläche (weltweite Begrünung)."
+    fehlschluss:
+      typ: "Übervereinfachung / Rosinenpickerei"
+      erklaerung: "In einem Gewächshaus werden Wasser, Dünger und Temperatur exakt kontrolliert. Draußen in der Natur bremst die gleichzeitige Klimaerwärmung das Wachstum durch Hitze, Dürren, Starkregen und Schädlinge; zudem sinkt bei wichtigen C3-Nutzpflanzen (Weizen, Reis, Hülsenfrüchte) unter erhöhtem CO₂ der Gehalt an Zink, Eisen und Protein (Myers et al. 2014)."
+    antwort_ein_satz: "Pflanzen nutzen CO₂ zwar zum Wachsen, doch draußen auf dem Feld machen mehr Hitze, Dürre und Wetterextreme diesen Vorteil oft zunichte und lassen wichtige Nährstoffe im Getreide sinken."
+    benoetigte_belege:
+      - "Messung (Freiland-Experimente FACE): Ertrags- und Nährstoffveränderungen (Eiweiß, Zink, Eisen) unter erhöhtem CO2 (Myers et al. 2014)."
+      - "Messung (Satellit): Globale Vegetationsentwicklung (LAI/NDVI) inklusive regionaler Austrocknung und Dürreschäden."
+      - "Messung + Modell: Klimabedingte Ertragsverluste durch Hitzestress (IPCC AR6 WG2 / FAOSTAT)."
+    gegen_gegenargumente:
+      - einwand: "Aber die weltweiten Getreideernten sind doch gestiegen!"
+        antwort: "Die Ernten stiegen vor allem durch Züchtung, Dünger, Bewässerung und moderne Technik; ohne den Klimawandel wären sie laut statistischen Auswertungen in vielen Regionen noch höher ausgefallen."
+    vertrauen: MITTEL
+    quellen:
+      - "Myers, S. S. et al. (2014): Increasing CO2 threatens human nutrition. Nature 510(7503), 139–142, DOI: 10.1038/nature13179, URL: https://pubmed.ncbi.nlm.nih.gov/24805231/ (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] IPCC AR6 WG2 (2022), Kapitel 5 (Ernährung/Landwirtschaft) – vorläufig MITTEL bis P3-Prüfung."
+
+  - id: erwaermung-ist-angenehm
+    bereich: hitze-gesundheit
+    sekundaer_bereiche: [globale-temperatur, eiszeiten-milankovic]
+    kern_behauptung: "Zwei Grad wärmer ist doch angenehm – weniger Heizkosten und besseres Wetter."
+    varianten:
+      - "An einem Tag schwankt die Temperatur um 15 Grad, da machen 2 Grad gar nichts aus."
+      - "Im Winter sterben mehr Menschen an Kälte als im Sommer an Hitze."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 3 ('It's not bad', 3,9 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 3 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4); CCDH (2024), URL: https://a.storyblok.com/f/295440642966683/59090f98a9/ccdh-the-new-climate-denial_final.pdf (Abruf: 2026-11-28)."
+    wahrer_kern: "In kühlen Regionen sinkt der Heizbedarf im Winter tatsächlich etwas, und eine Temperaturänderung von 2 Grad spürt man bei einem einzelnen Spaziergang kaum."
+    fehlschluss:
+      typ: "Falscher Maßstab (Tageswetter mit weltweitem Jahresmittel verwechselt)"
+      erklaerung: "Zwischen der letzten Eiszeit mit kilometerdickem Eis über Nordeuropa und der heutigen Warmzeit lagen im globalen Durchschnitt nur etwa 4 bis 6 Grad. Schon 2 Grad im weltweiten Mittel verschieben Hitzewellen drastisch – in der Schweiz steigen Höchsttemperaturen laut MeteoSchweiz CH2025 erheblich stärker als das Mittel, und extrem heiße 50-Jahres-Tage werden mehrfach häufiger."
+    antwort_ein_satz: "Zwei Grad am Nachmittag sind kaum spürbar, doch zwei Grad mehr im weltweiten Jahresdurchschnitt verändern das gesamte Wettersystem – ähnlich wie zwei Grad Fieber für den menschlichen Körper."
+    benoetigte_belege:
+      - "Rekonstruktion (Proxy): Temperaturunterschied Eiszeit vs. Warmzeit (ca. 4–6 °C global) als anschauliche Vergleichsskala."
+      - "Messung + Modell: Zunahme von Hitzetagen, Tropennächten und Extremhitze in CH/DACH (MeteoSchweiz CH2025) sowie epidemiologische Hitzemortalität (BAG/RKI/Lancet Countdown)."
+    gegen_gegenargumente:
+      - einwand: "Es sterben weltweit wirklich viel mehr Menschen durch Kälte als durch Hitze!"
+        antwort: "Die meisten Kältetodesfälle entstehen schon bei mäßig kühlen Temperaturen (nicht extremer Kälte); mit stärkerer Erwärmung steigen Hitzetodesfälle sehr schnell an, besonders in warmen Regionen und alternden Gesellschaften."
+    vertrauen: HOCH
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "MeteoSchweiz (03.11.2025): Klimazukunft Schweiz (CH2025: Höchsttemperaturen steigen markant stärker als der Durchschnitt; 50-Jahres-Hitzeereignis 2,6× bis 16,7× häufiger), URL: https://www.meteoschweiz.admin.ch/dam/jcr:eaf5e318-06ac-4448-9be1-2810ec867688/Broschuere_CH2025_DE_Spread.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] Ballester et al. (2023), Nature Medicine & BAG/RKI Hitzemortalität – DOIs/URLs durch P3 ergänzen."
+
+  - id: extremwetter-nimmt-nicht-zu
+    bereich: extremwetter-attribution
+    sekundaer_bereiche: [hitze-gesundheit, starkregen-hochwasser, duerre-wasserknappheit]
+    kern_behauptung: "Extremwetter wie Stürme, Dürren und Starkregen nimmt gar nicht zu – es wird nur mehr darüber berichtet."
+    varianten:
+      - "Unwetter gab es früher auch schon, siehe die Fluten oder Niedrigwasser im 20. Jahrhundert."
+      - "Selbst der IPCC sagt, dass es keinen Trend bei Extremwetter gibt."
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 24 ('Extreme weather isn't caused by global warming', 1,3 %) und Rang 18 ('Hurricanes aren't linked', 1,5 %), URL: https://skepticalscience.com/argument.php?f=percentage; CORRECTIV Faktenchecks zu historischen Niedrigwassern (Elbe 1904, Rhein 1949) und alten Hitze-Schlagzeilen, URL: https://correctiv.org/faktencheck/klima/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Es gab tatsächlich auch in früheren Jahrhunderten schwere Unwetter und extreme Trockenjahre, heute werden Schäden schneller medial verbreitet, und nicht jede einzelne Extremwetterart (z. B. die reine Gesamtzahl von Wirbelstürmen) nimmt überall gleichermaßen zu."
+    fehlschluss:
+      typ: "Rosinenpickerei / Vermischung verschiedener Extremtypen"
+      erklaerung: "Oft wird eine unsichere Einzelkategorie oder ein einzelnes historisches Jahr herausgegriffen und auf alle Extremwetter übertragen. Für Hitzewellen und starke Regenfälle belegen Messungen weltweit eindeutig eine Zunahme, und wärmere Luft kann pro Grad rund 7 Prozent mehr Wasserdampf aufnehmen."
+    antwort_ein_satz: "Zwar nimmt nicht jede Wetterart überall gleich zu, doch Messdaten zeigen klar, dass Hitzewellen und extreme Starkregen weltweit häufiger und heftiger geworden sind."
+    benoetigte_belege:
+      - "Messung: Anzahl heißer Tage, Hitzewellen und Starkregen-Tage in CH/DE/AT und weltweit (MeteoSchweiz, DWD, WMO)."
+      - "Messung + Attribution: Übersichtstabelle aus IPCC AR6 WGI Kapitel 11, die sauber trennt, wo die Zunahme sicher belegt ist und wo die Datenlage noch unsicher ist."
+    gegen_gegenargumente:
+      - einwand: "Die gestiegenen Versicherungsschäden liegen nur daran, dass heute teurer gebaut wird!"
+        antwort: "Wohlstand und Bebauung in Risikogebieten erhöhen Schäden tatsächlich stark; wissenschaftliche Trendanalysen messen deshalb direkt Temperatur, Regenmenge und Windstärke statt Euro-Beträge."
+    vertrauen: HOCH
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "WMO (2026): State of the Global Climate 2025 (Extreme Weather Events Dashboard & Trends), URL: https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025 (Abruf: 2026-11-28)."
+      - "EEA (16.11.2026): Economic losses from weather- and climate-related extremes in Europe, URL: https://www.eea.europa.eu/en/analysis/indicators/economic-losses-from-climate-related (Abruf: 2026-11-28)."
+
+  - id: meeresspiegel-steigt-kaum
+    bereich: meeresspiegel
+    sekundaer_bereiche: [eisschilde, ozeanwaerme]
+    kern_behauptung: "Der Meeresspiegel steigt kaum, und manche Inseln im Pazifik werden sogar größer."
+    varianten:
+      - "An alten Hafenmauern sieht man seit 100 Jahren keinen Unterschied."
+      - "Tuvalu und die Malediven sind nicht untergegangen, also war alles Panikmache."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 25 ('Sea level rise is exaggerated', 1,3 %) und Rang 70 ('Sea level rise predictions are exaggerated', 0,4 %), URL: https://skepticalscience.com/argument.php?f=percentage (Abruf: 2026-11-28)."
+    wahrer_kern: "Koralleninseln können sich tatsächlich durch angespülten Sand und Korallenschutt dynamisch verschieben oder flächenmäßig leicht wachsen, und der Meeresspiegel steigt nicht überall gleich schnell (in Skandinavien hebt sich sogar das Land)."
+    fehlschluss:
+      typ: "Rosinenpickerei / Fehleinschätzung langsamer, aber beschleunigter Prozesse"
+      erklaerung: "Flächenwachstum einer flachen Atoll-Insel schützt nicht vor steigenden Sturmfluten und versalzenem Trinkwasser. Weltweite Pegel- und Satellitenmessungen sowie die direkt gemessene Wärmeausdehnung der Ozeane zeigen einen stetigen und messbar beschleunigten Anstieg."
+    antwort_ein_satz: "Einzelne flache Inseln verschieben zwar ihre Sandflächen, doch Pegel und Satelliten zeigen weltweit einen klaren und immer schnelleren Anstieg des Meeresspiegels."
+    benoetigte_belege:
+      - "Messung: Globale Pegelreihen seit 1900 (PSMSL) plus Satellitenaltimetrie seit 1993 (NASA/ESA/AVISO) mit klar sichtbarer Beschleunigung."
+      - "Messung (unabhängig): Thermosterische Meeresspiegel-Anomalie aus Ozeanerwärmung (NOAA NCEI / Argo) plus Eisverlust-Beitrag (GRACE)."
+    gegen_gegenargumente:
+      - einwand: "Auf alten Postkarten von Sydney oder Venedig steht das Wasser auf derselben Höhe!"
+        antwort: "Einzelne Fotos zeigen verschiedene Gezeitenstände (Ebbe/Flut) und Wellen; rund 20 bis 25 Zentimeter Anstieg seit 1900 lassen sich nur durch gemittelte Dauerpegel sauber ablesen."
+    vertrauen: HOCH
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "NOAA NCEI (2026): Ocean Heat Content, Salt Content, and Sea Level Anomalies (thermosterischer Anstieg 0–2000 m), URL: https://www.ncei.noaa.gov/products/ocean-heat-salt-sea-level (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] NASA Sea Level Change Portal / PSMSL Primärdatensatz – URLs durch P3 ergänzen."
+
+  - id: eisbaeren-nehmen-zu
+    bereich: meereis
+    sekundaer_bereiche: [biodiversitaetsverlust]
+    kern_behauptung: "Den Eisbären geht es gut – ihre Zahl hat seit den 1960er-Jahren sogar zugenommen."
+    varianten:
+      - "Eisbären sterben nicht aus, sie passen sich einfach an das Leben an Land an."
+      - "Das Foto vom verhungernden Eisbären war nur ein altes, krankes Tier."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 37 ('Polar bear numbers are increasing', 0,9 %) und Rang 8 ('Animals and plants can adapt', 2,2 %), URL: https://skepticalscience.com/argument.php?f=percentage (Abruf: 2026-11-28)."
+    wahrer_kern: "Nach dem internationalen Schutz- und Jagdabkommen von 1973 erholten sich mehrere Eisbär-Teilpopulationen tatsächlich deutlich gegenüber den Tiefständen Mitte des 20. Jahrhunderts, und einzelne Fotos kranker Tiere beweisen für sich allein keinen Trend."
+    fehlschluss:
+      typ: "Falsche Ursache (Jagderholung mit Klimasicherheit verwechselt)"
+      erklaerung: "Dass sich Bestände nach dem Ende intensiver Bejagung erholten, heißt nicht, dass der Verlust des Meereises ungefährlich ist. Die IUCN Polar Bear Specialist Group (2024) unterscheidet 20 regional sehr verschiedene Teilpopulationen mit teils starken Lebensraumverlusten im Sommer; Modellierungen auf Basis gemessener Fastengrenzen (Molnár et al. 2020) zeigen, dass immer längere eisfreie Perioden Fortpflanzung und Überleben fast aller Teilpopulationen bis 2100 bei hohen Emissionen gefährden."
+    antwort_ein_satz: "Die Eisbärzahlen erholten sich zunächst dank eines Schutzabkommens gegen Überjagung von 1973, doch heute gefährdet das schwindende arktische Meereis ihre wichtigste Jagdplattform."
+    benoetigte_belege:
+      - "Messung (Bestandserhebung): Status der 20 Eisbär-Subpopulationen nach IUCN/SSC Polar Bear Specialist Group (2024) inklusive großer Datenlücken als Unsicherheit."
+      - "Messung (Satellit) + Modell: Rückgang des arktischen Sommer-Meereises (NSIDC) verknüpft mit physiologischen Fastengrenzen (Molnár et al. 2020)."
+    gegen_gegenargumente:
+      - einwand: "Eisbären haben frühere Warmzeiten auch überlebt!"
+        antwort: "Die Art überlebte in kleinen Rückzugsgebieten, nicht aber in heutiger Zahl; zudem schrumpft das arktische Eis heute deutlich schneller als in früheren Zwischeneiszeiten."
+    vertrauen: HOCH
+    quellen:
+      - "IUCN/SSC Polar Bear Specialist Group (Oktober 2024): Status Report on the World's Polar Bear Subpopulations, URL: https://www.iucn-pbsg.org/wp-content/uploads/2024/11/PBSG-Status-Criteria-and-Report_Final_2024Oct7.pdf (Abruf: 2026-11-28)."
+      - "Molnár, P. K., Bitz, C. M., Holland, M. M., Kay, J. E., Penk, S. R., & Amstrup, S. C. (2020): Fasting season length sets temporal limits for global polar bear persistence. Nature Climate Change 10(8), 732–738, DOI: 10.1038/s41558-020-0818-9, URL: https://doi.org/10.1038/s41558-020-0818-9 (Abruf: 2026-11-28)."
+      - "NSIDC (2026): Sea Ice Index (Arktisches Meereis seit 1979), URL: https://nsidc.org/data/seaice_index (Abruf: 2026-11-28)."
+
+  - id: waldbrand-nur-brandstiftung
+    bereich: waldbraende
+    sekundaer_bereiche: [extremwetter-attribution]
+    kern_behauptung: "Waldbrände entstehen durch Brandstiftung, nicht durch den Klimawandel."
+    varianten:
+      - "Der Klimawandel wirft keine Zigaretten in den Wald."
+      - "Die verbrannte Fläche weltweit nimmt ab, also gibt es kein Waldbrandproblem."
+    verbreitung:
+      stufe: mittel
+      beleg: "CORRECTIV Jahresrückblick der hartnäckigsten Falschmeldungen 2023 (Abschnitt 'Erdbeben und Brände werden für Desinformation missbraucht': Falschmeldungen zu Brandstiftung statt Klimaeinfluss), URL: https://correctiv.org/faktencheck/hintergrund/2023/12/22/klima-kriege-und-ki-das-waren-die-hartnaeckigsten-falschmeldungen-2023/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Die meisten Waldbrände – besonders in dicht besiedelten Regionen wie Europa – werden tatsächlich durch Menschen ausgelöst (Fahrlässigkeit, Stromleitungen, Brandstiftung) oder durch Blitze, nicht durch Selbstentzündung."
+    fehlschluss:
+      typ: "Verwechslung von Auslöser und Brandbedingungen"
+      erklaerung: "Der Funke ist nur die halbe Geschichte: Ob aus einem Funken ein kleines Feuer oder ein unkontrollierbarer Großbrand wird, bestimmen Trockenheit, Hitze und Wind. Genau diese extremen Brandwetter-Bedingungen werden durch die Erwärmung häufiger und länger."
+    antwort_ein_satz: "Meist liefert zwar ein Mensch oder ein Blitz den ersten Funken, aber der Klimawandel trocknet Böden und Wälder stärker aus, sodass aus kleinen Bränden viel öfter riesige Feuer werden."
+    benoetigte_belege:
+      - "Reanalyse + Messung: Entwicklung des Fire Weather Index (ERA5 / Copernicus EFFIS) und Länge der Brandsaison."
+      - "Messung (Satellit): Globale Feuer-CO2-Emissionen (Global Carbon Budget 2024) sowie Trennung Savannen- vs. Waldbrände."
+    gegen_gegenargumente:
+      - einwand: "Satellitendaten zeigen doch, dass weltweit weniger Fläche brennt!"
+        antwort: "Das stimmt für tropische Savannen, die zunehmend in Ackerland umgewandelt werden; in echten Wäldern hingegen nehmen verbrannte Fläche und Brandintensität deutlich zu."
+    vertrauen: HOCH
+    quellen:
+      - "Friedlingstein, P. et al. (2025): Global Carbon Budget 2024 (Abschnitt globale Feuer-Emissionen 2024), ESSD 17(3), DOI: 10.5194/essd-17-965-2025, URL: https://essd.copernicus.org/articles/17/965/2025/ (Abruf: 2026-11-28)."
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI, Fire Weather), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] Copernicus EFFIS & Jones et al. (2022), Reviews of Geophysics – DOIs/URLs durch P3 ergänzen."
+
+  - id: ozeanversauerung-mythos
+    bereich: ozeanversauerung
+    sekundaer_bereiche: [korallenriffe]
+    kern_behauptung: "Die Meere werden gar nicht sauer – ihr pH-Wert liegt immer noch deutlich im basischen Bereich."
+    varianten:
+      - "Ozeanversauerung ist eine Angstwortschöpfung, Meerwasser ist alkalisch."
+      - "Korallen haben früher bei viel höherem CO₂ auch gelebt."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 15 ('Ocean acidification isn't serious', 1,6 %), URL: https://skepticalscience.com/argument.php?f=percentage (Abruf: 2026-11-28)."
+    wahrer_kern: "Meerwasser ist tatsächlich leicht basisch (pH-Wert um 8,1) und wird auch in Zukunft nicht sauer wie Essig."
+    fehlschluss:
+      typ: "Wortklauberei / Missverständnis der logarithmischen Skala"
+      erklaerung: "„Versauerung“ bezeichnet in der Chemie die Richtung auf der pH-Skala hin zu niedrigeren Werten – so wie „Erwärmung“ auch von minus 10 auf minus 2 Grad gilt. Weil die pH-Skala logarithmisch ist, bedeutet ein Rückgang um 0,1 Einheiten bereits rund 30 Prozent mehr freie Wasserstoffionen, was kalkbildenden Organismen das Bauen ihrer Schalen erschwert."
+    antwort_ein_satz: "Meerwasser bleibt zwar leicht basisch, doch durch aufgenommenes CO₂ sinkt sein pH-Wert messbar in Richtung sauer, was Korallen und Muscheln den Aufbau ihrer Kalkschalen erschwert."
+    benoetigte_belege:
+      - "Messung: Langzeit-pH-Messreihen im offenen Ozean (Hawaii Ocean Time-series HOT, BATS Bermuda, SOCAT)."
+      - "Messung + Bilanz: Zusammenhang zwischen atmosphärischem CO2, Ozean-CO2-Senke (Global Carbon Budget 2024) und sinkender Karbonat-Sättigung."
+    gegen_gegenargumente:
+      - einwand: "Korallen überlebten vor Millionen Jahren doch auch viel mehr CO2!"
+        antwort: "Damals stieg das CO2 so langsam an, dass sich die Meereschemie über Verwitterung von Gestein abpuffern konnte; heute verändert sich der pH-Wert viel zu schnell für diese Pufferung."
+    vertrauen: HOCH
+    quellen:
+      - "IPCC (2021): Climate Change 2021: The Physical Science Basis (AR6 WGI), URL: https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "Friedlingstein, P. et al. (2025): Global Carbon Budget 2024 (Ozean-CO2-Aufnahme), ESSD 17(3), DOI: 10.5194/essd-17-965-2025, URL: https://essd.copernicus.org/articles/17/965/2025/ (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] NOAA PMEL Ocean Acidification / Hawaii Ocean Time-series (HOT) Primärdatensatz – URL durch P3 ergänzen."
+
+  - id: deutschland-nur-zwei-prozent
+    bereich: isotopen-kohlenstoffbudget
+    sekundaer_bereiche: [kosten-klimaschutz]
+    kern_behauptung: "Die Schweiz (bzw. Deutschland oder Österreich) verursacht unter 2 Prozent der weltweiten Emissionen – unser Klimaschutz bringt nichts."
+    varianten:
+      - "Selbst wenn wir morgen auf null gehen, rettet das die Welt um keinen Bruchteil eines Grades."
+      - "Ein so kleines Land wie die Schweiz kann das Weltklima nicht ändern."
+    verbreitung:
+      stufe: hoch
+      beleg: "Lamb et al. (2020), Global Sustainability 3:e17, DOI: 10.1017/sus.2020.13 (Kategorie 'Redirect responsibility / Free rider'), URL: https://www.cambridge.org/core/journals/global-sustainability/article/discourses-of-climate-delay/7B11B722E3E3454BB6212378E32985A7; klimafakten.de Schwerpunkt-Analysen (2019 & 09.11.2026), URL: https://www.klimafakten.de/kommunikation/das-maerchen-von-den-zwei-prozent-oder-eine-erfolgsgeschichte-im-klimaschutz (Abruf: 2026-11-28)."
+    wahrer_kern: "Der Anteil kleiner und mittelgroßer europäischer Länder an den laufenden weltweiten Inlandsemissionen ist tatsächlich klein: Die Schweiz und Österreich liegen jeweils deutlich unter 0,2 Prozent, Deutschland inzwischen bei rund 1,2 Prozent."
+    fehlschluss:
+      typ: "Falsche Aufteilung (Salami-Taktik) / Verantwortungsdiffusion"
+      erklaerung: "Teilt man die Welt in viele kleine Länder oder Regionen auf, liegt fast jede Gruppe bei wenigen Prozent – zusammen machen alle Länder unter 2 Prozent jedoch einen sehr großen Teil der Weltemissionen aus. Zudem blendet der reine Inlandsanteil hohe Pro-Kopf-Emissionen, historische Gesamtemissionen, importierte Güter (in der Schweiz besonders hoch!) sowie die internationale Hebelwirkung von sauberer Technik und Finanzflüssen aus."
+    antwort_ein_satz: "Fast alle Länder der Welt haben einzeln nur kleine Anteile, doch zusammen verursachen sie einen riesigen Teil der Emissionen – und reiche Länder wie die Schweiz, Deutschland oder Österreich liegen pro Kopf, historisch und bei Importen weit über dem Weltdurchschnitt."
+    benoetigte_belege:
+      - "Messung + Emissionsinventar: Weltkarte/Balkengrafik nach (a) Jahresanteil, (b) kumulativen historischen Emissionen, (c) Pro-Kopf-Emissionen inkl. Konsum/Importe (Global Carbon Budget 2024; BAFU CH / UBA DE / UBA AT)."
+      - "Bilanz: Gemeinsamer Anteil aller Länder mit jeweils unter 2 % an den globalen Gesamtemissionen."
+    gegen_gegenargumente:
+      - einwand: "Aber andere ziehen trotzdem nicht mit, wenn wir vorangehen!"
+        antwort: "Die frühe Nachfrage und Förderung in europäischen Ländern (z. B. bei Photovoltaik) half, globale Preise für Solartechnik drastisch zu senken – heute bauen genau deshalb auch Schwellenländer massiv Solarstrom aus."
+    vertrauen: HOCH
+    quellen:
+      - "Friedlingstein, P. et al. (2025): Global Carbon Budget 2024 (Territoriale, konsumbasierte & historische Länder-CO2-Daten), ESSD 17(3), DOI: 10.5194/essd-17-965-2025, URL: https://essd.copernicus.org/articles/17/965/2025/ (Abruf: 2026-11-28)."
+      - "IPCC (2022): Climate Change 2022: Mitigation of Climate Change (AR6 WGIII), Summary Volume, URL: https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] BAFU Treibhausgasinventar & Fußabdruck Schweiz – URL durch P3 ergänzen."
+
+  - id: china-baut-kohlekraftwerke
+    bereich: isotopen-kohlenstoffbudget
+    sekundaer_bereiche: [erneuerbare-energien, kosten-klimaschutz]
+    kern_behauptung: "Solange China und Indien ständig neue Kohlekraftwerke bauen, ist Klimaschutz bei uns sinnlos."
+    varianten:
+      - "China baut jede Woche ein neues Kohlekraftwerk – was wir einsparen, pustet China in Tagen wieder raus."
+      - "Im Ausland interessiert sich niemand für Klimaschutz."
+    verbreitung:
+      stufe: hoch
+      beleg: "Lamb et al. (2020), Global Sustainability 3:e17, DOI: 10.1017/sus.2020.13 (Kategorie 'Whataboutism / Redirect responsibility'), URL: https://www.cambridge.org/core/journals/global-sustainability/article/discourses-of-climate-delay/7B11B722E3E3454BB6212378E32985A7; klimafakten.de Faktencheck-Reihe, URL: https://www.klimafakten.de/kommunikation/neuer-faktencheck-deutschland-verursacht-bloss-zwei-prozent-des-globalen-co2 (Abruf: 2026-11-28)."
+    wahrer_kern: "China ist tatsächlich der weltweit größte jährliche CO₂-Emittent (2024 rund 11,9 GtCO₂ fossil laut Global Carbon Budget) und genehmigt weiterhin neue Kohlekraftwerke (oft als Backup-Kapazität), während auch Indiens Emissionen wachsen (+3,7 % in 2024)."
+    fehlschluss:
+      typ: "Rosinenpickerei / Whataboutism"
+      erklaerung: "Das Argument zeigt nur eine Seite der chinesischen Energiepolitik und blendet aus, dass China gleichzeitig mit Abstand am meisten Windkraft, Solaranlagen, Stromnetze und Elektroautos weltweit zubaut – sodass das chinesische CO₂-Wachstum 2024 bereits fast stagnierte (+0,1 %) und ein Teil der Emissionen für westliche Exportgüter entsteht."
+    antwort_ein_satz: "China genehmigt zwar noch Kohlekraftwerke als Reserve, baut aber gleichzeitig weltweit mit Abstand die meisten Solar- und Windanlagen aus und produziert viele Waren, die bei uns verbraucht werden."
+    benoetigte_belege:
+      - "Messung + Bilanz: Fossile Emissionstrends EU (-2,8 %), USA (-0,9 %), China (+0,1 %), Indien (+3,7 %) laut Global Carbon Budget 2024."
+      - "Messung / Energiestatistik: Jährlicher Zubau von Solar-, Wind- und Kohlekapazität sowie tatsächliche Auslastungsstunden in China und Indien (Ember, IEA, Global Energy Monitor)."
+      - "Bilanz: Konsumbasierte vs. territoriale Emissionen (Export-Anteil) und Pro-Kopf-Vergleich."
+    gegen_gegenargumente:
+      - einwand: "Chinas Gesamtemissionen sind trotzdem noch riesig!"
+        antwort: "Ja, China hat aber auch rund 1,4 Milliarden Einwohner; entscheidend ist der Trend: Der enorme Ausbau erneuerbarer Energien bremst das Emissionswachstum bereits deutlich."
+    vertrauen: HOCH
+    quellen:
+      - "Friedlingstein, P. et al. (2025): Global Carbon Budget 2024, ESSD 17(3), 965–1039, DOI: 10.5194/essd-17-965-2025, URL: https://essd.copernicus.org/articles/17/965/2025/ (Abruf: 2026-11-28)."
+      - "IPCC (2022): Climate Change 2022: Mitigation of Climate Change (AR6 WGIII), Summary Volume, URL: https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] IEA Renewables / Global Energy Monitor Kapazitätsdaten China & Indien – URLs durch P3 ergänzen."
+
+  - id: erneuerbare-nicht-grundlastfaehig
+    bereich: erneuerbare-energien
+    sekundaer_bereiche: []
+    kern_behauptung: "Wind und Sonne liefern bei Dunkelflaute keinen Strom – ohne Kohle oder Atomkraft bricht das Netz zusammen."
+    varianten:
+      - "Zufallsstrom kann ein Industrieland nicht zuverlässig versorgen."
+      - "Wir stehen kurz vor dem Blackout wegen der Energiewende."
+      - "Die Sonne scheint nachts nicht und der Wind weht nicht immer."
+    verbreitung:
+      stufe: hoch
+      beleg: "CCDH (2024): The New Climate Denial ('Climate solutions won't work' wuchs um +21,4 Prozentpunkte als Haupttreiber von 70 % New Denial), URL: https://a.storyblok.com/f/295440642966683/59090f98a9/ccdh-the-new-climate-denial_final.pdf; Coan et al. (2021) ('Clean energy won't work' stark steigend), DOI: 10.1038/s41598-021-01714-4; Analyse & Tall (2024) (Kat. 4 = 57 % aller Klimamythen auf X), URL: https://www.ogtall.no/assets/files/241112-Climate-Myths-in-Social-Media.pdf (Abruf: 2026-11-28)."
+    wahrer_kern: "Solar- und Windstrom schwanken tatsächlich stark mit dem Wetter, und es gibt im Winter mehrtägige windarme, bewölkte Phasen („Dunkelflauten“), die man nicht allein mit Windrädern und Solarmodulen überbrücken kann."
+    fehlschluss:
+      typ: "Falsches Dilemma / veraltetes Systemverständnis"
+      erklaerung: "Das Argument tut so, als müssten Wind und Sonne ganz allein ohne jede Ergänzung funktionieren. Ein modernes Stromsystem kombiniert erneuerbare Erzeugung über große europäische Netze mit Kurz- und Langzeitspeichern (z. B. Schweizer Speicherseen, Batterien), flexibler Nachfrage und Reservekraftwerken – tatsächlich gehören die Stromnetze in der Schweiz (ElCom 2025: 7–14 Min. ungeplante Ausfälle/Jahr 2016–2025) und Deutschland (Bundesnetzagentur 2024: 11,7 Min., unter 10-Jahres-Schnitt) trotz starkem Erneuerbaren-Ausbau zu den zuverlässigsten Europas."
+    antwort_ein_satz: "Wind und Sonne schwanken tatsächlich, doch ein zuverlässiges Netz braucht keine starr durchlaufenden Kraftwerke, sondern eine Mischung aus europäischen Stromnetzen, Speichern, flexiblem Verbrauch und Reservekraftwerken für windarme Tage."
+    benoetigte_belege:
+      - "Messung: Stromausfall-Statistiken SAIDI Schweiz (ElCom 2016–2025) und Deutschland (Bundesnetzagentur 2024: 11,7 Min.) parallel zum Ausbau erneuerbarer Energien."
+      - "Messung + Netzdaten: Stündliche Stromerzeugung, Wasserkraft-Speicher und europäischer Stromaustausch (ENTSO-E / Fraunhofer ISE Energy-Charts)."
+    gegen_gegenargumente:
+      - einwand: "Aber Deutschland muss bei Dunkelflaute teuren Atomstrom aus Frankreich importieren!"
+        antwort: "Der europäische Stromhandel funktioniert in beide Richtungen nach dem günstigsten Preis – im Sommer und bei Kraftwerksausfällen in Frankreich exportiert umgekehrt Deutschland große Mengen Strom dorthin."
+    vertrauen: HOCH
+    quellen:
+      - "Eidgenössische Elektrizitätskommission ElCom (2026): Stromversorgungsqualität 2025 (SAIDI Schweiz 2016–2025: ungeplant 7–14 Min./Jahr, 2025 gesamt 22 Min.), URL: https://www.elcom.admin.ch/dam/de/sd-web/-nlWmcqZ-IKX/Stromversorgungsqualit%C3%A4t%202025_1.pdf (Abruf: 2026-11-28)."
+      - "Bundesnetzagentur (09.10.2025): Versorgungsunterbrechungen Strom in 2024 (SAIDI 11,7 Min., unter 10-Jahres-Mittel 12,7 Min.), URL: https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Versorgungsunterbrechungen/Auswertung_Strom/start.html und Pressemitteilung: http://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2025/20251009_Saidi_Strom.html (Abruf: 2026-11-28)."
+      - "IPCC (2022): Climate Change 2022: Mitigation of Climate Change (AR6 WGIII, Kap. 6 Energy Systems), URL: https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryVolume.pdf (Abruf: 2026-11-28)."
+
+  - id: e-autos-schlechter-als-verbrenner
+    bereich: elektromobilitaet
+    sekundaer_bereiche: []
+    kern_behauptung: "Elektroautos sind wegen der energieintensiven Batterieherstellung klimaschädlicher als Benziner oder Diesel."
+    varianten:
+      - "Ein E-Auto muss erst 200 000 Kilometer fahren, bevor es sauberer ist als ein Diesel."
+      - "Mit Kohlestrom geladen ist ein E-Auto ein Klimakiller."
+      - "Die Batterien halten nicht lange und sind Sondermüll."
+    verbreitung:
+      stufe: hoch
+      beleg: "CCDH (2024): The New Climate Denial (Kat. 4 Lösungen), URL: https://a.storyblok.com/f/295440642966683/59090f98a9/ccdh-the-new-climate-denial_final.pdf; CORRECTIV Jahresrückblick 2023 (E-Auto-Falschbehauptungen als wiederkehrendes Kernthema), URL: https://correctiv.org/faktencheck/hintergrund/2023/12/22/klima-kriege-und-ki-das-waren-die-hartnaeckigsten-falschmeldungen-2023/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Bei der Herstellung eines Elektroautos entsteht tatsächlich deutlich mehr CO₂ als bei einem vergleichbaren Verbrenner – vor allem durch den Energieaufwand für die Batterie. Zudem verursachen Abbau von Lithium und Kobalt lokale Umwelt- und Sozialprobleme."
+    fehlschluss:
+      typ: "Rosinenpickerei (Momentaufnahme statt Lebenszyklus)"
+      erklaerung: "Betrachtet wird nur der Tag der Auslieferung oder veraltete Studien mit viel zu hohen Schätzwerten für die Batteriefertigung. Über die gesamte Nutzungsdauer spart der viel effizientere Elektromotor schon beim heutigen europäischen Strommix 66–69 % der Lebenszyklus-Emissionen gegenüber Benzinern ein (ICCT Bieker 2021) – in Ländern mit sehr sauberem Strommix wie der Schweiz noch deutlicher."
+    antwort_ein_satz: "Die Batterie verursacht bei der Herstellung zwar mehr Emissionen, doch durch den sparsameren Betrieb holt ein Elektroauto diesen Rückstand im europäischen Strommix meist nach wenigen Jahren auf und bleibt danach klar sauberer."
+    benoetigte_belege:
+      - "Modell (Ökobilanz auf Primärdatenbasis): Lebenszyklus-CO2 (Herstellung + Strommix/Kraftstoff + Recycling) für E-Auto vs. Benziner vs. Diesel (ICCT Bieker 2021; EEA TERM; PSI Schweiz; UBA) inkl. Spannweite nach Strommix (CH vs. EU vs. DE)."
+      - "Messung: Energieeffizienz-Vergleich E-Motor vs. Verbrennungsmotor."
+    gegen_gegenargumente:
+      - einwand: "Die alte schwedische Studie hat doch viel höhere Batterie-Emissionen berechnet!"
+        antwort: "Die bekannte IVL-Studie von 2017 beruhte auf Daten kleiner Pilotfabriken und wurde von denselben Autoren 2019 deutlich nach unten korrigiert, weil große moderne Fabriken viel effizienter produzieren."
+      - einwand: "Und was passiert mit den Batterien nach 8 Jahren?"
+        antwort: "Praxisdaten zeigen, dass moderne Traktionsbatterien oft deutlich länger halten als gedacht; danach können sie als stationäre Stromspeicher weiterlaufen und ihre wertvollen Metalle werden zunehmend recycelt."
+    vertrauen: HOCH
+    quellen:
+      - "EEA (2018): Electric vehicles from life cycle and circular economy perspectives (TERM Report), URL: https://www.eea.europa.eu/en/analysis/publications/electric-vehicles-from-life-cycle (Abruf: 2026-11-28)."
+      - "Bieker, G. / ICCT (2021, veröffentlicht über UNECE 2022): A global comparison of the life-cycle greenhouse gas emissions of combustion engine and electric passenger cars (Europa: 66–69 % geringere Lebenszyklus-Emissionen für BEV ggü. Benziner), URL: https://unece.org/sites/default/files/2022-06/4_ICCT.pdf (Abruf: 2026-11-28)."
+      - "IPCC (2022): Climate Change 2022: Mitigation of Climate Change (AR6 WGIII), URL: https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] PSI (Paul Scherrer Institut) Ökobilanz-Datenbank (Schweiz) – direkte URL durch P3 ergänzen."
+
+  - id: waermepumpen-funktionieren-nicht-altbau
+    bereich: waermepumpen
+    sekundaer_bereiche: []
+    kern_behauptung: "Wärmepumpen funktionieren im Altbau oder bei starkem Frost nicht und machen das Heizen unbezahlbar."
+    varianten:
+      - "Ohne Fußbodenheizung und Vollsanierung heizt eine Wärmepumpe nur mit teurem Heizstab."
+      - "Bei minus 10 Grad friert man mit einer Wärmepumpe."
+    verbreitung:
+      stufe: hoch
+      beleg: "ISD / Energiezukunft-Analyse (20.11.2023) zur gezielten Desinformation gegen Lösungen inkl. Heizungsdebatte, URL: https://www.energiezukunft.eu/klimakrise/empoerungshaendler-befeuern-die-klima-desinformation; CORRECTIV Faktenchecks zu Wärmepumpen, URL: https://correctiv.org/faktencheck/klima/; CCDH (2024) Kat. 4, URL: https://a.storyblok.com/f/295440642966683/59090f98a9/ccdh-the-new-climate-denial_final.pdf (Abruf: 2026-11-28)."
+    wahrer_kern: "In einem völlig ungedämmten Altbau mit sehr kleinen Heizkörpern braucht eine Wärmepumpe tatsächlich mehr Strom und arbeitet weniger effizient als in einem gut gedämmten Neubau; Planungs- und Installationsfehler können zu hohen Kosten führen."
+    fehlschluss:
+      typ: "Verallgemeinerung von Extremfällen / veralteter Technikstand"
+      erklaerung: "Mehrjährige Feldmessungen des Fraunhofer ISE an 56 (2020) und 77 (2025) realen Bestandsgebäuden zeigen, dass moderne Wärmepumpen auch im Altbau Jahresarbeitszahlen von 2,6 bis 5,4 erreichen und im Jahr 2024 rund 64 Prozent weniger CO₂ verursachten als Erdgasheizungen – in der Schweiz mit weitgehend CO₂-armem Strommix fällt die Einsparung noch größer aus."
+    antwort_ein_satz: "In schlecht gedämmten Häusern arbeiten Wärmepumpen zwar etwas weniger effizient, doch Feldmessungen in echten Altbauten und der breite Einsatz in kalten Ländern zeigen, dass sie auch bei Frost und mit normalen Heizkörpern zuverlässig heizen."
+    benoetigte_belege:
+      - "Messung (Feldstudie): Gemessene Jahresarbeitszahlen (JAZ 2,6–5,4; Vorgängerstudie Außenluft-WP Mittelwert 3,1) in realen Bestandsgebäuden (Fraunhofer ISE 2020 & 2025; BFE Schweiz)."
+      - "Messung / Statistik: Verbreitung von Wärmepumpen in kalten Ländern (Norwegen, Schweden, Finnland, Schweiz – EHPA/BFE)."
+    gegen_gegenargumente:
+      - einwand: "Aber der Strompreis ist viel höher als der Gaspreis!"
+        antwort: "Die laufenden Kosten hängen tatsächlich stark vom Verhältnis zwischen Strom- und Gaspreis ab; deshalb sind die genauen Kostenannahmen und mögliche Wärmepumpen-Stromtarife transparent als Bandbreite zu zeigen."
+    vertrauen: HOCH
+    quellen:
+      - "Fraunhofer ISE (03.11.2025): Wärmepumpen heizen auch im Altbau klimafreundlich – Forschungsprojekt an 77 Bestandsgebäuden abgeschlossen (JAZ 2,6–5,4; -64 % CO2 gegenüber Erdgas 2024), URL: https://www.ise.fraunhofer.de/content/dam/ise/de/documents/presseinformationen/2025/3025_ISE_PI_Waermepumpen-heizen-auch-im-Altbau-klimafreundlich.pdf (Abruf: 2026-11-28)."
+      - "Fraunhofer ISE (23.07.2020): Abschlussbericht 'WPsmart im Bestand' (56 Anlagen; getrenntes Gebäudekollektiv derselben Institution), URL: https://www.ise.fraunhofer.de/de/forschungsprojekte/wpsmart-im-bestand.html (Abruf: 2026-11-28)."
+      - "IPCC (2022): Climate Change 2022: Mitigation of Climate Change (AR6 WGIII, Kap. 9 Buildings, unabhängiger Sachstandsbericht), URL: https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryVolume.pdf (Abruf: 2026-11-28)."
+
+  - id: windraeder-toeten-voegel-insekten
+    bereich: erneuerbare-energien
+    sekundaer_bereiche: [biodiversitaetsverlust]
+    kern_behauptung: "Windräder schreddern massenhaft Vögel und Insekten und zerstören unsere Wälder."
+    varianten:
+      - "Windkraft ist der größte Vogelmörder."
+      - "Windräder sind schuld am Insektensterben."
+      - "Für Windräder werden riesige Waldflächen abgeholzt."
+    verbreitung:
+      stufe: hoch
+      beleg: "CORRECTIV Jahresrückblick 2023 & Klima-Faktenchecks (wiederkehrende Falschbehauptungen zu Windkraftanlagen), URL: https://correctiv.org/faktencheck/hintergrund/2023/12/22/klima-kriege-und-ki-das-waren-die-hartnaeckigsten-falschmeldungen-2023/ und https://correctiv.org/faktencheck/klima/; Analyse & Tall (2024) (Windkraft-Mythen auf Social Media), URL: https://www.ogtall.no/assets/files/241112-Climate-Myths-in-Social-Media.pdf (Abruf: 2026-11-28)."
+    wahrer_kern: "An Windkraftanlagen sterben tatsächlich Vögel (darunter auch geschützte Greifvögel wie Rotmilane) und Fledermäuse, Insekten prallen an Rotorblätter, und für Standorte im Wald wird lokal Fläche gerodet."
+    fehlschluss:
+      typ: "Falscher Maßstab (Fehlender Vergleich mit Hauptursachen)"
+      erklaerung: "In großen Übersichtsstudien (Loss, Will & Marra 2015) liegen die jährlichen Vogeltodesfälle durch Windräder (Hunderttausende in den USA) um Größenordnungen unter den Verlusten durch Hauskatzen (Milliarden), Gebäudeglas und Verkehr (Hunderte Millionen) oder Stromleitungen (zig Millionen). Dennoch sind lokale Auswirkungen auf seltene Großvögel ernst zu nehmen (BAFU 2024) und erfordern gezielte Standortwahl und Abschaltmechanismen."
+    antwort_ein_satz: "An Windrädern sterben zwar Vögel und Fledermäuse, doch Glasscheiben, Straßenverkehr, Hauskatzen und der ungebremste Klimawandel töten ein Vielfaches mehr Tiere."
+    benoetigte_belege:
+      - "Messung + Bestandsschätzung: Vergleich menschlicher Vogeltodesursachen (Katzen, Glas, Verkehr, Stromleitungen, Windkraft) mit Unsicherheits-Spannweiten (Loss et al. 2015; BAFU 2024)."
+      - "Messung: Wirksamkeit von Standortwahl und Abschaltalgorithmen (BAFU 2024)."
+    gegen_gegenargumente:
+      - einwand: "Bei bedrohten Greifvögeln zählt aber jedes einzelne Tier, nicht nur der Durchschnitt über alle Spatzen!"
+        antwort: "Das ist ein berechtigter Punkt im Artenschutz: Deshalb gelten strenge Abstandsregeln, Standortprüfungen und automatische Kamera-Abschaltungen in Brutgebieten seltener Arten."
+    vertrauen: MITTEL
+    quellen:
+      - "Loss, S. R., Will, T., & Marra, P. P. (2015): Direct Mortality of Birds from Anthropogenic Causes. Annual Review of Ecology, Evolution, and Systematics 46, 99–120, DOI: 10.1146/annurev-ecolsys-112414-054133, URL: https://www.annualreviews.org/content/journals/10.1146/annurev-ecolsys-112414-054133 (Abruf: 2026-11-28)."
+      - "Bundesamt für Umwelt BAFU (Juli 2024): Studie Vogelmortalität an Windenergieanlagen (Schweiz), URL: https://www.bafu.admin.ch/dam/de/sd-web/wGPawJKrBGfL/studie_vogelmortalitaet_windenergieanlagen.pdf (Abruf: 2026-11-28)."
+
+  - id: klimaschutz-zerstoert-wirtschaft
+    bereich: kosten-klimaschutz
+    sekundaer_bereiche: []
+    kern_behauptung: "Klimaschutz ruiniert die Wirtschaft und ist viel zu teuer."
+    varianten:
+      - "Wir können uns Klimaschutz nicht leisten."
+      - "Erst wenn es der Wirtschaft gut geht, können wir an das Klima denken."
+    verbreitung:
+      stufe: hoch
+      beleg: "Coan et al. (2021) ('Climate policies are harmful' als zentrales Politik-Narrativ), DOI: 10.1038/s41598-021-01714-4; Lamb et al. (2020) ('Emphasize downsides of climate policies'), DOI: 10.1017/sus.2020.13; CCDH (2024) (Kat. 4 +21,4 Pp.), URL: https://a.storyblok.com/f/295440642966683/59090f98a9/ccdh-the-new-climate-denial_final.pdf; klimaaktiv.at, URL: https://www.klimaaktiv.at/klimabildung/klimakommunikation/inhalte-argumente/klima/klima-desinformation-erkennen-und-entkraeften; Skeptical Science Rang 38 (0,8 %), URL: https://skepticalscience.com/argument.php?f=percentage (Abruf: 2026-11-28)."
+    wahrer_kern: "Der Umbau von Energiesystem, Industrie, Verkehr und Gebäuden erfordert tatsächlich hohe Anfangsinvestitionen, belastet einzelne energieintensive Branchen spürbar und schafft ohne sozialen Ausgleich Härten für Haushalte mit kleinem Einkommen."
+    fehlschluss:
+      typ: "Einseitige Kostenrechnung (Status quo als kostenlos unterstellt)"
+      erklaerung: "Die Behauptung vergleicht die Kosten des Klimaschutzes mit null Euro statt mit den realen Kosten des Nichtstuns. Schon heute zeigt der 30-Jahres-Durchschnitt wetter- und klimabedingter Wirtschaftsschäden in Europa einen Anstieg um über 80 Prozent zwischen 2009 und 2025 (EEA 2026), wobei über 85 Prozent der Hochwasser- und über 90 Prozent der Hitze-/Dürreschäden unversichert bleiben."
+    antwort_ein_satz: "Klimaschutz kostet zwar am Anfang viel Geld für den Umbau, doch die Schäden durch Hitzewellen, Fluten und Ernteausfälle bei ungebremstem Klimawandel werden langfristig noch deutlich teurer."
+    benoetigte_belege:
+      - "Messung (Schadensstatistik): Wirtschaftliche Verluste durch Wetter- und Klimaextreme in Europa 1980–2025 inkl. Versicherungsanteil (EEA 2026, inflationsbereinigt in 2025-Preisen)."
+      - "Modell (Ökonomie): Investitionskosten der Transformation vs. vermiedene Folgekosten (IPCC AR6 WGIII) mit klarer Darstellung methodischer Streuung (Diskontraten)."
+    gegen_gegenargumente:
+      - einwand: "Aber Klimaschäden treffen uns erst in Jahrzehnten, die Kosten heute!"
+        antwort: "Extreme Schäden wie schwere Alpen-Unwetter, das Ahrtal-Hochwasser, Niedrigwasser im Rhein oder Dürrejahre in der Land- und Forstwirtschaft kosten bereits heute jedes Jahr Milliarden."
+    vertrauen: MITTEL
+    quellen:
+      - "EEA (16.11.2026): Economic losses from weather- and climate-related extremes in Europe (1980–2025; 30-Jahres-Mittel 2009–2025 um >80 % bzw. 3,8 %/Jahr gestiegen), URL: https://www.eea.europa.eu/en/analysis/indicators/economic-losses-from-climate-related (Abruf: 2026-11-28)."
+      - "IPCC (2022): Climate Change 2022: Mitigation of Climate Change (AR6 WGIII, Kostenschätzungen & Nutzen), URL: https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryVolume.pdf (Abruf: 2026-11-28)."
+
+  - id: technologie-loest-problem-spaeter
+    bereich: kosten-klimaschutz
+    sekundaer_bereiche: [erneuerbare-energien, isotopen-kohlenstoffbudget]
+    kern_behauptung: "Neue Technologien wie Kernfusion oder CO₂-Sauger lösen das Problem bald – wir müssen heute nichts ändern."
+    varianten:
+      - "Mit E-Fuels und Carbon Capture können wir einfach so weitermachen wie bisher."
+      - "Technologieoffenheit statt Verbote reicht völlig aus."
+    verbreitung:
+      stufe: mittel
+      beleg: "Lamb et al. (2020), Global Sustainability 3:e17, DOI: 10.1017/sus.2020.13 (Kategorie 'Push non-transformative solutions / Technological optimism'), URL: https://www.cambridge.org/core/journals/global-sustainability/article/discourses-of-climate-delay/7B11B722E3E3454BB6212378E32985A7 (Abruf: 2026-11-28)."
+    wahrer_kern: "Technische Fortschritte wie billige Solaranlagen, bessere Batterien und künftige CO₂-Entnahme für schwer vermeidbare Restemissionen (z. B. Zement) sind tatsächlich unverzichtbare Bausteine des Klimaschutzes."
+    fehlschluss:
+      typ: "Wunschdenken / Verwechslung von Zukunftspotenzial und heutiger Verfügbarkeit"
+      erklaerung: "Jede Tonne CO₂, die heute ausgestoßen wird, bleibt über Jahrhunderte in der Luft und zehrt das knappe Restbudget auf (Global Carbon Budget 2024: ab 2025 nur noch ca. 235 GtCO₂ für 1,5 °C bei 50 % Wahrscheinlichkeit). Zudem brauchen E-Fuels im Pkw rund sechsmal so viel Strom wie direktes elektrisches Fahren (ICCT Bieker 2021), und CO₂-Sauger sind heute noch winzig."
+    antwort_ein_satz: "Neue Technologien werden künftig helfen, schwer vermeidbare Restemissionen auszugleichen, aber sie sind heute noch viel zu klein, teuer oder unreif, um sofortige Einsparungen zu ersetzen."
+    benoetigte_belege:
+      - "Bilanzrechnung: Verbleibendes CO2-Budget für 1,5 °C und 2 °C (Global Carbon Budget 2024) im Vergleich zum Jahresausstoß."
+      - "Physikalischer Effizienzvergleich: Energiebedarf für E-Fuels (6×) und Wasserstoff (3×) vs. direktes elektrisches Fahren (ICCT 2021)."
+      - "Messung / Kapazitätsdaten: Weltweit aktuell durch Direct Air Capture (DAC) entfernte CO2-Menge vs. jährliche Emissionen (IPCC AR6 WGIII / IEA)."
+    gegen_gegenargumente:
+      - einwand: "Früher hielt man das Flugzeug oder Solarstrom auch für unmöglich!"
+        antwort: "Selbst bei erfolgreichen Technologien dauert der weltweite Aufbau neuer Infrastruktur Jahrzehnte; da sich CO2 in der Luft ansammelt, verschärft jedes verlorene Jahrzehnt das Problem dauerhaft."
+    vertrauen: HOCH
+    quellen:
+      - "Friedlingstein, P. et al. (2025): Global Carbon Budget 2024 (Verbleibendes CO2-Budget), ESSD 17(3), DOI: 10.5194/essd-17-965-2025, URL: https://essd.copernicus.org/articles/17/965/2025/ (Abruf: 2026-11-28)."
+      - "IPCC (2022): Climate Change 2022: Mitigation of Climate Change (AR6 WGIII, Carbon Dioxide Removal & Technologiepfade), URL: https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "Bieker, G. / ICCT (2021, UNECE 2022): Energiebedarf E-Fuels (6×) und grüner Wasserstoff (3×) vs. Batterie-Elektroauto, URL: https://unece.org/sites/default/files/2022-06/4_ICCT.pdf (Abruf: 2026-11-28)."
+
+  - id: individuelle-massnahmen-nutzlos
+    bereich: kosten-klimaschutz
+    sekundaer_bereiche: [isotopen-kohlenstoffbudget]
+    kern_behauptung: "Was ich als Einzelperson tue, bringt gar nichts – nur wenige Großkonzerne sind verantwortlich."
+    varianten:
+      - "100 Konzerne verursachen 71 Prozent aller Emissionen, also muss ich mein Verhalten nicht ändern."
+      - "Umgekehrt: Nur der Konsument ist schuld, Gesetze braucht es nicht."
+    verbreitung:
+      stufe: mittel
+      beleg: "Lamb et al. (2020), Global Sustainability 3:e17, DOI: 10.1017/sus.2020.13 (Kategorien 'Individualism' & 'Redirect responsibility'), URL: https://www.cambridge.org/core/journals/global-sustainability/article/discourses-of-climate-delay/7B11B722E3E3454BB6212378E32985A7 (Abruf: 2026-11-28)."
+    wahrer_kern: "Tatsächlich stammt der Großteil fossiler Brennstoffe aus vergleichsweise wenigen großen Öl-, Gas- und Kohlekonzernen, und strukturelle Regeln der Politik haben viel größere Hebel als bloßes Energiesparen im Kleinen."
+    fehlschluss:
+      typ: "Falsches Dilemma (System vs. Individuum)"
+      erklaerung: "Die oft zitierte Zahl zählt zu den Emissionen der Konzerne vor allem die Verbrennung ihrer Produkte durch Millionen Endkunden (Autofahren, Heizen, Strom). Gleichzeitig reicht privater Verzicht allein nicht ohne politische Rahmenbedingungen – beides greift über Nachfrage, Wahlen und gesellschaftliche Normen ineinander."
+    antwort_ein_satz: "Großkonzerne fördern zwar die fossilen Brennstoffe, doch verbrannt werden sie größtenteils für unseren Alltag – wirksamer Klimaschutz braucht deshalb klare politische Regeln und veränderte Nachfrage zugleich."
+    benoetigte_belege:
+      - "Methodische Aufschlüsselung: Carbon Majors Report (Scope 1 vs. Scope 3 Endverbrauch-Emissionen)."
+      - "Modell + Empirie: Wirksamkeit verschiedener Nachfrageseitiger und politischer Hebel (IPCC AR6 WGIII Kapitel 5)."
+    gegen_gegenargumente:
+      - einwand: "Der CO2-Fußabdruck wurde doch von BP erfunden, um Verantwortung abzuschieben!"
+        antwort: "Der Begriff wurde tatsächlich von Ölkonzernen populär gemacht, um den Blick von Regulierung abzulenken; trotzdem bleiben konkrete Alltagsentscheidungen (wie Heizungsart, Auto, Flüge und Wahlentscheidungen) Teil der Lösung."
+    vertrauen: MITTEL
+    quellen:
+      - "IPCC (2022): Climate Change 2022: Mitigation of Climate Change (AR6 WGIII, Kap. 5 Demand, Services and Social Aspects), URL: https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_SummaryVolume.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] Carbon Majors Database (InfluenceMap / Heede) – vorläufig MITTEL bis P3-Prüfung der Original-Methodik."
+
+  - id: kein-wissenschaftlicher-konsens
+    bereich: konsens-peer-review
+    sekundaer_bereiche: []
+    kern_behauptung: "Die Wissenschaft ist sich beim menschengemachten Klimawandel gar nicht einig."
+    varianten:
+      - "Tausende Wissenschaftler haben eine Petition gegen den Klimawandel unterschrieben."
+      - "In Talkshows sitzen doch immer zwei Seiten mit gegensätzlicher Meinung."
+      - "Wissenschaft ist keine Demokratie, Konsens zählt nichts."
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 4 ('There is no consensus', 3,1 %), URL: https://skepticalscience.com/argument.php?f=percentage; CCDH (2024) (Kat. 5 'Science/movement unreliable' +12 Prozentpunkte), URL: https://a.storyblok.com/f/295440642966683/59090f98a9/ccdh-the-new-climate-denial_final.pdf; Analyse & Tall (2024) (Kat. 5 = 24 % auf X), URL: https://www.ogtall.no/assets/files/241112-Climate-Myths-in-Social-Media.pdf (Abruf: 2026-11-28)."
+    wahrer_kern: "In der Klimaforschung wird tatsächlich über viele wichtige Details intensiv gestritten – etwa wie schnell genau Eisschilde schmelzen, wie stark Wolken reagieren oder welche politischen Maßnahmen am besten wirken."
+    fehlschluss:
+      typ: "Falsche Ausgewogenheit / Scheinexperten"
+      erklaerung: "Meinungsverschiedenheiten über Details werden als Zweifel an der Grundtatsache dargestellt, und Petitionen mischen oft fachfremde Unterzeichner unter. Unabhängige Auswertungen begutachteter Fachliteratur zeigen 90–100 % bzw. über 97 % (Cook et al. 2016) und über 99 % (Lynas et al. 2021) Übereinstimmung beim menschengemachten Kern der heutigen Erwärmung."
+    antwort_ein_satz: "Über viele Details wie das genaue Tempo der Eisschmelze wird intensiv geforscht und gestritten, doch in der Grundfrage, dass der Mensch die heutige Erwärmung verursacht, stimmen fast alle begutachteten Klimastudien überein."
+    benoetigte_belege:
+      - "Literaturauswertung (unabhängige Studien): Vergleich mehrerer Konsens-Studien (Cook et al. 2016 Synthese; Lynas et al. 2021 mit >99 %)."
+      - "Übersicht: Offizielle Stellungnahmen nationaler Wissenschaftsakademien (z. B. SCNAT Schweiz, Leopoldina, ÖAW, NAS)."
+    gegen_gegenargumente:
+      - einwand: "Die 97-Prozent-Studie von Cook 2013 war methodisch fehlerhaft!"
+        antwort: "Die Methodik wurde diskutiert; entscheidend ist, dass spätere, völlig unabhängige Auswertungen mit neuer Stichprobe (Lynas et al. 2021) sogar auf über 99 Prozent Übereinstimmung in der begutachteten Literatur kamen."
+      - einwand: "Und was ist mit der 'World Climate Declaration' mit über 1600 Unterzeichnern?"
+        antwort: "Analysen der Unterzeichnerliste zeigten, dass nur ein winziger Bruchteil aktiv in der Klimaforschung publiziert – viele stammen aus fachfremden Branchen oder der Öl- und Gasindustrie."
+    vertrauen: HOCH
+    quellen:
+      - "Lynas, M., Houlton, B. Z., & Perry, S. (2021): Greater than 99% consensus on human caused climate change in the peer-reviewed scientific literature. Environmental Research Letters 16(11), 114005, DOI: 10.1088/1748-9326/ac2966, URL: https://doi.org/10.1088/1748-9326/ac2966 (Abruf: 2026-11-28)."
+      - "Cook, J. et al. (2016): Consensus on consensus: a synthesis of consensus estimates on human-caused global warming. Environmental Research Letters 11(4), 048002, DOI: 10.1088/1748-9326/11/4/048002, URL: https://doi.org/10.1088/1748-9326/11/4/048002 (Abruf: 2026-11-28)."
+
+  - id: klimamodelle-liegen-immer-falsch
+    bereich: modell-trefferquote
+    sekundaer_bereiche: [methoden-datenarten]
+    kern_behauptung: "Klimamodelle sind völlig unzuverlässig und lagen mit ihren Vorhersagen schon immer falsch."
+    varianten:
+      - "Modelle spucken nur das aus, was man vorher einprogrammiert."
+      - "Die Klimamodelle übertreiben die Erwärmung systematisch."
+    verbreitung:
+      stufe: hoch
+      beleg: "Skeptical Science Rang 6 ('Models are unreliable', 2,9 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 5 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4); CCDH (2024), URL: https://a.storyblok.com/f/295440642966683/59090f98a9/ccdh-the-new-climate-denial_final.pdf (Abruf: 2026-11-28)."
+    wahrer_kern: "Klimamodelle sind Vereinfachungen der Wirklichkeit, haben klare Unsicherheitsbänder (besonders bei regionalem Niederschlag und Wolkenbildung) und können keine exakten Wetterdaten für ein bestimmtes Jahr vorhersagen."
+    fehlschluss:
+      typ: "Unmögliche Erwartungen / Rosinenpickerei"
+      erklaerung: "Modelle werden an falsch ausgewählten Extremszenarien gemessen oder an Einzeljahren statt am langfristigen Trend. Eine systematische Überprüfung historischer Klimamodell-Projektionen (1970–2007) durch Hausfather et al. (2020) ergab, dass die Modelle den später gemessenen globalen Temperaturanstieg – besonders bereinigt um abweichende Emissionsannahmen – sehr genau getroffen haben."
+    antwort_ein_satz: "Klimamodelle können zwar keine Einzeljahre punktgenau vorhersagen und haben klare Unsicherheitsbänder, doch rückblickende Tests zeigen, dass Modelle seit den 1970er-Jahren den später gemessenen Erwärmungstrend sehr gut getroffen haben."
+    benoetigte_belege:
+      - "Modell vs. Messung (Evaluation): Historische Modellprojektionen (1970–2007, Hausfather et al. 2020) direkt über die danach gemessenen globalen Temperaturen gelegt – inklusive Fehlerbänder."
+      - "Erklärungsgrafik: Unterschied zwischen Szenario-Unsicherheit (wie viel CO2 wir ausstoßen) und Modell-Unsicherheit."
+    gegen_gegenargumente:
+      - einwand: "Aber manche neueren Modelle (CMIP6) liefen doch 'zu heiß'!"
+        antwort: "Stimmt: Einige wenige Modelle der neueren Generation reagierten wegen veränderter Wolken-Berechnungen stärker als beobachtet; genau deshalb nutzt der IPCC beobachtungs-eingeschränkte Spannweiten statt blinder Modell-Mittelwerte."
+    vertrauen: HOCH
+    quellen:
+      - "Hausfather, Z., Drake, H. F., Abbott, T., & Schmidt, G. A. (2020): Evaluating the performance of past climate model projections. Geophysical Research Letters 47(1), e2019GL085378, DOI: 10.1029/2019GL085378, URL: https://doi.org/10.1029/2019GL085378 (Abruf: 2026-11-28)."
+      - "IPCC (2021): AR6 WGI Kapitel 4 (Future Global Climate: Scenario-Based Projections and Near-Term Information), URL: https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-4/ (Abruf: 2026-11-28)."
+
+  - id: wettervorhersage-keine-woche
+    bereich: methoden-datenarten
+    sekundaer_bereiche: [modell-trefferquote, globale-temperatur]
+    kern_behauptung: "Meteorologen können nicht einmal das Wetter für nächste Woche vorhersagen – wie wollen sie dann das Klima in 50 Jahren berechnen?"
+    varianten:
+      - "Wenn der Wetterbericht für Sonntag schon falsch liegt, ist jede Klimaprognose unseriös."
+    verbreitung:
+      stufe: mittel
+      beleg: "Skeptical Science Rang 64 ('Scientists can't even predict weather', 0,4 %), URL: https://skepticalscience.com/argument.php?f=percentage; CARDS Kat. 5 (Coan et al. 2021, DOI: 10.1038/s41598-021-01714-4) (Abruf: 2026-11-28)."
+    wahrer_kern: "Das genaue Wetter an einem bestimmten Ort (z. B. ob es am 14. Juni um 15 Uhr in Zürich regnet) lässt sich aus physikalischen Gründen (Chaostheorie) tatsächlich nicht über etwa zwei Wochen hinaus zuverlässig vorhersagen."
+    fehlschluss:
+      typ: "Kategorienfehler (Einzelereignis mit Durchschnitt verwechselt)"
+      erklaerung: "Man kann nicht vorhersagen, ob es am 15. Juli in zehn Jahren regnet, aber sehr sicher, dass der Juli wärmer sein wird als der Januar. Genau so berechnet Klimaforschung langfristige Durchschnitte und Wahrscheinlichkeiten aus der Energiebilanz der Erde, nicht das Wetter eines einzelnen Tages."
+    antwort_ein_satz: "Man kann zwar nicht vorhersagen, ob es an einem bestimmten Tag im nächsten Jahr regnet, aber sehr wohl, dass der Sommer wärmer ist als der Winter – genau solche langfristigen Durchschnitte berechnet die Klimaforschung."
+    benoetigte_belege:
+      - "Messung: Streuung täglicher Temperaturen über ein Jahr vs. stabiler Jahresgang und 30-Jahres-Trend (MeteoSchweiz / DWD)."
+      - "Erklärungsgrafik (methoden-datenarten): Anfangswert-Problem (Wetter) vs. Randwert-Problem (Klima / Energiebilanz) sowie Abgrenzung Messung, Proxy, Reanalyse und Modell."
+    gegen_gegenargumente:
+      - einwand: "Aber auch das Klima ist ein chaotisches System!"
+        antwort: "Die Wetter-Schwankungen darin sind chaotisch, doch die Grenzen, innerhalb derer das Wetter schwankt, werden stabil durch physikalische Gesetze wie die Sonneneinstrahlung und Treibhausgase vorgegeben."
+    vertrauen: HOCH
+    quellen:
+      - "IPCC (2021): AR6 WGI Kapitel 1 (Framing, Context and Methods), DOI: 10.1017/9781009157896.003, URL: https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-1/ (Abruf: 2026-11-28)."
+      - "MeteoSchweiz (2026): Wetter und Klima von A bis Z (Abgrenzung kurzfristige Wetterlagen vs. langfristige Klimaindikatoren), URL: https://www.meteoschweiz.admin.ch/wetter/wetter-und-klima-von-a-bis-z.html (Abruf: 2026-11-28)."
+
+  - id: ozonloch-war-panikmache
+    bereich: ozonloch-erfolgsgeschichte
+    sekundaer_bereiche: [saurer-regen-erfolgsgeschichte]
+    kern_behauptung: "Das Ozonloch war in den 1980er-Jahren nur Panikmache – heute spricht niemand mehr davon, also war es gar nicht schlimm."
+    varianten:
+      - "Erst Waldsterben, dann Ozonloch, jetzt Klimawandel – die Katastrophen sind alle nie eingetreten."
+      - "Das Ozonloch hat sich von selbst erledigt."
+    verbreitung:
+      stufe: mittel
+      beleg: "Mediale und politische Debatten im DACH-Raum zum Vergleich vergangener Umweltwarnungen ('Waldsterben, Ozonloch, Klimawandel: Waren diese Ängste alle unbegründet?', FOCUS/dpa 22.08.2014), URL: https://www.focus.de/wissen/klima/klimaprognosen/panikmache-und-schreckensszenarien-waldsterben-ozonloch-klimawandel-waren-diese-aengste-alle-unbegruendet_id_4078250.html; sda/dpa/Watson zum WMO-Bericht (16.09.2026), URL: https://www.watson.ch/wissen/international/636842244-ozonloch-ueber-der-antarktis-so-klein-wie-selten-seit-1990; Skeptical Science ('It's ozone'), URL: https://skepticalscience.com/ozone-layer-global-warming.htm (Abruf: 2026-11-28)."
+    wahrer_kern: "Das Ozonloch sorgt heute tatsächlich viel seltener für Schlagzeilen als in den 1980er- und 1990er-Jahren, und die damaligen Katastrophenszenarien einer weitgehend zerstörten globalen Ozonschicht sind ausgeblieben."
+    fehlschluss:
+      typ: "Präventionsparadoxon (erfolgreiche Gegenmaßnahme mit Fehlalarm verwechselt)"
+      erklaerung: "Das Schlimmste blieb nicht aus, weil die Gefahr erfunden war, sondern weil 1987 mit dem Montreal-Protokoll alle Staaten weltweit den Ausstieg aus FCKW beschlossen und durchsetzten. Messungen zeigen, dass die Chlor- und Bromkonzentrationen aus FCKW seitdem sinken und sich die Ozonschicht seit dem Jahr 2000 messbar erholt – zusätzlich verhinderte das Abkommen eine erhebliche weitere Klimaerwärmung."
+    antwort_ein_satz: "Dass das Ozonloch heute weniger Angst macht, beweist keine Panikmache, sondern das Gegenteil: Ein weltweites Verbot von FCKW im Montreal-Protokoll hat die Ozonschicht nachweislich stabilisiert."
+    benoetigte_belege:
+      - "Messung (Satellit + Boden): Entwicklung der FCKW-Konzentrationen (NOAA GML / AGAGE) und der antarktischen Ozonloch-Fläche (NASA Ozone Watch / WMO)."
+      - "Modell (Kontrafaktum): 'World Avoided'-Berechnung aus WMO/UNEP Scientific Assessment of Ozone Depletion (wie stark UV-Strahlung und Erwärmung ohne Montreal-Protokoll gestiegen wären)."
+    gegen_gegenargumente:
+      - einwand: "Und warum hört man immer noch von Hautkrebs und hoher UV-Strahlung in Europa?"
+        antwort: "Die Erholung dauert Jahrzehnte; zudem steigt die UV-Belastung im Sommer in Europa laut WMO teils wegen weniger Wolken und mehr Sonnenstunden infolge des Klimawandels."
+    vertrauen: HOCH
+    quellen:
+      - "WMO / UNEP (2022): Scientific Assessment of Ozone Depletion: 2022, GAW Report No. 278, Genf: World Meteorological Organization, URL: https://ozone.unep.org/sites/default/files/2023-02/Scientific-Assessment-of-Ozone-Depletion-2022.pdf (Abruf: 2026-11-28)."
+      - "NOAA Chemical Sciences Laboratory (2026): WMO/UNEP Scientific Assessments of Ozone Depletion Portal (Ausgaben 1985–2026), URL: https://csl.noaa.gov/assessments/ozone/ (Abruf: 2026-11-28)."
+      - "Bundesamt für Umwelt BAFU (18.12.2022): Chemikalien – Zustand der Ozonschicht (Stabilisierung und Erholungsprognose), URL: https://www.bafu.admin.ch/de/zustand-chemikalien (Abruf: 2026-11-28)."
+
+  - id: ozonloch-schrumpft-nicht-verbot-nutzlos
+    bereich: ozonloch-erfolgsgeschichte
+    sekundaer_bereiche: []
+    kern_behauptung: "Das Ozonloch über der Antarktis ist immer noch riesig – das FCKW-Verbot hat gar nichts gebracht."
+    varianten:
+      - "Trotz 35 Jahren Verbot gibt es immer noch große Ozonlöcher, also waren FCKW nicht schuld."
+      - "Die Ozonschicht erholt sich überhaupt nicht."
+    verbreitung:
+      stufe: niedrig
+      beleg: "Wiederkehrende Fehlinterpretation einzelner großer Ozonloch-Jahre (z. B. 2020–2023) adressiert in WMO/UNEP Scientific Assessment (2022), URL: https://ozone.unep.org/sites/default/files/2023-02/Scientific-Assessment-of-Ozone-Depletion-2022.pdf und WMO/sda-Berichterstattung (16.09.2026), URL: https://www.watson.ch/wissen/international/636842244-ozonloch-ueber-der-antarktis-so-klein-wie-selten-seit-1990 (Abruf: 2026-11-28; mangels quantitativer Häufigkeitsstudie als 'niedrig' eingestuft)."
+    wahrer_kern: "Das antarktische Ozonloch öffnet sich tatsächlich jedes Jahr im Südfrühling erneut, und in besonders kalten Stratosphären-Jahren kann es vorübergehend wieder sehr groß ausfallen."
+    fehlschluss:
+      typ: "Unmögliche Erwartungen / Verwechslung von Jahres-Schwankung und Langzeittrend"
+      erklaerung: "FCKW bleiben 50 bis über 100 Jahre in der Atmosphäre; zudem bestimmen jährliche Temperaturen im Polarwirbel (und Ausnahmen wie der Hunga-Tonga-Vulkanausbruch) die kurzfristige Größe. Laut WMO/UNEP (2022) und BAFU zeigt der langfristige Trend klar eine Erholung, sodass der Stand von 1980 im globalen Mittel um 2040, in der Arktis um 2045 und über der Antarktis um 2066 wieder erreicht wird."
+    antwort_ein_satz: "Weil FCKW Jahrzehnte in der Luft bleiben und kalte Winter das Ozonloch kurzfristig vergrößern können, dauert die Heilung lange – doch der langfristige Mess-Trend zeigt seit 2000 klar eine Erholung."
+    benoetigte_belege:
+      - "Messung (Satellit): Jährliche maximale Fläche und Minimum-Ozonwert des antarktischen Ozonlochs 1979–2025/2026 mit deutlich sichtbarer Jahresstreuung und Erholungstrend (NASA Ozone Watch / WMO)."
+      - "Messung: Rückgang von FCKW-11, FCKW-12 und Gesamthalogenen in der Atmosphäre (NOAA GML / AGAGE)."
+    gegen_gegenargumente:
+      - einwand: "Aber vor wenigen Jahren wurden doch wieder neue verbotene FCKW-11-Emissionen entdeckt!"
+        antwort: "Genau das zeigt, wie gut das weltweite Messnetz funktioniert: Die unerwarteten FCKW-11-Emissionen wurden rasch lokalisiert (WMO/UNEP 2022), woraufhin sie durch Behördenkontrollen wieder deutlich sanken."
+    vertrauen: HOCH
+    quellen:
+      - "WMO / UNEP (2022): Scientific Assessment of Ozone Depletion: 2022, GAW Report No. 278 (Erholung auf 1980er-Werte ca. 2040 global, 2045 Arktis, 2066 Antarktis trotz hoher Jahresvariabilität), URL: https://ozone.unep.org/sites/default/files/2023-02/Scientific-Assessment-of-Ozone-Depletion-2022.pdf (Abruf: 2026-11-28)."
+      - "Bundesamt für Umwelt BAFU (18.12.2022): Chemikalien – Zustand der Ozonschicht (Verschwinden des Ozonlochs ca. 2060–2075), URL: https://www.bafu.admin.ch/de/zustand-chemikalien (Abruf: 2026-11-28)."
+
+  - id: luft-ist-heute-sauber-genug
+    bereich: luftqualitaet
+    sekundaer_bereiche: []
+    kern_behauptung: "Die Luft in Europa ist heute viel sauberer als früher – Feinstaub und Stickoxide sind kein echtes Problem mehr."
+    varianten:
+      - "In den 1970er-Jahren hatten wir echten Smog, heute wird wegen winziger Werte Panik gemacht."
+      - "An einem normalen Arbeitsplatz oder bei Adventskerzen ist mehr Stickoxid als an der Straße."
+    verbreitung:
+      stufe: mittel
+      beleg: "CORRECTIV Faktencheck zur Debatte um Stickoxid-Grenzwerte, Adventskerzen und Arbeitsplatzgrenzwerte (18.12.2018), URL: https://correctiv.org/faktencheck/medizin-und-gesundheit/2018/12/18/adventskraenze-sind-nicht-schlimmer-als-diesel-der-stickoxid-grenzwert-ist-trotzdem-fragwuerdig/ (Abruf: 2026-11-28)."
+    wahrer_kern: "Die Luftqualität in Europa und der Schweiz hat sich seit den 1970er- und 1980er-Jahren tatsächlich gewaltig verbessert – Schwefeldioxid, Blei und sichtbarer Ruß sind durch Filter und Gesetze drastisch gesunken."
+    fehlschluss:
+      typ: "Falsche Entwarnung (Verbesserung mit Unbedenklichkeit verwechselt)"
+      erklaerung: "Dass es früher noch schlechter war, bedeutet nicht, dass die heutige Belastung harmlos ist. Die WHO (2021) dokumentiert deutlich stärkere Evidenz für Gesundheitsschäden durch Feinstaub (PM2,5) und Stickstoffdioxid schon bei viel niedrigeren Konzentrationen als früher angenommen – und Arbeitsplatzgrenzwerte gelten nur für gesunde Erwachsene über 8 Stunden, nicht für Kinder oder Kranke rund um die Uhr."
+    antwort_ein_satz: "Die Luft ist zwar viel sauberer als vor 40 Jahren, doch medizinische Langzeitstudien zeigen, dass auch die heutigen Konzentrationen von Feinstaub und Stickoxiden noch vielen Menschen gesundheitlich schaden."
+    benoetigte_belege:
+      - "Messung: Langzeitreihen von PM2,5, PM10, NO2 und SO2 in der Schweiz (BAFU/Empa NABEL) und Europa (EEA) seit 1990 im Vergleich zu den WHO-Richtwerten von 2021."
+      - "Epidemiologische Schätzung: Krankheitslast durch Luftverschmutzung (WHO 2021 / EEA) mit Unsicherheits-Spannweite."
+    gegen_gegenargumente:
+      - einwand: "Am Arbeitsplatz gelten doch viel höhere Grenzwerte für Stickoxide als an der Straße!"
+        antwort: "Arbeitsplatzgrenzwerte gelten für gesunde Erwachsene über 8 Stunden an 5 Tagen; Umweltgrenzwerte schützen alle – also auch Kinder, Schwangere, Ältere und chronisch Kranke rund um die Uhr."
+    vertrauen: MITTEL
+    quellen:
+      - "WHO (2021): WHO global air quality guidelines: particulate matter (PM2.5 and PM10), ozone, nitrogen dioxide, sulfur dioxide and carbon monoxide. Genf: World Health Organization, ISBN 9789240034228, URL: https://www.who.int/publications/i/item/9789240034228 (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] EEA Europe's Air Quality Status & BAFU/Empa NABEL Messnetz-Rohdaten – vorläufig MITTEL bis P3-Prüfung."
+
+  - id: insektensterben-nur-windschutzscheibe
+    bereich: pestizide-insekten
+    sekundaer_bereiche: [biodiversitaetsverlust]
+    kern_behauptung: "Es gibt gar kein Insektensterben – moderne Autos haben einfach aerodynamischere Windschutzscheiben."
+    varianten:
+      - "Die Krefelder Studie hat nur an wenigen Orten gemessen und übertreibt maßlos."
+      - "Bei mir im Garten summt es noch genug."
+    verbreitung:
+      stufe: niedrig
+      beleg: "Belegte wiederkehrende Alltagsdebatte im deutschsprachigen Raum seit der Krefelder Studie 2017 (z. B. Diskussion um Windschutzscheiben-Phänomen und Auto-Aerodynamik, u. a. taz 18.05.2026: https://taz.de/Vergessene-Helden-der-Oekologie/!6176955/ und Einordnung auf https://de.wikipedia.org/wiki/Insektensterben; Abruf: 2026-11-28). [UNGEPRÜFT] Kein quantitativer Faktencheck-Verbreitungsindex gefunden – daher transparent von 'mittel' auf 'niedrig' abgestuft."
+    wahrer_kern: "Moderne Autos sind tatsächlich windschlüpfriger als ältere Modelle, und persönliche Eindrücke auf Windschutzscheiben sind für sich allein keine wissenschaftliche Messung."
+    fehlschluss:
+      typ: "Falsche Ursache (Scheinerklärung gegen echte Messdaten)"
+      erklaerung: "Der Rückgang der Insekten wurde nicht auf Autoscheiben gemessen, sondern mit standardisierten wissenschaftlichen Fallen (Malaise-Fallen) über 27 Jahre in 63 deutschen Schutzgebieten (Hallmann et al. 2017: 76 % saisonaler und 82 % Hochsommer-Rückgang der Fluginsekten-Biomasse); auch Fließgewässer-Monitorings (Liess et al. 2021) zeigen massive Schäden bei empfindlichen Wasserinsekten."
+    antwort_ein_satz: "Dass weniger Insekten an der Scheibe kleben, liegt nicht nur an der Autoform: Standardisierte Fangnetze über Jahrzehnte belegen einen echten, starken Rückgang vieler Landinsekten."
+    benoetigte_belege:
+      - "Messung (Langzeit-Monitoring): Krefelder Studie (Hallmann et al. 2017, 63 Schutzgebiete 1989–2016) sowie Kleingewässer-Monitoring (Liess et al. 2021) und Folge-Metaanalysen (Seibold et al. 2019; van Klink et al. 2020) inkl. Trennung Land- vs. Süßwasserinsekten."
+    gegen_gegenargumente:
+      - einwand: "Aber eine große Meta-Studie in Science sagte doch, dass Süßwasserinsekten zunehmen!"
+        antwort: "Ja, van Klink et al. (2020) zeigten eine Erholung bei Wasserinsekten dank saubererer Flüsse, bestätigten aber gleichzeitig einen klaren Rückgang bei Landinsekten – genau diese Differenzierung gehört in die Grafik."
+    vertrauen: HOCH
+    quellen:
+      - "Hallmann, C. A., Sorg, M., Jongejans, E. et al. (2017): More than 75 percent decline over 27 years in total flying insect biomass in protected areas. PLOS ONE 12(10):e0185809, DOI: 10.1371/journal.pone.0185809, URL: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0185809 (Abruf: 2026-11-28)."
+      - "Liess, M. et al. (2021): Pesticides are the dominant stressors for vulnerable insects in lowland streams. Water Research 201, 117262, DOI: 10.1016/j.watres.2021.117262, URL: https://pubmed.ncbi.nlm.nih.gov/34118650/ (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] Seibold et al. (2019), Nature & van Klink et al. (2020), Science – DOIs/URLs durch P3 ergänzen."
+
+  - id: pestizide-ungefaehrlich-unter-grenzwert
+    bereich: pestizide-insekten
+    sekundaer_bereiche: [wasserqualitaet-grundwasser]
+    kern_behauptung: "Zugelassene Pestizide sind unterhalb der Grenzwerte völlig harmlos für Mensch und Natur."
+    varianten:
+      - "Alles ist streng geprüft, die Rückstände liegen unter den gesetzlichen Grenzwerten."
+      - "Ohne Pestizide würden die Menschen verhungern."
+    verbreitung:
+      stufe: niedrig
+      beleg: "Adressiert als zentrales Risiko-Missverständnis zwischen Einzelstoff-Zulassung und Realität in Schweizer Gewässer-Monitorings (Eawag/BAFU NAWA SPEZ: https://www.eawag.ch/de/info/portal/aktuelles/news/pestizidcocktail-in-schweizer-fluessen/; Abruf: 2026-11-28). [UNGEPRÜFT] Kein quantitativer Faktencheck-Verbreitungsbeleg im DACH-Raum gefunden – daher transparent von 'mittel' auf 'niedrig' abgestuft."
+    wahrer_kern: "Pflanzenschutzmittel durchlaufen in Europa und der Schweiz tatsächlich aufwendige Zulassungsverfahren, Rückstandshöchstgehalte im Essen enthalten Sicherheitsfaktoren, und ein abrupter weltweiter Totalverzicht ohne Alternativen würde Erträge spürbar senken."
+    fehlschluss:
+      typ: "Einzelstoff-Blindheit (Cocktail- und Ökosystemeffekte ignoriert)"
+      erklaerung: "Zulassungstests prüfen Wirkstoffe meist einzeln unter Laborbedingungen. In der Realität treffen Gewässerorganismen in der Schweiz (BAFU/Eawag NAWA SPEZ: über 100 Pestizide nachgewiesen, im Schnitt Cocktails aus rund 40 Stoffen) und in deutschen Tieflandbächen (Liess et al. 2021) gleichzeitig auf Wirkstoffmischungen, die zusammen deutlich stärker schaden als Einzeltests vorhersagen."
+    antwort_ein_satz: "Gesetzliche Grenzwerte prüfen meist einzelne Mittel für sich, doch in Böden, Bächen und Lebensmitteln treffen Natur und Mensch oft gleichzeitig auf Mischungen vieler Stoffe, die zusammen stärker wirken können."
+    benoetigte_belege:
+      - "Messung (Gewässer-Monitoring CH & DE): BAFU/Eawag NAWA SPEZ (Schweizer Fließgewässer) und UFZ Kleingewässer-Monitoring (Liess et al. 2021)."
+      - "Messung: Rückstands-Mehrfachfunde in Lebensmitteln (BLV/EFSA)."
+    gegen_gegenargumente:
+      - einwand: "Die Natur produziert selbst viel mehr natürliche Giftstoffe in Pflanzen!"
+        antwort: "Natürliche Abwehrstoffe existieren, doch synthetische Pestizide werden gezielt großflächig in Ökosysteme ausgebracht, sind oft besonders langlebig und treffen gezielt Nervensysteme von Insekten."
+    vertrauen: MITTEL
+    quellen:
+      - "Liess, M. et al. (2021): Pesticides are the dominant stressors for vulnerable insects in lowland streams. Water Research 201, 117262, DOI: 10.1016/j.watres.2021.117262, URL: https://pubmed.ncbi.nlm.nih.gov/34118650/ (Abruf: 2026-11-28)."
+      - "Eawag / BAFU (2014): Über 100 Pestizide in Fliessgewässern – Programm NAWA SPEZ (im Mittel ~40 Pestizide als Cocktail pro Probe), URL: https://www.eawag.ch/de/info/portal/aktuelles/news/pestizidcocktail-in-schweizer-fluessen/ und BAFU-PDF: https://www.bafu.admin.ch/dam/fr/sd-web/6yFmu7yXp5SG/ueber_100_pestizideinfliessgewaessern.pdf (Abruf: 2026-11-28)."
+
+  - id: pfas-und-nitrat-panikmache
+    bereich: pfas-ewigkeitschemikalien
+    sekundaer_bereiche: [stickstoff-ueberduengung, wasserqualitaet-grundwasser]
+    kern_behauptung: "PFAS im Boden und Nitrat im Grundwasser fallen nur wegen besserer Messgeräte auf und sind keine reale Gefahr."
+    varianten:
+      - "Man kann heute jedes einzelne Molekül messen – das ist reine Panikmache."
+      - "Nitrat ist ein natürlicher Dünger und völlig harmlos."
+      - "Die Nitrat-Messstellen stehen absichtlich nur direkt neben Güllefeldern."
+    verbreitung:
+      stufe: mittel
+      beleg: "Schweizer Umweltpanel (ETH Zürich, SRF-Bericht 09.07.2026: belegt breites Wissensdefizit in der Schweizer Bevölkerung zu Risiken und Vorkommen von PFAS), URL: https://www.srf.ch/news/schweiz/ewigkeitschemikalien-umweltpanel-allgemeinheit-weiss-kaum-etwas-ueber-pfas; CORRECTIV Nitrat-Recherche (23.05.2017), URL: https://correctiv.org/ruhr/2017/05/23/nitrat-raetsel-um-petershagen/; LBV-BW Faktencheck Stickstoff/Messnetze, URL: https://www.lbv-bw.de/assets/lbv/aktuelles/files/file_5817519.pdf (Abruf: 2026-11-28)."
+    wahrer_kern: "Moderne Laborgeräte können tatsächlich extrem winzige Stoffmengen nachweisen, die früher unsichtbar waren, und Nitrat ist ein natürlicher Pflanzennährstoff, der in normalen Mengen im Gemüse vorkommt."
+    fehlschluss:
+      typ: "Verwechslung von Nachweisbarkeit und Harmlosigkeit"
+      erklaerung: "Dass ein Stoff früher nicht gemessen wurde, macht ihn nicht ungefährlich. Die EFSA (2020) legte für vier langlebige PFAS eine sehr strenge wöchentliche Aufnahmegrenze (4,4 ng/kg Körpergewicht) fest, die Teile der europäischen Bevölkerung überschreiten; beim Nitrat zeigt das Schweizer Grundwassermessnetz NAQUA (BAFU 2026), dass der Anforderungswert von 25 mg/l landesweit an rund jeder siebten Messstelle und in Ackerbaugebieten an rund 50 Prozent der Messstellen überschritten wird."
+    antwort_ein_satz: "Bessere Messgeräte machen Belastungen zwar sichtbarer, doch Gesundheits- und Umweltdaten zeigen echte Schäden: Langlebige PFAS reichern sich dauerhaft im Körper an, und zu viel Nitrat belastet Grundwasser und überdüngt Gewässer."
+    benoetigte_belege:
+      - "Messung (Human-Biomonitoring) + Risikobewertung: PFAS-Belastung im Vergleich zum EFSA-TWI von 4,4 ng/kg Körpergewicht/Woche (EFSA 2020; UBA PFAS-Studien)."
+      - "Messung (CH-Fokus + DE/AT): Anteil der Grundwassermessstellen über dem Nitrat-Anforderungswert (BAFU NAQUA 2025: 25 mg/l in CH an ca. 14–18 % gesamt, 50 % im Ackerbau; EU/DE-Grenzwert 50 mg/l)."
+    gegen_gegenargumente:
+      - einwand: "Die Nitrat-Messstellen stehen doch absichtlich nur direkt neben Güllefeldern!"
+        antwort: "Die nationale Grundwasserbeobachtung NAQUA in der Schweiz und das repräsentative Grundwassermessnetz zeigen auch flächendeckend deutliche regionale Überschreitungen in intensiv genutzten Acker- und Mittellandgebieten."
+    vertrauen: HOCH
+    quellen:
+      - "EFSA CONTAM Panel (2020): Risk to human health related to the presence of perfluoroalkyl substances in food. EFSA Journal 18(9):e06223, DOI: 10.2903/j.efsa.2020.6223, URL: https://www.efsa.europa.eu/en/topics/per-and-polyfluoroalkyl-substances-pfas und PubMed: https://pubmed.ncbi.nlm.nih.gov/32994824/ (Abruf: 2026-11-28)."
+      - "Bundesamt für Umwelt BAFU (14.09.2026): Nitrat im Grundwasser (NAQUA 2025: Grenzwert 25 mg/l landesweit an ~1/7 bis 18 % und im Ackerbau an ~50 % der Messstellen überschritten), URL: https://www.bafu.admin.ch/de/nitrat-im-grundwasser (Abruf: 2026-11-28)."
+      - "Umweltbundesamt UBA (28.06.2024): Ewigkeitschemikalien PFAS in Abfällen (Nachweis in allen untersuchten Stoffströmen), URL: https://www.umweltbundesamt.de/themen/ewigkeitschemikalien-pfas-in-abfaellen (Abruf: 2026-11-28)."
+
+  - id: plastik-in-europa-kein-problem
+    bereich: plastik-mikroplastik
+    sekundaer_bereiche: []
+    kern_behauptung: "Plastikmüll im Meer kommt fast nur aus Asien und Afrika – in Europa wird alles sauber entsorgt."
+    varianten:
+      - "Unsere Strohhalme landen nicht im Pazifik, also bringen europäische Regeln nichts."
+      - "90 Prozent des Plastikmülls im Meer kommen aus zehn Flüssen in Asien und Afrika."
+    verbreitung:
+      stufe: mittel
+      beleg: "Die '10 Flüsse in Asien und Afrika'-Erzählung ist im deutschsprachigen Bildungs- und Mediendiskurs verbreitet (z. B. Landeszentrale für politische Bildung BW, 15.03.2023, URL: https://www.lpb-bw.de/plastikmuell, das zugleich auf hohe europäische Plastikmüllexporte verweist) und war Anlass für die Neuberechnung in Meijer et al. (2021) (Abruf: 2026-11-28; mangels quantitativer Social-Media-Zählung transparent von 'hoch' auf 'mittel' abgestuft)."
+    wahrer_kern: "Europäische Länder haben tatsächlich deutlich bessere Sammelsysteme als viele Schwellen- und Entwicklungsländer, und ein sehr großer Teil des sichtbaren Kunststoffmülls, der über Flüsse ins Meer gelangt, stammt aus Regionen mit fehlender Abfallinfrastruktur."
+    fehlschluss:
+      typ: "Ausblendung von Exporten, Pro-Kopf-Menge und lokalem Eintrag / veraltete Studie"
+      erklaerung: "Erstens widerlegt Meijer et al. (2021) die bekannte '10-Flüsse'-Erzählung: Über 1 656 Flüsse (inkl. kleiner städtischer Zuflüsse weltweit) tragen 80 % der Flusseinträge bei. Zweitens exportiert Europa Plastikabfälle in Länder mit schwächerer Infrastruktur, hat einen sehr hohen Pro-Kopf-Verbrauch (OECD 2022) und verliert auch direkt in Europa große Mengen Mikro- und Makroplastik in Böden und Gewässer."
+    antwort_ein_satz: "Europa sammelt zwar viel Müll geordnet ein, doch wir verbrauchen pro Kopf besonders viel Plastik, exportieren einen Teil des Abfalls in Länder mit schwacher Entsorgung und verlieren auch hierzulande Kunststoff in Böden und Gewässer."
+    benoetigte_belege:
+      - "Messung + Modell: Meijer et al. (2021, Science Advances) – 1 656 Flüsse (Spannweite 1 348–1 668) für 80 % der ca. 1,0 (0,8–2,7) Mio. t Flusseinträge."
+      - "Messung / Handelsstatistik: Pro-Kopf-Plastikverbrauch und Abfallströme (OECD Global Plastics Outlook 2022; Eurostat Exporte)."
+    gegen_gegenargumente:
+      - einwand: "Aber die Zahl mit den 10 Flüssen kam doch aus einer deutschen Studie!"
+        antwort: "Die ältere Schätzung von 2017 hatte große Unsicherheiten; neuere, feinere Modelle unter Mitwirkung desselben UFZ-Forschers (Meijer et al. 2021) zeigen, dass der Eintrag über mehr als 1 000 kleine und mittlere Flüsse weltweit verteilt ist."
+    vertrauen: HOCH
+    quellen:
+      - "Meijer, L. J. J., van Emmerik, T., van der Ent, R., Schmidt, C., & Lebreton, L. (2021): More than 1000 rivers account for 80% of global riverine plastic emissions into the ocean. Science Advances 7(18):eaaz5803, DOI: 10.1126/sciadv.aaz5803, URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC8087412/ (Abruf: 2026-11-28)."
+      - "OECD (2022): Global Plastics Outlook: Policy Scenarios to 2060. Paris: OECD Publishing, DOI: 10.1787/aa1edf33-en, URL: https://www.oecd.org/en/publications/global-plastics-outlook_aa1edf33-en.html (Abruf: 2026-11-28)."
+
+  - id: mikroplastik-nur-kosmetik
+    bereich: plastik-mikroplastik
+    sekundaer_bereiche: []
+    kern_behauptung: "Mikroplastik kommt hauptsächlich aus Kosmetik und Duschgel – wenn man darauf verzichtet, ist das Problem gelöst."
+    varianten:
+      - "Seit Peeling-Kügelchen verboten sind, gibt es kaum noch neues Mikroplastik."
+    verbreitung:
+      stufe: mittel
+      beleg: "Fraunhofer UMSICHT (2018) Konsortialstudie (dokumentiert Diskrepanz zwischen öffentlicher Wahrnehmung von Kosmetik-Mikroplastik und realer Rangfolge von 51 Quellen), DOI: 10.24406/umsicht-n-497117, URL: https://www.umsicht.fraunhofer.de/de/presse-medien/pressemitteilungen/2018/konsortialstudie-mikroplastik.html (Abruf: 2026-11-28)."
+    wahrer_kern: "Kosmetikprodukte enthielten und enthalten tatsächlich teilweise zugesetzte Kunststoffe, und ihr Verbot ist sinnvoll, weil dieser Eintrag direkt und leicht vermeidbar ist."
+    fehlschluss:
+      typ: "Falscher Maßstab (sichtbare Nebenquelle mit Hauptquelle verwechselt)"
+      erklaerung: "Laut Fraunhofer UMSICHT (2018) gelangen in Deutschland jährlich rund 330 000 Tonnen (gut 4 kg pro Kopf) primäres Mikroplastik in die Umwelt. Reifenabrieb, Freisetzung bei der Abfallentsorgung, Bitumen-Abrieb, Pelletverluste und Sport-/Spielplätze stehen ganz vorne – Kosmetik landet unter 51 untersuchten Quellen erst auf Platz 17."
+    antwort_ein_satz: "Kosmetik ist zwar ein leicht vermeidbarer Baustein, doch der weitaus größte Teil des Mikroplastiks in unserer Umwelt entsteht durch Reifenabrieb im Straßenverkehr, Abfallentsorgung, Baustellen und Kunstfasern."
+    benoetigte_belege:
+      - "Messung + Stoffstromanalyse: Quellenanteile von 51 Mikroplastik-Quellen (Fraunhofer UMSICHT 2018: ca. 4 kg/Kopf Mikroplastik vs. 1,4 kg/Kopf Makroplastik) sowie Schweizer Stoffstromdaten (BAFU/Empa)."
+    gegen_gegenargumente:
+      - einwand: "Warum diskutiert man dann überhaupt über Mikroplastik in Kosmetik?"
+        antwort: "Weil gezielt zugesetzte Kunststoffpartikel völlig unnötig sind und sich ohne große Kosten ersetzen lassen – sie waren ein einfacher erster Schritt, lösen aber allein nicht die Hauptquellen."
+    vertrauen: MITTEL
+    quellen:
+      - "Bertling, J., Bertling, R., & Hamann, L. / Fraunhofer UMSICHT (2018): Kunststoffe in der Umwelt: Mikro- und Makroplastik. Oberhausen, DOI: 10.24406/umsicht-n-497117, URL: https://www.umsicht.fraunhofer.de/content/dam/umsicht/de/dokumente/publikationen/2018/kunststoffe-id-umwelt-konsortialstudie-mikroplastik.pdf (Abruf: 2026-11-28)."
+      - "[UNGEPRÜFT] BAFU / Empa Berichte zu Mikroplastik in der Schweiz – vorläufig MITTEL bis P3-Prüfung."
+
+  - id: recycling-loest-muellproblem
+    bereich: plastik-mikroplastik
+    sekundaer_bereiche: []
+    kern_behauptung: "Mülltrennung und moderne Sortieranlagen sorgen dafür, dass unser Plastikmüll fast vollständig wiederverwertet wird."
+    varianten:
+      - "Solange ich richtig trenne, ist Plastikverpackung kein Umweltproblem."
+      - "Unsere Recyclingquote liegt doch schon bei über 60 bis 70 Prozent."
+    verbreitung:
+      stufe: mittel
+      beleg: "Öffentliche Debatte um hohe gemeldete Verpackungs-Recyclingquoten (z. B. IK Industrievereinigung Kunststoffverpackungen, 30.01.2026: 'fast 71 Prozent', URL: https://kunststoffverpackungen.de/gelber-sack-wirkt-neuer-recyclingrekord-bei-kunststoffverpackungen/) gegenüber methodischen Korrekturen des Umweltbundesamtes (TEXTE 66/2026) und Schweizer BAFU-Einordnungen (04.08.2025), URL: https://www.bafu.admin.ch/de/kunststoffe (Abruf: 2026-11-28)."
+    wahrer_kern: "Mülltrennung im Haushalt ist tatsächlich sinnvoll und ermöglicht es, bestimmte sortenreine Kunststoffe (wie PET-Getränkeflaschen) effizient zu neuen Produkten zu verarbeiten."
+    fehlschluss:
+      typ: "Statistik-Verzerrung (Verwechslung von Sortier-Eingang, Verbrennung und echtem Recycling)"
+      erklaerung: "Die neue EU-Berechnungsmethode (Messung am Ausgang statt am Eingang der Sortierung) senkte laut UBA (2026) die deutsche Verpackungs-Recyclingmenge um 1,11 Mio. Tonnen bei gleichzeitigem Anstieg der Verbrennung. In der Schweiz wird gemischter Haushaltskunststoff großteils in Kehrichtverbrennungsanlagen energetisch verwertet (BAFU 2025: selbst bei sortenreinen Industrie-PE-Folien wird erst knapp ein Viertel rezykliert), und weltweit dominiert laut OECD (2022) weiterhin Neuplastik (Sekundäranteil selbst 2060 unter heutigen Regeln nur 12 %)."
+    antwort_ein_satz: "Richtiges Trennen hilft zwar bei sortenreinem Plastik wie PET-Flaschen, doch ein großer Teil unseres gemischten Plastikmülls wird weiterhin verbrannt oder verliert an Qualität – deshalb bleibt Müllvermeidung viel wirksamer als Recycling."
+    benoetigte_belege:
+      - "Messung / Abfallstatistik: Schweizer Kunststoff-Stoffströme (BAFU), globale Recycling- vs. Sekundärkunststoff-Anteile (OECD Global Plastics Outlook 2022) und Effekt der geänderten Messmethode (UBA TEXTE 66/2026)."
+    gegen_gegenargumente:
+      - einwand: "Dann kann ich ja gleich alles in den Restmüll werfen!"
+        antwort: "Nein: Im Restmüll wird praktisch alles verbrannt; wer sauber trennt (z. B. PET-Flaschen in der Schweiz), ermöglicht echtes Recycling – am wichtigsten bleibt aber, unnötige Einwegverpackungen gar nicht erst zu erzeugen."
+    vertrauen: HOCH
+    quellen:
+      - "OECD (2022): Global Plastics Outlook: Policy Scenarios to 2060 (unter heutigen Regeln <20 % Recycling und nur 12 % Sekundärkunststoff-Anteil im Jahr 2060), DOI: 10.1787/aa1edf33-en, URL: https://www.oecd.org/en/publications/global-plastics-outlook_aa1edf33-en.html (Abruf: 2026-11-28)."
+      - "Bundesamt für Umwelt BAFU (04.08.2025): Kunststoffe – Ökologische Beurteilung & Recycling (knapp ein Viertel der PE-Folien rezykliert; Qualität statt bloßer Sammelquote entscheidend), URL: https://www.bafu.admin.ch/de/kunststoffe (Abruf: 2026-11-28)."
+      - "Umweltbundesamt UBA (Mai 2026): Aufkommen und Verwertung von Verpackungsabfällen in Deutschland im Jahr 2023 (TEXTE 66/2026; neue Berechnungsmethode senkt Recyclingmenge um 1,11 Mio. t), URL: https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/2026-05/66_2026_TEXTE.pdf (Abruf: 2026-11-28)."

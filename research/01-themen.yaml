@@ -1,0 +1,969 @@
+meta:
+  projekt: antischwurb
+  datei: research/01-themen.yaml
+  pruefstatus: "UNGEPRÜFT - kein Live-Webabruf in diesem Durchlauf; URLs und Datensaetze muessen in P3 verifiziert werden"
+  anzahl_bereiche: 53
+  anzahl_neu_ergaenzt: 10
+  mvp_anzahl: 9
+
+bereiche:
+  - id: globale-temperatur
+    name: "Globale Oberflächentemperatur"
+    gruppe: klima-grundlagen
+    beschreibung: "Instrumentelle Messreihen der globalen Luft- und Meeresoberflächentemperatur seit 1850 sowie Vergleich mehrerer unabhängiger Auswertungen."
+    mythen_verbreitung: 5
+    datenlage: 5
+    relevanz: 5
+    prioritaet: MVP
+    begruendung: "Zentrale Referenzgrafik des gesamten Projekts; exzellente mehrfache Langzeitdaten mit klaren Unsicherheitsbändern."
+    risiken: "Startjahr-Kirschenpflücken (z. B. El-Niño-Jahr 1998 oder 2016); gemeinsame Rohdatenbasis (GHCN/ICOADS) von HadCRUT5, GISTEMP und NOAA muss transparent erklärt werden."
+    kandidaten_datensaetze:
+      - HadCRUT5 (Met Office Hadley Centre / CRU)
+      - GISTEMP v4 (NASA GISS)
+      - NOAA GlobalTemp
+      - Berkeley Earth Global Temperature
+      - ERA5 Reanalyse (Copernicus C3S)
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 2: Changing State of the Climate System. https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "WMO State of the Global Climate (jährlicher Bericht). https://wmo.int/ [UNGEPRÜFT]"
+
+  - id: waermeinseleffekt-messdaten
+    name: "Wärmeinseleffekt, Messstationen & Datenhomogenisierung"
+    gruppe: klima-grundlagen
+    beschreibung: "Einfluss städtischer Wärmeinseln, Standortwechsel und Instrumentenänderungen auf Temperaturreihen sowie Methoden der Qualitätskontrolle."
+    mythen_verbreitung: 5
+    datenlage: 5
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Neu ergänzt: Adressiert direkt den zentralen Vertrauensmythos, Messdaten seien durch Flughäfen oder nachträgliche Manipulation verfälscht."
+    risiken: "Homogenisierungsverfahren wirken ohne gute Erklärung wie Datenmanipulation; städtischer Wärmeinseleffekt ist real und muss klar vom globalen Trend getrennt werden."
+    kandidaten_datensaetze:
+      - Berkeley Earth Urban vs. Rural Analysis
+      - NOAA GHCNm (Rohdaten vs. homogenisiert)
+      - HadCRUT5 vs. Satelliten-Troposphäre (RSS / UAH)
+    quellen:
+      - "Berkeley Earth: Methodik zu Urban Heat Island und Stationshomogenisierung. https://berkeleyearth.org/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 2 (Messunsicherheiten und Urbanisierung). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: treibhausgase
+    name: "Treibhausgase (CO2, CH4, N2O)"
+    gruppe: klima-grundlagen
+    beschreibung: "Direkte atmosphärische Konzentrationsmessungen der wichtigsten langlebigen Treibhausgase seit 1958 sowie deren globale räumliche Verteilung."
+    mythen_verbreitung: 5
+    datenlage: 5
+    relevanz: 5
+    prioritaet: MVP
+    begruendung: "Hochpräzise, kontinuierliche Primärmessungen aus unabhängigen Messnetzen; direkt an 800 000-Jahre-Eiskerne anschlussfähig."
+    risiken: "Saisonale Schwankung (Nordhalbkugel-Vegetation) und geringer absoluter Anteil (0,04 %) werden oft als Gegenargument missverstanden."
+    kandidaten_datensaetze:
+      - NOAA Global Monitoring Laboratory (Mauna Loa & Global Mean CO2, CH4, N2O)
+      - Scripps CO2 Program (Keeling-Kurve)
+      - AGAGE (Advanced Global Atmospheric Gases Experiment)
+      - WMO Global Atmosphere Watch (GAW) / WDCGG
+      - ICOS Atmosphere Network (Europa)
+    quellen:
+      - "NOAA Global Monitoring Laboratory: Trends in Atmospheric Carbon Dioxide, Methane and Nitrous Oxide. https://gml.noaa.gov/ [UNGEPRÜFT]"
+      - "WMO Greenhouse Gas Bulletin. https://wmo.int/ [UNGEPRÜFT]"
+
+  - id: strahlungsantrieb
+    name: "Strahlungsantrieb & Energiebilanz der Erde"
+    gruppe: klima-grundlagen
+    beschreibung: "Physikalische Messung und Bilanzierung ein- und ausgehender Strahlung am Oberrand der Atmosphäre sowie der menschlichen und natürlichen Antriebe."
+    mythen_verbreitung: 4
+    datenlage: 4
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Erklärt die zugrunde liegende Physik und widerlegt Behauptungen wie 'CO2-Absorption ist längst gesättigt'."
+    risiken: "Strahlungstransfer-Physik ist abstrakt; der Sättigungs-Trugschluss entsteht durch Vernachlässigung der Abstrahlhöhe in der oberen Troposphäre."
+    kandidaten_datensaetze:
+      - NASA CERES EBAF (Earth Energy Imbalance)
+      - IPCC AR6 Effective Radiative Forcing Dataset
+      - NOAA Annual Greenhouse Gas Index (AGGI)
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 7: The Earth's Energy Budget, Climate Feedbacks and Climate Sensitivity. https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "NASA CERES (Clouds and the Earth's Radiant Energy System). https://ceres.larc.nasa.gov/ [UNGEPRÜFT]"
+
+  - id: sonnenaktivitaet
+    name: "Sonnenaktivität & kosmische Strahlung"
+    gruppe: klima-grundlagen
+    beschreibung: "Satellitenmessungen der totalen Sonneneinstrahlung (TSI) seit 1978, Sonnenfleckenzyklen seit 1610 und kosmische Strahlung im Vergleich zur Erwärmung."
+    mythen_verbreitung: 5
+    datenlage: 5
+    relevanz: 5
+    prioritaet: MVP
+    begruendung: "Entkräftet die häufigste alternative Erklärung ('Es ist die Sonne') mit einem sofort einleuchtenden Divergenz-Plot seit den späten 1970er Jahren."
+    risiken: "Unterschiedliche Kalibrierungen älterer Satelliten-Komposite (PMOD vs. ACRIM) müssen als Unsicherheit gezeigt werden."
+    kandidaten_datensaetze:
+      - PMOD/WRC Total Solar Irradiance Composite (Davos)
+      - NASA TSIS-1 / SORCE TSI
+      - SILSO Sunspot Number (Royal Observatory of Belgium)
+      - Oulu Neutron Monitor (kosmische Strahlung)
+    quellen:
+      - "PMOD/WRC (Physikalisch-Meteorologisches Observatorium Davos): Solar Irradiance Datasets. https://www.pmodwrc.ch/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 2 & 7 (Solare Variabilität). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: vulkanismus
+    name: "Vulkane & vulkanische CO2-/Aerosolemissionen"
+    gruppe: klima-grundlagen
+    beschreibung: "Vergleich globaler vulkanischer CO2-Emissionen mit menschlichen Emissionen sowie die kurzfristig kühlende Wirkung großer Vulkanausbrüche."
+    mythen_verbreitung: 4
+    datenlage: 4
+    relevanz: 4
+    prioritaet: Phase-2
+    begruendung: "Dauerbrenner-Mythos ('Ein einziger Vulkan stößt mehr CO2 aus als die Menschheit'), klar widerlegbar über geochemische Messungen und Atmosphären-Zeitreihen."
+    risiken: "Messungen unterseeischer Vulkane haben größere Spannen, liegen aber trotzdem um rund zwei Größenordnungen unter menschlichen Emissionen; Ausnahme Hunga-Tonga (Wasserdampf in Stratosphäre) sauber einordnen."
+    kandidaten_datensaetze:
+      - USGS Volcano Hazards Program (CO2-Budget)
+      - Deep Carbon Observatory / Fischer et al. Vulkan-Inventar
+      - GloSSAC (Global Space-based Stratospheric Aerosol Climatology, NASA)
+    quellen:
+      - "USGS: Volcanoes Can Affect Climate. https://www.usgs.gov/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 5 & 7 (Vulkanisches CO2 und Aerosole). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: wasserdampf-wolken
+    name: "Wasserdampf & Wolken-Rückkopplungen"
+    gruppe: klima-grundlagen
+    beschreibung: "Rolle von Wasserdampf als verstärkende Rückkopplung (Clausius-Clapeyron) statt eigenständigem Langzeittreiber sowie Unsicherheiten bei Wolken."
+    mythen_verbreitung: 4
+    datenlage: 3
+    relevanz: 4
+    prioritaet: Phase-2
+    begruendung: "Häufiger Einwand ('Wasserdampf ist das wichtigste Treibhausgas'); wichtig für physikalisches Grundverständnis."
+    risiken: "Risikobereich: Wolken-Rückkopplung ist die größte Unsicherheitsquelle in Klimamodellen; niedrige und hohe Wolken wirken entgegengesetzt."
+    kandidaten_datensaetze:
+      - NASA AIRS / CERES Satellitenprodukte
+      - ISCCP (International Satellite Cloud Climatology Project)
+      - ERA5 Total Column Water Vapour (Reanalyse)
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 7 (Water Vapour and Cloud Feedbacks). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "NASA CERES Cloud and Radiation Data. https://ceres.larc.nasa.gov/ [UNGEPRÜFT]"
+
+  - id: aerosole-verdunkelung
+    name: "Menschliche Aerosole & globale Verdunkelung/Aufhellung"
+    gruppe: klima-grundlagen
+    beschreibung: "Kühlende Wirkung menschlicher Sulfat-Aerosole auf das Klima sowie Folgen erfolgreicher Luftreinhaltung (z. B. 1940–1975 und Schifffahrt ab 2020)."
+    mythen_verbreitung: 4
+    datenlage: 4
+    relevanz: 4
+    prioritaet: Phase-2
+    begruendung: "Neu ergänzt: Schließt eine zentrale Erklärungslücke in der Temperaturkurve und beugt Fehldeutungen der Abkühlungsphase Mitte des 20. Jahrhunderts vor."
+    risiken: "Indirekte Aerosol-Wolken-Effekte haben große Fehlerbänder; Luftreinhaltung darf nicht als 'schädlich' missverstanden werden."
+    kandidaten_datensaetze:
+      - GEBA (Global Energy Balance Archive, ETH Zürich)
+      - CEDS (Community Emissions Data System - SO2)
+      - NASA MODIS / MISR Aerosol Optical Depth
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 6: Short-Lived Climate Forcers. https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "ETH Zürich GEBA (Global Energy Balance Archive). https://geba.ethz.ch/ [UNGEPRÜFT]"
+
+  - id: ozeanwaerme
+    name: "Ozeanwärme & Energieaufnahme der Meere"
+    gruppe: klima-grundlagen
+    beschreibung: "Messungen des Wärmegehalts der Ozeane bis 2000 m Tiefe; die Meere nehmen über 90 % der überschüssigen Wärmeenergie des Erdsystems auf."
+    mythen_verbreitung: 4
+    datenlage: 5
+    relevanz: 5
+    prioritaet: MVP
+    begruendung: "Widerlegt zuverlässig 'Erwärmungspause'-Mythen und dient als völlig luftthermometer-unabhängiger Beweis der globalen Energieaufnahme."
+    risiken: "Vor dem Argo-Bojennetz (ca. 2005) sind die Unsicherheitsbänder deutlich breiter (XBT-Korrekturen); Tiefsee unter 2000 m ist dünner gemessen."
+    kandidaten_datensaetze:
+      - Argo Float Network (International Argo Program)
+      - NOAA NCEI Ocean Heat Content
+      - IAP (Institute of Atmospheric Physics, CAS) Ocean Heat Content
+      - Copernicus Marine Service (CMEMS) OHC
+    quellen:
+      - "NOAA NCEI: Global Ocean Heat and Salt Content. https://www.ncei.noaa.gov/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 9: Ocean, Cryosphere and Sea Level Change. https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: meeresspiegel
+    name: "Globaler & regionaler Meeresspiegel"
+    gruppe: klima-grundlagen
+    beschreibung: "Langzeit-Pegelmessungen seit dem 19. Jahrhundert und hochpräzise Satellitenaltimetrie seit 1993 samt Zerlegung in Wärmeausdehnung und Eisverlust."
+    mythen_verbreitung: 4
+    datenlage: 5
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Drei unabhängige Messmethoden (Pegel, Altimetrie, GRACE+Argo-Budget) stimmen eng überein und zeigen eine messbare Beschleunigung."
+    risiken: "Lokale Pegel (z. B. Skandinavien mit Landhebung oder einzelne Inseln) weichen stark vom globalen Mittel ab und werden häufig irreführend herausgepickt."
+    kandidaten_datensaetze:
+      - NASA / AVISO / CSIRO Satellite Sea Level Altimetry
+      - ESA Climate Change Initiative (Sea Level)
+      - PSMSL (Permanent Service for Mean Sea Level - Pegeldaten)
+      - NASA GRACE / GRACE-FO (Massenbeitrag)
+    quellen:
+      - "PSMSL (Permanent Service for Mean Sea Level). https://psmsl.org/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 9 (Sea Level Change). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: meereis
+    name: "Meereis in Arktis & Antarktis"
+    gruppe: klima-grundlagen
+    beschreibung: "Satellitengestützte Zeitreihen von Meereisausdehnung und -volumen seit 1979 in beiden Polarregionen."
+    mythen_verbreitung: 5
+    datenlage: 5
+    relevanz: 5
+    prioritaet: MVP
+    begruendung: "Sehr hohe Mythen-Dichte ('Antarktis-Eis wächst doch!'), extrem robuste tägliche Satellitendaten mit intuitiver Grafik."
+    risiken: "Unterschied zwischen Meereis (schwimmend, kein direkter Meeresspiegelanstieg) und Landeis (Eisschilde) muss sofort klargestellt werden; natürliche Schwankungen der Antarktis erklären."
+    kandidaten_datensaetze:
+      - NSIDC Sea Ice Index
+      - EUMETSAT OSI SAF Sea Ice Index
+      - PIOMAS Arctic Sea Ice Volume (Reanalyse/Modell)
+      - AWI Meereisportal
+    quellen:
+      - "NSIDC (National Snow and Ice Data Center): Sea Ice Index. https://nsidc.org/ [UNGEPRÜFT]"
+      - "AWI Meereisportal (Alfred-Wegener-Institut). https://www.meereisportal.de/ [UNGEPRÜFT]"
+
+  - id: eisschilde
+    name: "Eisschilde (Grönland & Antarktis)"
+    gruppe: klima-grundlagen
+    beschreibung: "Massenbilanz der kontinentalen Eisschilde über Satellitengravimetrie, Höhenmessung und Massenbudget-Methoden."
+    mythen_verbreitung: 4
+    datenlage: 5
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Widerlegt Verwechslungen zwischen punktueller Schneezunahme im Inneren der Ostantarktis und der negativen Gesamt-Massenbilanz."
+    risiken: "Unterschiedliche Vorzeichen zwischen West- und Ostantarktis sowie kürzere Gravimetrie-Zeitreihe (ab 2002) müssen klar ausgewiesen werden."
+    kandidaten_datensaetze:
+      - IMBIE (Ice Sheet Mass Balance Inter-comparison Exercise)
+      - NASA GRACE / GRACE-FO Mass Variation
+      - PROMICE (Grönland)
+    quellen:
+      - "IMBIE (Ice Sheet Mass Balance Inter-comparison Exercise). https://imbie.org/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 9 (Ice Sheets). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: gebirgsgletscher
+    name: "Globale Gebirgsgletscher"
+    gruppe: klima-grundlagen
+    beschreibung: "Weltweite glaziologische und geodätische Massenbilanzmessungen an Gebirgsgletschern außerhalb der großen Eisschilde."
+    mythen_verbreitung: 3
+    datenlage: 5
+    relevanz: 4
+    prioritaet: Phase-2
+    begruendung: "Anschaulicher, global konsistenter Indikator mit jahrzehntelangen Direktmessungen und Satelliten-Höhenmodellen."
+    risiken: "Einzelne wachsende oder vorstoßende Gletscher (z. B. Karakoram-Anomalie, Surging Glaciers) werden oft als Gegenbeweis für den globalen Schwund missbraucht."
+    kandidaten_datensaetze:
+      - WGMS (World Glacier Monitoring Service, Universität Zürich)
+      - Randolph Glacier Inventory (RGI)
+      - Hugonnet et al. Globale Geodätische Gletschermassenbilanz
+    quellen:
+      - "WGMS (World Glacier Monitoring Service): Global Glacier Change Bulletin. https://wgms.ch/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 9 (Glaciers). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: permafrost
+    name: "Permafrost & arktische Kohlenstoffspeicher"
+    gruppe: klima-grundlagen
+    beschreibung: "Bohrloch-Temperaturmessungen in arktischen und hochalpinen Permafrostböden sowie Abschätzungen zusätzlicher Treibhausgas-Freisetzungen."
+    mythen_verbreitung: 2
+    datenlage: 3
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Wichtige Rückkopplung, aber im DACH-Raum seltener Gegenstand von Leugnungsmythen als Kernthemen."
+    risiken: "Risikobereich: Bodenerwärmung ist sehr gut gemessen, die exakte Höhe künftiger CH4-/CO2-Freisetzung ('Methanbombe'-Szenarien) ist jedoch stark modellabhängig."
+    kandidaten_datensaetze:
+      - GTN-P (Global Terrestrial Network for Permafrost)
+      - PERMOS (Permafrost Monitoring Switzerland)
+    quellen:
+      - "GTN-P (Global Terrestrial Network for Permafrost). https://gtnp.arcticportal.org/ [UNGEPRÜFT]"
+      - "PERMOS (Swiss Permafrost Monitoring Network). https://www.permos.ch/ [UNGEPRÜFT]"
+
+  - id: schneedecke
+    name: "Schneedecke auf der Nordhalbkugel"
+    gruppe: klima-grundlagen
+    beschreibung: "Satellitenmessungen der saisonalen Schneebedeckung (insbesondere im Frühjahr) und stationsbasierte Schneehöhenreihen."
+    mythen_verbreitung: 3
+    datenlage: 4
+    relevanz: 3
+    prioritaet: Phase-3
+    begruendung: "Nützliche Ergänzung gegen 'Ein schneereicher Winter widerlegt die Erwärmung', aber geringere Kernpriorität."
+    risiken: "Stark wettervariabel; im Hochwinter kann feuchtere Luft lokal zeitweise mehr Neuschnee bringen, während Frühjahrsschnee und Gesamtdauer klar sinken."
+    kandidaten_datensaetze:
+      - Rutgers Global Snow Lab
+      - ESA CCI Snow
+      - SLF Davos / MeteoSchweiz Schneemessreihen
+    quellen:
+      - "Rutgers Global Snow Lab: Northern Hemisphere Snow Cover Extent. https://climate.rutgers.edu/snowcover/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 9 (Snow Cover). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: ozeanversauerung
+    name: "Ozeanversauerung"
+    gruppe: klima-grundlagen
+    beschreibung: "Direkte Messreihen von Oberflächen-pH-Wert und gelöstem CO2 im Meerwasser infolge der CO2-Aufnahme aus der Atmosphäre."
+    mythen_verbreitung: 3
+    datenlage: 5
+    relevanz: 4
+    prioritaet: Phase-2
+    begruendung: "Reine, gut messbare Chemie (unabhängig von Temperaturmessnetzen) mit direkten Folgen für kalkbildende Meeresorganismen."
+    risiken: "Meerwasser bleibt basisch (pH ca. 8,1 statt 8,2) – die Bezeichnung 'Versauerung' wird oft wörtlich missverstanden ('Meer wird zu Säure'); logarithmische pH-Skala anschaulich erklären."
+    kandidaten_datensaetze:
+      - Hawaii Ocean Time-series (HOT / Station ALOHA)
+      - Bermuda Atlantic Time-series Study (BATS)
+      - SOCAT (Surface Ocean CO2 Atlas)
+      - Copernicus Marine Service pH-Produkt
+    quellen:
+      - "SOCAT (Surface Ocean CO2 Atlas). https://socat.info/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 5 (Ocean Acidification). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: amoc-golfstrom
+    name: "Atlantische Umwälzströmung (AMOC / 'Golfstrom')"
+    gruppe: klima-grundlagen
+    beschreibung: "Messungen und Rekonstruktionen der atlantischen meridionalen Umwälzbewegung und ihre Rolle für das europäische Klima."
+    mythen_verbreitung: 4
+    datenlage: 3
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Neu ergänzt: Großes öffentliches Interesse in Europa, häufige Vermischung von windgetriebenem Golfstrom und dichtegetriebener AMOC."
+    risiken: "Risikobereich: Direkte RAPID-Messungen existieren erst seit 2004; statistische Frühwarnsignale für einen Kollaps in diesem Jahrhundert sind wissenschaftlich aktiv umstritten."
+    kandidaten_datensaetze:
+      - RAPID-MOCHA Array (26,5° N)
+      - OSNAP Array (Subpolarer Nordatlantik)
+      - HadISST Subpolar Gyre Fingerprint (Proxy)
+    quellen:
+      - "RAPID Climate Change Programme (26° N AMOC Monitoring). https://rapid.ac.uk/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 9 (AMOC). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: eiszeiten-milankovic
+    name: "Eiszeiten, Eiskerne & Milanković-Zyklen (800 000 Jahre)"
+    gruppe: palaeo
+    beschreibung: "Temperatur- und CO2-Rekonstruktionen aus antarktischen Eiskernen über acht Eiszeitzyklen samt Ursache durch Erdbahnparameter."
+    mythen_verbreitung: 5
+    datenlage: 5
+    relevanz: 5
+    prioritaet: MVP
+    begruendung: "Kernstück der temperaturerecord.org-Vision; widerlegt 'Klima hat sich schon immer geändert' und erklärt das oft missverstandene CO2-Temperatur-Lag in Eiszeiten."
+    risiken: "Proxy-Daten sind regional (Antarktis) und zeitlich geglättet; die Rolle von CO2 als Verstärker statt Erstauslöser der Eiszeitenden muss präzise erklärt werden."
+    kandidaten_datensaetze:
+      - EPICA Dome C Eiskern (Temperatur & CO2, Bereiter et al. / Jouzel et al.)
+      - Vostok Eiskern (NOAA Paleoclimatology)
+      - LR04 Benthic Stack (Lisiecki & Raymo)
+      - Snyder (2016) / Shakun et al. Globale Temperaturrekonstruktion
+    quellen:
+      - "NOAA NCEI Paleoclimatology Data (EPICA Dome C / Composite CO2). https://www.ncei.noaa.gov/products/paleoclimatology [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 2 (Paleoclimate Context). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: holozaen-2000-jahre
+    name: "Holozän & die letzten 2000 Jahre"
+    gruppe: palaeo
+    beschreibung: "Globale Temperaturrekonstruktionen über die letzten 12 000 und 2000 Jahre, inkl. Mittelalterlicher Klimaanomalie und Kleiner Eiszeit."
+    mythen_verbreitung: 5
+    datenlage: 4
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Widerlegt zentrale Klassiker ('Im Mittelalter war es global wärmer', 'Grönland war grün', 'Hockeystick war gefälscht')."
+    risiken: "Regionale Wärmephasen (Nordatlantik/Europa) werden oft mit dem globalen Mittel verwechselt; Unsicherheitsbänder von Multi-Proxy-Rekonstruktionen sind deutlich breiter als bei Messungen."
+    kandidaten_datensaetze:
+      - PAGES 2k Consortium (globale Rekonstruktion letzte 2000 Jahre)
+      - Temperature 12k Database (Kaufman et al.)
+    quellen:
+      - "PAGES 2k Consortium: Global Temperature Reconstructions. https://pastglobalchanges.org/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 2 (Holocene & Common Era). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: fruehere-warmzeiten
+    name: "Frühere Warmzeiten & Tiefzeit-Klima"
+    gruppe: palaeo
+    beschreibung: "Rekonstruktionen sehr warmer Erdzeitalter (Eem, Pliozän, PETM, Kreide) mit hohem CO2 und eisfreien Polen."
+    mythen_verbreitung: 4
+    datenlage: 3
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Kontert 'Damals gab es 2000 ppm CO2 und die Natur blühte' über den Faktor Änderungsgeschwindigkeit und veränderte Geografie/Sonne."
+    risiken: "Risikobereich: Große zeitliche und thermische Fehlerbalken; im Tiefzeit-Vergleich war die Sonne schwächer (Faint Young Sun), was ohne Erklärung verwirrt."
+    kandidaten_datensaetze:
+      - CenCO2PIP Consortium (Känozoikum CO2)
+      - PhanDA / Judd et al. (Phanerozoikum-Rekonstruktion)
+      - Westerhold et al. (CENOGRID)
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 2 (Deep-Time Paleoclimate). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "NOAA NCEI Paleoclimatology. https://www.ncei.noaa.gov/products/paleoclimatology [UNGEPRÜFT]"
+
+  - id: isotopen-kohlenstoffbudget
+    name: "Isotopen-Signatur des CO2 & globales Kohlenstoffbudget"
+    gruppe: ursachen
+    beschreibung: "Nachweis der fossilen Herkunft des CO2-Anstiegs über sinkendes 13C/12C-Verhältnis (Suess-Effekt), fallenden O2-Gehalt und globale Emissionsbilanzen."
+    mythen_verbreitung: 5
+    datenlage: 5
+    relevanz: 5
+    prioritaet: MVP
+    begruendung: "Entkräftet 'Der Mensch trägt nur 3–4 % zum CO2-Kreislauf bei' über das klare Badewannen-Prinzip (Bruttoflüsse vs. Netto-Überschuss) und unabhängige Laborchemie."
+    risiken: "Unterschied zwischen natürlichem Gesamtfluss und menschlichem Netto-Ungleichgewicht muss visuell glasklar dargestellt werden."
+    kandidaten_datensaetze:
+      - Global Carbon Project (Global Carbon Budget)
+      - Scripps O2 Program (atmosphärischer Sauerstoff)
+      - NOAA GML / INSTAAR δ13C-Isotopenmessungen
+    quellen:
+      - "Global Carbon Project: Global Carbon Budget. https://www.globalcarbonproject.org/ [UNGEPRÜFT]"
+      - "Scripps O2 Program (UC San Diego). https://scrippso2.ucsd.edu/ [UNGEPRÜFT]"
+
+  - id: atmosphaerische-fingerabdruecke
+    name: "Atmosphärische Fingerabdrücke der Erwärmung"
+    gruppe: ursachen
+    beschreibung: "Beobachtete Erwärmung der Troposphäre bei gleichzeitiger Abkühlung der Stratosphäre sowie stärkere Erwärmung nachts als tagsüber."
+    mythen_verbreitung: 3
+    datenlage: 5
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Stärkster physikalischer Ausschlussbeweis gegen die Sonnenhypothese (mehr Sonne würde auch die Stratosphäre erwärmen)."
+    risiken: "Ozonabbau trägt ebenfalls zur Stratosphären-Abkühlung bei – beide Anteile (Ozon + CO2) müssen ehrlich getrennt erklärt werden."
+    kandidaten_datensaetze:
+      - NOAA STAR / RSS / UAH Satelliten-Temperaturprofile (TLT, TLS)
+      - IGRA / RAOBCORE Radiosonden-Datensätze
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 3: Human Influence on the Climate System. https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "NOAA STAR Atmospheric Temperature Products. https://www.star.nesdis.noaa.gov/ [UNGEPRÜFT]"
+
+  - id: extremwetter-attribution
+    name: "Extremwetter & Attributionsforschung"
+    gruppe: folgen
+    beschreibung: "Statistische und physikalische Methoden, mit denen berechnet wird, wie stark der Klimawandel Wahrscheinlichkeit und Intensität einzelner Extremereignisse verändert."
+    mythen_verbreitung: 5
+    datenlage: 3
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Zentrales Feld der öffentlichen Debatte ('Wetter gab es schon immer'); braucht eine saubere methodische Grundlagenseite."
+    risiken: "Risikobereich: Einzelereignisse sind nie monokausal zuzuordnen; unterschiedliche Ereignistypen (Hitze vs. Hagel/Tornados) haben extrem unterschiedliche Vertrauensstufen."
+    kandidaten_datensaetze:
+      - World Weather Attribution (WWA) Studienarchiv
+      - IPCC AR6 WGI Chapter 11 (Weather and Climate Extreme Events)
+      - EM-DAT Katastrophendatenbank (mit Vorsicht bei Meldebias)
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 11: Weather and Climate Extreme Events in a Changing Climate. https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "World Weather Attribution (Methodik & Berichte). https://www.worldweatherattribution.org/ [UNGEPRÜFT]"
+
+  - id: hitze-gesundheit
+    name: "Hitzewellen & hitzebedingte Sterblichkeit"
+    gruppe: folgen
+    beschreibung: "Zunahme von Hitzetagen und Tropennächten sowie epidemiologische Schätzungen hitzebedingter Übersterblichkeit."
+    mythen_verbreitung: 4
+    datenlage: 3
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Hohe Alltagsrelevanz im DACH-Raum; häufige Verharmlosung ('Sommer waren früher auch heiß' / 'Kälte tötet mehr Menschen')."
+    risiken: "Risikobereich: Hitzetote sind statistische Schätzungen aus Sterberegistern (kein direkter Totenschein-Eintrag); Kälte- vs. Hitzesterblichkeit und alternde Bevölkerung sauber trennen."
+    kandidaten_datensaetze:
+      - RKI Wochenberichte / Auswertungen hitzebedingte Mortalität (DE)
+      - BAG / BAFU Hitzemonitoring (CH)
+      - AGES Hitzemortalitätsmonitoring (AT)
+      - Lancet Countdown on Health and Climate Change
+    quellen:
+      - "IPCC AR6 WGII (2022), Chapter 7: Health, Wellbeing and the Changing Structure of Communities. https://www.ipcc.ch/report/ar6/wg2/ [UNGEPRÜFT]"
+      - "Robert Koch-Institut (RKI): Hitzebedingte Mortalität. https://www.rki.de/ [UNGEPRÜFT]"
+
+  - id: duerre-wasserknappheit
+    name: "Dürren & Bodenfeuchte"
+    gruppe: folgen
+    beschreibung: "Entwicklung meteorologischer, landwirtschaftlicher und hydrologischer Dürren infolge höherer Verdunstung und veränderter Niederschlagsmuster."
+    mythen_verbreitung: 4
+    datenlage: 3
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Wichtig für Landwirtschaft und Wasserversorgung, aber komplexer in der globalen Datenlage."
+    risiken: "Risikobereich: Stark regionale Gegensätze (manche Regionen werden feuchter, andere trockener); Dürre-Indizes (SPI vs. SPEI vs. Bodenfeuchte) zeigen unterschiedliche Trends."
+    kandidaten_datensaetze:
+      - UFZ Dürremonitor Deutschland
+      - European Drought Observatory (Copernicus EDO)
+      - ESA CCI Soil Moisture
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 11 (Droughts). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "Copernicus European Drought Observatory (EDO). https://edo.jrc.ec.europa.eu/ [UNGEPRÜFT]"
+
+  - id: starkregen-hochwasser
+    name: "Starkregen & Überschwemmungen"
+    gruppe: folgen
+    beschreibung: "Zunahme extremer Kurzzeit-Niederschläge (ca. 7 % mehr Wasserdampf je Grad Erwärmung) im Unterschied zu komplexen Flusshochwassern."
+    mythen_verbreitung: 4
+    datenlage: 3
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Nach Ereignissen wie dem Ahrtal-Hochwasser stark diskutiert; klare Trennung zwischen Regenphysik und Hochwasserschäden nötig."
+    risiken: "Risikobereich: Hochwasserschäden werden maßgeblich durch Versiegelung, Flussbegradigung und Bebauung in Auen getrieben; globale Flusshochwasser-Trends sind uneinheitlich."
+    kandidaten_datensaetze:
+      - DWD KOSTRA / RADOLAN Starkregendaten
+      - MeteoSchweiz Starkniederschlagsanalysen
+      - GHCN-Daily Extreme Precipitation Indices (CLIMDEX)
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 11 (Heavy Precipitation and Floods). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "Deutscher Wetterdienst (DWD): Starkregen und Klimawandel. https://www.dwd.de/ [UNGEPRÜFT]"
+
+  - id: waldbraende
+    name: "Wald- und Vegetationsbrände"
+    gruppe: folgen
+    beschreibung: "Satellitengestützte Erfassung globaler Brandflächen im Unterschied zu Brandwetter-Indizes und intensiven Waldbränden in temperierten/borealen Wäldern."
+    mythen_verbreitung: 5
+    datenlage: 3
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Extrem anfällig für selektive Statistiken beider Seiten (Brandstiftung vs. Klimawandel; globale Gesamtfläche vs. Waldfläche)."
+    risiken: "Risikobereich: Globale verbrannte Gesamtfläche (inkl. Savannen) sinkt leicht, während Waldbrandfläche und -intensität in Waldregionen steigen; menschliche Zündquellen und Forstmanagement spielen große Rollen."
+    kandidaten_datensaetze:
+      - GFED (Global Fire Emissions Database)
+      - EFFIS (European Forest Fire Information System, Copernicus)
+      - NASA MODIS / VIIRS Burned Area Products
+    quellen:
+      - "Copernicus EFFIS (European Forest Fire Information System). https://effis.jrc.ec.europa.eu/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGI (2021), Chapter 11 & 12 (Fire Weather). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: landwirtschaft-ernten
+    name: "Landwirtschaft, Ernten & 'CO2-Düngung'"
+    gruppe: folgen
+    beschreibung: "Einfluss von CO2-Konzentration, Hitzestress, Dürre und Schädlingen auf Ernteerträge und Nährstoffgehalte von Kulturpflanzen."
+    mythen_verbreitung: 5
+    datenlage: 4
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Widerlegt den populären Mythos 'CO2 ist Pflanzennahrung, mehr davon ist gut für alle Ernten' mit differenzierter Empirie."
+    risiken: "Risikobereich: Historische Gesamternten stiegen durch Züchtung, Dünger und Mechanisierung stark an; der negative Klimaeffekt bremst dieses Wachstum (Kontrafaktum nötig)."
+    kandidaten_datensaetze:
+      - FAOSTAT Globale Ertragsstatistiken
+      - FACE (Free-Air CO2 Enrichment) Experimente
+      - AgMIP (Agricultural Model Intercomparison and Improvement Project)
+    quellen:
+      - "IPCC AR6 WGII (2022), Chapter 5: Food, Fibre and Other Ecosystem Products. https://www.ipcc.ch/report/ar6/wg2/ [UNGEPRÜFT]"
+      - "FAOSTAT (Food and Agriculture Organization). https://www.fao.org/faostat/ [UNGEPRÜFT]"
+
+  - id: korallenriffe
+    name: "Korallenriffe & marine Hitzewellen"
+    gruppe: folgen
+    beschreibung: "Langzeit-Monitoring von Korallenbedeckung und globalen Massenbleichen infolge mariner Hitzewellen und Ozeanversauerung."
+    mythen_verbreitung: 4
+    datenlage: 4
+    relevanz: 4
+    prioritaet: Phase-2
+    begruendung: "Kontert regelmäßig wiederkehrende Meldungen wie 'Das Great Barrier Reef hat Rekord-Korallenbedeckung, also ist die Krise erfunden'."
+    risiken: "Kurzfristige Erholung schnell wachsender Korallenarten (Acropora) zwischen Bleiche-Ereignissen verdeckt den Verlust an Artenvielfalt und Langzeit-Resilienz."
+    kandidaten_datensaetze:
+      - AIMS Long-Term Monitoring Program (Great Barrier Reef)
+      - NOAA Coral Reef Watch (Degree Heating Weeks)
+      - GCRMN (Global Coral Reef Monitoring Network)
+    quellen:
+      - "NOAA Coral Reef Watch. https://coralreefwatch.noaa.gov/ [UNGEPRÜFT]"
+      - "AIMS (Australian Institute of Marine Science): Long-Term Monitoring Program. https://www.aims.gov.au/ [UNGEPRÜFT]"
+
+  - id: phaenologie-jahreszeiten
+    name: "Phänologie & Verschiebung der Jahreszeiten"
+    gruppe: folgen
+    beschreibung: "Jahrzehnte- bis jahrhundertelange Beobachtungen von Blütezeitpunkten, Laubaustrieb, Weinlese und Vogelzug."
+    mythen_verbreitung: 2
+    datenlage: 5
+    relevanz: 4
+    prioritaet: Phase-2
+    begruendung: "Neu ergänzt: Extrem überzeugender, alltagsnaher und vollkommen thermometerunabhängiger Nachweis der Erwärmung im DACH-Raum."
+    risiken: "Lokale Sortenwechsel (z. B. im Weinbau) oder Standortfaktoren müssen bei historischen Reihen mitgedacht werden."
+    kandidaten_datensaetze:
+      - DWD Phänologisches Beobachtungsnetz (Apfelblüte u. a.)
+      - MeteoSchweiz Phänologische Zeitreihen (z. B. Kastanie Genf)
+      - GeoSphere Austria Phänologie-Netzwerk
+      - Kyoto Kirschblüten-Chronik (Aono)
+    quellen:
+      - "DWD Phänologie-Datenbank. https://www.dwd.de/ [UNGEPRÜFT]"
+      - "MeteoSchweiz: Phänologie und Klimawandel. https://www.meteoschweiz.admin.ch/ [UNGEPRÜFT]"
+
+  - id: kipppunkte-erdsystem
+    name: "Kipppunkte im Erdsystem"
+    gruppe: folgen
+    beschreibung: "Übersicht zu potenziell selbstverstärkenden Schwellenwerten (z. B. Grönland-Eisschild, Westantarktis, Korallenriffe, Amazonas, AMOC)."
+    mythen_verbreitung: 4
+    datenlage: 3
+    relevanz: 5
+    prioritaet: Phase-3
+    begruendung: "Neu ergänzt: Zentrales Thema in Medien und Debatten, das sowohl verharmlost als auch als sofortiger Weltuntergang fehlinterpretiert wird."
+    risiken: "Risikobereich: Schwellenwerte und Zeitskalen (Jahrzehnte bis Jahrtausende) haben sehr breite Unsicherheitsbänder; präzise Trennung von Kipppunkt-Überschreitung und vollständiger Umsetzung nötig."
+    kandidaten_datensaetze:
+      - Global Tipping Points Report (University of Exeter u. a.)
+      - IPCC AR6 WGI/WGII Bewertungen abrupten Wandels
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 4 & 9 (Abrupt Changes and Tipping Points). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "Global Tipping Points Report. https://global-tipping-points.org/ [UNGEPRÜFT]"
+
+  - id: modell-trefferquote
+    name: "Trefferquote früherer Klimaprognosen & Modelle"
+    gruppe: modelle
+    beschreibung: "Direkter Abgleich historischer Klimamodell-Projektionen (ab 1970er Jahren, inkl. Exxon-interner Studien und IPCC-Berichte) mit später gemessenen Temperaturen."
+    mythen_verbreitung: 5
+    datenlage: 5
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Widerlegt direkt die Behauptung 'Klimamodelle lagen bisher immer falsch' anhand objektiver Rückschau."
+    risiken: "Unterschied zwischen Abweichung durch falsche Emissionsannahmen (Szenario) und Modellphysik muss sauber getrennt werden."
+    kandidaten_datensaetze:
+      - Hausfather et al. (2020) Evaluierung historischer Klimamodelle (1970–2007)
+      - CMIP3 / CMIP5 / CMIP6 Archiv im Abgleich mit HadCRUT5/GISTEMP
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 1 & 3 (Performance of Past Climate Models). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+      - "WCRP CMIP (Coupled Model Intercomparison Project). https://wcrp-cmip.org/ [UNGEPRÜFT]"
+
+  - id: klimasensitivitaet
+    name: "Klimasensitivität (ECS & TCR)"
+    gruppe: modelle
+    beschreibung: "Wie stark sich die Erde bei Verdopplung des atmosphärischen CO2 langfristig (ECS) bzw. zum Zeitpunkt der Verdopplung (TCR) erwärmt."
+    mythen_verbreitung: 4
+    datenlage: 4
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Klärt den verbreiteten 'Lukewarmer'-Mythos ('Erwärmung wird harmlos klein bleiben') durch Zusammenführung von Paläoklima, Messdaten und Physik."
+    risiken: "Risikobereich: Spanne statt Einzelwert; einzelne besonders 'heiße' CMIP6-Modelle werden oft selektiv gegen die gesamte Klimaforschung zitiert."
+    kandidaten_datensaetze:
+      - Sherwood et al. (2020) WCRP Assessment of Earth's Climate Sensitivity
+      - IPCC AR6 WGI Chapter 7 ECS/TCR-Bewertung
+    quellen:
+      - "IPCC AR6 WGI (2021), Chapter 7 (Equilibrium Climate Sensitivity). https://www.ipcc.ch/report/ar6/wg1/ [UNGEPRÜFT]"
+
+  - id: konsens-peer-review
+    name: "Wissenschaftlicher Konsens & Peer-Review-Prozess"
+    gruppe: konsens
+    beschreibung: "Methodik und Ergebnisse unabhängiger Konsens-Erhebungen in der Klimaforschung sowie Funktionsweise wissenschaftlicher Begutachtung."
+    mythen_verbreitung: 5
+    datenlage: 4
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Kontert 'Wissenschaftler sind sich gar nicht einig' und 'Petition mit 1600 Unterzeichnern' durch klare Erklärung von Fachkompetenz und Reproduzierbarkeit."
+    risiken: "Konsens ist kein naturwissenschaftlicher Beweis, sondern Folge der Beweislage; übertriebene Zahlen ('99,9 % sind sich bei allem einig') genau auf die Kernfrage eingrenzen."
+    kandidaten_datensaetze:
+      - Lynas et al. (2021) Literaturanalyse
+      - Cook et al. (2013 / 2016) Konsens-Synthese
+      - Myers et al. (2021) Befragung von Geowissenschaftlern
+    quellen:
+      - "IPCC: Procedures for the Preparation, Review, Acceptance, Adoption, Approval and Publication of IPCC Reports. https://www.ipcc.ch/ [UNGEPRÜFT]"
+
+  - id: methoden-datenarten
+    name: "Messung, Proxy, Reanalyse & Modell im Vergleich"
+    gruppe: konsens
+    beschreibung: "Verständliche Methodenseite, die den Unterschied zwischen direkten Messungen, Paläo-Proxies, Reanalysen und Klimamodellen erklärt."
+    mythen_verbreitung: 4
+    datenlage: 5
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Neu ergänzt: Grundlagen-Baustein für Datenkompetenz der Zielgruppe; stützt alle anderen Seiten und entkräftet 'Alles nur Modelle'."
+    risiken: "Darf nicht belehrend oder akademisch-trocken wirken; konkrete Alltagsbeispiele nötig."
+    kandidaten_datensaetze:
+      - WMO Guide to Instruments and Methods of Observation
+      - Copernicus C3S Dokumentation (ERA5 Reanalyse vs. Beobachtungen)
+    quellen:
+      - "WMO (World Meteorological Organization): Observations & Standards. https://wmo.int/ [UNGEPRÜFT]"
+      - "Copernicus Climate Change Service (C3S): What is Reanalysis? https://climate.copernicus.eu/ [UNGEPRÜFT]"
+
+  - id: erneuerbare-energien
+    name: "Erneuerbare Energien (Netz, Flächen, Lebenszyklus)"
+    gruppe: loesungen
+    beschreibung: "Stromerzeugungsanteile, Netzstabilität, Lebenszyklus-Emissionen, Flächenbedarf und Material-Recycling von Wind- und Solarenergie."
+    mythen_verbreitung: 5
+    datenlage: 4
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Sehr hohe Mythen-Dichte im DACH-Raum, aber nachgelagert wegen schneller Marktdynamik und stark politisierter Debatte."
+    risiken: "Risikobereich: Daten veralten rasch; Speicher-, Netz- und Dunkelflauten-Herausforderungen müssen ehrlich benannt werden."
+    kandidaten_datensaetze:
+      - Fraunhofer ISE Energy-Charts
+      - Ember Global Electricity Review
+      - ENTSO-E Transparency Platform
+      - IPCC AR6 WGIII Lebenszyklus-Emissionen
+    quellen:
+      - "Fraunhofer ISE: Energy-Charts. https://www.energy-charts.info/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGIII (2022), Chapter 6: Energy Systems. https://www.ipcc.ch/report/ar6/wg3/ [UNGEPRÜFT]"
+
+  - id: elektromobilitaet
+    name: "Elektroautos & Lebenszyklus-Emissionen"
+    gruppe: loesungen
+    beschreibung: "Vollständige Ökobilanz (Herstellung, Batterie, Betrieb, Recycling) von Elektrofahrzeugen im Vergleich zu Verbrennern je nach Strommix."
+    mythen_verbreitung: 5
+    datenlage: 4
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Extrem verbreitete Mythen ('E-Auto erst nach 200 000 km sauber', 'Batterien brennen ständig'), gut über unabhängige Ökobilanzen prüfbar."
+    risiken: "Risikobereich: Stark abhängig von Batteriegröße, Fahrleistung und Strommix (CH/AT deutlich besser als DE); rasche technologische Entwicklung."
+    kandidaten_datensaetze:
+      - ICCT Global Life-Cycle GHG Emissions of Passenger Cars
+      - PSI (Paul Scherrer Institut) Ökobilanz-Datenbanken / Carculator
+      - UBA Deutschland Ökobilanzen PKW
+    quellen:
+      - "Umweltbundesamt (UBA): Ökobilanzen zu Elektrofahrzeugen. https://www.umweltbundesamt.de/ [UNGEPRÜFT]"
+      - "ICCT (International Council on Clean Transportation): Life-Cycle Assessment. https://theicct.org/ [UNGEPRÜFT]"
+
+  - id: waermepumpen
+    name: "Wärmepumpen & Effizienz im Bestand"
+    gruppe: loesungen
+    beschreibung: "Feldmessungen realer Jahresarbeitszahlen von Wärmepumpen in Neubauten und Bestandsgebäuden sowie Betrieb bei tiefen Außentemperaturen."
+    mythen_verbreitung: 5
+    datenlage: 4
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Hohe Relevanz für DACH-Debatten ('Funktionieren im Altbau oder bei Frost nicht'); robuste reale Feldmessdaten vorhanden."
+    risiken: "Wirtschaftlichkeit hängt stark von Strom-zu-Gas-Preisverhältnis, Dämmstandard und Vorlauftemperatur ab – technische Machbarkeit von individueller Rentabilität trennen."
+    kandidaten_datensaetze:
+      - Fraunhofer ISE Feldtests Wärmepumpen im Bestand
+      - EHPA (European Heat Pump Association) Marktdaten
+      - BFE (Bundesamt für Energie CH) Feldmessungen
+    quellen:
+      - "Fraunhofer ISE: Wärmepumpen-Feldtests im Bestand. https://www.ise.fraunhofer.de/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGIII (2022), Chapter 9: Buildings. https://www.ipcc.ch/report/ar6/wg3/ [UNGEPRÜFT]"
+
+  - id: kosten-klimaschutz
+    name: "Kosten von Klimaschutz vs. Klimafolgeschäden"
+    gruppe: loesungen
+    beschreibung: "Ökonomische Abschätzungen direkter und indirekter Klimaschäden im Vergleich zu Investitionen in Emissionsminderung und Anpassung."
+    mythen_verbreitung: 5
+    datenlage: 3
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Häufiges Hauptargument gegen Maßnahmen ('Klimaschutz ruiniert die Wirtschaft'), erfordert aber sehr transparente Modell-Einordnung."
+    risiken: "Risikobereich: Ergebnisse hängen massiv von Diskontraten, Schadensfunktionen und Bewertungsannahmen ab; hohe methodische Streuung in der Fachliteratur."
+    kandidaten_datensaetze:
+      - EEA Economic Losses from Weather- and Climate-related Extremes in Europe
+      - IPCC AR6 WGIII Kostenschätzungen
+      - Munich Re / Swiss Re NatCat-Statistiken (versicherte vs. Gesamtschäden)
+    quellen:
+      - "EEA (European Environment Agency): Economic Losses from Climate-related Extremes. https://www.eea.europa.eu/ [UNGEPRÜFT]"
+      - "IPCC AR6 WGIII (2022), Summary for Policymakers & Chapter 3. https://www.ipcc.ch/report/ar6/wg3/ [UNGEPRÜFT]"
+
+  - id: luftqualitaet
+    name: "Luftqualität (Feinstaub, Stickoxide, bodennahes Ozon)"
+    gruppe: umwelt
+    beschreibung: "Langzeit-Messreihen wichtiger Luftschadstoffe in Europa/DACH, Entwicklung seit den 1990ern und verbleibende Gesundheitsrisiken."
+    mythen_verbreitung: 4
+    datenlage: 5
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Zentrales Umweltverschmutzungs-Thema mit jahrzehntelangen amtlichen Messnetzen; zeigt sowohl echte Fortschritte als auch verbleibende Belastungen."
+    risiken: "Grenzwert-Diskussionen (EU vs. WHO-Richtwerte) und Feinstaub-Quellenzuordnung (Verkehr, Holzöfen, Landwirtschaft, Reifenabrieb) sauber differenzieren."
+    kandidaten_datensaetze:
+      - EEA European Air Quality Portal
+      - UBA Luftdaten (DE)
+      - NABEL Luftmessnetz (BAFU / Empa, CH)
+      - Umweltbundesamt Österreich Luftgütedaten
+    quellen:
+      - "EEA: Europe's Air Quality Status. https://www.eea.europa.eu/ [UNGEPRÜFT]"
+      - "BAFU / Empa: Nationales Beobachtungsnetz für Luftfremdstoffe (NABEL). https://www.bafu.admin.ch/ [UNGEPRÜFT]"
+
+  - id: plastik-mikroplastik
+    name: "Plastikmüll & Mikroplastik"
+    gruppe: umwelt
+    beschreibung: "Globale Kunststoffproduktion, Abfallströme, Anreicherung in Ozeanen, Böden und Organismen sowie Stand der Gesundheitsforschung."
+    mythen_verbreitung: 3
+    datenlage: 3
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Sehr hohe öffentliche Wahrnehmung im Bereich Umweltverschmutzung; häufige Falschzahlen (z. B. 'Kreditkarte pro Woche' unkritisch wiederholt)."
+    risiken: "Risikobereich: Globale Produktions- und Umweltbelastungsdaten sind stark, aber genaue menschliche Aufnahmemengen und kausale Krankheitsfolgen sind noch aktiv beforscht."
+    kandidaten_datensaetze:
+      - OECD Global Plastics Outlook
+      - UNEP Global Plastics Pollution Assessments
+      - Geyer et al. (2017) Globale Kunststoffbilanz
+    quellen:
+      - "OECD: Global Plastics Outlook. https://www.oecd.org/ [UNGEPRÜFT]"
+      - "UNEP: From Pollution to Solution / Plastic Pollution Reports. https://www.unep.org/ [UNGEPRÜFT]"
+
+  - id: wasserqualitaet-grundwasser
+    name: "Wasserqualität, Flüsse & Grundwasser"
+    gruppe: umwelt
+    beschreibung: "Zustand von Oberflächengewässern und Grundwasser (chemisch und ökologisch) sowie Grundwasserstände im DACH-Raum und Europa."
+    mythen_verbreitung: 2
+    datenlage: 4
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Solide amtliche Daten (EU-WRRL, NAWA CH), aber geringere Mythen-Verbreitung als Kernthemen."
+    risiken: "Trinkwasserqualität am Wasserhahn (meist sehr gut) darf nicht mit dem ökologischen Zustand von Flüssen oder langfristiger Grundwasser-Neubildung verwechselt werden."
+    kandidaten_datensaetze:
+      - EEA WISE (Water Information System for Europe)
+      - BAFU NAWA / NAQUA (CH)
+      - UBA / BfG Gewässerdaten (DE)
+    quellen:
+      - "EEA: State of Water / WISE Water Information System for Europe. https://water.europa.eu/ [UNGEPRÜFT]"
+      - "BAFU: Nationale Grundwasserbeobachtung (NAQUA). https://www.bafu.admin.ch/ [UNGEPRÜFT]"
+
+  - id: boeden-degradation
+    name: "Böden, Erosion & Flächenversiegelung"
+    gruppe: umwelt
+    beschreibung: "Zustand landwirtschaftlicher Böden, Humusverlust, Bodenerosion und täglicher Flächenverbrauch durch Versiegelung."
+    mythen_verbreitung: 2
+    datenlage: 4
+    relevanz: 4
+    prioritaet: Phase-3
+    begruendung: "Grundlegendes Umweltthema, jedoch weniger von gezielten Falschbehauptungen betroffen."
+    risiken: "Unterschiedliche Definitionen von Siedlungs-/Verkehrsfläche vs. tatsächlich vollversiegelter Fläche führen oft zu scheinbaren Widersprüchen."
+    kandidaten_datensaetze:
+      - EU ESDAC / LUCAS Soil Survey (JRC)
+      - Destatis / BFS / Statistik Austria Flächennutzungsstatistik
+      - FAO Global Soil Partnership
+    quellen:
+      - "European Commission JRC: European Soil Data Centre (ESDAC). https://esdac.jrc.ec.europa.eu/ [UNGEPRÜFT]"
+      - "UBA Deutschland: Boden und Fläche. https://www.umweltbundesamt.de/ [UNGEPRÜFT]"
+
+  - id: pestizide-insekten
+    name: "Pestizide & Insektenrückgang"
+    gruppe: umwelt
+    beschreibung: "Verkaufs- und Rückstandsdaten von Pflanzenschutzmitteln sowie Langzeit-Monitorings von Insektenbiomasse und Artenvielfalt."
+    mythen_verbreitung: 4
+    datenlage: 3
+    relevanz: 5
+    prioritaet: Phase-3
+    begruendung: "Stark polarisiertes Thema zwischen Landwirtschafts- und Naturschutzdebatte; hohe Relevanz für Biodiversität."
+    risiken: "Risikobereich: Rückgang ist multikausal (Flächenstruktur, Düngung, Pestizide, Klima); unterschiedliche Wirkstoffe haben extrem unterschiedliche Toxizität pro Kilogramm (reine Tonnagen sind irreführend)."
+    kandidaten_datensaetze:
+      - Eurostat / BVL / BLW Pflanzenschutzmittel-Absatzstatistiken
+      - Hallmann et al. (2017) Krefelder Insektenstudie & Nachfolge-Monitorings
+      - IPBES Bestäuber-Bericht
+    quellen:
+      - "IPBES (2016): Assessment Report on Pollinators, Pollination and Food Production. https://www.ipbes.net/ [UNGEPRÜFT]"
+      - "EEA: Pesticides in Europe. https://www.eea.europa.eu/ [UNGEPRÜFT]"
+
+  - id: ozonloch-erfolgsgeschichte
+    name: "Ozonloch & Montreal-Protokoll (Erfolgsgeschichte)"
+    gruppe: umwelt
+    beschreibung: "Entdeckung des stratosphärischen Ozonabbaus durch FCKW, globales Verbot im Montreal-Protokoll und messbare Erholung der Ozonschicht."
+    mythen_verbreitung: 4
+    datenlage: 5
+    relevanz: 5
+    prioritaet: MVP
+    begruendung: "Brücke zwischen Klima und Umweltverschmutzung; widerlegt 'Das Ozonloch war nur Panikmache' und beweist, dass globale Umweltabkommen messbar wirken."
+    risiken: "Erholung verläuft über Jahrzehnte und schwankt von Jahr zu Jahr durch Polarwirbel-Temperaturen – einzelne große Ozonlöcher widerlegen den Erholungstrend nicht."
+    kandidaten_datensaetze:
+      - NASA Ozone Watch (TOMS / OMI / OMPS Satellitendaten)
+      - WMO/UNEP Scientific Assessment of Ozone Depletion
+      - NOAA GML / AGAGE FCKW-Konzentrationen
+    quellen:
+      - "NASA Ozone Watch. https://ozonewatch.gsfc.nasa.gov/ [UNGEPRÜFT]"
+      - "WMO/UNEP: Scientific Assessment of Ozone Depletion (2022). https://csl.noaa.gov/assessments/ozone/ [UNGEPRÜFT]"
+
+  - id: saurer-regen-erfolgsgeschichte
+    name: "Saurer Regen & Entschwefelung (Erfolgsgeschichte)"
+    gruppe: umwelt
+    beschreibung: "Rückgang von Schwefeldioxid-Emissionen und Regen-Säuregrad in Europa und Nordamerika nach Einführung von Rauchgasentschwefelung und Katalysatoren."
+    mythen_verbreitung: 3
+    datenlage: 5
+    relevanz: 4
+    prioritaet: Phase-2
+    begruendung: "Widerlegt direkt den beliebten Zynismus 'In den 80ern hieß es Waldsterben, der Wald steht noch – also stimmt Klimawandel auch nicht'."
+    risiken: "Der Rückgang des Waldsterbens geschah wegen strikter Politikmaßnahmen (Entschwefelung), nicht weil das Problem erfunden war; Waldschäden heute haben neue Ursachen (Dürre, Borkenkäfer)."
+    kandidaten_datensaetze:
+      - EMEP (European Monitoring and Evaluation Programme - SO2 & pH im Niederschlag)
+      - UBA Deutschland Emissions- und Depositionsreihen
+      - ICP Forests (Waldzustand Europa)
+    quellen:
+      - "EMEP (Co-operative Programme for Monitoring and Evaluation of Long-range Transmission of Air Pollutants in Europe). https://www.emep.int/ [UNGEPRÜFT]"
+      - "UBA Deutschland: Entwicklung der Luftqualität / Schwefeldioxid. https://www.umweltbundesamt.de/ [UNGEPRÜFT]"
+
+  - id: biodiversitaetsverlust
+    name: "Artensterben & Biodiversitätsverlust"
+    gruppe: umwelt
+    beschreibung: "Globale und europäische Trends bei Artenvielfalt, Roten Listen und Wildtierpopulationen sowie Haupttreiber (Landnutzung, Übernutzung, Klima, Verschmutzung)."
+    mythen_verbreitung: 4
+    datenlage: 4
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Zweite planetare Krise neben dem Klimawandel; deckt sowohl Umweltverschmutzung als auch Klimafolgen ab."
+    risiken: "Risikobereich: Living Planet Index wird regelmäßig falsch zitiert ('70 % aller Tiere tot' statt durchschnittlicher relativer Rückgang beobachteter Wirbeltierpopulationen); Hintergrund-Aussterberate hat Unsicherheiten."
+    kandidaten_datensaetze:
+      - IPBES Global Assessment Report on Biodiversity and Ecosystem Services
+      - IUCN Red List Index
+      - Living Planet Index (ZSL / WWF – mit methodischer Einordnung)
+      - European Bird Census Council (PECBMS)
+    quellen:
+      - "IPBES (2019): Global Assessment Report on Biodiversity and Ecosystem Services. https://www.ipbes.net/ [UNGEPRÜFT]"
+      - "IUCN Red List of Threatened Species. https://www.iucnredlist.org/ [UNGEPRÜFT]"
+
+  - id: entwaldung-landnutzung
+    name: "Entwaldung & globale Landnutzung"
+    gruppe: umwelt
+    beschreibung: "Satellitengestützte Erfassung globaler Waldverluste (insbesondere Tropenwald) versus Waldflächenentwicklung in Europa und Rolle der Landwirtschaft."
+    mythen_verbreitung: 3
+    datenlage: 5
+    relevanz: 5
+    prioritaet: Phase-2
+    begruendung: "Hochauflösende jährliche Satellitendaten; klärt das Missverständnis zwischen europäischer Waldflächenzunahme und globalem Primärwaldverlust."
+    risiken: "Baumverlust (Tree Cover Loss inkl. Forstwirtschaft/Brände) darf nicht mit dauerhafter Entwaldung (Deforestation) gleichgesetzt werden."
+    kandidaten_datensaetze:
+      - Global Forest Watch / Hansen et al. (University of Maryland)
+      - FAO Global Forest Resources Assessment (FRA)
+      - INPE PRODES (Brasilianischer Amazonas)
+    quellen:
+      - "Global Forest Watch (WRI / University of Maryland). https://www.globalforestwatch.org/ [UNGEPRÜFT]"
+      - "FAO: Global Forest Resources Assessment. https://www.fao.org/forest-resources-assessment/ [UNGEPRÜFT]"
+
+  - id: pfas-ewigkeitschemikalien
+    name: "PFAS ('Ewigkeitschemikalien')"
+    gruppe: umwelt
+    beschreibung: "Verbreitung, Persistenz und Nachweis per- und polyfluorierter Alkylsubstanzen in Böden, Gewässern und Humanbiomonitoring in Europa."
+    mythen_verbreitung: 3
+    datenlage: 3
+    relevanz: 5
+    prioritaet: Phase-3
+    begruendung: "Neu ergänzt: Hochaktuelles Umweltschadstoff-Thema in Europa und DACH mit wachsender Regulierungsdebatte."
+    risiken: "Risikobereich: Stoffgruppe umfasst tausende Substanzen mit sehr unterschiedlicher Datenlage; Expositionsnachweise sind stark, genaue Dosis-Wirkungs-Schwellen für viele neuere PFAS noch in Forschung."
+    kandidaten_datensaetze:
+      - ECHA PFAS-Beschränkungsdossier
+      - EFSA Bewertungen zu PFAS in Lebensmitteln
+      - UBA / BAFU PFAS-Monitoringdaten
+    quellen:
+      - "ECHA (European Chemicals Agency): Per- and polyfluoroalkyl substances (PFAS). https://echa.europa.eu/ [UNGEPRÜFT]"
+      - "EEA: Emerging Chemical Risks in Europe – PFAS. https://www.eea.europa.eu/ [UNGEPRÜFT]"
+
+  - id: stickstoff-ueberduengung
+    name: "Stickstoffkreislauf, Überdüngung & Nitrat"
+    gruppe: umwelt
+    beschreibung: "Reaktiver Stickstoff aus Landwirtschaft und Verbrennung, Nitratbelastung des Grundwassers und Eutrophierung von Seen und Küstenmeeren."
+    mythen_verbreitung: 3
+    datenlage: 4
+    relevanz: 5
+    prioritaet: Phase-3
+    begruendung: "Neu ergänzt: Stark überschrittene planetare Belastungsgrenze mit jahrzehntelangen DACH-Messdaten und regelmäßigen Fehldarstellungen zu Nitrat-Messnetzen."
+    risiken: "In Deutschland wird oft behauptet, das Nitrat-Messnetz sei 'manipuliert' (Auswahl belasteter Messstellen) – Unterschied zwischen repräsentativem Messnetz und Belastungsmessnetz klar erklären."
+    kandidaten_datensaetze:
+      - EEA Nitrates Directive Reporting
+      - UBA Nitratbericht (DE)
+      - BAFU NAQUA Nitratdaten (CH)
+      - HELCOM Eutrophierungsdaten (Ostsee)
+    quellen:
+      - "EEA: Water Pollution and Nitrates in Europe. https://www.eea.europa.eu/ [UNGEPRÜFT]"
+      - "UBA Deutschland: Nitrat im Grundwasser. https://www.umweltbundesamt.de/ [UNGEPRÜFT]"
+
+  - id: kondensstreifen-geoengineering
+    name: "Kondensstreifen, Geoengineering & 'Chemtrails'"
+    gruppe: umwelt
+    beschreibung: "Physikalische Entstehung langlebiger Kondensstreifen in eisübersättigter Luft im Unterschied zu realer, öffentlich dokumentierter Geoengineering-Forschung."
+    mythen_verbreitung: 4
+    datenlage: 4
+    relevanz: 2
+    prioritaet: nicht-aufnehmen
+    begruendung: "Neu ergänzt und bewusst ausgegrenzt: Verschiebt das Projektprofil weg von datengetriebener Klima-/Umweltaufklärung hin zu allgemeinen Verschwörungserzählungen."
+    risiken: "Risikobereich: Hohe Gefahr, die Zielgruppe mit Verschwörungs-Framing abzuschrecken; realer Klimaeffekt von Luftfahrt-Kondensstreifen (Zirren) lässt sich sachlicher unter Aerosolen behandeln."
+    kandidaten_datensaetze:
+      - DLR Kondensstreifen-Forschung (Atmosphärenphysik)
+      - UBA Hintergrundpapier Kondensstreifen
+    quellen:
+      - "UBA Deutschland: Kondensstreifen / Chemtrails-Einordnung. https://www.umweltbundesamt.de/ [UNGEPRÜFT]"
+
+  - id: lichtverschmutzung
+    name: "Lichtverschmutzung & Umweltlärm"
+    gruppe: umwelt
+    beschreibung: "Zunahme nächtlicher künstlicher Aufhellung durch Satellitenmessungen und Folgen für nachtaktive Insekten, Vögel und menschlichen Schlaf."
+    mythen_verbreitung: 1
+    datenlage: 5
+    relevanz: 3
+    prioritaet: nicht-aufnehmen
+    begruendung: "Neu ergänzt und bewusst ausgegrenzt: Zwar sehr gute globale Satellitendaten, aber praktisch keine verbreiteten Falschbehauptungen zu widerlegen."
+    risiken: "Verwässert den Projektfokus ohne klaren Widerlegungsbedarf."
+    kandidaten_datensaetze:
+      - NASA/NOAA VIIRS Day/Night Band
+      - Globe at Night Citizen-Science-Datenbank
+    quellen:
+      - "EEA: Environmental Noise in Europe & Light Pollution. https://www.eea.europa.eu/ [UNGEPRÜFT]"
+
+  - id: regional-dach-klima-gletscher
+    name: "Regional DACH: Temperatur, Niederschlag & Alpengletscher"
+    gruppe: regional
+    beschreibung: "Homogenisierte nationale Temperatur- und Niederschlagsreihen für Deutschland, Österreich und die Schweiz sowie Volumenverlust der Alpengletscher."
+    mythen_verbreitung: 5
+    datenlage: 5
+    relevanz: 5
+    prioritaet: MVP
+    begruendung: "Unverzichtbarer Lokalanker für deutschsprachige Leser:innen; Landflächen im Alpenraum erwärmen sich rund doppelt so schnell wie das globale Mittel, mit lückenlosen amtlichen Messreihen."
+    risiken: "Regionale Zeitreihen schwanken stärker von Jahr zu Jahr als das globale Mittel (ein kühler Mai oder Sommer in DACH widerlegt keinen Langzeittrend); landesspezifische Referenzperioden (1881–1910 vs. 1864–1900) abgleichen."
+    kandidaten_datensaetze:
+      - DWD Klimastatus / Gebietsmittel Deutschland (ab 1881)
+      - MeteoSchweiz Homogenisierte Klimamessreihen (ab 1864)
+      - GeoSphere Austria HISTALP / SPARTACUS (ab 1767 / 1961)
+      - GLAMOS (Glacier Monitoring Switzerland)
+      - ÖAV Gletscherbericht (Österreich)
+    quellen:
+      - "Deutscher Wetterdienst (DWD): Klimastatusberichte & Open Data. https://www.dwd.de/ [UNGEPRÜFT]"
+      - "MeteoSchweiz: Klimaindikatoren und homogenisierte Messreihen. https://www.meteoschweiz.admin.ch/ [UNGEPRÜFT]"
+      - "GeoSphere Austria: Klimamonitoring & HISTALP. https://www.geosphere.at/ [UNGEPRÜFT]"
+      - "GLAMOS (Glacier Monitoring Switzerland). https://www.glamos.ch/ [UNGEPRÜFT]"
