@@ -1,0 +1,5 @@
+# Cloudflare Workers Static Assets: Weiterleitungen (WP-004)
+# Grenzen Free Plan: max. 2 000 statische + 100 dynamische Regeln (research/10-plan.md Kap. 1.3).
+# A-P8-02: Der Bereich methoden-datenarten erscheint als /methodik/.
+/themen/methoden-datenarten/ /methodik/ 301
+/themen/methoden-datenarten /methodik/ 301

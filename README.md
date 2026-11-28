@@ -5,6 +5,10 @@ Statische Website mit automatisch aktualisierten, geprüften Daten.
 - **Seite:** [Astro](https://astro.build/) 7 (statisch, `astro.config.mjs`, Seiten in `src/pages/`) auf Cloudflare Workers (statische Assets): Build `npm run build` → `dist/` (danach prüft `tools/build-report.mjs` das 50-KB-Budget der Startseite und dass keine fremden Fonts/CDNs eingebunden sind), lokal `npm run dev`, Deploy `npx wrangler deploy` (Konfiguration in `wrangler.jsonc`).
 - **Daten:** GitHub Actions (wöchentlich; ohne Datenänderung spätestens alle 45 Tage ein Heartbeat-Commit auf `data/status.json`, damit GitHub den Zeitplan nicht nach 60 Tagen pausiert) (`.github/workflows/update-data.yml`) führt `fetch → process → validate` in Python aus und committet nur geprüfte Daten.
 
+## Header und Weiterleitungen
+
+`public/_headers` setzt die CSP (`default-src 'self'`, kein Inline-Code), Sicherheits-Header und Cache-Regeln (`/_astro/*` ein Jahr, `/sw.js` no-cache). `public/_redirects` leitet `/themen/methoden-datenarten/` per 301 auf `/methodik/` um. Der Build-Report prüft Inline-Code und die Free-Plan-Limits von Cloudflare (20 000 Dateien, 25 MiB je Datei, `_headers`/`_redirects`-Regeln).
+
 ## Text-Linter
 
 `python -m tools.textlint [Pfade]` prüft alle `.md`/`.mdx` unter `src/content/` gegen `rules/05-kommunikation.yaml` (läuft in der CI bei jedem PR).
