@@ -11,7 +11,11 @@ export default defineConfig({
   trailingSlash: "always",
   build: {
     format: "directory",
-    inlineStylesheets: "auto",
+    // CSP ohne 'unsafe-inline' (public/_headers): CSS und JS immer als eigene Dateien.
+    inlineStylesheets: "never",
+  },
+  vite: {
+    build: { assetsInlineLimit: 0 },
   },
   devToolbar: { enabled: false },
   integrations: [datenKopieren()],

@@ -54,7 +54,7 @@ arbeitspakete:
       - "Cloudflare Web Analytics ist für den Worker aus (E-022)."
     abhaengig_von: []
     entscheidungen: [E-016, E-022]
-    status: offen (laut Projektgedächtnis noch nicht bestätigt)
+    status: erledigt (2026-11-28, Workers Builds verbunden, Builds auf main grün)
 
   - id: T-02
     titel: Entscheidung F-29 – research/ ins öffentliche Repo
@@ -83,7 +83,7 @@ arbeitspakete:
       - "YAML-Dateien laden fehlerfrei (yaml.safe_load im Test)."
     abhaengig_von: [T-02]
     entscheidungen: [E-035, E-036]
-    status: offen
+    status: erledigt (PR #6 gemergt 2026-11-28)
 
   - id: WP-002
     titel: Linter-Sync A-P8-07 (Gender-Muster und Anrede)
@@ -100,7 +100,7 @@ arbeitspakete:
       - "pytest und python -m tools.textlint grün."
     abhaengig_von: []
     entscheidungen: [E-017, E-026, E-027, A-P8-07]
-    status: offen
+    status: erledigt (PR #7 gemergt 2026-11-28)
 
   - id: WP-003
     titel: Astro-7-Grundgerüst mit gleichem Build-Vertrag
@@ -117,7 +117,7 @@ arbeitspakete:
       - "Startseite ohne Grafik ≤ 50 KB (HTML+CSS+JS, gzip) laut Build-Report."
     abhaengig_von: [T-01]
     entscheidungen: [E-005, E-016, E-022]
-    status: offen
+    status: erledigt (PR #8 gemergt 2026-11-28)
 
   - id: WP-004
     titel: Workers-Konfiguration – Header, Redirect, Free-Plan-Limits
