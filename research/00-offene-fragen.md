@@ -1,0 +1,56 @@
+---
+projekt: antischwurb
+rolle: P0 (Projektleiter:in)
+dokument: research/00-offene-fragen.md
+stand: 2026-11-28
+status: Alle Fragen F-01–F-31 entschieden (bis E-038, dazu E-039) – 0 offen
+---
+
+# Offene Fragen an den Projektinhaber
+
+Alle Fragen `F-01` bis `F-31` (inkl. `F-06b`) sind am `2026-11-28` entschieden und in `research/00-entscheidungen.md` (`E-006` bis `E-038`) protokolliert. Neue Fragen aus `P10` stehen unten.
+
+---
+
+## Bereits entschiedene Fragen (übertragen nach `research/00-entscheidungen.md`)
+
+| Fragen-ID | Thema | Entscheidung (Kurzfassung, 2026-11-28) | Verweis |
+| :--- | :--- | :--- | :--- |
+| **F-01** | MVP-Zuschnitt & Scope „Lösungen“ | 10 MVP-Bereiche + `methoden-datenarten`; alle 4 Lösungs-Bereiche direkt in **Phase 2**. | `E-006` |
+| **F-02** | Ozonloch, Regional DACH & Methodik im MVP | Alle drei im MVP; P2 hat Ozonloch & Alpengletscher/DACH nachgeliefert. | `E-007` |
+| **F-03** | Verschwörungsnarrative (`chemtrails`) | Gestrichen (`nicht-aufnehmen`). | `E-008` |
+| **F-04** | Betreiberland, DACH-Tiefe & Umwelt-Umfang | Betreiberland **Schweiz (`CH`)**; DACH-Umschaltung im MVP nur für Klima & Gletscher. | `E-009` |
+| **F-05** | Datenlizenz-Policy & `data/raw/` | Offene Lizenzen als Standard; bei restriktiven Lizenzen **Fallback** (P7: `62× ja`, `16× fallback`). | `E-010` |
+| **F-06** | Hosting-Wahl | Cloudflare festgelegt (konkretisiert in `E-016`). | `E-011` |
+| **F-07** | Sprache der Daten-Pipeline | **Python** in GitHub Actions festgelegt. | `E-012` |
+| **F-08** | Mapping der P2b-Zusatzbehauptungen | Gebündeltes Mapping von P2b übernommen. | `E-013` |
+| **F-09** | `pfas-und-nitrat-panikmache` | Für Phase 3 in zwei getrennte Behauptungen (PFAS vs. Nitrat) aufteilen. | `E-014` |
+| **F-10** | Umwelt-Behauptungen mit `stufe: niedrig` | Nachrangig im Phase-3-Bestand behalten. | `E-015` |
+| **F-06b** | Cloudflare Workers & Domain-Start | **Cloudflare Workers Static Assets** (`antischwurb.seti100m.workers.dev`); Start ohne eigene Domain, spätere Domain über Cloudflare-Nameserver möglich. | `E-016` |
+| **F-16** | Automatisierter Text-Linter (`P5`) | Direkt in `ci.yml` bei jedem PR: Sperrwörter/Pflichtabschnitte = Fehler; Flesch-Amstad/Satzlänge = Warnung. | `E-017` |
+| **F-17** | API-Tokens / Secrets in GitHub Actions (`P3`) | MVP **ohne Secrets**; offene Alternativen nutzen (`noaa-ncei-ohc`, `bfs-bafu-thg-fussabdruck-ch`), Phase-2-Nachrüstung möglich. | `E-018` |
+| **F-18** | ICOS-Lizenzcookie `gcb-2025-*` (`P3`) | Jährlicher manueller `CC-BY-4.0`-Import im November mit SHA-256 & Zitation. | `E-019` |
+| **F-19** | Rohdateien `> 10 MB` (`W-10`, `P3`) | CI-Filterung bis `1,74 GB`; Ausnahme für `nasa-gistemp-v4-ensemble` (`12,46 GB` > `~14 GB` Runner-Disk) über `E-031` geklärt. | `E-020` |
+| **F-23** | Eigene Projektlizenzen (`P7`) | **`MIT`** (Code) + **`CC-BY-4.0`** (eigene Texte/Grafiken), mit expliziter Ausnahmeliste für Grafiken aus fremden `NC`-Daten in `CONTENT-LICENSE.md`. | `E-021` |
+| **F-24** | Cloudflare Customer DPA & Analytics (`P7`) | Erfüllt bestätigt: DPA ist automatisch Bestandteil des Main Agreements (deckt Swiss FADP/DPF ab) & Web Analytics deaktiviert. | `E-022` |
+| **F-11** | 800k-Einstiegsgrafik im MVP (`P4`) | **Option A:** CO₂-Leitkurve (800k inkl. Law Dome) + 2 gekoppelte Temperatur-Ansichten (2k global + 800k Antarktis eigene Achse mit 2×-Hinweis). | `E-023` |
+| **F-12** | Holozän-Temperatur-Conundrum (`P4`) | Im MVP (`S2`) kompakt im Unsicherheitsband; Detailvergleich (`Kaufman` vs. `Osman`) in Phase 2. | `E-024` |
+| **F-13** | Rechtschreib-Konvention (`P5`) | **Option A:** Schweizer Rechtschreibung (`ss` statt `ß`, Guillemets `«…»`). | `E-025` |
+| **F-14** | Ansprache in Texten & UI (`P5`) | Konsequent **neutral / unpersönlich** (kein «Sie», kein «du»). | `E-026` |
+| **F-15** | Geschlechtsneutrale Sprache (`P5`, `W-08`) | Neutrale Formen ohne Sonderzeichen («Forschende», «Lesende»); **`:innen`, `*innen`, `_innen` als harter Fehler im Linter**. | `E-027` |
+| **F-20** | Schweizer Behörden-Statistiken ohne Bulk-CSV (`P3`) | Für Phase 2 als dokumentierte, quellenverlinkte Projekt-CSVs pflegen und jährlich prüfen. | `E-028` |
+| **F-21** | Impressums-Angaben (`P7`) | Keine private Wohnadresse; manuelle Finalisierung am Ende; vorläufiger Platzhalter **`Güterstrasse 10, 8952 Schlieren, Postfach 382`**. | `E-029` |
+| **F-22** | Lizenz-Rückfragen an GLAMOS & BLV (`P7`) | Zwei kurze Klärungs-Mails vor MVP-Launch einplanen (bis Klärung bleiben beide im `Fallback`). | `E-030` |
+| **F-25** | MVP-Ausnahme `nasa-gistemp-v4-ensemble` (`P6`) | **Option (b) bestätigt:** laufendes 95-%-CI direkt aus `hadcrut-5-2-0-0` (ohne 12,46-GB-Download/Vorfilterung). | `E-031` |
+| **F-26** | Gletscher-Hauptgrafik (`P8`) | **Option A:** `wgms-fog-2026` (`CC BY 4.0`) jetzt nutzen; GLAMOS-Textzahlen als Zitat. | `E-033` |
+| **F-27** | Pro-Kopf-Ansicht «Nur 2 %» (`P8`) | **Option A:** Im MVP weglassen, Phase 2. | `E-034` |
+| **F-28** | Ablauf nach `E-032` | **Option A:** `P10` vorziehen, dann MVP bauen, dann `P9`. | `E-035` |
+| **F-29** | `research/` ins Repo (`P10`) | **Option A:** ganzer Ordner ins öffentliche Repo. | `E-036` |
+| **F-30** | GCB-Ausgabe (`P10`) | **Option A:** neueste verfügbare Ausgabe. | `E-037` |
+| **F-31** | Launch vor/nach `P9` (`P10`) | **Option B:** vor `P9` bekannt machen. | `E-038` |
+
+---
+
+## Neue Fragen aus `P10`
+
+Keine offen. `F-29`–`F-31` am `2026-11-28` entschieden (`E-036`–`E-038`); dazu neue Vorgabe `E-039` (Prüf-Markierung bei neuen Daten).

@@ -1,0 +1,931 @@
+# research/10-backlog.yaml
+# Projekt: antischwurb – Arbeitspaket P10 (Umsetzungsplan & Backlog), vorgezogen nach E-032/E-035
+# Stand: 2026-11-28 (ergänzt um E-036–E-039) · Eingaben: research/00–08 (ohne 09) + Repo SeTi100/antischwurb (Stand main e4d8b3e)
+# Lesart: Jedes Arbeitspaket (WP) ist auf eine Agent-Sitzung zugeschnitten. T-xx = Schritt für den Projektinhaber.
+# Aufwand: S = bis ca. 1 h Agent-Zeit, M = halbe Sitzung bis ganze Sitzung, L = volle Sitzung (bei Bedarf teilen).
+# Pfade: Repo-Konvention nach A-P10-01 (pipeline/, tools/, rules/) statt der Skizze in 06-technik.md Kap. 9.
+
+meta:
+  projekt: antischwurb
+  dokument: research/10-backlog.yaml
+  stand: "2026-11-28"
+  agent: P10
+  eingaben: [00-entscheidungen.md (E-001–E-035, A-P8-01–08), 00-offene-fragen.md, 00-status.md, 01–07, 08-architektur.md, 08-seiten.yaml]
+  ohne: 09-pruefung.md (P9 folgt nach dem Bau, E-032/E-035)
+  repo: SeTi100/antischwurb
+  repo_stand: "main e4d8b3e: statischer Kopier-Build (scripts/build.mjs), pipeline/ als Platzhalter, tools/textlint.py, rules/05-kommunikation.yaml, ci.yml, update-data.yml (Montag + 45-Tage-Heartbeat), LICENSE, CONTENT-LICENSE.md, data/raw/LICENSES.md, wrangler.jsonc"
+  schema_wp: [id, titel, meilenstein, typ, aufwand, ziel, eingaben, ergebnis, abnahme, abhaengig_von, entscheidungen, status]
+
+meilensteine:
+  - id: M0
+    titel: Fundament (Repo, Linter, Astro, Cloudflare, Schemas, Inhalte importiert)
+    fertig_wenn: "Astro-Build läuft in CI und auf antischwurb.seti100m.workers.dev; alle 19 Behauptungen, 60 Quellen und 16 Grafik-Definitionen liegen als Inhaltsdateien vor; Linter (inkl. A-P8-07) und Lizenz-Guard sind harte CI-Prüfungen."
+  - id: M1
+    titel: Python-Pipeline und Leitgrafik
+    fertig_wenn: "update-data.yml lädt die Datensätze für klimageschichte-800k, globale-temperatur-ab-1850 und co2-mauna-loa-1958 mit Manifest und SHA-256; W-09-Test grün; Leitgrafik mit S1–S5 und 6 Presets rendert."
+  - id: M2
+    titel: Erste drei Behauptungsseiten und Quellensystem
+    fertig_wenn: "klima-gab-es-schon-immer, co2-folgt-temperatur und co2-nur-004-prozent sind live, alle cite-Links lösen auf /quellen/<id>/#<zitat_id> auf, FreshnessBadge zeigt status.json."
+  - id: M3
+    titel: PWA, Offline, No-JS und Druck
+    fertig_wenn: "Seite ist installierbar, offline lesbar, ohne JavaScript vollständig (SVG + Tabelle) und druckbar; Playwright-Smoke-Test in CI."
+  - id: M4
+    titel: Restlicher MVP und Launch-Bereitschaft
+    fertig_wenn: "Alle 19 Behauptungsseiten, 10 Bereichsseiten, /methodik/, Glossar, /bald/, Impressum, Datenschutz und 16 Grafiken live; MVP-Abnahmelauf ohne Fehler; Impressum finalisiert (E-029); Mails an GLAMOS und BLV verschickt (E-030); P9-Übergabepaket liegt vor."
+  - id: M5
+    titel: Phase 2
+    fertig_wenn: "Siehe Epics E2-01 bis E2-09; Feinschnitt erst nach P9."
+
+arbeitspakete:
+
+# ---------------------------------------------------------------- M0
+  - id: T-01
+    titel: Cloudflare Workers Builds und Actions-Rechte prüfen
+    meilenstein: M0
+    typ: projektinhaber
+    aufwand: S
+    ziel: Jeder Push auf main baut und veröffentlicht die Seite; der Daten-Workflow darf committen.
+    eingaben: [setup/anleitung-hosting.md (Projektdateien), wrangler.jsonc]
+    ergebnis: "Cloudflare-Dashboard: Worker «antischwurb» mit Git-Verbindung zu SeTi100/antischwurb, Build-Befehl «npm run build», Deploy-Befehl «npx wrangler deploy»; GitHub: Settings › Actions › General › Workflow permissions = Read and write."
+    abnahme:
+      - "https://antischwurb.seti100m.workers.dev/ liefert HTTP 200 mit dem aktuellen Stand von main."
+      - "Ein PR erzeugt einen Preview-Link (previews in wrangler.jsonc)."
+      - "Manueller Lauf von «Daten aktualisieren» (workflow_dispatch) endet grün."
+      - "Cloudflare Web Analytics ist für den Worker aus (E-022)."
+    abhaengig_von: []
+    entscheidungen: [E-016, E-022]
+    status: offen (laut Projektgedächtnis noch nicht bestätigt)
+
+  - id: T-02
+    titel: Entscheidung F-29 – research/ ins öffentliche Repo
+    meilenstein: M0
+    typ: projektinhaber
+    aufwand: S
+    ziel: Agents in Cloud-Sitzungen brauchen 03-, 05- und 08-Dateien als Eingabe im Repo.
+    eingaben: [research/10-plan.md Kap. 9]
+    ergebnis: Antwort auf F-29 in 00-offene-fragen.md.
+    abnahme: ["F-29 entschieden und als E-036 eingetragen."]
+    abhaengig_von: []
+    entscheidungen: [E-036]
+    status: erledigt (2026-11-28, Option A)
+
+  - id: WP-001
+    titel: Recherche-Dateien ins Repo übernehmen
+    meilenstein: M0
+    typ: agent
+    aufwand: S
+    ziel: Die verbindliche Wissensbasis liegt versioniert im Repo, damit jedes spätere WP sie lesen kann.
+    eingaben: ["lokaler Ordner research/ (00–08, 10)", F-29-Antwort]
+    ergebnis: "Ganzer Ordner research/ (00–10) im Repo (E-036) + research/README.md («interne Planungsdokumente, nicht Teil der öffentlichen Seite»)."
+    abnahme:
+      - "Dateien sind byte-gleich zur lokalen Fassung (SHA-256-Liste im PR)."
+      - "tools/textlint.py prüft research/ NICHT (nur src/content/); CI bleibt grün."
+      - "YAML-Dateien laden fehlerfrei (yaml.safe_load im Test)."
+    abhaengig_von: [T-02]
+    entscheidungen: [E-035, E-036]
+    status: offen
+
+  - id: WP-002
+    titel: Linter-Sync A-P8-07 (Gender-Muster und Anrede)
+    meilenstein: M0
+    typ: agent
+    aufwand: S
+    ziel: rules/05-kommunikation.yaml entspricht research/05-kommunikation.yaml; Anrede und Gender-Sonderzeichen sind harte Fehler.
+    eingaben: [research/05-kommunikation.yaml (Blöcke gender_sonderzeichen_muster, anrede_verboten), rules/05-kommunikation.yaml, tools/textlint.py, tests/test_textlint.py]
+    ergebnis: "rules/05-kommunikation.yaml um gender_sonderzeichen_muster und anrede_verboten ergänzt; textlint.py liest beide Muster aus der YAML (bestehende GENDER_RE bleibt als Zusatz); Anrede-Treffer = Fehler, «Sie»/«Ihr» am Satzanfang = Warnung; Tests."
+    abnahme:
+      - "Neue Tests: «Leser:innen», «Leser*innen», «Leser_innen», «LeserInnen» = Fehler; «Forschende» = ok."
+      - "«du», «dein», «euch» = Fehler; «Sie» mitten im Satz = Fehler; «Sie» am Satzanfang = Warnung."
+      - "diff rules/05-kommunikation.yaml gegen research/05-kommunikation.yaml zeigt nur Kommentarzeilen als Unterschied (Test oder CI-Schritt)."
+      - "pytest und python -m tools.textlint grün."
+    abhaengig_von: []
+    entscheidungen: [E-017, E-026, E-027, A-P8-07]
+    status: offen
+
+  - id: WP-003
+    titel: Astro-7-Grundgerüst mit gleichem Build-Vertrag
+    meilenstein: M0
+    typ: agent
+    aufwand: M
+    ziel: Kopier-Build durch Astro ersetzen, ohne den Vertrag «npm run build → dist/» zu brechen.
+    eingaben: ["research/06-technik.md Kap. 1, 8, 9", package.json, scripts/build.mjs, site/, .node-version, wrangler.jsonc]
+    ergebnis: "astro.config.mjs (output static, trailingSlash always, lang de-CH), package.json mit gepinntem astro (Ziel 7.4.13) und echarts (Ziel 6.1.0) + package-lock.json, src/layouts/BaseLayout.astro, src/pages/index.astro (Platzhalter) und 404.astro; scripts/build.mjs und site/ entfernt; data/processed wird als /data/ ausgeliefert."
+    abnahme:
+      - "Versionen vor dem Pinnen auf npmjs.com geprüft; Abweichung von 7.4.13 / 6.1.0 im PR begründet."
+      - "npm ci && npm run build erzeugt dist/index.html und dist/404.html; Cloudflare-Preview des PR zeigt die Seite."
+      - "Keine externen Fonts/CDNs im HTML (grep auf http in dist/*.html nur eigene Links)."
+      - "Startseite ohne Grafik ≤ 50 KB (HTML+CSS+JS, gzip) laut Build-Report."
+    abhaengig_von: [T-01]
+    entscheidungen: [E-005, E-016, E-022]
+    status: offen
+
+  - id: WP-004
+    titel: Workers-Konfiguration – Header, Redirect, Free-Plan-Limits
+    meilenstein: M0
+    typ: agent
+    aufwand: S
+    ziel: Cache-Regeln, CSP und der 301 für /themen/methoden-datenarten/ sind aktiv; die Free-Plan-Limits sind gegen das Datenvolumen geprüft (P6-[UNGEPRÜFT] Nr. 1).
+    eingaben: [research/06-technik.md Kap. 3 und 7, research/08-architektur.md Kap. 1.1, research/10-plan.md Kap. 1.3 (Limits)]
+    ergebnis: "public/_headers (/sw.js no-cache, /_astro/* immutable, CSP ohne Fremd-Hosts), public/_redirects (/themen/methoden-datenarten/ /methodik/ 301), Test in CI: Dateianzahl und grösste Datei in dist/ gegen Limits."
+    abnahme:
+      - "curl -I auf die Preview: /sw.js mit Cache-Control no-cache; /themen/methoden-datenarten/ antwortet 301 nach /methodik/."
+      - "CI-Schritt bricht ab, wenn dist/ das Dateilimit oder das Einzeldateilimit überschreitet (Werte aus 10-plan.md Kap. 1.3)."
+    abhaengig_von: [WP-003]
+    entscheidungen: [E-016, A-P8-02]
+    status: offen
+
+  - id: WP-005
+    titel: Inhalts-Schemas (Zod) für alle Content-Typen
+    meilenstein: M0
+    typ: agent
+    aufwand: M
+    ziel: Astro Content Collections validieren Quellen, Behauptungen, Bereiche, Grafiken und Glossar beim Build.
+    eingaben: [research/06-technik.md Kap. 10, research/08-seiten.yaml (Schlüssel der Listen), research/08-architektur.md Kap. 5]
+    ergebnis: "src/content.config.ts mit Collections quellen, behauptungen, bereiche, grafiken, glossar; Quelle mit quellentyp (datensatz|literatur|bericht|webseite) und datenart nullable (A-P8-03); zitatstellen[] mit id, abschnitt, kernaussage."
+    abnahme:
+      - "Build bricht ab bei Literaturquelle mit datenart ≠ null oder Datensatz ohne datenart (Testfälle)."
+      - "Pflichtfelder aus 08-architektur.md Kap. 5 sind im Schema Pflicht."
+    abhaengig_von: [WP-003]
+    entscheidungen: [E-002, A-P8-03]
+    status: offen
+
+  - id: WP-006
+    titel: Import 08-seiten.yaml → src/content/
+    meilenstein: M0
+    typ: agent
+    aufwand: M
+    ziel: Alle P8-Texte und -Spezifikationen werden ohne Abtippen in Inhaltsdateien übertragen.
+    eingaben: [research/08-seiten.yaml, rules/05-kommunikation.yaml (Feldnamen), /mnt/project-files/p8/src/*.py (Generator-Skripte von P8, nur als Referenz)]
+    ergebnis: "tools/import_p8.py (idempotent) erzeugt src/content/behauptungen/<slug>.md (19), quellen/<id>.yaml (60), bereiche/<id>.yaml (10), grafiken/<id>.yaml (16), glossar.yaml (30), seiten/{startseite,methodik,impressum,datenschutz,bald}.yaml. Feld-Mapping: antwort_ein_satz→kurzantwort, was_stimmt→wahrer_kern, gegen_gegenargumente→haeufige_nachfragen, quellen_ids→quellen_rohdaten."
+    abnahme:
+      - "Zählprüfung: 19 / 60 / 10 / 16 / 30 Dateien bzw. Einträge."
+      - "Zweiter Lauf ändert keine Datei (git diff leer)."
+      - "python -m tools.textlint: 0 Fehler über alle 19 Behauptungen (P8-Ergebnis: 0 Fehler, 0 Warnungen)."
+      - "Astro-Build mit WP-005-Schemas grün."
+      - "Wortzahlen je Seite stimmen mit 08-architektur.md Kap. 8.2 überein (±2 Wörter)."
+    abhaengig_von: [WP-001, WP-002, WP-005]
+    entscheidungen: [E-025, E-026, E-027, W-07]
+    status: offen
+
+  - id: WP-007
+    titel: remark-citations – Belegsyntax parsen und prüfen
+    meilenstein: M0
+    typ: agent
+    aufwand: M
+    ziel: "[Text]{cite=\"quelle_id#zitat_id\"} wird zu einem Link mit Vorschau-Daten; unbekannte Ziele brechen den Build ab."
+    eingaben: [research/06-technik.md Kap. 4, src/content/quellen/*.yaml]
+    ergebnis: "src/plugins/remark-citations.ts + Unit-Test; Ausgabe <a class=\"cite\" href=\"/quellen/<id>/#<zitat_id>\" data-…> ohne JS lauffähig."
+    abnahme:
+      - "Alle 148 cites der 19 Seiten lösen auf (Build-Log zählt 148)."
+      - "Testfall mit erfundener zitat_id → Build-Abbruch mit Datei und Zeile."
+      - "Alt-Syntax {.source-ref} → Build-Abbruch."
+    abhaengig_von: [WP-005, WP-006]
+    entscheidungen: [W-07]
+    status: offen
+
+  - id: WP-008
+    titel: Lizenz-Guard check_licenses
+    meilenstein: M0
+    typ: agent
+    aufwand: S
+    ziel: Kein Fallback-Rohdatensatz, keine Rohdatei über 10 MB, keine NC-Serie ohne Hinweis gelangt ins Repo bzw. in eine Grafik.
+    eingaben: [research/07-recht.md (Lizenzmatrix), research/06-technik.md Kap. 6.2, src/content/quellen/, src/content/grafiken/, CONTENT-LICENSE.md]
+    ergebnis: "tools/check_licenses.py + Tests + CI-Schritt."
+    abnahme:
+      - "Testfälle: Datei in data/raw/mirrored/glamos-massbalance/ → exit 1; 11-MB-Datei in mirrored/ → exit 1; berkeley-earth-hr als Grafik-Serie → exit 1 (A-P8-06)."
+      - "Jede in einer Grafik genutzte NC-Quelle steht in CONTENT-LICENSE.md (Abgleich im Test)."
+      - "Aktueller Stand: 0 Befunde."
+    abhaengig_von: [WP-006]
+    entscheidungen: [E-010, E-020, E-021, A-P8-06]
+    status: offen
+
+  - id: WP-009
+    titel: ci.yml zusammenführen
+    meilenstein: M0
+    typ: agent
+    aufwand: S
+    ziel: Ein PR ist nur grün, wenn Tests, Linter, Lizenz-Guard, Schemas und Build grün sind.
+    eingaben: [.github/workflows/ci.yml, WP-002, WP-007, WP-008]
+    ergebnis: "ci.yml: pytest → validate → textlint → check_licenses → npm ci → astro check → npm run build → Limits-Test (WP-004)."
+    abnahme:
+      - "Absichtlich fehlerhafter Test-PR (Sperrwort) wird rot; Korrektur macht ihn grün."
+      - "Laufzeit unter 5 Minuten."
+    abhaengig_von: [WP-002, WP-004, WP-007, WP-008]
+    entscheidungen: [E-017]
+    status: offen
+
+# ---------------------------------------------------------------- M1
+  - id: WP-010
+    titel: Pipeline-Rahmen (Fetcher-Register, Manifeste, Speicherklassen)
+    meilenstein: M1
+    typ: agent
+    aufwand: L
+    ziel: Ein einheitlicher Rahmen, in den jeder Fetcher nur noch URL, Parser und Prüfregeln einträgt.
+    eingaben: [research/06-technik.md Kap. 6.1–6.3, research/03-datenquellen.yaml (zugang, aktualisierung.stand_erkennen), research/07-recht.md, pipeline/*.py]
+    ergebnis: "pipeline/fetchers/__init__.py (Register), pipeline/manifest.py (URL, Abrufdatum, SHA-256, Lizenz, Speicherklasse A/B/C), pipeline/rebase.py (1850–1900), pipeline/status.py erweitert (je Quelle stand_erkannt, geprueft_am, status aktuell|ueberfaellig|fehler|statisch|manuell), Ausgabe data/processed/<id>.json im Spaltenformat {t, y, lo, hi}; requirements.txt um numpy, requests, openpyxl, xarray, netCDF4 ergänzt (gepinnt)."
+    abnahme:
+      - "Beispiel-Fetcher mit lokaler Testdatei durchläuft fetch → process → validate → status ohne Netz (pytest)."
+      - "Klasse B schreibt Rohdatei nur nach data/raw/tmp/ und nie in den Commit (Test)."
+      - "Klasse C schreibt nur Manifest + abgeleitete Werte (Test)."
+      - "status.json enthält pro Quelle die fünf Status-Werte gemäss 08-architektur.md Kap. 5."
+    abhaengig_von: [WP-008]
+    entscheidungen: [E-010, E-012, E-018, E-020]
+    status: offen
+
+  - id: WP-011
+    titel: Plausibilitäts-Suite validate
+    meilenstein: M1
+    typ: agent
+    aufwand: M
+    ziel: Fehlerhafte Daten werden nie veröffentlicht.
+    eingaben: [research/06-technik.md Kap. 6.3, pipeline/validate.py]
+    ergebnis: "pipeline/validate.py prüft JSON-Schema, Einheiten-Bereiche je Quelle, Sprung-Grenzen, Lücken, historische Stabilität (alte Werte ändern sich höchstens um Toleranz)."
+    abnahme:
+      - "Testfall °F statt °C → exit 1; Testfall fehlende Monate → exit 1; Testfall Rückwirkungsänderung über Toleranz → exit 1."
+      - "Bei exit 1 legt update-data.yml das Issue «daten-fehler» an (bestehende Logik, ein Probelauf)."
+    abhaengig_von: [WP-010]
+    entscheidungen: [E-012]
+    status: offen
+
+  - id: WP-012
+    titel: Fetcher CO₂ und Paläoklima
+    meilenstein: M1
+    typ: agent
+    aufwand: M
+    ziel: Datengrundlage für klimageschichte-800k und co2-mauna-loa-1958.
+    eingaben: [research/03-datenquellen.yaml, research/04-proxys.yaml, research/08-seiten.yaml (grafiken.klimageschichte-800k)]
+    ergebnis: "Fetcher noaa-gml-co2-mlo, scripps-co2-mlo, noaa-aggi, epica-bereiter-800kyr-co2 (Datei antarctica2015co2composite-noaa.txt, A-P8-04), epica-jouzel-800kyr-temp, pages2k-neukom-2019, kaufman-temp12k-2020; statische Reihen einmalig gespiegelt (Klasse A)."
+    abnahme:
+      - "Je Datensatz: Manifest mit SHA-256, processed-JSON, Eintrag in data/raw/LICENSES.md."
+      - "EPICA-CO₂ endet bei −51 Jahre BP (2001 CE) laut Datei; Spannweite 800k etwa 170–300 ppm (Zitatstelle bereich-800k)."
+      - "Mauna-Loa-Monatswert Oktober 2026 = 426,69 ppm oder Text der Zitatstelle mlo-2026-10 wird angepasst (dynamisch, 08-architektur.md Kap. 8.4)."
+    abhaengig_von: [WP-010, WP-011]
+    entscheidungen: [E-023, W-09, A-P8-04]
+    status: offen
+
+  - id: WP-013
+    titel: W-09-Build-Test (Komposit vs. Mauna Loa 1958–1978)
+    meilenstein: M1
+    typ: agent
+    aufwand: S
+    ziel: Die Brücke Eisbohrkern → Luftmessung ist geprüft, bevor die Leitgrafik live geht.
+    eingaben: [data/processed/epica-bereiter-800kyr-co2.json, data/processed/noaa-gml-co2-mlo.json, research/08-architektur.md Kap. 4.1]
+    ergebnis: "tests/test_w09_ueberlappung.py: Jahresmittel des Komposits vs. Mauna Loa im Fenster 1958–1978; Prüfung im Dateikopf, ob der jüngste Abschnitt aus Law Dome stammt; Ergebnis als Kommentar in research/00-status.md (W-09)."
+    abnahme:
+      - "|Komposit − Mauna Loa| ≤ 2 ppm in allen überlappenden Jahren, sonst Test rot (nicht nur Warnung)."
+      - "Ist Law Dome im Dateikopf nicht ausgewiesen: Fallback separate Law-Dome-Datei (NOAA) als zusätzliche Serie, Test auch dafür grün."
+      - "[UNGEPRÜFT]-Vermerk in A-P8-04 durch geprüftes Ergebnis ersetzt."
+    abhaengig_von: [WP-012]
+    entscheidungen: [W-09, A-P8-04, E-032]
+    status: offen
+
+  - id: WP-014
+    titel: Fetcher globale Temperatur
+    meilenstein: M1
+    typ: agent
+    aufwand: M
+    ziel: Datengrundlage für globale-temperatur-ab-1850 und Panel B der Leitgrafik.
+    eingaben: [research/03-datenquellen.yaml, research/06-technik.md Kap. 6.3 (Discovery-Regeln)]
+    ergebnis: "Fetcher hadcrut-5-2-0-0 (mit 2,5 %/97,5 % CI, E-031), nasa-gistemp-v4 (skiprows=1, *** → NaN), noaa-globaltemp-v6 (Verzeichnis-Discovery), noaa-star-msu-v5-tlt (Discovery); Re-Basing auf 1850–1900."
+    abnahme:
+      - "Alle vier Reihen auf 1850–1900 = 0,0 °C (Test: Mittel 1850–1900 |x| < 0,01, GISTEMP ab 1880 mit dokumentierter Anpassung)."
+      - "HadCRUT-CI vorhanden bis zum letzten verfügbaren Monat."
+      - "Kein Download von nasa-gistemp-v4-ensemble (Test auf URL-Liste, E-031)."
+    abhaengig_von: [WP-010, WP-011]
+    entscheidungen: [E-020, E-031]
+    status: offen
+
+  - id: WP-015
+    titel: ChartIsland, paleo-axis und ECharts-Einbindung
+    meilenstein: M1
+    typ: agent
+    aufwand: L
+    ziel: Eine wiederverwendbare Grafik-Komponente nach P6, inklusive Ehrlichkeitsregeln.
+    eingaben: [research/06-technik.md Kap. 2.1–2.3 und 8, research/08-architektur.md Kap. 4 (gemeinsame Regeln), src/content/grafiken/*.yaml]
+    ergebnis: "src/lib/paleo-axis.ts (S1–S5, yearToAxisU/inverse, Ticks), src/components/ChartIsland.astro (lazy bei Sichtbarkeit, Tree-Shaken ECharts, Okabe-Ito + Linienstile/decal, Bänder grau 20–30 %, lttb nur wo erlaubt), build-zeitige SVG-Vorschau (tools/render_svg.py oder Node-Skript), <details>-Tabelle, Print-CSS, DatenartBadge.astro."
+    abnahme:
+      - "axisLabel.customValues in der gepinnten ECharts-Version geprüft (P6-[UNGEPRÜFT] Nr. 2); Ergebnis im PR; sonst markLine-Fallback aktiv."
+      - "Unit-Tests paleo-axis: Segmentgrenzen u = 35/55/72/84, Hin- und Rückweg verlustfrei."
+      - "Grafik-JS ≤ 150 KB gzip, Daten je Grafik ≤ 100 KB, CLS 0 (feste aspect-ratio)."
+      - "Tooltip zeigt Jahr, Wert ± Unsicherheit, Datenart, Auflösung, Änderungsrate."
+    abhaengig_von: [WP-003, WP-005]
+    entscheidungen: [E-005, E-023]
+    status: offen
+
+  - id: WP-016
+    titel: Leitgrafik klimageschichte-800k
+    meilenstein: M1
+    typ: agent
+    aufwand: L
+    ziel: Die Einstiegsgrafik nach E-023/E-024/E-031 rendert mit echten Daten.
+    eingaben: [research/08-architektur.md Kap. 4.1, src/content/grafiken/klimageschichte-800k.yaml, WP-012/013/014-Daten]
+    ergebnis: "Drei gekoppelte Panels (CO₂, global, Antarktis auf eigener Achse mit 2×-Pflichthinweis), Presets 800k-gestreckt, 800k-linear, 12k-linear, 2k-linear, 1850-linear, deglaziation; Holozän-Band nur S2; gestrichelte markLines an den Segmentgrenzen; No-JS-SVG + Tabelle nach Vorgabe."
+    abnahme:
+      - "Sichtprüfung je Preset als Screenshot im PR (6 Bilder)."
+      - "Antarktis-Kurve nie auf derselben Y-Achse wie globale Temperatur (Test auf Grafik-Option)."
+      - "lttb aus für alle Bänder und Übergangszonen (Test)."
+      - "«Was man hier leicht falsch versteht» mit den 3 Punkten aus 08 sichtbar."
+    abhaengig_von: [WP-013, WP-014, WP-015]
+    entscheidungen: [E-023, E-024, E-031, W-09]
+    status: offen
+
+  - id: WP-017
+    titel: Grafiken globale-temperatur-ab-1850 und co2-mauna-loa-1958
+    meilenstein: M1
+    typ: agent
+    aufwand: M
+    ziel: Zwei einfache Zeitreihen-Grafiken als Vorlage für alle weiteren.
+    eingaben: [research/08-architektur.md Kap. 4.2, WP-012/014-Daten]
+    ergebnis: "Beide Grafiken mit Presets, No-JS-Fallback, Rohdaten-Hinweis (GHCN/ICOADS geteilt) und Missverständnis-Abschnitt."
+    abnahme:
+      - "Preset-Screenshots im PR; Hinweis «keine unabhängigen Messsysteme» bei HadCRUT/GISTEMP/NOAA sichtbar (E-002)."
+      - "Mauna Loa zweischichtig (Monatswerte opacity 0.35 + Jahresmittel)."
+    abhaengig_von: [WP-015]
+    entscheidungen: [E-002]
+    status: offen
+
+# ---------------------------------------------------------------- M2
+  - id: WP-018
+    titel: Vorlage Behauptungsseite (11 Abschnitte)
+    meilenstein: M2
+    typ: agent
+    aufwand: M
+    ziel: Jede Behauptung wird nach der 11-Abschnitte-Vorlage gerendert.
+    eingaben: [research/08-architektur.md Kap. 2, research/05-kommunikation.yaml (seiten_vorlage_widerlegung)]
+    ergebnis: "src/pages/behauptungen/[slug].astro + MythBox, FallacyLabel, SourceList, Nachfragen als <details>; Breadcrumb."
+    abnahme:
+      - "Reihenfolge der Abschnitte exakt 1–11 (DOM-Test)."
+      - "Abschnitt «Was daran stimmt» steht vor «Wo der Fehlschluss liegt»."
+      - "Seite ohne Grafik-JS ≤ 50 KB."
+    abhaengig_von: [WP-006, WP-007]
+    entscheidungen: [E-025, E-026, E-027]
+    status: offen
+
+  - id: WP-019
+    titel: CitationLink mit Vorschau
+    meilenstein: M2
+    typ: agent
+    aufwand: M
+    ziel: Quellen sind direkt im Text klickbar, mit Vorschau ohne Zwang zu JavaScript.
+    eingaben: [research/06-technik.md Kap. 4, research/08-architektur.md Kap. 5 (CitationLink)]
+    ergebnis: "CitationLink-Verhalten (Inline-Script < 3 KB): 900 ms Hover-Vorschau, Zwei-Stufen-Tap, Tastatur (Fokus + Enter), Ziel ≥ 44 px, Vorschau mit titel, abschnitt, kernaussage, datenart, stand."
+    abnahme:
+      - "Playwright: Hover 900 ms öffnet, Escape schliesst; Touch-Emulation: 1. Tap Vorschau, 2. Tap navigiert."
+      - "Ohne JS: normaler Link auf /quellen/<id>/#<zitat_id>."
+      - "axe-core: 0 Verstösse."
+    abhaengig_von: [WP-007, WP-018]
+    entscheidungen: [W-07]
+    status: offen
+
+  - id: WP-020
+    titel: Quellenverzeichnis, Quellenseiten und FreshnessBadge
+    meilenstein: M2
+    typ: agent
+    aufwand: M
+    ziel: Jede der 60 Quellen hat eine Seite mit Zitatstellen, Rücklinks, Lizenz und Aktualität.
+    eingaben: [research/08-architektur.md Kap. 5, data/status.json]
+    ergebnis: "src/pages/quellen/index.astro, quellen/[id].astro, FreshnessBadge.astro (aktuell, ueberfaellig, fehler, statisch, manuell; Warnung > 35 Tage ohne Lauf); Textbausteine Fallback, NC, Ephemer, Copernicus."
+    abnahme:
+      - "60 Quellenseiten im Build; jede zitat_id ist als Anker vorhanden; Rücklinks zählen insgesamt 148."
+      - "Testdaten für alle fünf Status rendern den richtigen Text."
+      - "Literaturquellen zeigen keinen Datenart-Badge (datenart null)."
+    abhaengig_von: [WP-010, WP-018]
+    entscheidungen: [E-019, A-P8-03]
+    status: offen
+
+  - id: WP-021
+    titel: Erste drei Behauptungsseiten und Startseite live
+    meilenstein: M2
+    typ: agent
+    aufwand: M
+    ziel: Ein vollständiger, prüfbarer Ausschnitt der Seite (Ende M2).
+    eingaben: ["src/content/behauptungen/{klimawandel-gab-es-schon-immer,co2-folgt-temperatur,co2-nur-004-prozent}.md", research/08-architektur.md Kap. 1.3]
+    ergebnis: "Startseite mit Leitgrafik und Blöcken; Bereichsseiten eiszeiten-milankovic und treibhausgase; die drei Seiten live; übrige 16 Seiten noch nicht verlinkt (draft)."
+    abnahme:
+      - "Alle cites der drei Seiten (8 + 7 + 6) öffnen die richtige Zitatstelle."
+      - "Linter 0 Fehler; Lighthouse mobil: Performance ≥ 90, Accessibility ≥ 95."
+      - "Startseiten-Zahl «Oktober 2026: 426,69 ppm» stammt aus data/processed (nicht hart codiert) oder ist als dynamische Zitatstelle gekennzeichnet."
+    abhaengig_von: [WP-016, WP-017, WP-019, WP-020]
+    entscheidungen: [E-032]
+    status: offen
+
+# ---------------------------------------------------------------- M3
+  - id: WP-022
+    titel: Service Worker und PWA-Manifest
+    meilenstein: M3
+    typ: agent
+    aufwand: M
+    ziel: Seite installierbar und offline lesbar, ohne Fremd-Plugin.
+    eingaben: [research/06-technik.md Kap. 3]
+    ergebnis: "public/sw.js (Precache App-Shell, Cache-First /_astro/*, SWR für HTML, Network-First 3 s für /data/*.json und status.json, activate räumt alte Caches), src/integrations/sw-manifest.ts (CACHE_VERSION antischwurb-<git-sha>, Precache-Liste), manifest.webmanifest, Icons 192/512/maskable/apple-touch, Update-Banner «Neue Daten verfügbar – Aktualisieren», iOS-Hilfekarte."
+    abnahme:
+      - "Offline-Bundle ≤ 15 MB (Build-Report)."
+      - "Chrome DevTools/Lighthouse: installierbar."
+    abhaengig_von: [WP-021]
+    entscheidungen: [E-005]
+    status: offen
+
+  - id: WP-023
+    titel: Playwright-Smoke-Test (Offline, No-JS, Druck, SW-Update)
+    meilenstein: M3
+    typ: agent
+    aufwand: M
+    ziel: Automatischer Schutz gegen hängende Service Worker und kaputte Fallbacks.
+    eingaben: [WP-022, research/06-technik.md Kap. 2.3 und 3]
+    ergebnis: "tests/e2e/*.spec.ts + CI-Job (mit --trace off)."
+    abnahme:
+      - "Offline-Test: zweiter Besuch ohne Netz zeigt Startseite und eine Behauptungsseite mit Grafik."
+      - "No-JS-Test: SVG und <details>-Tabelle sichtbar, alle Links funktionieren."
+      - "Druck-Test (PDF-Emulation): Grafik als SVG, keine abgeschnittenen Tabellen."
+      - "SW-Update-Test: neue Version → Banner → Klick lädt neu."
+    abhaengig_von: [WP-022]
+    entscheidungen: []
+    status: offen
+
+# ---------------------------------------------------------------- M4 Fetcher
+  - id: WP-024
+    titel: Fetcher Messnetz Schweiz und GHCN
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: Daten für rohdaten-vs-homogenisiert, stadt-land-hochgebirge-ch, wetter-vs-klima und den CH-Teil von dach-temperatur.
+    eingaben: [research/03-datenquellen.yaml, research/08-architektur.md Kap. 7.2]
+    ergebnis: "Fetcher meteoschweiz-ogd-nbcn (STAC-Discovery; Stationscodes Genf, Säntis, Grosser St. Bernhard über STAC klären), noaa-ghcnm-v4-qcu-qcf (qcu und qcf; Landmittel-Methode dokumentiert), CH-Mittel aus NBCN (Stationsauswahl dokumentiert)."
+    abnahme:
+      - "Die drei [UNGEPRÜFT]-Punkte aus 08 Kap. 7.2 (NBCN-Codes, GHCNm-Methode, CH-Mittel) sind im PR geklärt und in research/00-status.md vermerkt."
+      - "Basel-Reihe ab 1864, CH-Baseline 1864–1900 (A-P8-05)."
+    abhaengig_von: [WP-010, WP-011]
+    entscheidungen: [A-P8-05]
+    status: offen
+
+  - id: WP-025
+    titel: Fetcher Deutschland und Österreich
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: DE- und AT-Reihen für den DachSwitcher.
+    eingaben: [research/03-datenquellen.yaml, research/08-architektur.md Kap. 6.6]
+    ergebnis: "Fetcher dwd-regional-averages-de, geosphere-histalp-at, geosphere-spartacus-v3 (Flächenmittel statt Gitterpunkt 47.5/14.5 klären)."
+    abnahme:
+      - "Baselines DE 1881–1900, AT 1850–1900 (A-P8-05), im Untertitel benannt."
+      - "SPARTACUS-Flächenmittel geklärt oder Serie bewusst weggelassen und vermerkt."
+    abhaengig_von: [WP-010, WP-011]
+    entscheidungen: [E-009, A-P8-05]
+    status: offen
+
+  - id: WP-026
+    titel: Fetcher Gletscher wgms-fog-2026 (ephemer)
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: Gletschergrafik mit frei lizenzierten Daten (E-033).
+    eingaben: [research/03-datenquellen.yaml (wgms-fog-2026), research/07-recht.md]
+    ergebnis: "Fetcher lädt das 39,1-MB-Paket nach data/raw/tmp/, filtert Massenbilanzen der Alpen-Referenzgletscher (CH, AT; DE falls vorhanden), schreibt < 1 MB processed-JSON + Manifest mit Roh-SHA-256 (Klasse B)."
+    abnahme:
+      - "Keine Rohdatei im Commit (check_licenses grün)."
+      - "Laufzeit im Workflow < 3 Minuten."
+      - "glamos-massbalance bleibt Fallback (kein Mirror, keine Serie)."
+    abhaengig_von: [WP-010, WP-011]
+    entscheidungen: [E-020, E-030, E-033]
+    status: offen
+
+  - id: WP-027
+    titel: Fetcher Ozean und Eis
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: Daten für ozeanwaerme-0-2000m und meereis-arktis-antarktis.
+    eingaben: [research/03-datenquellen.yaml, research/06-technik.md Kap. 6.3]
+    ergebnis: "Fetcher noaa-ncei-ohc, iap-cas-ohc-v4-2 (Fallback: nur abgeleitete Werte), nsidc-sea-ice-index-v4, eumetsat-osisaf-sea-ice-v3, imbie-ice-sheets, gfz-gravis-ice-sheets (ASCII trotz MIME application/pgp-keys; Lücke 2017–2018 als null)."
+    abnahme:
+      - "GRACE-Lücke bleibt null, keine Interpolation (Test)."
+      - "iap-cas-ohc-v4-2 ohne Rohdatei im Repo (check_licenses)."
+    abhaengig_von: [WP-010, WP-011]
+    entscheidungen: [E-010]
+    status: offen
+
+  - id: WP-028
+    titel: Fetcher Sonne und Ozon
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: Daten für sonne-vs-temperatur und ozon-fckw.
+    eingaben: [research/03-datenquellen.yaml, research/06-technik.md Kap. 6.3]
+    ergebnis: "Fetcher nasa-lasp-tsis1-tsi (format_time ISO), noaa-ncei-tsi-cdr-v03 (NetCDF, Discovery), pmod-tsi-zenodo-composite (Zenodo), oulu-cosmic-rays-phi (Fallback), agage-12box-halocarbons (Zenodo-Concept-DOI), nasa-ozone-watch, noaa-hats-cfc, noaa-odgi."
+    abnahme:
+      - "TSI-Reihen in W/m² mit Plausibilitätsbereich 1355–1370 (Test)."
+      - "silso-sunspot-v2 erscheint nicht als Serie (A-P8-06)."
+    abhaengig_von: [WP-010, WP-011]
+    entscheidungen: [A-P8-06]
+    status: offen
+
+  - id: WP-029
+    titel: Fetcher Kohlenstoff, Strom und Methodik
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: Daten für kohlenstoff-fingerabdruck, emissionen-laender-perspektiven, china-strom-mix und datenarten-vergleich.
+    eingaben: [research/03-datenquellen.yaml]
+    ergebnis: "Fetcher scripps-o2-mlo, noaa-sil-d13c-mlo, bfs-bafu-thg-fussabdruck-ch, bafu-thg-inventar-ch (Fallback, XLSX), ember-yearly-electricity, era5-climate-pulse (Copernicus-Pflichttext, Flag PRELIMINARY), hausfather-oldmodels-2020."
+    abnahme:
+      - "ERA5-Werte mit status PRELIMINARY sind in der JSON gekennzeichnet."
+      - "Copernicus-Pflichttext auf Quellenseite und unter der Grafik."
+    abhaengig_von: [WP-010, WP-011]
+    entscheidungen: [E-018]
+    status: offen
+
+  - id: WP-030
+    titel: Manueller GCB-Import und Textzahlen-Nachführung
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: gcb-*-Daten liegen mit SHA-256 und Zitation im Repo; alle GCB-2024-Textzahlen sind nachgeführt (E-019).
+    eingaben: [T-03 (heruntergeladene XLSX), research/08-seiten.yaml (Seiten mit friedlingstein-2025-gcb2024), research/08-architektur.md Kap. 7.1]
+    ergebnis: "pipeline/import_manual.py (SHA-256, Zitation, Abrufdatum, import_modus manuell_jaehrlich); processed-JSON für gcb-*-global-budget und gcb-*-national-fossil; Textzahlen in deutschland-nur-zwei-prozent, china-baut-kohlekraftwerke, co2-mensch-anteil-winzig, co2-folgt-temperatur aktualisiert; Literaturquelle der neuen GCB-Ausgabe; Sätze «stammen aus dem Global Carbon Budget 2024» angepasst."
+    abnahme:
+      - "grep nach «2024» in den vier Seiten: nur noch bewusst historische Angaben."
+      - "Jede geänderte Zahl hat eine Zitatstelle in der neuen GCB-Quelle."
+      - "Linter 0 Fehler; Liste alt → neu im PR."
+      - "Neueste verfügbare GCB-Ausgabe verwendet (E-037); liegt eine Ausgabe 2026 vor, heissen IDs und Texte entsprechend (gcb-2026-*)."
+      - "Prüf-Markierungen aus WP-046 für alle geänderten Sätze angelegt und im PR abgearbeitet."
+    abhaengig_von: [T-03, WP-010, WP-046]
+    entscheidungen: [E-019, E-037, E-039]
+    status: offen
+
+  - id: T-03
+    titel: GCB-Dateien von ICOS herunterladen
+    meilenstein: M4
+    typ: projektinhaber
+    aufwand: S
+    ziel: ICOS verlangt einen Lizenz-Klick im Browser; das kann kein Workflow (E-019).
+    eingaben: [Landing-URLs aus research/03-datenquellen.yaml (gcb-2025-global-budget, gcb-2025-national-fossil)]
+    ergebnis: Zwei XLSX-Dateien (Global Budget, National Fossil) der neuesten Ausgabe (E-037) im Projektordner oder als Upload im Thread.
+    abnahme: ["Dateien liegen vor; Ausgabejahr notiert."]
+    abhaengig_von: []
+    entscheidungen: [E-019, E-037]
+    status: offen
+
+# ---------------------------------------------------------------- M4 Grafiken
+  - id: WP-031
+    titel: Grafiken Messnetz und Wetter
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: rohdaten-vs-homogenisiert, stadt-land-hochgebirge-ch, wetter-vs-klima.
+    eingaben: [research/08-architektur.md Kap. 4.2, WP-014/024-Daten]
+    ergebnis: Drei Grafiken mit Presets, No-JS-Fallback und Missverständnis-Abschnitt.
+    abnahme: ["Preset-Screenshots im PR.", "Datenart-Badge je Serie korrekt (alle Messung)."]
+    abhaengig_von: [WP-015, WP-024]
+    entscheidungen: [E-002]
+    status: offen
+
+  - id: WP-032
+    titel: Grafiken Ozeanwärme und Meereis
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: ozeanwaerme-0-2000m und meereis-arktis-antarktis.
+    eingaben: [research/08-architektur.md Kap. 4.2, WP-027-Daten]
+    ergebnis: Zwei Grafiken; IAP-Serie nur aus abgeleiteten Werten mit Fallback-Hinweis.
+    abnahme: ["Fehlerband OHC früh breiter (Zitatstelle fehler-frueh-breiter) sichtbar.", "GRACE-Lücke als Unterbrechung sichtbar."]
+    abhaengig_von: [WP-015, WP-027]
+    entscheidungen: [E-010]
+    status: offen
+
+  - id: WP-033
+    titel: Grafiken Kohlenstoff, Länder und Strom
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: kohlenstoff-fingerabdruck, emissionen-laender-perspektiven (ohne Pro-Kopf, E-034), china-strom-mix.
+    eingaben: [research/08-architektur.md Kap. 4.2, WP-029/030-Daten]
+    ergebnis: "Drei Grafiken; Ansicht jahresanteil mit Anker #laenderperspektive (A-P8-01); keine Pro-Kopf-Ansicht."
+    abnahme:
+      - "/behauptungen/nur-zwei-prozent/#laenderperspektive springt zur Ansicht jahresanteil; Link von /themen/isotopen-kohlenstoffbudget/ vorhanden."
+      - "Grafik-Definition enthält keine Pro-Kopf-Serie (Test)."
+    abhaengig_von: [WP-015, WP-029, WP-030]
+    entscheidungen: [E-034, A-P8-01]
+    status: offen
+
+  - id: WP-034
+    titel: Grafiken Sonne, Ozon und Datenarten
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: sonne-vs-temperatur, ozon-fckw, datenarten-vergleich.
+    eingaben: [research/08-architektur.md Kap. 4.2, WP-014/028/029-Daten]
+    ergebnis: Drei Grafiken; datenarten-vergleich zeigt alle vier Datenarten mit Badge.
+    abnahme: ["Oulu-Serie mit Fallback-Hinweis.", "ERA5 als Reanalyse, nicht als unabhängige Messung gekennzeichnet (E-002)."]
+    abhaengig_von: [WP-015, WP-028, WP-029]
+    entscheidungen: [E-002]
+    status: offen
+
+  - id: WP-035
+    titel: DachSwitcher mit dach-temperatur und schweizer-gletscher
+    meilenstein: M4
+    typ: agent
+    aufwand: L
+    ziel: CH/DE/AT-Umschaltung nach E-009 für Temperatur und Gletscher.
+    eingaben: [research/08-architektur.md Kap. 4.2 und 6.6, WP-024/025/026-Daten]
+    ergebnis: "src/components/DachSwitcher.astro (radiogroup, Pfeiltasten, aria-live polite, ?land=CH|DE|AT vor localStorage antischwurb.land), zwei Grafiken, Textbausteine je Land, No-JS: drei <details>-Blöcke."
+    abnahme:
+      - "Playwright: Tastatur, URL-Parameter, localStorage, aria-live-Ansage."
+      - "Umschalter erscheint nur auf regional-dach-klima-gletscher und den zwei zugehörigen Behauptungsseiten (E-009)."
+      - "Gletschergrafik nutzt wgms-fog-2026 (E-033)."
+    abhaengig_von: [WP-015, WP-024, WP-025, WP-026]
+    entscheidungen: [E-009, E-033, A-P8-05]
+    status: offen
+
+# ---------------------------------------------------------------- M4 Seiten
+  - id: WP-036
+    titel: Behauptungen Paket A – Temperatur, Messnetz, Methodik (5)
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: es-wird-kaelter, erwaermungspause, waermeinseleffekt, daten-manipuliert, wettervorhersage-keine-woche live.
+    eingaben: [src/content/behauptungen/, WP-017/031/032]
+    ergebnis: Fünf Seiten freigeschaltet und verlinkt.
+    abnahme: ["Alle cites lösen auf; Linter 0 Fehler; Grafiken rendern; Lighthouse mobil ≥ 90/95."]
+    abhaengig_von: [WP-021, WP-031, WP-032]
+    entscheidungen: []
+    status: offen
+
+  - id: WP-037
+    titel: Behauptungen Paket B – Kohlenstoff, Sonne, Ozean (5)
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: co2-mensch-anteil-winzig, nur-zwei-prozent, china-baut-kohlekraftwerke, sonne-ist-schuld, ozeane-kuehlen-ab live.
+    eingaben: [src/content/behauptungen/, WP-030/032/033/034]
+    ergebnis: Fünf Seiten freigeschaltet; GCB-Zahlen nach WP-030.
+    abnahme: ["Wie WP-036.", "Pflichtlink #laenderperspektive funktioniert."]
+    abhaengig_von: [WP-021, WP-030, WP-032, WP-033, WP-034]
+    entscheidungen: [E-019, E-034, A-P8-01]
+    status: offen
+
+  - id: WP-038
+    titel: Behauptungen Paket C – Eis, Ozon, DACH (6)
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: antarktis-eis-waechst, eisbaeren-nehmen-zu, ozonloch-war-panikmache, ozonloch-schrumpft-nicht, alpengletscher-frueher-klein, dach-erwaermt-sich-kaum live.
+    eingaben: [src/content/behauptungen/, WP-032/034/035]
+    ergebnis: Sechs Seiten freigeschaltet.
+    abnahme: ["Wie WP-036.", "DachSwitcher auf den zwei DACH-Seiten aktiv."]
+    abhaengig_von: [WP-021, WP-032, WP-034, WP-035]
+    entscheidungen: [E-009, E-033]
+    status: offen
+
+  - id: WP-039
+    titel: Übersichten, Bereichsseiten und Navigation
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: /themen/, 10 Bereichsseiten, /behauptungen/ (mit Filter), Haupt- und Fussnavigation, Breadcrumb.
+    eingaben: [research/08-architektur.md Kap. 1.1–1.4]
+    ergebnis: Alle Übersichtsseiten nach 08.
+    abnahme: ["10 Bereichsseiten mit Hauptgrafik, primären und sekundären Behauptungen.", "Linkcheck intern: 0 tote Links."]
+    abhaengig_von: [WP-036, WP-037, WP-038]
+    entscheidungen: [E-006, E-007]
+    status: offen
+
+  - id: WP-040
+    titel: Methodik, Glossar, Bald verfügbar
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: /methodik/ («So arbeiten wir», inkl. #lizenzen und PWA-Hilfe), /glossar/ (30 Begriffe), /bald/.
+    eingaben: ["research/08-architektur.md Kap. 6.1, 6.2, 6.5"]
+    ergebnis: Drei Seiten ohne JavaScript (ausser CitationLink-Inline-Script).
+    abnahme: ["Linter 0 Fehler.", "Methodik verlinkt wettervorhersage-keine-woche und datenarten-vergleich."]
+    abhaengig_von: [WP-034, WP-018]
+    entscheidungen: [E-002, E-006, A-P8-02]
+    status: offen
+
+  - id: WP-041
+    titel: Impressum (Platzhalter) und Datenschutz
+    meilenstein: M4
+    typ: agent
+    aufwand: S
+    ziel: Pflichtseiten nach E-029, E-016 und E-022.
+    eingaben: [research/08-architektur.md Kap. 6.3–6.4, research/07-recht.md]
+    ergebnis: "/impressum/ mit Platzhalter «Güterstrasse 10, 8952 Schlieren, Postfach 382», Hinweis auf manuelle Finalisierung, [FACHPERSON]-Hinweis intern (nicht öffentlich sichtbar); /datenschutz/ (Cloudflare, DPF bis 2027-09-15, Customer DPA, Analytics aus, keine externen Fonts/CDNs, localStorage nur UI)."
+    abnahme:
+      - "Build-Warnung, solange das Impressum den Platzhalter enthält (build_regel aus 08-seiten.yaml)."
+      - "Keine private Wohnadresse im Repo (grep-Test)."
+    abhaengig_von: [WP-018]
+    entscheidungen: [E-016, E-022, E-029]
+    status: offen
+
+  - id: WP-042
+    titel: Entwürfe der Klärungsmails an GLAMOS und BLV
+    meilenstein: M4
+    typ: agent
+    aufwand: S
+    ziel: Tim kann die Mails aus E-030 ohne Vorarbeit verschicken.
+    eingaben: [research/07-recht.md (glamos-massbalance, blv-pfas-milk-ch)]
+    ergebnis: "Zwei kurze Mail-Entwürfe (Deutsch, sachlich) als Datei in den Projektdateien."
+    abnahme: ["Jede Mail nennt Datensatz, geplante Nutzung (abgeleitete Grafik, nicht kommerziell, keine Rohdaten-Weitergabe) und eine klare Ja/Nein-Frage."]
+    abhaengig_von: []
+    entscheidungen: [E-030]
+    status: offen
+
+  - id: T-04
+    titel: Mails an GLAMOS und BLV verschicken
+    meilenstein: M4
+    typ: projektinhaber
+    aufwand: S
+    ziel: Lizenzklärung vor Launch (E-030).
+    eingaben: [WP-042]
+    ergebnis: Zwei verschickte Mails; Antworten als E-Eintrag festhalten.
+    abnahme: ["Versanddatum in 00-status.md."]
+    abhaengig_von: [WP-042]
+    entscheidungen: [E-030]
+    status: offen
+
+  - id: T-05
+    titel: Impressum finalisieren
+    meilenstein: M4
+    typ: projektinhaber
+    aufwand: S
+    ziel: Endgültige Angaben ohne Privatadresse (E-029).
+    eingaben: [/impressum/ aus WP-041, "research/07-recht.md Kap. 6 ([FACHPERSON] Postfach vs. § 18 MStV / § 5 DDG)"]
+    ergebnis: Finale Angaben; Build-Warnung aus WP-041 verschwindet.
+    abnahme: ["Impressum ohne Platzhalter-Markierung live."]
+    abhaengig_von: [WP-041]
+    entscheidungen: [E-029]
+    status: offen
+
+  - id: WP-043
+    titel: MVP-Abnahmelauf
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: Belegt, dass die MVP-Definition vollständig und regelkonform umgesetzt ist.
+    eingaben: [research/10-plan.md Kap. 2, gesamte Seite]
+    ergebnis: "research/10-abnahme-mvp.md mit Zählungen und Prüfergebnissen."
+    abnahme:
+      - "19/19 Behauptungen, 10/10 Bereiche, 16/16 Grafiken, 60/60 Quellen, 30 Glossarbegriffe live."
+      - "148/148 cites lösen auf; 0 NC-Serien in Grafiken; 0 Fallback-Rohdaten; Linter 0 Fehler."
+      - "Externer Linkcheck aller landing_url/download_url (Ergebnisliste, tote Links als Issue)."
+      - "Lighthouse mobil auf 5 Stichprobenseiten: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95."
+      - "Ladezeit-Budget aus 06 Kap. 8 eingehalten."
+      - "Zwei Wochen Daten-Workflow ohne daten-fehler-Issue oder alle Issues geschlossen."
+    abhaengig_von: [WP-023, WP-039, WP-040, WP-041]
+    entscheidungen: [E-032]
+    status: offen
+
+  - id: WP-044
+    titel: P9-Übergabepaket
+    meilenstein: M4
+    typ: agent
+    aufwand: S
+    ziel: P9 prüft gezielt an der laufenden Seite (E-032).
+    eingaben: [research/08-architektur.md Kap. 8.3 und 8.4, WP-043]
+    ergebnis: "research/09-pruefliste.yaml: die 54 Sätze aus Kap. 8.3 je mit Seiten-URL, Abschnitt, Satz, Status (offen) und Vorschlag der wahrscheinlichen Primärquelle; die 5 Hinweise aus Kap. 8.4; Liste der dynamischen Zitatstellen; Link auf die Live-Seite; V6 des Prompt-Sets mit P9-Eingabe «02–08 + 10 + Live-Seite»."
+    abhaengig_von: [WP-043]
+    abnahme:
+      - "Genau 54 Einträge aus Kap. 8.3 (Zähltest), jeder mit funktionierender URL."
+      - "Nach WP-030 geänderte GCB-Sätze sind markiert."
+    entscheidungen: [E-032, E-035]
+    status: offen
+
+  - id: T-06
+    titel: Launch-Freigabe
+    meilenstein: M4
+    typ: projektinhaber
+    aufwand: S
+    ziel: Seite nach dem Abnahmelauf bekannt machen, schon vor P9 (E-038); P9-Korrekturen folgen danach.
+    eingaben: [research/10-abnahme-mvp.md]
+    ergebnis: Freigabe als E-Eintrag.
+    abnahme: ["E-Eintrag vorhanden."]
+    abhaengig_von: [WP-043, WP-046, T-04, T-05]
+    entscheidungen: [E-032, E-038]
+    status: offen
+
+  - id: WP-046
+    titel: Prüf-Markierung bei neuen Daten (E-039)
+    meilenstein: M4
+    typ: agent
+    aufwand: M
+    ziel: Kommen neue Daten, ist sofort sichtbar, welche Aussagen evtl. erneut geprüft werden müssen.
+    eingaben: [src/content/quellen/*.yaml (zitatstellen), src/content/behauptungen/*.md (cite-Links), data/status.json, data/raw/**/*.meta.json, .github/workflows/update-data.yml]
+    ergebnis: "Je Zitatstelle Feld geprueft_gegen_stand (Datenstand, gegen den der Satz zuletzt geprüft wurde, z. B. «2026-10»). pipeline/pruefbedarf.py vergleicht nach jedem Lauf und jedem manuellen Import den neuen Datenstand jeder Quelle mit geprueft_gegen_stand und schreibt data/pruefbedarf.json (Quelle, zitat_id, Seite, Abschnitt, Satz, alter und neuer Stand). update-data.yml legt dazu ein GitHub-Issue mit Label pruefbedarf an oder ergänzt das offene. Quellenseite zeigt intern verwertbaren Hinweis «Daten neuer als die letzte Textprüfung» (nur Datum, keine Wertung). Werkzeug tools/pruefung_bestaetigen.py setzt geprueft_gegen_stand nach Prüfung neu."
+    abnahme:
+      - "Testfall: neue Monatszeile in noaa-gml-co2-mlo → Markierung für alle Sätze mit cite auf noaa-gml-co2-mlo#mlo-2026-10 und #anstieg-seit-vorindustriell, mit Seiten-URL."
+      - "Statische Quellen (EPICA, PAGES 2k) erzeugen nie Markierungen."
+      - "Sätze ohne eigenes cite, die eine Zahl aus der Quelle wiederholen (Kap. 8.3-Liste, Zuordnung in WP-044), werden mit markiert."
+      - "Nach Bestätigung (pruefung_bestaetigen.py) verschwindet die Markierung; Issue wird geschlossen, wenn die Liste leer ist."
+      - "Lauf ohne neue Daten erzeugt kein Issue."
+    abhaengig_von: [WP-007, WP-010, WP-020]
+    entscheidungen: [E-039]
+    status: offen
+
+  - id: WP-045
+    titel: Suche mit Pagefind (optional)
+    meilenstein: M4
+    typ: agent
+    aufwand: S
+    ziel: Statische Volltextsuche ohne Fremddienst (08 Kap. 1.2, «Phase 1 optional»).
+    eingaben: [research/08-architektur.md Kap. 1.2]
+    ergebnis: Pagefind-Index im Build, Suchfeld in der Hauptnavigation.
+    abnahme: ["Index < 1 MB; keine externen Requests; Suche funktioniert offline."]
+    abhaengig_von: [WP-039]
+    entscheidungen: [E-022]
+    status: optional
+
+# ---------------------------------------------------------------- Betrieb
+betrieb:
+  - id: B-01
+    titel: Wöchentlicher Daten-Lauf
+    regel: "update-data.yml montags 04:17 UTC + workflow_dispatch; Commit nur bei geänderten, geprüften Daten; sonst Heartbeat ab 45 Tagen."
+  - id: B-02
+    titel: Fehler-Issue
+    regel: "Label daten-fehler; Bearbeitung innert einer Woche durch eine Agent-Sitzung mit dem Issue-Text als Eingabe; alte geprüfte Daten bleiben live."
+  - id: B-03
+    titel: GCB-Jahresimport
+    regel: "Jedes Jahr Ende November T-03 + WP-030 wiederholen, immer mit der neuesten Ausgabe (E-019, E-037); Erinnerung als geplanter Auftrag."
+  - id: B-04
+    titel: Projekt-CSVs für CH-Berichtsdaten
+    regel: "Ab Phase 2 jährlich prüfen (E-028)."
+  - id: B-05
+    titel: Neue Behauptung aufnehmen
+    regel: "P2-Eintrag → P3-Prüfung Quellen → P8-Seitenentwurf → Import (WP-006-Werkzeug) → Linter → P9-Prüfung der neuen Seite."
+  - id: B-06
+    titel: Prüf-Markierungen abarbeiten und erneute P9-Prüfung
+    regel: "Jedes Issue pruefbedarf (WP-046, E-039) wird innert zwei Wochen abgearbeitet: Satz bestätigen oder anpassen. Zusätzlich mindestens einmal jährlich P9-Prüfung aller Top-15-Seiten."
+  - id: B-07
+    titel: Abhängigkeiten aktualisieren
+    regel: "Vierteljährlich npm- und pip-Versionen prüfen; Update nur mit grüner CI und Playwright."
+
+# ---------------------------------------------------------------- Phase 2 (Epics, Feinschnitt nach P9)
+phase2_epics:
+  - {id: E2-01, titel: "4 Lösungs-Bereiche mit CH-Fokus (erneuerbare-energien, elektromobilitaet, waermepumpen, kosten-klimaschutz)", bezug: E-006}
+  - {id: E2-02, titel: "holozaen-2000-jahre: Detailvergleich Kaufman vs. Osman", bezug: E-024}
+  - {id: E2-03, titel: "Projekt-CSVs für CH-Berichtsdaten ohne Bulk-CSV", bezug: E-028}
+  - {id: E2-04, titel: "Pro-Kopf-Ansicht «Nur 2 %» mit geprüfter Bevölkerungsquelle (P3)", bezug: E-034}
+  - {id: E2-05, titel: "GLAMOS-Grafik ergänzen, falls Freigabe vorliegt", bezug: "E-030, E-033"}
+  - {id: E2-06, titel: "Earthdata-Token: nasa-ceres-ebaf-ed4-2, nasa-glossac-v2-24 (Token-Laufzeit prüfen, P6-[UNGEPRÜFT] Nr. 3)", bezug: E-018}
+  - {id: E2-07, titel: "Umwelt-Startpaket (Phase-2-Bereiche aus 01-themen.yaml)", bezug: E-006}
+  - {id: E2-08, titel: "Eigene Domain über Cloudflare-Nameserver", bezug: E-016}
+  - {id: E2-09, titel: "Phase 3: pfas-und-nitrat-panikmache teilen; Umwelt-Behauptungen stufe niedrig", bezug: "E-014, E-015"}
+
+# ---------------------------------------------------------------- Abdeckung (Abnahme P10)
+abdeckung:
+  seiten:
+    startseite: WP-021
+    bereichsseiten_10: WP-039 (eiszeiten-milankovic, treibhausgase bereits WP-021)
+    behauptungen_19: "WP-021 (3) + WP-036 (5) + WP-037 (5) + WP-038 (6) = 19"
+    methodik_glossar_bald: WP-040
+    quellen_60: WP-020
+    impressum_datenschutz: WP-041
+    "404": WP-003
+  grafiken_16:
+    klimageschichte-800k: WP-016
+    globale-temperatur-ab-1850: WP-017
+    co2-mauna-loa-1958: WP-017
+    rohdaten-vs-homogenisiert: WP-031
+    stadt-land-hochgebirge-ch: WP-031
+    wetter-vs-klima: WP-031
+    ozeanwaerme-0-2000m: WP-032
+    meereis-arktis-antarktis: WP-032
+    kohlenstoff-fingerabdruck: WP-033
+    emissionen-laender-perspektiven: WP-033
+    china-strom-mix: WP-033
+    sonne-vs-temperatur: WP-034
+    ozon-fckw: WP-034
+    datenarten-vergleich: WP-034
+    dach-temperatur: WP-035
+    schweizer-gletscher: WP-035
+  datensaetze_in_grafiken_40:
+    WP-012: [noaa-gml-co2-mlo, scripps-co2-mlo, noaa-aggi, epica-bereiter-800kyr-co2, epica-jouzel-800kyr-temp, pages2k-neukom-2019, kaufman-temp12k-2020]
+    WP-014: [hadcrut-5-2-0-0, nasa-gistemp-v4, noaa-globaltemp-v6, noaa-star-msu-v5-tlt]
+    WP-024: [meteoschweiz-ogd-nbcn, noaa-ghcnm-v4-qcu-qcf]
+    WP-025: [dwd-regional-averages-de, geosphere-histalp-at, geosphere-spartacus-v3]
+    WP-026: [wgms-fog-2026]
+    WP-027: [noaa-ncei-ohc, iap-cas-ohc-v4-2, nsidc-sea-ice-index-v4, eumetsat-osisaf-sea-ice-v3, imbie-ice-sheets, gfz-gravis-ice-sheets]
+    WP-028: [nasa-lasp-tsis1-tsi, noaa-ncei-tsi-cdr-v03, pmod-tsi-zenodo-composite, oulu-cosmic-rays-phi, agage-12box-halocarbons, nasa-ozone-watch, noaa-hats-cfc, noaa-odgi]
+    WP-029: [scripps-o2-mlo, noaa-sil-d13c-mlo, bfs-bafu-thg-fussabdruck-ch, bafu-thg-inventar-ch, ember-yearly-electricity, era5-climate-pulse, hausfather-oldmodels-2020]
+    WP-030: [gcb-2025-global-budget, gcb-2025-national-fossil]
+  funktionen:
+    citation_link: WP-007, WP-019
+    freshness_status_json: WP-010, WP-020
+    pwa_offline: WP-022, WP-023
+    no_js_print: WP-015, WP-023
+    dach_switcher: WP-035
+    text_linter: WP-002, WP-009
+    lizenz_guard: WP-008
+    pruef_markierung_neue_daten: WP-046
+    heartbeat_45_tage: "bereits im Repo (update-data.yml); WP-010 erweitert status.json"
+  pflichtpunkte_uebergabe:
+    w09_build_test: WP-013
+    rules_sync_a_p8_07: WP-002
+    gcb_2025_nachfuehrung_e019: [T-03, WP-030]
+    p9_pruefliste_54_saetze: WP-044
+    p6_ungeprueft_1_workers_limits: WP-004
+    p6_ungeprueft_2_echarts_customvalues: WP-015
+    p6_ungeprueft_3_earthdata_token: E2-06
+    zod_quellentyp_a_p8_03: WP-005
+    bfe_ogd35_volle_id: "kein MVP-Grafik-Datensatz; Regel in WP-006 (Import übernimmt nur volle P3-IDs) und Lizenz-Guard"
+    remark_citations_buildabbruch: WP-007
+    ungeprueft_p8_7_2: [WP-013, WP-024, WP-025]
