@@ -40,6 +40,14 @@ function baue() {
 
 const ipcc = () => structuredClone(p8.quellen.find((q) => q.id === "ipcc-ar6-wg1"));
 const mlo = () => structuredClone(p8.quellen.find((q) => q.id === "noaa-gml-co2-mlo"));
+const testBehauptung = () => readFileSync("src/content/behauptungen/co2-nur-004-prozent.md", "utf8");
+
+function legeMd(name, inhalt) {
+  const pfad = join("src/content/behauptungen", `zz-test-${name}.md`);
+  writeFileSync(pfad, inhalt, "utf8");
+  angelegt.push({ pfad });
+  return pfad;
+}
 
 test("Build bricht ab: Literaturquelle mit datenart ≠ null", () => {
   lege("quellen", "literatur", { ...ipcc(), id: "zz-test-literatur", datenart: "messung" });
@@ -64,6 +72,38 @@ test("Build bricht ab: Verweis auf fehlende Quelle", () => {
   aufraeumen();
   assert.notEqual(r.code, 0);
   assert.match(r.log, /quellen\/gibt-es-nicht fehlt/);
+});
+
+test("Build bricht ab: unbekannte zitat_id in Behauptung (WP-007)", () => {
+  const md = testBehauptung()
+    .replace("id: co2-nur-004-prozent", "id: zz-test-zitat")
+    .replace("slug: co2-nur-004-prozent", "slug: zz-test-zitat")
+    .replace(
+      "## Was daran stimmt",
+      "## Was daran stimmt\n\nPrüfsatz mit [erfundenem Beleg]{cite=\"noaa-gml-co2-mlo#gibt-es-nicht\"}.",
+    );
+  legeMd("zitat", md);
+  const r = baue();
+  aufraeumen();
+  assert.notEqual(r.code, 0);
+  assert.match(r.log, /zz-test-zitat\.md:\d+/);
+  assert.match(r.log, /Unbekannte Zitatstelle "gibt-es-nicht"/);
+});
+
+test("Build bricht ab: Alt-Syntax {.source-ref} in Behauptung (WP-007)", () => {
+  const md = testBehauptung()
+    .replace("id: co2-nur-004-prozent", "id: zz-test-alt-syntax")
+    .replace("slug: co2-nur-004-prozent", "slug: zz-test-alt-syntax")
+    .replace(
+      "## Was daran stimmt",
+      "## Was daran stimmt\n\nAlter Verweis [Quelle]{.source-ref}.",
+    );
+  legeMd("alt-syntax", md);
+  const r = baue();
+  aufraeumen();
+  assert.notEqual(r.code, 0);
+  assert.match(r.log, /zz-test-alt-syntax\.md:\d+/);
+  assert.match(r.log, /Alt-Syntax \{\.source-ref\}/);
 });
 
 test("Build läuft: gültige Quellen", () => {

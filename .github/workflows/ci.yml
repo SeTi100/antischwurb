@@ -24,12 +24,16 @@ jobs:
       - run: python -m pipeline.validate
       - name: Text-Linter (Regeln aus rules/05-kommunikation.yaml)
         run: python -m tools.textlint
+      - name: Lizenz-Guard (Fallback-Sperre, 10-MB-Limit, NC-Hinweise)
+        run: python -m tools.check_licenses
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - name: Schema-Tests (Zod, echter Build mit Testdateien)
+      - name: TypeScript & Astro Check
+        run: npm run check
+      - name: Schema-, Citation- & Build-Tests
         run: npm test
       - name: Astro-Build (inkl. Build-Report Budget und Fremd-Hosts)
         run: npm run build

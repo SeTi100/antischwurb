@@ -210,8 +210,12 @@ export const grafikBasis = z
   .loose();
 
 type GrafikRoh = z.infer<typeof grafikBasis>;
+type GrafikPruefung = Pick<
+  GrafikRoh,
+  "datensaetze" | "panels" | "dach_varianten" | "ansichten" | "datenarten" | "x_achse"
+>;
 
-export function grafikRegeln(g: GrafikRoh, ctx: z.RefinementCtx) {
+export function grafikRegeln(g: GrafikPruefung, ctx: z.RefinementCtx) {
   const fehler = (path: string, message: string) => ctx.addIssue({ code: "custom", path: [path], message });
   const serien = [
     ...(g.datensaetze ?? []),

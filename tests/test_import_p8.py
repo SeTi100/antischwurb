@@ -22,7 +22,7 @@ def p8_woerter(text: str) -> int:
 
 def snapshot(ordner: Path) -> dict[str, bytes]:
     return {
-        str(p.relative_to(ordner)): hashlib.sha256(p.read_bytes()).digest()
+        str(p.relative_to(ordner)): hashlib.sha256(p.read_text(encoding="utf-8").encode("utf-8")).digest()
         for p in sorted(ordner.rglob("*"))
         if p.is_file() and p.suffix in {".md", ".yaml"}
     }
