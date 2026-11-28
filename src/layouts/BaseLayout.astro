@@ -4,9 +4,11 @@ import "../styles/basis.css";
 interface Props {
   titel: string;
   beschreibung?: string;
+  /** false für Seiten ohne eigene Adresse (z. B. 404) */
+  kanonisch?: boolean;
 }
 
-const { titel, beschreibung = "Klimafakten mit Quellen und geprüften Daten." } = Astro.props;
+const { titel, beschreibung = "Klimafakten mit Quellen und geprüften Daten.", kanonisch = true } = Astro.props;
 const seitentitel = titel === "antischwurb" ? titel : `${titel} · antischwurb`;
 ---
 <!doctype html>
@@ -16,7 +18,8 @@ const seitentitel = titel === "antischwurb" ? titel : `${titel} · antischwurb`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seitentitel}</title>
     <meta name="description" content={beschreibung} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {kanonisch && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    {!kanonisch && <meta name="robots" content="noindex" />}
   </head>
   <body>
     <header class="kopf"><div class="seite"><a href="/">antischwurb</a></div></header>
