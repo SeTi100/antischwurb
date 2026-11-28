@@ -29,5 +29,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - name: Schema-Tests (Zod, echter Build mit Testdateien)
+        run: npm test
       - name: Astro-Build (inkl. Build-Report Budget und Fremd-Hosts)
         run: npm run build
