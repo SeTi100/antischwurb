@@ -1,0 +1,78 @@
+name: Daten aktualisieren
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # montags 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Abhängigkeiten installieren
+        run: pip install -r requirements.txt
+
+      - name: Fetch
+        run: python -m pipeline.fetch
+
+      - name: Process
+        run: python -m pipeline.process
+
+      - name: Validate
+        id: validate
+        run: |
+          set -o pipefail
+          pytest -q 2>&1 | tee validate.log
+          python -m pipeline.validate 2>&1 | tee -a validate.log
+
+      - name: Geprüfte Daten committen
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed
+          if git diff --cached --quiet; then
+            echo "Keine Datenänderungen."
+          else
+            git commit -m "Daten aktualisiert ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Fehler-Issue anlegen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create daten-fehler --color B60205 --description "Automatische Datenprüfung fehlgeschlagen" --force
+          {
+            echo "Der Daten-Workflow ist fehlgeschlagen. Es wurden **keine** Daten committet."
+            echo
+            echo "Lauf: $RUN_URL"
+            echo
+            echo '```'
+            tail -n 60 validate.log 2>/dev/null || echo "(kein Validierungs-Log, Fehler vor dem Validate-Schritt)"
+            echo '```'
+          } > issue.md
+          existing=$(gh issue list --label daten-fehler --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file issue.md
+          else
+            gh issue create --title "Datenprüfung fehlgeschlagen" --label daten-fehler --body-file issue.md
+          fi
