@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers mit statischen Assets: liefert dist/ aus (gebaut mit npm run build).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "antischwurb",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
