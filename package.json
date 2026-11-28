@@ -1,13 +1,19 @@
 {
   "name": "antischwurb",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Statische Seite für Cloudflare Pages, Daten per GitHub Actions",
+  "description": "Statische Astro-Seite auf Cloudflare Workers (Static Assets), Daten per GitHub Actions",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "dev": "astro dev",
+    "build": "astro build && node tools/build-report.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.13",
+    "echarts": "6.1.0"
   }
 }

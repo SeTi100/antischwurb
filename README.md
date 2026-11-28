@@ -2,7 +2,7 @@
 
 Statische Website mit automatisch aktualisierten, geprüften Daten.
 
-- **Seite:** Cloudflare Workers (statische Assets): Build `npm run build` → `dist/`, Deploy `npx wrangler deploy` (Konfiguration in `wrangler.jsonc`).
+- **Seite:** [Astro](https://astro.build/) 7 (statisch, `astro.config.mjs`, Seiten in `src/pages/`) auf Cloudflare Workers (statische Assets): Build `npm run build` → `dist/` (danach prüft `tools/build-report.mjs` das 50-KB-Budget der Startseite und dass keine fremden Fonts/CDNs eingebunden sind), lokal `npm run dev`, Deploy `npx wrangler deploy` (Konfiguration in `wrangler.jsonc`).
 - **Daten:** GitHub Actions (wöchentlich; ohne Datenänderung spätestens alle 45 Tage ein Heartbeat-Commit auf `data/status.json`, damit GitHub den Zeitplan nicht nach 60 Tagen pausiert) (`.github/workflows/update-data.yml`) führt `fetch → process → validate` in Python aus und committet nur geprüfte Daten.
 
 ## Text-Linter

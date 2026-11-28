@@ -1,0 +1,41 @@
+/* Basis-Stil: System-Schriften, keine externen Fonts (06-technik Kap. 8). */
+:root {
+  --text: #1c1c1c;
+  --text-leise: #555;
+  --hintergrund: #fdfdfc;
+  --akzent: #0b5c8a;
+  --linie: #ddd;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e8e8e6;
+    --text-leise: #aaa;
+    --hintergrund: #141516;
+    --akzent: #6cb6e6;
+    --linie: #333;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--hintergrund);
+}
+a { color: var(--akzent); }
+.seite { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+header.kopf, footer.fuss { border-color: var(--linie); }
+header.kopf { border-bottom: 1px solid var(--linie); }
+header.kopf .seite { padding-block: 0.75rem; }
+header.kopf a { font-weight: 700; text-decoration: none; color: var(--text); }
+footer.fuss { border-top: 1px solid var(--linie); color: var(--text-leise); font-size: 0.9rem; }
+footer.fuss .seite { padding-block: 1rem; }
+h1 { line-height: 1.2; }
+@media print {
+  header.kopf, footer.fuss { display: none; }
+  body { background: #fff; color: #000; }
+}

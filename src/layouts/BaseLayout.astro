@@ -1,0 +1,28 @@
+---
+import "../styles/basis.css";
+
+interface Props {
+  titel: string;
+  beschreibung?: string;
+}
+
+const { titel, beschreibung = "Klimafakten mit Quellen und geprüften Daten." } = Astro.props;
+const seitentitel = titel === "antischwurb" ? titel : `${titel} · antischwurb`;
+---
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitentitel}</title>
+    <meta name="description" content={beschreibung} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <header class="kopf"><div class="seite"><a href="/">antischwurb</a></div></header>
+    <main class="seite">
+      <slot />
+    </main>
+    <footer class="fuss"><div class="seite">Texte und Grafiken: CC BY 4.0 (Ausnahmen siehe Quellen).</div></footer>
+  </body>
+</html>
