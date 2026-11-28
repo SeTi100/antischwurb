@@ -12,3 +12,7 @@ Statische Website mit automatisch aktualisierten, geprüften Daten.
 - **Fehler (CI rot):** gesperrte Wörter (z. B. „Schwurbler“), Genderzeichen wie „:innen“ oder Binnen-I (F-15, neutrale Formen wie „Forschende“ verwenden), fehlende Pflichtabschnitte auf Widerlegungs-Seiten (`src/content/behauptungen/`).
 - **Warnung:** „ß“ und „…“ (Schweizer Rechtschreibung, F-13: „ss“ und «…»), Prüfwörter (z. B. „vielleicht“, „innert“), Satzlänge, Flesch-Amstad, Wiener Sachtextformel 4, Wortzahlen.
 - Pflichtabschnitt gilt als vorhanden, wenn es den Frontmatter-Schlüssel (z. B. `kurzantwort`) oder die Überschrift `## <ui_titel>` (z. B. `## Was daran stimmt`) gibt. Beispiel: `tests/fixtures/behauptungen/beispiel.md`.
+
+## Lizenzen
+
+Code: [MIT](LICENSE). Eigene Texte und Grafiken: CC BY 4.0, mit Ausnahmen für NC-Datengrundlagen, siehe [CONTENT-LICENSE.md](CONTENT-LICENSE.md). Fremde Rohdaten: Original-Lizenz, siehe [data/raw/LICENSES.md](data/raw/LICENSES.md).
