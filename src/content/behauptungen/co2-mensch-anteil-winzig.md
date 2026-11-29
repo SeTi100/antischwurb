@@ -69,7 +69,7 @@ Fossiler Kohlenstoff hat eine eigene Signatur. Er enthält weniger Kohlenstoff-1
 
 ### Spielen Vulkane keine Rolle?
 
-Vulkane stossen CO₂ aus, aber viel weniger als der Mensch. [Auch Vulkane würden den Rückgang des Sauerstoffs nicht erklären]{cite="scripps-o2-mlo#o2-abnahme"}. Ausserdem stossen Vulkane seit Jahrzehnten etwa gleich viel aus, während der CO₂-Gehalt der Luft stetig steigt. Die Seite zu Vulkanen folgt in Phase 2.
+Vulkane stossen CO₂ aus, aber viel weniger als der Mensch. [Auch Vulkane würden den Rückgang des Sauerstoffs nicht erklären]{cite="scripps-o2-mlo#o2-abnahme"}. Ausserdem stossen Vulkane seit Jahrzehnten etwa gleich viel aus, während der CO₂-Gehalt der Luft stetig steigt.
 
 ### Wie viel CO₂ bleibt pro Jahr in der Luft?
 

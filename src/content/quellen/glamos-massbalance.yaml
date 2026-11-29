@@ -21,9 +21,9 @@ baseline: n/a (jährliche Bilanz / kumulativ)
 einfache_erklaerung: Das Schweizer Gletschermessnetz misst jedes Jahr, wie viel Eis Gletscher gewinnen
   oder verlieren – mit Pegeln im Eis, Schneeproben und Laservermessung.
 rohdaten_basis:
-- GLAMOS-Feldmessungen (Ablationspegel, Schneeschächte, Geodäsie)
-unabhaengigkeit_hinweis: Vollständig unabhängiges physikalisches Messsystem (Ablationspegel, Schneeproben,
-  Laserscanning/Geodäsie) im Hochgebirge ohne Städte.
+- Messungen im Gelände mit Pegeln im Eis, Schneeschächten und Vermessung
+unabhaengigkeit_hinweis: Ein ganz eigenes Messsystem im Hochgebirge, fern von Städten. Fachleute messen direkt
+  am Gletscher mit Pegeln, Schneeproben und Laservermessung.
 update_intervall: jährlich (Herbst, Last-Modified 2026-11-25)
 update_intervall_tage: 365
 karenz_tage: 60

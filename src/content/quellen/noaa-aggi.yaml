@@ -21,9 +21,9 @@ baseline: 1750 (vorindustrieller Strahlungsantrieb = 0 W/m^2) bzw. Index 1990=1.
 einfache_erklaerung: Der Index rechnet gemessene Gaskonzentrationen in ihre Wärmewirkung um. Er zeigt,
   welches Gas wie stark zur zusätzlichen Erwärmung beiträgt.
 rohdaten_basis:
-- NOAA-GML-Bodenmessnetz
-unabhaengigkeit_hinweis: Basiert auf NOAA-GML-Oberflächenmessungen und IPCC-Strahlungstransfer-Formeln;
-  belegt direkt warum 0.04% CO2 den stärksten Antrieb liefern.
+- Bodenmessnetz der NOAA
+unabhaengigkeit_hinweis: Der Index beruht auf den Gasmessungen der NOAA und auf den Formeln des Weltklimarats
+  für die Wärmewirkung. Er zeigt, warum der kleine CO₂-Anteil am meisten zusätzliche Wärme bewirkt.
 update_intervall: jährlich (Herbst, Last-Modified 2026-10-21)
 update_intervall_tage: 365
 karenz_tage: 60

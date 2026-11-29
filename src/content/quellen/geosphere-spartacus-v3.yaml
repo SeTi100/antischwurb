@@ -21,9 +21,9 @@ baseline: n/a (Absolutwerte)
 einfache_erklaerung: SPARTACUS rechnet die Stationsmessungen Österreichs auf ein Gitter von 1 km um. So
   lässt sich die Temperatur auch zwischen den Stationen ablesen.
 rohdaten_basis:
-- GeoSphere-Stationsnetz Österreich
-unabhaengigkeit_hinweis: Nationale hochaufgelöste Österreich-Messinterpolation; ergänzt HISTALP bis
-  in die Gegenwart.
+- Stationsnetz von GeoSphere Austria
+unabhaengigkeit_hinweis: Ein feines Raster aus den eigenen Messungen Österreichs. Es führt die langen HISTALP-Reihen
+  bis heute weiter.
 update_intervall: jährlich / laufend
 update_intervall_tage: 365
 karenz_tage: 60

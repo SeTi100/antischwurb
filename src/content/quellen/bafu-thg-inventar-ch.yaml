@@ -21,9 +21,9 @@ baseline: 1990 (Klimaziel-Referenzjahr)
 einfache_erklaerung: Das offizielle Inventar zählt alle Treibhausgase, die in der Schweiz selbst ausgestossen
   werden, nach den Regeln der Vereinten Nationen.
 rohdaten_basis:
-- Nationales UNFCCC-Inventar
-unabhaengigkeit_hinweis: Offizielles nationales UNFCCC-Inventar der Schweiz nach IPCC-Leitlinien (Territorialprinzip
-  inkl. Brennstoff-/Treibstoffabsatz).
+- Offizielles Treibhausgasinventar der Schweiz für die UNO-Klimakonvention
+unabhaengigkeit_hinweis: Das offizielle Inventar der Schweiz nach den Regeln des Weltklimarats. Es zählt nur,
+  was im Land selbst ausgestossen wird. Dazu gehört der Treibstoff, der in der Schweiz verkauft wird.
 update_intervall: jährlich (jeweils April für Jahr t-2)
 update_intervall_tage: 365
 karenz_tage: 60

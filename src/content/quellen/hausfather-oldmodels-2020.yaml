@@ -21,11 +21,11 @@ baseline: Startjahr der jeweiligen historischen Projektion
 einfache_erklaerung: Die Studie prüft Klimamodelle aus den Jahren 1970 bis 2007 gegen das, was danach
   tatsächlich gemessen wurde.
 rohdaten_basis:
-- Historische Modellprojektionen
+- Frühere Vorhersagen von Klimamodellen
 - Messreihen der globalen Temperatur
-unabhaengigkeit_hinweis: Stellt frühere Modellvorhersagen aus der Zeit VOR der Erwärmung (out-of-sample,
-  1970-2007) echten Messungen gegenüber; 14 von 17 Projektionen trafen die beobachtete Erwärmungsrate
-  innerhalb der Unsicherheit (oder nach Antriebs-Korrektur).
+unabhaengigkeit_hinweis: Die Studie prüft Vorhersagen, die vor der gemessenen Erwärmung gemacht wurden, an
+  echten Messungen. 14 von 17 Vorhersagen trafen die Erwärmung innerhalb ihrer Unsicherheit oder nach einer
+  Korrektur der angenommenen Emissionen.
 update_intervall: statisch (Publikations-Repository zu GRL 2020)
 update_intervall_tage: null
 karenz_tage: null

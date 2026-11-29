@@ -21,9 +21,9 @@ baseline: n/a (jährliche Bilanz)
 einfache_erklaerung: Der World Glacier Monitoring Service in Zürich sammelt Gletschermessungen aus aller
   Welt, auch aus Österreich und Deutschland.
 rohdaten_basis:
-- Nationale Gletschermessnetze (inkl. GLAMOS, AT, DE)
-unabhaengigkeit_hinweis: Konsolidiertes globales Referenznetz; integriert GLAMOS (CH) sowie österreichische/bayerische/globale
-  Gletscherreihen.
+- Gletschermessnetze der Länder (darunter GLAMOS, Österreich, Deutschland)
+unabhaengigkeit_hinweis: Die weltweite Sammelstelle für Gletschermessungen. Dort liegen die Schweizer Reihen
+  von GLAMOS und Reihen aus Österreich, Bayern und der ganzen Welt.
 update_intervall: jährlich (Release 2026-02-10)
 update_intervall_tage: 365
 karenz_tage: 60

@@ -3,6 +3,7 @@ titel: 'Vier Datenarten: Messung, Rekonstruktion, Reanalyse, Modell'
 untertitel: Globale Temperatur, °C gegenüber 1850–1900
 seiten:
 - methoden-datenarten
+- wettervorhersage-keine-woche
 datenarten:
 - messung
 - proxy-rekonstruktion

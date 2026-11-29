@@ -21,10 +21,11 @@ baseline: 1961-1990
 einfache_erklaerung: Messwerte von Wetterstationen an Land und von Schiffen und Bojen auf dem Meer ergeben
   ein globales Monatsmittel seit 1850. Die Datei enthält für jeden Wert einen 95-%-Unsicherheitsbereich.
 rohdaten_basis:
-- CRUTEM5-Landstationen
-- HadSST4 / ICOADS-Meeresdaten
-unabhaengigkeit_hinweis: Unabhängige Land-Stationsbasis CRUTEM5 (eigenes Stationsnetzwerk/Homogenisierung)
-  + HadSST4 (Ozean) mit Gauss-Kriging-Interpolation. Überlappung bei ICOADS-Schiffsdaten mit GISTEMP/NOAA.
+- Landstationen (CRUTEM5)
+- Schiffe und Bojen (HadSST4 aus der Sammlung ICOADS)
+unabhaengigkeit_hinweis: Die Landstationen werden eigenständig ausgewählt und geprüft. Lücken zwischen den
+  Messpunkten füllt ein statistisches Verfahren. Bei den Schiffsdaten nutzt HadCRUT5 dieselbe Sammlung wie
+  NASA und NOAA.
 update_intervall: monatlich
 update_intervall_tage: 31
 karenz_tage: 20

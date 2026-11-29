@@ -45,3 +45,8 @@ zitatstellen:
 - id: aerosole-1950-1970
   abschnitt: Kap. 3/7 (Aerosole)
   kernaussage: Kühlende Schwefelaerosole bremsten die Erwärmung Mitte des 20. Jahrhunderts.
+- id: klimasensitivitaet
+  abschnitt: Summary for Policymakers, A.4.4
+  kernaussage: Verdoppelt sich das CO₂ in der Luft, erwärmt sich die Erde langfristig wahrscheinlich um 2,5 bis
+    4 °C, sehr wahrscheinlich um 2 bis 5 °C. Die beste Schätzung liegt bei 3 °C.
+  url: https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/

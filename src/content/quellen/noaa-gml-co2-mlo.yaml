@@ -21,9 +21,9 @@ baseline: n/a (Absolutkonzentration in ppm)
 einfache_erklaerung: Seit 1958 messen Geräte auf dem Vulkan Mauna Loa (Hawaii, 3 397 m) den CO₂-Gehalt
   der Luft. Es ist die längste direkte CO₂-Messreihe der Welt.
 rohdaten_basis:
-- Mauna-Loa-NDIR/CRDS (NOAA)
-unabhaengigkeit_hinweis: Eigenes NOAA-Kalibrierlabor & NDIR/CRDS-Messgeräte; arbeitet parallel/unabhängig
-  zum Scripps-CO2-Programm auf demselben Vulkanstandort.
+- Messgeräte der NOAA auf dem Mauna Loa
+unabhaengigkeit_hinweis: Die NOAA misst mit eigenen Geräten und eigenem Eichlabor. Das Scripps-Institut misst
+  am selben Ort getrennt davon.
 update_intervall: monatlich
 update_intervall_tage: 31
 karenz_tage: 20

@@ -22,9 +22,9 @@ baseline: n/a (~1361 W/m^2)
 einfache_erklaerung: Das Physikalisch-Meteorologische Observatorium in Davos verbindet die Messungen mehrerer
   Satelliten seit 1978 zu einer Reihe.
 rohdaten_basis:
-- VIRGO/SOHO und weitere Radiometer, PMOD-Kalibrierung
-unabhaengigkeit_hinweis: Eigenständige Schweizer/europäische Radiometer-Kalibrierung (VIRGO/SOHO, PMOD
-  Davos) unabhängig von US-NRLTSI2.
+- Strahlungsmessgeräte auf Satelliten (darunter VIRGO auf SOHO), geeicht in Davos
+unabhaengigkeit_hinweis: Das Observatorium in Davos eicht die Satellitenmessungen selbst. Das ist unabhängig
+  vom US-Modell NRLTSI2.
 update_intervall: unregelmässig über PMOD-Forschungsreleases (Stand 2025 im Zenodo-Record 14976890)
 update_intervall_tage: 365
 karenz_tage: 90

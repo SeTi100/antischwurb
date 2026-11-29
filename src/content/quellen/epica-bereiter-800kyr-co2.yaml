@@ -21,9 +21,9 @@ baseline: n/a (Absolutkonzentration in ppmv; Zeitachse yr BP 1950)
 einfache_erklaerung: In antarktischem Eis sind winzige Luftblasen eingeschlossen. Labors messen darin
   den CO₂-Gehalt der Luft von früher. Mehrere Eisbohrkerne ergeben zusammen eine Kurve über 800 000 Jahre.
 rohdaten_basis:
-- Antarktis-Eiskern-Luftblasen (Dome C, Vostok, Law Dome u. a.)
-unabhaengigkeit_hinweis: Direkte Luftblasen-Messung in Eisbohrkernen auf AICC2012-Altersmodell; unabhängig
-  von instrumentellen Thermometern und Meeressedimenten.
+- Luftblasen aus Eisbohrkernen der Antarktis (Dome C, Vostok, Law Dome und weitere)
+unabhaengigkeit_hinweis: Hier wird die alte Luft selbst gemessen, eingeschlossen in Blasen im Eis. Das ist
+  unabhängig von Thermometern und von Meeresablagerungen.
 update_intervall: statisch (kanonischer Referenzdatensatz)
 update_intervall_tage: null
 karenz_tage: null

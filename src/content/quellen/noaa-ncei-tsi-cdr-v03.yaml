@@ -21,10 +21,10 @@ baseline: n/a (~1361 W/m^2 Absolutwert)
 einfache_erklaerung: Diese Reihe verbindet moderne Satellitenmessungen mit einem Modell aus Sonnenflecken
   und reicht bis 1610 zurück.
 rohdaten_basis:
-- Satellitenradiometer
-- NRLTSI2-Modell
-unabhaengigkeit_hinweis: NRLTSI2-Modell kombiniert mit modernen Radiometer-Messungen; unabhängiges Verfahren
-  gegenüber dem PMOD/Davos-Komposit.
+- Strahlungsmessgeräte auf Satelliten
+- Modell aus Sonnenflecken (NRLTSI2)
+unabhaengigkeit_hinweis: Ein Modell verbindet die Satellitenmessungen mit älteren Beobachtungen. Das Verfahren
+  ist unabhängig von der Reihe aus Davos.
 update_intervall: monatlich / jährlich
 update_intervall_tage: 31
 karenz_tage: 20

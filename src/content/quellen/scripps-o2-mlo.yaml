@@ -22,10 +22,9 @@ baseline: SIO O2 Reference Scale (per meg)
 einfache_erklaerung: Wer Kohle, Öl oder Gas verbrennt, verbraucht Sauerstoff. Scripps misst seit 1991,
   wie der Sauerstoffanteil der Luft langsam sinkt.
 rohdaten_basis:
-- Scripps-O₂/N₂-Messung
-unabhaengigkeit_hinweis: 'VOLLSTÄNDIG UNABHÄNGIGES STÖCHIOMETRISCHES MESSSYSTEM (Interferometrie /
-  Paramagnetismus): beweist direkt O2-Verbrauch durch fossile Verbrennung (Vulkane oder Ozean-Ausgasung
-  würden O2 nicht entsprechend senken).'
+- Sauerstoff-Messung des Scripps-Instituts
+unabhaengigkeit_hinweis: Ein ganz eigenes Messsystem für Sauerstoff. Es zeigt, dass Verbrennung Sauerstoff
+  verbraucht. Vulkane oder ein ausgasendes Meer würden den Sauerstoff nicht so senken.
 update_intervall: monatlich / quartalsweise
 update_intervall_tage: 31
 karenz_tage: 20

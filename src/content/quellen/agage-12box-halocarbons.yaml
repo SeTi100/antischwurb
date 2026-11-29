@@ -21,9 +21,9 @@ baseline: n/a (Absolutwerte ppt / Gg/yr)
 einfache_erklaerung: Ein zweites, unabhängiges Messnetz misst dieselben Gase – unter anderem die Empa
   auf dem Jungfraujoch.
 rohdaten_basis:
-- AGAGE-Messnetz (inkl. Empa Jungfraujoch)
-unabhaengigkeit_hinweis: Vollständig unabhängiges zweites globales Spurenstoff-Messnetz neben NOAA HATS
-  (mit Schweizer Beteiligung der Empa auf dem Jungfraujoch).
+- AGAGE-Messnetz, darunter die Empa auf dem Jungfraujoch
+unabhaengigkeit_hinweis: Ein zweites weltweites Messnetz, ganz getrennt vom Messnetz der NOAA. Die Schweiz
+  ist mit der Station der Empa auf dem Jungfraujoch beteiligt.
 update_intervall: jährlich (Release 2026-08-14)
 update_intervall_tage: 365
 karenz_tage: 60

@@ -21,11 +21,12 @@ baseline: 1992-01 (kumulativer Start = 0)
 einfache_erklaerung: Ein internationales Team vergleicht drei Messverfahren – Schwerefeld, Höhenmessung
   und Eisfluss – und führt sie zu einer Bilanz zusammen.
 rohdaten_basis:
-- Gravimetrie
-- Altimetrie
-- Input-Output-Methode
-unabhaengigkeit_hinweis: 'Kombiniert drei physisch unabhängige Satellitenverfahren: Gravimetrie (GRACE),
-  Altimetrie (CryoSat/ICESat) und Input-Output-Massenbilanz (InSAR).'
+- Schwerefeld-Messung
+- Höhenmessung
+- Eisfluss-Bilanz
+unabhaengigkeit_hinweis: Drei getrennte Satellitenverfahren ergeben dasselbe Bild. Das erste wiegt das Eis
+  über die Erdanziehung, das zweite misst die Höhe der Eisoberfläche, das dritte vergleicht Schneefall und
+  abfliessendes Eis.
 update_intervall: alle ca. 3-5 Jahre (Otosaka et al. 2023; Erweiterung 2026 unter BAS entry 128c5e33-5224-4197-82f0-19dcc95b80a0)
 update_intervall_tage: 1460
 karenz_tage: 365

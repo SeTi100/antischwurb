@@ -21,10 +21,10 @@ baseline: 1955-2006 (Mittelwert Ocean Climate Lab)
 einfache_erklaerung: Messsonden auf Schiffen und seit den 2000er-Jahren tausende Argo-Tauchbojen messen
   die Temperatur des Meeres bis 2 000 m Tiefe. Daraus ergibt sich, wie viel Wärme die Ozeane speichern.
 rohdaten_basis:
-- Argo-Bojen
-- XBT/CTD-Schiffssonden (World Ocean Database)
-unabhaengigkeit_hinweis: Vollständig unabhängiges Messsystem gegenüber Land-/Luftthermometern und Satelliten
-  (Argo-Tauchbojennetzwerk + XBT/CTD im gesamten Weltmeer).
+- Argo-Tauchbojen
+- Messsonden von Schiffen (World Ocean Database)
+unabhaengigkeit_hinweis: Ein ganz eigenes Messsystem im Meer. Es ist unabhängig von Thermometern an Land und
+  von Satelliten.
 update_intervall: quartalsweise (Last-Modified 2026-10-06)
 update_intervall_tage: 92
 karenz_tage: 30

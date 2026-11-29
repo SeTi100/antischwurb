@@ -21,9 +21,9 @@ baseline: 1800-1900 CE
 einfache_erklaerung: Über 1 300 Proxy-Reihen, vor allem aus Meeres- und Seesedimenten, ergeben eine globale
   Temperaturkurve für die Zeit seit dem Ende der letzten Eiszeit.
 rohdaten_basis:
-- Temperature-12k-Kompendium (Sedimente, Pollen, Eis)
-unabhaengigkeit_hinweis: Unabhängiges globales Holozän-Multi-Proxy-Kompendium (Pollen, Foraminiferen,
-  Alkenone, Eisbohrkerne) zur Brückenbildung zwischen Eiszeit und letzten 2000 Jahren.
+- Temperature-12k-Sammlung (Meeres- und Seesedimente, Pollen, Eisbohrkerne)
+unabhaengigkeit_hinweis: Eine eigene Sammlung von Naturarchiven aus der ganzen Welt. Damit schliesst sie die
+  Lücke zwischen der Eiszeit und den letzten 2 000 Jahren.
 update_intervall: statisch
 update_intervall_tage: null
 karenz_tage: null
