@@ -550,6 +550,21 @@ Dieses Dokument hält alle verbindlichen Leitplanken und getroffenen Entscheidun
 
 ---
 
+## E-042 – Plan-Prüfung umsetzen, ungenutzte Datensätze und Top-15 in Phase 2
+
+- **Datum:** `2026-11-29`
+- **Status:** Entschieden (Projektinhaber, löst `F-37`, `F-38`; «Ja zu allem, nach Empfehlungen arbeiten»)
+- **Betroffene Agents:** `Implementierung (WP-047–WP-051), P9, Phase 2`
+- **Entscheidung:**
+  1. Alle Vorschläge aus `research/13-plan-pruefung.md` werden übernommen: neue Pakete `WP-047`–`WP-050`, `WP-040` geteilt in `WP-040` (Glossar, `/bald/`) und `WP-051` (Methodik), Ergänzungen an bestehenden Paketen, Betriebsregeln `B-08`, `B-09`. Reihenfolge nach Kap. 8 der Prüfung.
+  2. **F-37 → Option A:** Die fünf ungenutzten P3-Datensätze (`noaa-uscrn-monthly`, `noaa-gml-ghg-global`, `lr04-benthic-stack`, `uah-msu-v6-1-tlt`, `piomas-sea-ice-volume`) kommen nach P9 in Phase 2 (Epic `E2-11`), zuerst die zwei frei lizenzierten. Der MVP-Umfang bleibt.
+  3. **F-38 → Option A:** Neues Epic `E2-10` «Top-15 vervollständigen» (Konsens, Klimamodelle, CO₂ als Pflanzennahrung, Extremwetter, dazu Vulkane) direkt nach `E2-01`.
+  4. `T-03` nutzt die Ausgabe **GCB 2026** (erschienen im November 2026, DOI `10.18160/gcp-2026`); IDs und Texte heissen nach `E-037` entsprechend `gcb-2026-*`.
+- **Begründung:** Die Prüfung fand keine fehlende Seite, aber Lücken bei Verlinkung, Texten und Prüfwerkzeugen, die günstiger vor dem Seitenbau zu schliessen sind. Der abgenommene MVP-Umfang bleibt unverändert.
+- **Verworfene Alternativen:** Datensätze jetzt als Quellenseiten ohne Grafik (F-37 B); Top-15-Lücken in E2-07 einordnen (F-38 B).
+
+---
+
 ## Übersicht: Projektinhaber-Entscheidungen & offene Restpunkte
 
 | Fragen-ID | Thema | Dringlichkeit | Status | Verweis Entscheidung |
@@ -591,6 +606,8 @@ Dieses Dokument hält alle verbindlichen Leitplanken und getroffenen Entscheidun
 | **F-34** | Eigene Domain zum Launch (nein) | MITTEL | **Entschieden (2026-11-29)** | **`E-041`** |
 | **F-35** | Betriebsmeldungen als GitHub-Issues | NIEDRIG | **Entschieden (2026-11-29)** | **`E-041`** |
 | **F-36** | Fachperson Impressum (privat organisiert) | HOCH | **Entschieden (2026-11-29)** | **`E-041`** |
+| **F-37** | Ungenutzte P3-Datensätze → Phase 2 (`E2-11`) | NIEDRIG | **Entschieden (2026-11-29)** | **`E-042`** |
+| **F-38** | Top-15 ohne Phase-2-Epic → `E2-10` | NIEDRIG | **Entschieden (2026-11-29)** | **`E-042`** |
 
 ---
 

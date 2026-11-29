@@ -4,6 +4,8 @@
 
 **Geprüft gegen:** [00-entscheidungen.md](00-entscheidungen.md) (E-001–E-041), [01-themen.yaml](01-themen.yaml), [02-behauptungen.yaml](02-behauptungen.yaml), [03-datenquellen.yaml](03-datenquellen.yaml), [04-proxys.md](04-proxys.md), [05-kommunikation.yaml](05-kommunikation.yaml), [06-technik.md](06-technik.md), [07-recht.md](07-recht.md), [11-ux-review.md](11-ux-review.md) und den Code auf `main` (Stand `44dc06f`, nach PR #25).
 
+**Status:** Am `2026-11-29` vollständig freigegeben (`E-042`) und in [10-backlog.yaml](10-backlog.yaml) eingetragen. «WP-040a» heisst dort `WP-040` (Glossar, `/bald/`), «WP-040b» heisst `WP-051` (Methodik).
+
 **Methode:** Alle Zählungen stammen aus einem maschinellen Abgleich der YAML-Dateien und des Repos (Skript in Anhang A, jederzeit wiederholbar). Wo ein Befund auf Lesen beruht, steht die Fundstelle dabei.
 
 ---
@@ -305,7 +307,7 @@ Damit ändert sich der kritische Pfad nur am Anfang (drei kleine Pakete, etwa 2 
 
 ## 9. Fragen an Tim
 
-Eingetragen in [00-offene-fragen.md](00-offene-fragen.md).
+Eingetragen in [00-offene-fragen.md](00-offene-fragen.md). **Entschieden am 29.11.2026 (`E-042`): jeweils Option A.**
 
 - **F-37 – Fünf geprüfte Datensätze ohne Verwendung.** `noaa-uscrn-monthly`, `noaa-gml-ghg-global`, `lr04-benthic-stack`, `uah-msu-v6-1-tlt`, `piomas-sea-ice-volume` belegen laut P3 MVP-Behauptungen, P8 hat sie ohne Begründung weggelassen. *Optionen:* A) als Phase-2-Epic nach P9 (keine Änderung am MVP); B) jetzt als Quellenseiten ohne Grafik ergänzen (5 Quellenseiten, Belege erst durch P9); C) bewusst streichen. *Empfehlung:* **A**, weil der MVP-Umfang und die 148 Belege abgenommen sind und P9 die Auswahl ohnehin prüft. Die zwei frei lizenzierten (`noaa-uscrn-monthly`, `noaa-gml-ghg-global`) zuerst.
 - **F-38 – Phase 2 ohne vier der 15 häufigsten Behauptungen.** Rang 6 Konsens, 12 Klimamodelle, 14 CO₂ als Pflanzennahrung, 15 Extremwetter (dazu Vulkane, I-03) haben kein Epic. *Optionen:* A) Epic **E2-10** «Top-15 vervollständigen» direkt nach E2-01; B) in E2-07 (Umwelt-Startpaket) einordnen; C) später entscheiden. *Empfehlung:* **A**, weil die Rangfolge aus [02-behauptungen.md](02-behauptungen.md) die Reichweite misst und Klimamodelle mit `hausfather-oldmodels-2020` schon eine geprüfte Quelle hat.
