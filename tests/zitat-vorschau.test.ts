@@ -1,9 +1,9 @@
 // UX-Paket C (E-040): Zeiten und Zustände der Quellen-Vorschau.
-import { test } from "node:test";
+import { test, type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import { OEFFNEN_MS, SCHLIESSEN_MS, ZitatVorschauSteuerung, type Art } from "../src/scripts/zitat-vorschau-logik.ts";
 
-function aufbau(t: { mock: { timers: { enable: (o: object) => void; tick: (ms: number) => void } } }) {
+function aufbau(t: TestContext) {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   const log: string[] = [];
   const s = new ZitatVorschauSteuerung<string>(
