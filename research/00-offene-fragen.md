@@ -54,3 +54,12 @@ Alle Fragen `F-01` bis `F-31` (inkl. `F-06b`) sind am `2026-11-28` entschieden u
 ## Neue Fragen aus `P10`
 
 Keine offen. `F-29`–`F-31` am `2026-11-28` entschieden (`E-036`–`E-038`); dazu neue Vorgabe `E-039` (Prüf-Markierung bei neuen Daten).
+
+---
+
+## Neue Fragen aus dem UX-Review (`11-ux-review.md`, 2026-11-29)
+
+| ID | Frage | Vorschlag | Bezug |
+| :--- | :--- | :--- | :--- |
+| **F-32** | Hover-Verzögerung des Quellen-Hinweises: 900 ms beibehalten oder auf 400 ms senken (mit sofortigem Feedback am Link und 300–500 ms Schliess-Toleranz)? | **400 ms** ([NN/g](https://www.nngroup.com/articles/timing-exposing-content): 0,3–0,5 s) | `E-005`, WP-019 |
+| **F-33** | Welche Pakete A–F aus `11-ux-review.md` umsetzen? | A und B sofort als PR; C–F als Abnahmekriterien in die Arbeitspakete | WP-015 ff. |
