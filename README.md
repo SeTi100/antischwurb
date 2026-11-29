@@ -21,6 +21,10 @@ Inhalte liegen in `src/content/` (`quellen/`, `behauptungen/`, `bereiche/`, `gra
 
 Der CI-Job `lighthouse` misst bis zu 5 Seiten aus `dist/` mit [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (mobil, je 3 Läufe, Median). Der PR wird rot bei Performance unter 90, Accessibility unter 95, LCP ab 1,8 s oder CLS über 0 (Schwellen in `lighthouserc.json`, Gate G6/G7 in `research/12-launch-plan.md`). Die Berichte liegen 14 Tage als Artefakt `lighthouse-berichte` am Lauf; sie werden nirgends hochgeladen. Lokal: `npm run build`, dann `npx @lhci/cli@0.16.1 autorun`.
 
+## Live-Check (Betrieb)
+
+`.github/workflows/live-check.yml` ruft täglich um 05:43 UTC `python -m tools.live_check` auf. Geprüft werden auf `https://antischwurb.seti100m.workers.dev`: Startseite, `/inhalte.json` und bis zu 3 interne Links antworten mit 200; die Header aus `public/_headers` sind gesetzt (Startseite und eine Datei unter `/_astro/`); canonical zeigt auf die Live-Adresse; `/themen/methoden-datenarten/` leitet per 301 um; `/data/status.json` ist höchstens 52 Tage alt (45-Tage-Heartbeat plus eine Woche). Bei einem Befund entsteht ein Issue «Live-Check: Befund auf der Live-Seite» mit Label `betrieb` (E-041); weitere Befunde kommen als Kommentar dazu, und der nächste grüne Lauf schliesst das Issue. Testen: Workflow manuell starten und unter `basis_url` eine falsche Adresse eintragen.
+
 ## Text-Linter
 
 `python -m tools.textlint [Pfade]` prüft alle `.md`/`.mdx` unter `src/content/` gegen `rules/05-kommunikation.yaml` (läuft in der CI bei jedem PR).
