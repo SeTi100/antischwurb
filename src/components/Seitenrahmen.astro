@@ -1,0 +1,50 @@
+---
+/**
+ * Kopf und Fuss jeder Seite (UX-Paket B, research/11-ux-review.md).
+ * Logo links, Hauptnavigation rechts (Jakob), kein Hamburger-Menü bei 5 Punkten (Hick, Miller),
+ * jeder Punkt ≥ 44 px hoch (Fitts), aria-current auf der aktuellen Seite.
+ */
+import { FUSSNAVIGATION, HAUPTNAVIGATION, istAktuell, seitenNamen, vorhandene } from "../lib/navigation.ts";
+
+interface Props {
+  teil: "kopf" | "fuss";
+}
+const { teil } = Astro.props;
+
+const seiten = seitenNamen(Object.keys(import.meta.glob("../pages/**/*.{astro,md,mdx,ts}")));
+const haupt = vorhandene(HAUPTNAVIGATION, seiten);
+const fuss = vorhandene(FUSSNAVIGATION, seiten);
+const pfad = Astro.url.pathname;
+---
+{teil === "kopf" && (
+  <header class="kopf">
+    <div class="seite kopf-zeile">
+      <a class="marke" href="/" aria-current={pfad === "/" ? "page" : undefined}>antischwurb</a>
+      {haupt.length > 0 && (
+        <nav class="hauptnav" aria-label="Hauptnavigation">
+          <ul>
+            {haupt.map((p) => (
+              <li><a href={p.pfad} aria-current={istAktuell(p, pfad) ? "page" : undefined}>{p.titel}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  </header>
+)}
+{teil === "fuss" && (
+  <footer class="fuss">
+    <div class="seite">
+      {fuss.length > 0 && (
+        <nav class="fussnav" aria-label="Fussnavigation">
+          <ul>
+            {fuss.map((p) => (
+              <li><a href={p.pfad} aria-current={istAktuell(p, pfad) ? "page" : undefined}>{p.titel}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <p>Texte und Grafiken: CC BY 4.0 (Ausnahmen siehe Quellen).</p>
+    </div>
+  </footer>
+)}

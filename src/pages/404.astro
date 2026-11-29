@@ -1,7 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { HAUPTNAVIGATION, seitenNamen, vorhandene } from "../lib/navigation.ts";
+
+// Postel: nicht nur «gibt es nicht», sondern Wege weiter anbieten (nur Seiten, die es gibt).
+const seiten = seitenNamen(Object.keys(import.meta.glob("./**/*.{astro,md,mdx,ts}")).map((p) => p.replace(/^\.\//, "../pages/")));
+const wege = vorhandene(HAUPTNAVIGATION, seiten);
 ---
 <BaseLayout titel="Seite nicht gefunden" kanonisch={false}>
   <h1>Seite nicht gefunden</h1>
-  <p>Diese Adresse gibt es nicht (mehr). <a href="/">Zur Startseite</a></p>
+  <p>Diese Adresse gibt es nicht (mehr). Vielleicht hilft einer dieser Wege weiter:</p>
+  <ul class="wegweiser">
+    <li><a href="/">Zur Startseite</a></li>
+    {wege.map((p) => <li><a href={p.pfad}>{p.titel}</a></li>)}
+  </ul>
 </BaseLayout>
