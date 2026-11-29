@@ -17,6 +17,10 @@ Inhalte liegen in `src/content/` (`quellen/`, `behauptungen/`, `bereiche/`, `gra
 
 `tests/e2e/barrierefreiheit.spec.ts` prüft jede Seite in `dist/` mit [axe-core](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright) (WCAG 2.2 A/AA, hell und dunkel, Desktop und Handy), mit reduzierter Bewegung (keine Übergangs- oder Animationsdauer über 0,01 ms) und ohne JavaScript (Hauptinhalt und gleiche Überschriften). Neue Seiten werden automatisch mitgeprüft. Lokal: `npm run build`, `npx playwright install chromium`, `npm run test:e2e`. In CI läuft der Job `barrierefreiheit`.
 
+## Lighthouse
+
+Der CI-Job `lighthouse` misst bis zu 5 Seiten aus `dist/` mit [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) (mobil, je 3 Läufe, Median). Der PR wird rot bei Performance unter 90, Accessibility unter 95, LCP ab 1,8 s oder CLS über 0 (Schwellen in `lighthouserc.json`, Gate G6/G7 in `research/12-launch-plan.md`). Die Berichte liegen 14 Tage als Artefakt `lighthouse-berichte` am Lauf; sie werden nirgends hochgeladen. Lokal: `npm run build`, dann `npx @lhci/cli@0.16.1 autorun`.
+
 ## Text-Linter
 
 `python -m tools.textlint [Pfade]` prüft alle `.md`/`.mdx` unter `src/content/` gegen `rules/05-kommunikation.yaml` (läuft in der CI bei jedem PR).

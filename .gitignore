@@ -9,3 +9,5 @@ __pycache__/
 .astro/
 test-results/
 playwright-report/
+lighthouse-berichte/
+.lighthouseci/
