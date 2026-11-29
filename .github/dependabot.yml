@@ -1,0 +1,39 @@
+# L-05 (research/12-launch-plan.md, B-07): Abhängigkeiten monatlich prüfen, je Ökosystem ein gesammelter PR.
+# Ein Update wird nur gemergt, wenn CI (Tests, Build, Barrierefreiheit, Lighthouse) grün ist.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "npm"
+    groups:
+      npm-abhaengigkeiten:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: "/pipeline"
+    schedule:
+      interval: monthly
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "pip"
+    groups:
+      pip-abhaengigkeiten:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+      timezone: Europe/Zurich
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "actions"
+    groups:
+      github-actions:
+        patterns: ["*"]
