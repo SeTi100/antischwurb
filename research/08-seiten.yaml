@@ -3232,7 +3232,7 @@ quellenseite:
   copernicus_pflichttext: "Contains modified Copernicus Climate Change Service information [Jahr]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains."
   citation_link:
     komponente: CitationLink.astro
-    hover_ms: 900
+    hover_ms: 400  # E-040
     tap: Zwei-Stufen-Tap (1. Tap Vorschau, 2. Tap Quellenseite)
     min_ziel_px: 44
     vorschau:

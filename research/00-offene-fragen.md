@@ -57,7 +57,9 @@ Keine offen. `F-29`–`F-31` am `2026-11-28` entschieden (`E-036`–`E-038`); da
 
 ---
 
-## Neue Fragen aus dem UX-Review (`11-ux-review.md`, 2026-11-29)
+## Fragen aus dem UX-Review (`11-ux-review.md`, 2026-11-29)
+
+Beide am `2026-11-29` entschieden (`E-040`): F-32 = 400 ms, F-33 = nur Paket A.
 
 | ID | Frage | Vorschlag | Bezug |
 | :--- | :--- | :--- | :--- |

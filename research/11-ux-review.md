@@ -130,7 +130,11 @@ Die Grundidee (echter Link, Vorschau, Zwei-Stufen-Tap, Tastatur sofort) ist gut.
 - Die Cloudflare-Vorschau (`antischwurb.seti100m.workers.dev`) ist aus der Arbeitsumgebung nicht erreichbar. Sie zeigt aber ohnehin nur die Platzhalterseite.
 - Lighthouse- und axe-Werte gibt es erst mit echten Seiten (Abnahme WP-021).
 
-## 4. Vorschlag zum Vorgehen
+## 4. Entscheid (29.11.2026, E-040)
+
+F-32: **400 ms** angenommen. F-33: **nur Paket A** wird jetzt umgesetzt; B–F bleiben Vorschläge.
+
+## 5. Ursprünglicher Vorschlag zum Vorgehen
 
 1. Du gibst die Pakete frei (oder streichst einzelne Punkte).
 2. Paket A und B als eigene PRs sofort.
