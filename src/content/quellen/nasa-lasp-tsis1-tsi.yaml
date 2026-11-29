@@ -22,9 +22,9 @@ einfache_erklaerung: Ein Messgerät auf der Internationalen Raumstation misst se
   Sonnenenergie an der Erde ankommt – rund 1 361 Watt pro Quadratmeter.
 rohdaten_basis:
 - TSIS-1/TIM-Radiometer
-unabhaengigkeit_hinweis: Hochgenaues direktes Radiometer auf der ISS (Nachfolger von SORCE/TIM) unabhaengig
+unabhaengigkeit_hinweis: Hochgenaues direktes Radiometer auf der ISS (Nachfolger von SORCE/TIM) unabhängig
   von historischen Proxy-Rekonstruktionen.
-update_intervall: taeglich / laufend
+update_intervall: täglich / laufend
 update_intervall_tage: 1
 karenz_tage: 10
 stand_erkennen: Letzter time-Wert in tsis_tsi_24hr.csv (oder LISIRD-Parameter ?format_time(yyyy-MM-dd))

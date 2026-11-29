@@ -24,10 +24,10 @@ einfache_erklaerung: Eine Reanalyse verbindet Millionen Messwerte mit einem Wett
   Bild. ERA5 ist keine unabhängige Prüfung der Messdaten, die in sie einfliessen.
 rohdaten_basis:
 - Assimilierte Stationen, Bojen, Radiosonden, Satelliten (ECMWF-Modell)
-unabhaengigkeit_hinweis: 'REANALYSE (E-002): NICHT unabhaengig von eingespeisten Messdaten! Assimiliert
+unabhaengigkeit_hinweis: 'REANALYSE (E-002): NICHT unabhängig von eingespeisten Messdaten! Assimiliert
   Wetterstationen, Bojen, Radiosonden und Satelliten in ein ECMWF-Modell. Methode (4D-Var Datenassimilation)
-  ist jedoch eigenstaendig gegenueber rein statistischen Stationsprodukten.'
-update_intervall: taeglich
+  ist jedoch eigenständig gegenüber rein statistischen Stationsprodukten.'
+update_intervall: täglich
 update_intervall_tage: 1
 karenz_tage: 10
 stand_erkennen: Letztes Datum & status-Spalte (FINAL/PRELIMINARY) in era5_daily_series_2t_global.csv

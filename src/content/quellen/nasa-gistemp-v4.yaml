@@ -23,7 +23,7 @@ einfache_erklaerung: Die NASA berechnet aus Stations- und Meeresdaten ein eigene
 rohdaten_basis:
 - GHCN v4 (Land)
 - ERSST v5 / ICOADS (Meer)
-unabhaengigkeit_hinweis: Eigene 1200-km-Raeumlichkeits-Interpolation (Hansen/Lebedeff) auf Basis von GHCN
+unabhaengigkeit_hinweis: Eigene 1200-km-Räumlichkeits-Interpolation (Hansen/Lebedeff) auf Basis von GHCN
   v4 (Land) und ERSST v5 (Ozean). Teilt Rohdatenbasis GHCN/ICOADS mit HadCRUT5, NOAA GlobalTemp und Berkeley
   Earth.
 update_intervall: monatlich

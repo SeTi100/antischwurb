@@ -23,7 +23,7 @@ einfache_erklaerung: Das Scripps-Institut misst am selben Ort mit eigenen Gerät
   So lassen sich die NOAA-Werte unabhängig prüfen.
 rohdaten_basis:
 - Mauna-Loa-Keeling-Lab (Scripps)
-unabhaengigkeit_hinweis: Eigenes Keeling-Lab-Messgeraet & eigenes Referenzgas-System unabhaengig von NOAA
+unabhaengigkeit_hinweis: Eigenes Keeling-Lab-Messgerät & eigenes Referenzgas-System unabhängig von NOAA
   auf Mauna Loa.
 update_intervall: monatlich / quartalsweise
 update_intervall_tage: 31

@@ -23,8 +23,8 @@ einfache_erklaerung: Die Studie prüft Klimamodelle aus den Jahren 1970 bis 2007
 rohdaten_basis:
 - Historische Modellprojektionen
 - Messreihen der globalen Temperatur
-unabhaengigkeit_hinweis: Stellt fruehere Modellvorhersagen aus der Zeit VOR der Erwaermung (out-of-sample,
-  1970-2007) echten Messungen gegenueber; 14 von 17 Projektionen trafen die beobachtete Erwaermungsrate
+unabhaengigkeit_hinweis: Stellt frühere Modellvorhersagen aus der Zeit VOR der Erwärmung (out-of-sample,
+  1970-2007) echten Messungen gegenüber; 14 von 17 Projektionen trafen die beobachtete Erwärmungsrate
   innerhalb der Unsicherheit (oder nach Antriebs-Korrektur).
 update_intervall: statisch (Publikations-Repository zu GRL 2020)
 update_intervall_tage: null

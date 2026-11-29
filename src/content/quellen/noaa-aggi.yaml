@@ -22,9 +22,9 @@ einfache_erklaerung: Der Index rechnet gemessene Gaskonzentrationen in ihre Wär
   welches Gas wie stark zur zusätzlichen Erwärmung beiträgt.
 rohdaten_basis:
 - NOAA-GML-Bodenmessnetz
-unabhaengigkeit_hinweis: Basiert auf NOAA-GML-Oberflaechenmessungen und IPCC-Strahlungstransfer-Formeln;
-  belegt direkt warum 0.04% CO2 den staerksten Antrieb liefern.
-update_intervall: jaehrlich (Herbst, Last-Modified 2026-10-21)
+unabhaengigkeit_hinweis: Basiert auf NOAA-GML-Oberflächenmessungen und IPCC-Strahlungstransfer-Formeln;
+  belegt direkt warum 0.04% CO2 den stärksten Antrieb liefern.
+update_intervall: jährlich (Herbst, Last-Modified 2026-10-21)
 update_intervall_tage: 365
 karenz_tage: 60
 stand_erkennen: Letztes Year in AGGI_Table.csv

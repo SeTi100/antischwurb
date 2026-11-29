@@ -22,9 +22,9 @@ einfache_erklaerung: Ein zweites, unabhängiges Messnetz misst dieselben Gase �
   auf dem Jungfraujoch.
 rohdaten_basis:
 - AGAGE-Messnetz (inkl. Empa Jungfraujoch)
-unabhaengigkeit_hinweis: Vollstaendig unabhaengiges zweites globales Spurenstoff-Messnetz neben NOAA HATS
+unabhaengigkeit_hinweis: Vollständig unabhängiges zweites globales Spurenstoff-Messnetz neben NOAA HATS
   (mit Schweizer Beteiligung der Empa auf dem Jungfraujoch).
-update_intervall: jaehrlich (Release 2026-08-14)
+update_intervall: jährlich (Release 2026-08-14)
 update_intervall_tage: 365
 karenz_tage: 60
 stand_erkennen: Zenodo Concept-DOI / Record-API 21924959 (aktualisierte Nachfolge von 15372480)

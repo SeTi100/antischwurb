@@ -22,8 +22,8 @@ einfache_erklaerung: Über 1 300 Proxy-Reihen, vor allem aus Meeres- und Seesedi
   Temperaturkurve für die Zeit seit dem Ende der letzten Eiszeit.
 rohdaten_basis:
 - Temperature-12k-Kompendium (Sedimente, Pollen, Eis)
-unabhaengigkeit_hinweis: Unabhaengiges globales Holozaen-Multi-Proxy-Kompendium (Pollen, Foraminiferen,
-  Alkenone, Eisbohrkerne) zur Brueckenbildung zwischen Eiszeit und letzten 2000 Jahren.
+unabhaengigkeit_hinweis: Unabhängiges globales Holozän-Multi-Proxy-Kompendium (Pollen, Foraminiferen,
+  Alkenone, Eisbohrkerne) zur Brückenbildung zwischen Eiszeit und letzten 2000 Jahren.
 update_intervall: statisch
 update_intervall_tage: null
 karenz_tage: null

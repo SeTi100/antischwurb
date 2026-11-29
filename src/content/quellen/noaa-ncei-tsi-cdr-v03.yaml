@@ -23,9 +23,9 @@ einfache_erklaerung: Diese Reihe verbindet moderne Satellitenmessungen mit einem
 rohdaten_basis:
 - Satellitenradiometer
 - NRLTSI2-Modell
-unabhaengigkeit_hinweis: NRLTSI2-Modell kombiniert mit modernen Radiometer-Messungen; unabhaengiges Verfahren
-  gegenueber dem PMOD/Davos-Komposit.
-update_intervall: monatlich / jaehrlich
+unabhaengigkeit_hinweis: NRLTSI2-Modell kombiniert mit modernen Radiometer-Messungen; unabhängiges Verfahren
+  gegenüber dem PMOD/Davos-Komposit.
+update_intervall: monatlich / jährlich
 update_intervall_tage: 31
 karenz_tage: 20
 stand_erkennen: Verzeichnisindex .../access/monthly/ bzw. .../yearly/ (Enddatum eYYYY im Dateinamen)

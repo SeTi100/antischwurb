@@ -24,7 +24,7 @@ rohdaten_basis:
 - Gravimetrie
 - Altimetrie
 - Input-Output-Methode
-unabhaengigkeit_hinweis: 'Kombiniert drei physisch unabhaengige Satellitenverfahren: Gravimetrie (GRACE),
+unabhaengigkeit_hinweis: 'Kombiniert drei physisch unabhängige Satellitenverfahren: Gravimetrie (GRACE),
   Altimetrie (CryoSat/ICESat) und Input-Output-Massenbilanz (InSAR).'
 update_intervall: alle ca. 3-5 Jahre (Otosaka et al. 2023; Erweiterung 2026 unter BAS entry 128c5e33-5224-4197-82f0-19dcc95b80a0)
 update_intervall_tage: 1460

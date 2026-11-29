@@ -17,7 +17,7 @@ mirror_erlaubt: ja
 nc_ausnahme: false
 ephemeral_filter: false
 import_modus: manuell_jaehrlich
-baseline: n/a (jaehrliche Fluesse)
+baseline: n/a (jährliche Flüsse)
 einfache_erklaerung: Das Kohlenstoffbudget bilanziert jedes Jahr, wie viel CO₂ Menschen ausstossen und
   wie viel davon Ozeane und Pflanzen wieder aufnehmen.
 rohdaten_basis:
@@ -26,8 +26,8 @@ rohdaten_basis:
 - Ozean-CO₂-Produkte
 - Biosphären-Modelle
 unabhaengigkeit_hinweis: Synthese aus Energiestatistiken (CDIAC/UN/BP/EI), atmosphärischen CO2-Messungen
-  (NOAA/Scripps), Ozean-CO2-Produkten (SOCAT) und Biosphaeren-Modellen.
-update_intervall: jaehrlich (jeweils im November, COP-Release)
+  (NOAA/Scripps), Ozean-CO2-Produkten (SOCAT) und Biosphären-Modellen.
+update_intervall: jährlich (jeweils im November, COP-Release)
 update_intervall_tage: 365
 karenz_tage: 60
 stand_erkennen: DOI 10.18160/gcp-2025 bzw. ICOS-CP-Landingpage

@@ -23,8 +23,8 @@ einfache_erklaerung: Satelliten messen seit 1978, wie viel Meeresfläche mit Eis
 rohdaten_basis:
 - Passive Mikrowellen-Satelliten (NASA-Team-Verfahren)
 unabhaengigkeit_hinweis: Eigenes NASA-Team-Algorithmus-Retrieval aus passiven Mikrowellendaten (SMMR/SSM-I/SSMIS);
-  unabhaengig vom europaeischen OSI-SAF-Algorithmus.
-update_intervall: taeglich / monatlich (Last-Modified 2026-11-02)
+  unabhängig vom europäischen OSI-SAF-Algorithmus.
+update_intervall: täglich / monatlich (Last-Modified 2026-11-02)
 update_intervall_tage: 1
 karenz_tage: 10
 stand_erkennen: Letzte year/mo-Zeile in den v4.0-CSVs

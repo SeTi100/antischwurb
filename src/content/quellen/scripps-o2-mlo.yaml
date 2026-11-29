@@ -23,9 +23,9 @@ einfache_erklaerung: Wer Kohle, Öl oder Gas verbrennt, verbraucht Sauerstoff. S
   wie der Sauerstoffanteil der Luft langsam sinkt.
 rohdaten_basis:
 - Scripps-O₂/N₂-Messung
-unabhaengigkeit_hinweis: 'VOLLSTAENDIG UNABHAENGIGES STOECHIOMETRISCHES MESSSYSTEM (Interferometrie /
+unabhaengigkeit_hinweis: 'VOLLSTÄNDIG UNABHÄNGIGES STÖCHIOMETRISCHES MESSSYSTEM (Interferometrie /
   Paramagnetismus): beweist direkt O2-Verbrauch durch fossile Verbrennung (Vulkane oder Ozean-Ausgasung
-  wuerden O2 nicht entsprechend senken).'
+  würden O2 nicht entsprechend senken).'
 update_intervall: monatlich / quartalsweise
 update_intervall_tage: 31
 karenz_tage: 20
