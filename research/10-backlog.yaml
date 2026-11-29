@@ -308,6 +308,8 @@ arbeitspakete:
       - "Unit-Tests paleo-axis: Segmentgrenzen u = 35/55/72/84, Hin- und Rückweg verlustfrei."
       - "Grafik-JS ≤ 150 KB gzip, Daten je Grafik ≤ 100 KB, CLS 0 (feste aspect-ratio)."
       - "Tooltip zeigt Jahr, Wert ± Unsicherheit, Datenart, Auflösung, Änderungsrate."
+      - "UX-Paket D: Jede Grafik-Option läuft durch mitBewegung() aus src/lib/grafik-bewegung.ts (Aufbau 400 ms, Preset-Wechsel 300 ms, Tooltip ohne Verzögerung, Hervorhebung der Serie); folgeReduzierterBewegung() aktiv (Unit-Test auf die Option)."
+      - "UX-Paket D: SVG-Vorschau sofort sichtbar, Canvas blendet in 150 ms darüber; Presets über SegmentSchalter.astro (≥ 44 px, Pfeiltasten, ohne JS bedienbar); Zoom-Schieber mit ZOOM_SCHIEBER."
     abhaengig_von: [WP-003, WP-005]
     entscheidungen: [E-005, E-023]
     status: offen
@@ -325,6 +327,7 @@ arbeitspakete:
       - "Antarktis-Kurve nie auf derselben Y-Achse wie globale Temperatur (Test auf Grafik-Option)."
       - "lttb aus für alle Bänder und Übergangszonen (Test)."
       - "«Was man hier leicht falsch versteht» mit den 3 Punkten aus 08 sichtbar."
+      - "UX-Paket D: Presets in zwei Gruppen «Gesamtbild» (800k-gestreckt, 800k-linear) und «Ausschnitte» (deglaziation, 12k, 2k, 1850); Wechsel gestreckt ↔ linear interpoliert Achse und Kurven in 300 ms."
     abhaengig_von: [WP-013, WP-014, WP-015]
     entscheidungen: [E-023, E-024, E-031, W-09]
     status: offen
