@@ -18,14 +18,14 @@
 | Build, CI, Hosting | fertig: Astro 7.4.13, `ci.yml` (pytest, Linter, Lizenz-Guard, astro check, Tests, Build-Report), Cloudflare Workers mit Preview je PR | PR #1–#12 |
 | Sicherheits-Header, CSP ohne `unsafe-inline` | fertig | `public/_headers`, WP-004 |
 | Inhalte importiert, Schemas, Beleg-Syntax | fertig (19 Behauptungen, 60 Quellen, 16 Grafik-Spezifikationen als Daten) | WP-005–WP-007 |
-| UX-Grundlage A–F | A–C gemergt (#13–#15), D–F als PRs | `11-ux-review.md` |
+| UX-Grundlage A–F | fertig, gemergt (#13–#18) | `11-ux-review.md` |
 | Daten-Pipeline | **Platzhalter**; `update-data.yml` läuft, holt aber noch nichts | `pipeline/fetch.py` |
 | Grafiken, Inhaltsseiten, Quellenseiten | **fehlen** | M1–M4 |
 | PWA/Offline, Playwright | **fehlen** | WP-022/023 |
 | Impressum, Datenschutz | **fehlen** | WP-041, T-05 |
 | Monitoring nach dem Launch | **fehlt** (nur Daten-Heartbeat und Fehler-Issues) | Kap. 3 |
 
-Hinweis: In `10-backlog.yaml` stehen WP-004 bis WP-009 noch auf `offen`, sind aber mit PR #9–#12 erledigt. Das korrigiert `L-01`.
+Hinweis: `10-backlog.yaml` ist mit `L-01` nachgeführt (WP-004 bis WP-009 erledigt, WP-019 teilweise, Liste `launch_pakete` für L-01 bis L-06).
 
 ## 2. Launch-Gate: Definition von «production ready»
 
