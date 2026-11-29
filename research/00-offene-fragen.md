@@ -3,7 +3,7 @@ projekt: antischwurb
 rolle: P0 (Projektleiter:in)
 dokument: research/00-offene-fragen.md
 stand: 2026-11-28
-status: Alle Fragen F-01–F-31 entschieden (bis E-038, dazu E-039) – 0 offen
+status: F-01–F-36 entschieden (bis E-041); F-37 und F-38 aus der Plan-Prüfung offen (2026-11-29)
 ---
 
 # Offene Fragen an den Projektinhaber
@@ -75,3 +75,12 @@ Alle drei am `2026-11-29` entschieden (`E-041`): keine eigene Domain, Meldungen 
 | **F-34** | Eigene Domain vor dem Launch verbinden? | Ja, falls gewünscht, dann vor dem Bekanntmachen (geteilte Links bleiben gültig) | `E-016`, `L-06` |
 | **F-35** | Wohin gehen Betriebsmeldungen (Ausfall, veraltete Daten)? | GitHub-Issues mit Label `betrieb`, keine weiteren Dienste | `E-022`, `L-04` |
 | **F-36** | Wer prüft als Fachperson Impressum (Postfach, § 18 MStV / § 5 DDG) und ggf. Art. 27 DSGVO? | vor `T-05` klären | `E-029`, `07-recht.md` Kap. 6 |
+
+## Fragen aus der Plan-Prüfung (`13-plan-pruefung.md`, 2026-11-29)
+
+Beide offen. Sie ändern den MVP nicht, nur die Planung danach.
+
+| ID | Frage | Vorschlag | Bezug |
+| :--- | :--- | :--- | :--- |
+| **F-37** | Fünf geprüfte P3-Datensätze zu MVP-Behauptungen sind in P8 ohne Begründung weggefallen (`noaa-uscrn-monthly`, `noaa-gml-ghg-global`, `lr04-benthic-stack`, `uah-msu-v6-1-tlt`, `piomas-sea-ice-volume`). A) Phase-2-Epic nach P9, B) jetzt als Quellenseiten ohne Grafik, C) streichen? | **A**, zuerst die zwei frei lizenzierten (`noaa-uscrn-monthly`, `noaa-gml-ghg-global`) | `13-plan-pruefung.md` Kap. 4.2, `03-datenquellen.yaml` |
+| **F-38** | Vier der 15 häufigsten Behauptungen (Rang 6 Konsens, 12 Klimamodelle, 14 CO₂ als Pflanzennahrung, 15 Extremwetter) und `vulkane-mehr-co2` haben kein Phase-2-Epic. A) neues Epic E2-10 direkt nach E2-01, B) in E2-07, C) später? | **A** | `13-plan-pruefung.md` Kap. 4.2 und 9, `02-behauptungen.md` |
