@@ -8,7 +8,8 @@
 - **Was fehlt:** 37 offene Arbeitspakete aus dem Backlog (M1–M4) und 6 neue Pakete für Betrieb, Sicherheit und Barrierefreiheit (`L-01` bis `L-06`, Kap. 3).
 - **Reihenfolge:** Daten → Grafiken → erste drei Seiten → Offline/Tests → restliche Inhalte → Recht → Betrieb → Abnahme → Launch → P9 Red Team. Fetcher und Recht laufen parallel.
 - **Launch ist erlaubt, wenn** das Launch-Gate in Kap. 2 vollständig grün ist. P9 (Red Team) folgt nach dem Launch (`E-038`).
-- **Grössenordnung:** etwa 45–50 Agent-Sitzungen plus 6 kurze Schritte von dir (`T-03` bis `T-06`, Domain, Fachperson). Das ist eine Schätzung aus der Paketzahl, nicht gemessen.
+- **Grössenordnung:** etwa 45–50 Agent-Sitzungen plus 5 kurze Schritte von dir (`T-03` bis `T-06`, Fachperson). Das ist eine Schätzung aus der Paketzahl, nicht gemessen.
+- **Entschieden (`E-041`):** keine eigene Domain, Betriebsmeldungen als GitHub-Issues, Fachperson organisiert Tim privat.
 
 ## 1. Stand heute
 
@@ -41,9 +42,9 @@ Alle Punkte müssen erfüllt sein. Der Abnahmelauf `WP-043` prüft sie und hält
 | G7 | Barrierefreiheit | Lighthouse Accessibility ≥ 95; **axe-core 0 Verstösse** auf allen Seitentypen; Tastatur-Durchgang; reduzierte Bewegung ohne Animation; ohne JS vollständig lesbar | Playwright + axe (`L-02`), WP-023 |
 | G8 | Offline/PWA | installierbar, offline lesbar, Update-Banner funktioniert, Druckansicht vollständig | WP-022/023 |
 | G9 | Sicherheit | CSP ohne `unsafe-inline`, alle Header aus `_headers` auf der Live-Adresse; 0 Fremd-Hosts; keine Geheimnisse im Repo; Abhängigkeiten ohne bekannte kritische Lücke | Header-Test gegen Live (`L-04`), Build-Report, Dependabot (`L-05`) |
-| G10 | Recht | Impressum ohne Platzhalter; Datenschutzerklärung live; `[FACHPERSON]`-Punkte (Postfach nach § 18 MStV / § 5 DDG, ggf. Art. 27 DSGVO) geklärt oder bewusst akzeptiert | `T-05`, Eintrag in `00-entscheidungen.md` |
-| G11 | Betrieb | Verfügbarkeits- und Aktualitäts-Check läuft und meldet Fehler als Issue; Rollback-Anleitung getestet | `L-04`, `L-06` |
-| G12 | Adresse | Entscheid zur Domain getroffen (Kap. 5); falls eigene Domain: HTTPS, Weiterleitung von `workers.dev`, `site` in `astro.config.mjs` und canonical angepasst | `L-06` |
+| G10 | Recht | Impressum ohne Platzhalter; Datenschutzerklärung live; `[FACHPERSON]`-Punkte (Postfach nach § 18 MStV / § 5 DDG, ggf. Art. 27 DSGVO) durch die von Tim organisierte Fachperson geklärt | `T-05`, Nachtrag zu `E-041` |
+| G11 | Betrieb | Verfügbarkeits- und Aktualitäts-Check läuft und meldet Fehler als Issue mit Label `betrieb` (`E-041`); Rollback-Anleitung getestet | `L-04`, `L-06` |
+| G12 | Adresse | Launch unter `antischwurb.seti100m.workers.dev` (`E-041`); `site` in `astro.config.mjs` und canonical zeigen darauf | Build, `L-04` |
 
 ## 3. Reihenfolge
 
@@ -73,7 +74,7 @@ Phase 1 Daten ──► Phase 2 Grafiken ──► Phase 3 Erste Seiten ──�
 | `L-03` | Lighthouse in CI | [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) gegen den lokalen Build mit Schwellen aus G6/G7 | PR wird rot, wenn ein Wert unter die Schwelle fällt | S |
 | `L-04` | Live-Check | geplanter GitHub-Actions-Lauf (täglich): Startseite und 3 Stichproben antworten mit 200, Header aus `_headers` vorhanden, `data/status.json` nicht älter als 35 Tage; sonst Issue `betrieb` | Testlauf mit absichtlich falscher URL erzeugt ein Issue | S |
 | `L-05` | Abhängigkeiten automatisch | `.github/dependabot.yml` für npm, pip und GitHub Actions, monatlich, gruppiert (`B-07`) ([Dependabot-Optionen](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file)) | erster Dependabot-PR läuft durch CI | S |
-| `L-06` | Adresse und Rollback | Nach Entscheid Kap. 5: eigene Domain als Custom Domain verbinden (braucht eine aktive Cloudflare-Zone, [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)), `site` und canonical anpassen; Rollback-Anleitung in `setup/` ([Rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/): Dashboard › Worker › Deployments › Rollback, oder `wrangler rollback`) | Rollback einmal auf einer Preview geübt; Domain liefert dieselben Header wie `workers.dev` | S |
+| `L-06` | Rollback | Rollback-Anleitung in `setup/` ([Rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/): Dashboard › Worker › Deployments › Rollback, oder `wrangler rollback`). Keine eigene Domain (`E-041`); falls später gewünscht, braucht sie eine aktive Cloudflare-Zone ([Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)) | Rollback einmal geübt und in der Anleitung mit Datum vermerkt | S |
 
 Kein Tracking, kein externer Monitoring-Dienst: `L-04` läuft in GitHub Actions und meldet über Issues. Das passt zu `E-022` (keine Analytics, kein Cookie-Banner).
 
@@ -83,16 +84,16 @@ Kein Tracking, kein externer Monitoring-Dienst: `L-04` läuft in GitHub Actions 
 | :--- | :--- | :--- |
 | `T-03` GCB-Dateien bei ICOS herunterladen | Phase 1 (jetzt möglich, Ende November) | 10 min |
 | `T-04` Mails an GLAMOS und BLV verschicken | sobald WP-042 fertig | 10 min |
-| `T-05` Impressum finalisieren, Fachperson zu Postfach/§ 18 MStV fragen | Phase 6 | 15 min + Fachperson |
-| Domain-Entscheid (Kap. 5) | vor Phase 7 | 5 min |
+| Fachperson (privat organisiert, `E-041`) zu Postfach/§ 18 MStV und Art. 27 DSGVO fragen | bis Phase 6 | – |
+| `T-05` Impressum finalisieren | Phase 6 | 15 min |
 | PRs prüfen und mergen | laufend | – |
 | `T-06` Launch freigeben | nach WP-043 | – |
 
-## 5. Entscheide, die noch offen sind
+## 5. Entscheide (29.11.2026, `E-041`)
 
-1. **Eigene Domain vor dem Launch?** Empfehlung: ja, wenn du eine willst. Links, die nach dem Bekanntmachen geteilt werden, zeigen sonst auf `workers.dev`. Ein späterer Wechsel geht (`E-016`), braucht dann aber eine Weiterleitung. Kosten: Jahresgebühr der Domain; die Zone selbst ist im Free Plan.
-2. **Fachperson für das Impressum** (`07-recht.md` Kap. 6): Wer prüft, ob die Postfach-Adresse für Lesende in Deutschland genügt? Ohne Klärung bleibt ein Abmahnrisiko in DE (`10-plan.md` Kap. 8).
-3. **Wohin gehen Betriebsmeldungen?** Vorschlag: GitHub-Issues mit Label `betrieb`, Benachrichtigung über deine GitHub-Mail. Keine weiteren Dienste.
+1. **Keine eigene Domain** zum Launch; die Adresse bleibt `antischwurb.seti100m.workers.dev`. Ein späterer Wechsel ist möglich (`E-016`), braucht dann eine Weiterleitung.
+2. **Betriebsmeldungen** als GitHub-Issues mit Label `betrieb`, Benachrichtigung über GitHub. Keine weiteren Dienste.
+3. **Fachperson** für das Impressum organisiert Tim privat. Ihr Ergebnis wird vor `T-05` als Nachtrag zu `E-041` festgehalten.
 
 ## 6. Grösste Risiken bis zum Launch
 

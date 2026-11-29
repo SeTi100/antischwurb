@@ -68,6 +68,8 @@ Beide am `2026-11-29` entschieden (`E-040`): F-32 = 400 ms, F-33 = nur Paket A.
 
 ## Fragen aus dem Launch-Plan (`12-launch-plan.md`, 2026-11-29)
 
+Alle drei am `2026-11-29` entschieden (`E-041`): keine eigene Domain, Meldungen als GitHub-Issues, Fachperson organisiert der Projektinhaber privat.
+
 | ID | Frage | Vorschlag | Bezug |
 | :--- | :--- | :--- | :--- |
 | **F-34** | Eigene Domain vor dem Launch verbinden? | Ja, falls gewünscht, dann vor dem Bekanntmachen (geteilte Links bleiben gültig) | `E-016`, `L-06` |
