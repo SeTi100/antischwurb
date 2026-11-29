@@ -1,0 +1,72 @@
+/* Übersichten und Behauptungsseiten (UX-Paket F). Bewegung nur über Tokens. */
+
+/* F1 Karten: ganze Fläche klickbar über einen einzigen Link (Fitts, ein Link für Screenreader) */
+.karten { display: grid; gap: var(--abstand-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); padding: 0; list-style: none; }
+.karte {
+  position: relative;
+  padding: var(--abstand-4);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--hintergrund);
+  transition: transform var(--dauer-kurz) var(--easing-wechsel), box-shadow var(--dauer-kurz) var(--easing-wechsel), border-color var(--dauer-kurz) var(--easing-wechsel);
+}
+.karte h3 { margin: 0 0 var(--abstand-2); font-size: var(--schrift-basis); }
+.karte p { margin: 0; color: var(--text-leise); font-size: var(--schrift-klein); }
+.karte a { color: var(--text); text-decoration: none; }
+.karte a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.karte:hover { transform: translateY(-2px); box-shadow: var(--schatten-1); border-color: var(--text-leise); }
+.karte:hover a { color: var(--akzent); }
+.karte:active { transform: translateY(0) scale(0.99); }
+.karte:has(a:focus-visible) { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.karte a:focus-visible { outline: none; }
+.karte-meta { margin-top: var(--abstand-2) !important; font-variant-numeric: tabular-nums; }
+
+/* F2 Filter: Suchfeld und Bereichs-Chips (≥ 44 px) */
+.filter-suche {
+  width: 100%;
+  min-height: var(--ziel-min);
+  padding: 0 var(--abstand-3);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--hintergrund);
+  color: var(--text);
+  font: inherit;
+}
+.filter-suche:focus-visible { outline: 2px solid var(--fokus); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--abstand-2); margin: var(--abstand-3) 0; padding: 0; border: 0; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ziel-min);
+  padding: 0 var(--abstand-3);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  font-size: var(--schrift-klein);
+  transition: background-color var(--dauer-sofort) var(--easing-wechsel), border-color var(--dauer-sofort) var(--easing-wechsel);
+}
+.chip:hover span { border-color: var(--text-leise); }
+.chip input:checked + span { background: var(--text); color: var(--hintergrund); border-color: var(--text); font-weight: 600; }
+.chip input:focus-visible + span { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.filter-ansage { color: var(--text-leise); font-size: var(--schrift-klein); font-variant-numeric: tabular-nums; }
+
+/* F4 Behauptungsseite: 11 Abschnitte in drei ruhigen Bändern (Miller, Staging); Reihenfolge bleibt */
+.band { padding-block: var(--abstand-4); }
+.band + .band { border-top: 1px solid var(--linie); }
+.band-titel { margin: 0 0 var(--abstand-2); font-size: var(--schrift-klein); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-leise); }
+
+/* F5 Behauptung ruhig und neutral (kein Rot, kein Durchstreichen); «Was daran stimmt» mit Akzent */
+.behauptung-kasten {
+  margin: var(--abstand-4) 0;
+  padding: var(--abstand-3) var(--abstand-4);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--text);
+}
+.behauptung-kasten .band-titel { margin-bottom: var(--abstand-1); }
+.behauptung-kasten blockquote { margin: 0; font-size: var(--schrift-h3); line-height: 1.4; }
+.behauptung-kasten blockquote::before { content: "«"; }
+.behauptung-kasten blockquote::after { content: "»"; }
+.was-stimmt { padding-left: var(--abstand-4); border-left: 3px solid var(--akzent); }
+.was-stimmt > :first-child, .band > .band-titel + * > :first-child { margin-top: 0; }

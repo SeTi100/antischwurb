@@ -360,6 +360,7 @@ arbeitspakete:
       - "Reihenfolge der Abschnitte exakt 1–11 (DOM-Test)."
       - "Abschnitt «Was daran stimmt» steht vor «Wo der Fehlschluss liegt»."
       - "Seite ohne Grafik-JS ≤ 50 KB."
+      - "UX-Paket F4/F5: Abschnitte 1–11 optisch in drei .band-Bändern (Kern 1–4, Einordnung 5–8, Vertiefung 9–11), Reihenfolge unverändert; MythBox = .behauptung-kasten (neutral, «…»), «Was daran stimmt» = .was-stimmt; BaseLayout mit zitate."
     abhaengig_von: [WP-006, WP-007]
     entscheidungen: [E-025, E-026, E-027]
     status: offen
@@ -690,7 +691,7 @@ arbeitspakete:
     ziel: /themen/, 10 Bereichsseiten, /behauptungen/ (mit Filter), Haupt- und Fussnavigation, Breadcrumb.
     eingaben: [research/08-architektur.md Kap. 1.1–1.4]
     ergebnis: Alle Übersichtsseiten nach 08.
-    abnahme: ["10 Bereichsseiten mit Hauptgrafik, primären und sekundären Behauptungen.", "Linkcheck intern: 0 tote Links."]
+    abnahme: ["10 Bereichsseiten mit Hauptgrafik, primären und sekundären Behauptungen.", "Linkcheck intern: 0 tote Links.", "UX-Paket F1–F3: Kacheln und Listen als .karte (ganze Fläche klickbar, ein Link); /behauptungen/ mit src/scripts/filter.ts (Suche tolerant: CO2 = CO₂, ae = ä; Bereichs-Chips ≥ 44 px; Trefferzahl per aria-live); ohne JS ganze Liste sichtbar."]
     abhaengig_von: [WP-036, WP-037, WP-038]
     entscheidungen: [E-006, E-007]
     status: offen
