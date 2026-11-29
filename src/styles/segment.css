@@ -1,0 +1,58 @@
+/* Segment-Schalter (UX-Pakete D/E): Radio-Knöpfe als Leiste, jede Option ≥ 44 px (Fitts). */
+.segment { margin: var(--abstand-4) 0; padding: 0; border: 0; min-width: 0; }
+.segment-legende { padding: 0; margin-bottom: var(--abstand-2); font-size: var(--schrift-klein); color: var(--text-leise); }
+.segment-gruppe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-1) var(--abstand-3); margin-bottom: var(--abstand-2); }
+.segment-gruppentitel { font-size: var(--schrift-klein); color: var(--text-leise); min-width: 6.5rem; }
+.segment-leiste {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--linie);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--flaeche);
+}
+.segment-option {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ziel-min);
+  padding: 0 var(--abstand-3);
+  border-radius: var(--radius);
+  font-size: var(--schrift-klein);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--dauer-sofort) var(--easing-wechsel), transform var(--dauer-sofort) var(--easing-wechsel);
+}
+.segment-option:active { transform: scale(0.98); }
+.segment-option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segment-option:hover { color: var(--akzent); }
+/* Gewählt: nicht nur Farbe, auch Fläche, Rand und Schriftgewicht (WCAG 1.4.1) */
+.segment-option:has(input:checked) {
+  font-weight: 600;
+  color: var(--text);
+  background: var(--hintergrund);
+  box-shadow: 0 0 0 1px var(--text-leise), var(--schatten-1);
+}
+.segment-option:has(input:focus-visible) { outline: 2px solid var(--fokus); outline-offset: 2px; }
+
+/* Mit Skript: eine Markierung gleitet zur gewählten Option (Follow Through, Slow in/out) */
+.segment-markierung { display: none; }
+.segment--gleitend .segment-leiste[data-aktiv] .segment-markierung {
+  display: block;
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  width: var(--b);
+  height: var(--h);
+  transform: translate(var(--x), var(--y));
+  border-radius: var(--radius);
+  background: var(--hintergrund);
+  box-shadow: 0 0 0 1px var(--text-leise), var(--schatten-1);
+  transition: transform var(--dauer-mittel) var(--easing-wechsel), width var(--dauer-mittel) var(--easing-wechsel);
+}
+.segment--gleitend .segment-option:has(input:checked) { background: transparent; box-shadow: none; }
+@media print { .segment-markierung { display: none !important; } }

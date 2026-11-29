@@ -1,0 +1,61 @@
+---
+/**
+ * Segment-Schalter für Grafik-Presets (D5) und Länderwahl (DachSwitcher, E1), UX-Pakete D/E.
+ *
+ * Baut auf echten Radio-Knöpfen auf: Pfeiltasten, Formular-Semantik und Bedienung ohne
+ * JavaScript sind damit schon da (Jakob, Postel). Das Skript ergänzt nur die gleitende
+ * Markierung (Follow Through) und die Ansage für Screenreader (aria-live).
+ *
+ * Ereignis: natives «change» auf dem <fieldset>, event.target.value ist der gewählte Wert.
+ */
+import "../styles/segment.css";
+
+export interface SegmentOption {
+  wert: string;
+  titel: string;
+  /** optional: Text für die Ansage, z. B. «Schweiz, MeteoSchweiz, Bezug 1864–1900» */
+  ansage?: string;
+}
+export interface SegmentGruppe {
+  /** sichtbare Gruppenüberschrift; leer = keine Überschrift (Hick: Gruppen nur, wenn > 4 Optionen) */
+  titel?: string;
+  optionen: SegmentOption[];
+}
+
+interface Props {
+  name: string;
+  /** Beschriftung des ganzen Schalters (sichtbar als legend) */
+  beschriftung: string;
+  gruppen: SegmentGruppe[];
+  gewaehlt?: string;
+  /** Beschriftung nur für Screenreader */
+  beschriftungVerstecken?: boolean;
+}
+
+const { name, beschriftung, gruppen, beschriftungVerstecken = false } = Astro.props;
+const alle = gruppen.flatMap((g) => g.optionen);
+const gewaehlt = Astro.props.gewaehlt ?? alle[0]?.wert;
+const id = `segment-${name}`;
+---
+<fieldset class="segment" id={id} data-segment>
+  <legend class={beschriftungVerstecken ? "nur-sr" : "segment-legende"}>{beschriftung}</legend>
+  {gruppen.map((g) => (
+    <div class="segment-gruppe" role={g.titel ? "group" : undefined} aria-label={g.titel}>
+      {g.titel && <span class="segment-gruppentitel" aria-hidden="true">{g.titel}</span>}
+      <div class="segment-leiste">
+        {g.optionen.map((o) => (
+          <label class="segment-option">
+            <input type="radio" name={name} value={o.wert} checked={o.wert === gewaehlt} data-ansage={o.ansage ?? o.titel} />
+            <span>{o.titel}</span>
+          </label>
+        ))}
+        <span class="segment-markierung" aria-hidden="true"></span>
+      </div>
+    </div>
+  ))}
+  <p class="nur-sr" aria-live="polite" data-segment-ansage></p>
+</fieldset>
+<script>
+  import { verbindeSegmente } from "../scripts/segment.ts";
+  verbindeSegmente(document);
+</script>

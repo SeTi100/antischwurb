@@ -94,14 +94,14 @@ Die Grundidee (echter Link, Vorschau, Zwei-Stufen-Tap, Tastatur sofort) ist gut.
 
 | # | Befund | Vorschlag | Gesetz/Prinzip |
 | :--- | :--- | :--- | :--- |
-| D1 | ECharts animiert den ersten Aufbau standardmässig **1000 ms** (`animationDuration`, `cubicOut`), Updates 300 ms ([ECharts-Doku](https://apache.googlesource.com/echarts-doc/+/refs/tags/4.8.0/en/option/partial/animation.md)) | Aufbau 400 ms; Preset-Wechsel `animationDurationUpdate: 300`, `animationEasingUpdate: 'cubicInOut'` | Doherty, Snappy |
+| D1 | ECharts animiert den ersten Aufbau standardmässig **1000 ms**, Updates 500 ms, beides `cubicInOut` (gepinnte Version 6.1.0: `node_modules/echarts/lib/model/globalDefault.js`; ältere [ECharts-Doku](https://apache.googlesource.com/echarts-doc/+/refs/tags/4.8.0/en/option/partial/animation.md) nannte 1000/300 ms) | Aufbau 400 ms; Preset-Wechsel `animationDurationUpdate: 300`, `animationEasingUpdate: 'cubicInOut'` | Doherty, Snappy |
 | D2 | ECharts liest `prefers-reduced-motion` nicht selbst aus | In ChartIsland: `matchMedia('(prefers-reduced-motion: reduce)')` → `animation: false`; auf Änderung reagieren. Als Unit-Test auf die erzeugte Option (wie die Antarktis-Achsen-Prüfung in WP-016) | WCAG 2.3.3 |
 | D3 | Lazy-Laden bei Sichtbarkeit ist geplant | Die build-zeitige SVG-Vorschau sofort zeigen und nach dem Laden in 150 ms zur Canvas-Grafik überblenden; gleiche `aspect-ratio`, damit nichts springt (CLS 0, schon Abnahme in WP-015) | Doherty |
 | D4 | Bis 4 Serien plus Bänder pro Grafik | `emphasis: { focus: 'series' }`: beim Überfahren werden die anderen Serien abgeblendet; die Legende hebt mit hervor | Staging, Secondary Action |
 | D5 | Leitgrafik hat **6 Presets** (08 Kap. 4.1) | Als Segment-Schalter in zwei Gruppen: «Gesamtbild» (800k gestreckt, 800k linear) und «Ausschnitte» (Ende der Eiszeit, 12 000, 2 000, ab 1850); Standard vorgewählt. Jeder Knopf ≥ 44 px, Tastatur wie DachSwitcher | Hick, Fitts |
 | D6 | Wechsel 800k gestreckt ↔ linear ist der «Ehrlichkeitscheck» | Hier darf die Bewegung erklären: Achse und Kurven in 300 ms von einer Pose zur anderen interpolieren, damit sichtbar wird, wie die Streckung wirkt. Nur hier etwas Betonung, sonst nüchtern | Pose to Pose, Exaggeration mit Mass |
 | D7 | Zoom-Schieber auf dem Handy | `dataZoom`-Griffe gross genug zum Greifen (≥ 24 px Griff, 44 px Greifzone) | Fitts |
-| D8 | Tooltip-Reaktion | Tooltip ohne Verzögerung folgen lassen (`tooltip.transitionDuration` klein halten; Standardwert in der gepinnten Version 6.1.0 prüfen – [UNGEPRÜFT]) | Snappy |
+| D8 | Tooltip-Reaktion | Tooltip ohne Verzögerung folgen lassen: `tooltip.transitionDuration: 0` (Standard in 6.1.0 ist 0,4 s, geprüft in `node_modules/echarts/lib/component/tooltip/TooltipModel.js`) | Snappy |
 
 ### Paket E – Kleine Bedienelemente (WP-020, WP-022, WP-035) · Aufwand S
 
