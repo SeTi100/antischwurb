@@ -1,0 +1,25 @@
+---
+/**
+ * Vorschau-Kärtchen für Belege im Text (WP-019, UX-Paket C, E-040).
+ * Ein einziges Kärtchen pro Seite; das Skript füllt es aus den data-*-Attributen der Links
+ * (src/plugins/remark-citations.ts). Ohne JavaScript bleibt es verborgen.
+ */
+import "../styles/zitat.css";
+---
+<div id="zitat-vorschau" class="zitat-vorschau" role="tooltip">
+  <p class="zv-kopf">
+    <strong data-feld="titel"></strong>
+    <span class="zv-art" data-feld="art"></span>
+  </p>
+  <p class="zv-institution" data-feld="institution"></p>
+  <p class="zv-kernaussage" data-feld="kernaussage"></p>
+  <p class="zv-abschnitt" data-feld="abschnitt"></p>
+  <p class="zv-hinweis">Klicken öffnet Beleg und Aktualitäts-Check.</p>
+  <div class="zv-aktionen">
+    <a class="knopf zv-knopf" data-feld="knopf" href="/quellen/">Quelle &amp; Beleg öffnen →</a>
+    <button type="button" class="zv-schliessen" data-feld="schliessen" aria-label="Vorschau schliessen">×</button>
+  </div>
+</div>
+<script>
+  import "../scripts/zitat-vorschau.ts";
+</script>
