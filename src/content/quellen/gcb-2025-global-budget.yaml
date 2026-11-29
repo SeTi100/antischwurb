@@ -22,11 +22,11 @@ einfache_erklaerung: Das Kohlenstoffbudget bilanziert jedes Jahr, wie viel CO₂
   wie viel davon Ozeane und Pflanzen wieder aufnehmen.
 rohdaten_basis:
 - Energiestatistiken
-- Atmosphärische CO₂-Messungen
-- Ozean-CO₂-Produkte
-- Biosphären-Modelle
-unabhaengigkeit_hinweis: Synthese aus Energiestatistiken (CDIAC/UN/BP/EI), atmosphärischen CO2-Messungen
-  (NOAA/Scripps), Ozean-CO2-Produkten (SOCAT) und Biosphären-Modellen.
+- CO₂-Messungen in der Luft
+- CO₂-Messungen im Meer
+- Modelle der Pflanzenwelt
+unabhaengigkeit_hinweis: Die Bilanz verbindet vier Arten von Daten. Energiestatistiken zeigen den Ausstoss,
+  Messungen in Luft und Meer zeigen, wo das CO₂ bleibt, Modelle schätzen die Aufnahme durch Pflanzen.
 update_intervall: jährlich (jeweils im November, COP-Release)
 update_intervall_tage: 365
 karenz_tage: 60

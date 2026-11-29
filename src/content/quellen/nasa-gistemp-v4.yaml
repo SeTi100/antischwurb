@@ -21,11 +21,10 @@ baseline: 1951-1980
 einfache_erklaerung: Die NASA berechnet aus Stations- und Meeresdaten ein eigenes globales Temperaturmittel
   seit 1880 mit einer eigenen Methode, um Lücken zu füllen.
 rohdaten_basis:
-- GHCN v4 (Land)
-- ERSST v5 / ICOADS (Meer)
-unabhaengigkeit_hinweis: Eigene 1200-km-Räumlichkeits-Interpolation (Hansen/Lebedeff) auf Basis von GHCN
-  v4 (Land) und ERSST v5 (Ozean). Teilt Rohdatenbasis GHCN/ICOADS mit HadCRUT5, NOAA GlobalTemp und Berkeley
-  Earth.
+- Landstationen (GHCN v4)
+- Schiffe und Bojen (ERSST v5 aus der Sammlung ICOADS)
+unabhaengigkeit_hinweis: Die NASA füllt Lücken mit einem eigenen Verfahren über bis zu 1 200 km. Die Rohdaten
+  teilt sie mit HadCRUT5, NOAA und Berkeley Earth.
 update_intervall: monatlich
 update_intervall_tage: 31
 karenz_tage: 20

@@ -22,10 +22,9 @@ einfache_erklaerung: Satelliten messen seit 1978 die Mikrowellenstrahlung der Lu
   die Temperatur der unteren Lufthülle (Troposphäre) und der höheren Schicht (Stratosphäre) – ganz ohne
   Thermometer am Boden.
 rohdaten_basis:
-- Satelliten-Mikrowellenradiometer MSU/AMSU
-unabhaengigkeit_hinweis: VOLLSTÄNDIG UNABHÄNGIGES MESSSYSTEM gegenüber Bodenstationen (Satelliten-Mikrowellenradiometer
-  MSU/AMSU statt Thermometer). Beweist gleichzeitig Erwärmung der Troposphäre UND Abkühlung der Stratosphäre
-  (Treibhausgas-Fingerabdruck vs. Sonne).
+- Mikrowellen-Messgeräte auf Satelliten (MSU, AMSU)
+unabhaengigkeit_hinweis: Ein ganz eigenes Messsystem, ohne Thermometer am Boden. Es zeigt, dass sich die untere
+  Luftschicht erwärmt und die obere abkühlt. Dieses Muster passt zu Treibhausgasen, nicht zur Sonne.
 update_intervall: unregelmässig (v5.0 Stand E202507, Last-Modified 2025-08-05)
 update_intervall_tage: 365
 karenz_tage: 90

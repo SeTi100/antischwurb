@@ -85,7 +85,8 @@ def test_wortzahlen_stimmen_mit_kap_8_2_ueberein() -> None:
             + p8_woerter(h2["Häufige Nachfragen"][0])
             + p8_woerter(fm["fakten_fazit"])
         )
-        assert abs(summe - erwartet[fm["id"]]) <= 2, f"{fm['id']}: {summe} vs {erwartet[fm['id']]}"
+        # Nach dem Import werden Texte direkt in src/content/ korrigiert (A-P10-05, WP-047): ± 5 % wie WP-048.
+        assert abs(summe - erwartet[fm["id"]]) <= 0.05 * erwartet[fm["id"]], f"{fm['id']}: {summe} vs {erwartet[fm['id']]}"
 
 
 def test_textlint_ohne_fehler_auf_allen_19_behauptungen() -> None:

@@ -21,9 +21,10 @@ baseline: Mittelwert der letzten 1000 Jahre (Antarktis-Anomalie)
 einfache_erklaerung: Das Verhältnis schwerer und leichter Wassermoleküle im Eis verrät, wie kalt es beim
   Schneefall über der Antarktis war. Die Kurve zeigt die örtliche Temperatur, nicht das Weltmittel.
 rohdaten_basis:
-- EPICA-Dome-C-Eis (Deuterium)
-unabhaengigkeit_hinweis: Wasserisotop im Eis selbst (andere Messgrösse und anderes Altersregister als
-  Gasblasen-CO2); zeigt antarktische Polarempfindlichkeit (~2x global).
+- Eis von Dome C in der Antarktis (Anteil an schwerem Wasserstoff)
+unabhaengigkeit_hinweis: Gemessen wird das Eis selbst, nicht die Luftblasen. Die Temperatur hat deshalb eine
+  eigene Messgrösse und eine eigene Zeitskala als das CO₂. Die Antarktis reagiert etwa doppelt so stark wie
+  das Weltmittel.
 update_intervall: statisch
 update_intervall_tage: null
 karenz_tage: null

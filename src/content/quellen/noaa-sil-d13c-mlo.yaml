@@ -22,9 +22,9 @@ baseline: VPDB-CO2 Referenzskala (Permille)
 einfache_erklaerung: Kohlenstoff aus Pflanzen und fossilen Brennstoffen enthält weniger schweres Kohlenstoff-13.
   Sinkt dieser Anteil in der Luft, stammt das zusätzliche CO₂ aus solchen Quellen.
 rohdaten_basis:
-- Flaschenproben Mauna Loa, Isotopen-Massenspektrometrie
-unabhaengigkeit_hinweis: Eigenes Isotopen-Massenspektrometrie-Verfahren (Suess-Effekt); zeigt direkten
-  Rückgang des schweren 13C-Isotops durch fossile (biogene) Kohlenstoffquellen.
+- Luftproben in Flaschen vom Mauna Loa, im Labor auf Kohlenstoff-13 untersucht
+unabhaengigkeit_hinweis: Ein eigenes Messverfahren im Labor. Es zeigt, dass der Anteil an schwerem Kohlenstoff-13
+  sinkt. Das passt zu Kohlenstoff aus Pflanzen und fossilen Brennstoffen.
 update_intervall: historisch eingefroren (Stand 2014-12, Last-Modified 2015-10-26)
 update_intervall_tage: null
 karenz_tage: null

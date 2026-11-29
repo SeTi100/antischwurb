@@ -21,9 +21,9 @@ baseline: Peak 1992/1994 = 100%, vor-Ozonloch 1980 = 0%
 einfache_erklaerung: Der Index zeigt, wie weit die Menge ozonschädlicher Gase schon vom Höchststand der
   1990er-Jahre zurück Richtung 1980 gesunken ist.
 rohdaten_basis:
-- NOAA-HATS-Messdaten
-unabhaengigkeit_hinweis: Basiert auf NOAA-HATS-Gaschromatographie-Daten; quantifiziert eindeutig den bisher
-  erreichten Abbau (~25-50% Rückgang seit dem Höchststand).
+- Messdaten des NOAA-Messnetzes HATS
+unabhaengigkeit_hinweis: Der Index beruht auf den Luftproben der NOAA. Er zeigt, wie viel vom Höchststand der
+  ozonschädlichen Gase schon abgebaut ist.
 update_intervall: jährlich (aktuell Stand bis 2023, Last-Modified 2024-09-30)
 update_intervall_tage: 365
 karenz_tage: 60

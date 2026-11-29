@@ -22,9 +22,9 @@ baseline: n/a (Absolutwerte in Grad C; Norm 1961-1990 ableitbar)
 einfache_erklaerung: Der Deutsche Wetterdienst berechnet aus seinem Stationsnetz ein Jahresmittel für
   ganz Deutschland seit 1881.
 rohdaten_basis:
-- DWD-Stationsnetz
-unabhaengigkeit_hinweis: Nationale Primärmessung DWD; eigenständige Rasterinterpolation auf deutschem
-  Stationsnetz.
+- Stationsnetz des Deutschen Wetterdienstes
+unabhaengigkeit_hinweis: Eigene Messungen des Deutschen Wetterdienstes. Er berechnet daraus selbst ein Raster
+  für ganz Deutschland.
 update_intervall: jährlich / monatlich (Last-Modified 2026-11-02)
 update_intervall_tage: 365
 karenz_tage: 60

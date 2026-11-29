@@ -113,3 +113,21 @@ test("Build läuft: gültige Quellen", () => {
   aufraeumen();
   assert.equal(r.code, 0, r.log.slice(-2000));
 });
+
+// WP-047 (V-05): Belege ausserhalb der Behauptungen werden geprüft und gezählt.
+test("Build zählt die Belege in Grafiken und Seiten (3 DachSwitcher + 2 Startseite)", () => {
+  const r = baue();
+  assert.equal(r.code, 0, r.log.slice(-2000));
+  assert.match(r.log, /weitere 5 in Grafiken, Bereichen, Glossar und Seiten/);
+});
+
+test("Build bricht ab: unbekannte Zitatstelle in einer Grafik (WP-047)", () => {
+  const g = parse(readFileSync("src/content/grafiken/dach-temperatur.yaml", "utf8"));
+  g.id = "zz-test-grafik";
+  g.dach_varianten.CH.text = 'Schweiz: [falsch]{cite="meteoschweiz-ch2025#gibt-es-nicht"}.';
+  lege("grafiken", "grafik", g);
+  const r = baue();
+  aufraeumen();
+  assert.notEqual(r.code, 0);
+  assert.match(r.log, /gibt-es-nicht/);
+});

@@ -21,9 +21,9 @@ baseline: n/a
 einfache_erklaerung: Das Global Carbon Project schätzt jedes Jahr die CO₂-Emissionen aller Länder aus
   Kohle, Öl, Gas und Zement. Die Daten zeigen Werte im Land selbst, über den Konsum und über die Geschichte.
 rohdaten_basis:
-- Nationale Energie-, Zement- und Handelsstatistiken
-unabhaengigkeit_hinweis: Eigenständige Zusammenführung nationaler Energie-, Zement- und Handelsdatenbanken
-  (UNFCCC, IEA, EI, Zementstatistiken).
+- Energie-, Zement- und Handelsstatistiken der Länder
+unabhaengigkeit_hinweis: Das Global Carbon Project trägt die Zahlen selbst zusammen, unter anderem aus den
+  Meldungen an die UNO und aus Energiestatistiken.
 update_intervall: jährlich
 update_intervall_tage: 365
 karenz_tage: 60

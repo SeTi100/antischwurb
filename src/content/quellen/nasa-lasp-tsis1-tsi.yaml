@@ -21,9 +21,9 @@ baseline: n/a (Absolutwerte in W/m^2 ~1361 W/m^2)
 einfache_erklaerung: Ein Messgerät auf der Internationalen Raumstation misst seit 2018 täglich, wie viel
   Sonnenenergie an der Erde ankommt – rund 1 361 Watt pro Quadratmeter.
 rohdaten_basis:
-- TSIS-1/TIM-Radiometer
-unabhaengigkeit_hinweis: Hochgenaues direktes Radiometer auf der ISS (Nachfolger von SORCE/TIM) unabhängig
-  von historischen Proxy-Rekonstruktionen.
+- Strahlungsmessgerät TIM auf der Raumstation ISS
+unabhaengigkeit_hinweis: Ein sehr genaues Messgerät misst die Sonnenstrahlung direkt im All. Es ist unabhängig
+  von Rekonstruktionen aus der Zeit vor den Satelliten.
 update_intervall: täglich / laufend
 update_intervall_tage: 1
 karenz_tage: 10

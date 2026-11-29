@@ -21,9 +21,9 @@ baseline: 1961-1990 (bzw. 1850-1900 / 1951-1980 re-basierbar)
 einfache_erklaerung: Hunderte Naturarchive wie Baumringe, Korallen und Seesedimente ergeben zusammen eine
   Temperaturkurve für die ganze Erde seit dem Jahr 1. Sieben Rechenmethoden liefern ein gemeinsames Band.
 rohdaten_basis:
-- Multi-Proxy-Netz PAGES 2k (Baumringe, Korallen, Sedimente, Eis, Dokumente)
-unabhaengigkeit_hinweis: Multi-Proxy-Netzwerk (Baumringe, Korallen, Seesedimente, Eiskerne, historische
-  Dokumente) mit 7 statistischen Rekonstruktionsmethoden.
+- Naturarchive aus aller Welt (Baumringe, Korallen, Seesedimente, Eisbohrkerne, alte Dokumente)
+unabhaengigkeit_hinweis: Viele verschiedene Naturarchive, ausgewertet mit sieben Rechenmethoden. Die Methoden
+  ergeben zusammen ein Band statt einer einzelnen Linie.
 update_intervall: statisch
 update_intervall_tage: null
 karenz_tage: null

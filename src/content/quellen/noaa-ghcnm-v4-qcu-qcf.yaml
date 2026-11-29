@@ -21,9 +21,9 @@ baseline: n/a (Absolutwerte in 0.01 Grad C)
 einfache_erklaerung: 'Diese Datenbank enthält die Monatswerte zehntausender Wetterstationen zweimal: einmal
   unbearbeitet (Rohdaten) und einmal mit korrigierten Messbrüchen. So lässt sich jede Korrektur nachprüfen.'
 rohdaten_basis:
-- GHCN-Stationen (Land)
-unabhaengigkeit_hinweis: Direkte Primär-Stationsdatenbasis für GISTEMP/NOAA GlobalTemp; erlaubt direkten
-  Vergleich von unbereinigten Rohdaten (qcu) gegen homogenisierte Daten (qcf) zur Prüfung von Manipulationsvorwürfen.
+- Wetterstationen an Land (GHCN)
+unabhaengigkeit_hinweis: Die Stationsdaten, auf denen NASA und NOAA aufbauen. Die Daten liegen roh und korrigiert
+  vor. So lässt sich jede Korrektur nachprüfen, auch beim Vorwurf, Daten seien manipuliert.
 update_intervall: täglich / monatlich
 update_intervall_tage: 1
 karenz_tage: 10

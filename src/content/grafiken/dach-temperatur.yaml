@@ -4,7 +4,6 @@ untertitel: Jahresmittel, °C gegenüber dem frühesten verfügbaren Teil von 18
 seiten:
 - dach-erwaermt-sich-kaum
 - regional-dach-klima-gletscher
-- klima-es-wird-kaelter-wetter
 datenarten:
 - messung
 dach_umschalter: true
@@ -23,6 +22,7 @@ dach_varianten:
       pipeline: 'Mittel der NBCN-Stationen mit Reihe ab 1864 [UNGEPRÜFT: Stationsauswahl P10]'
     baseline: 1864–1900
     textzahl: meteoschweiz-ch2025#ueber-2-grad
+    text: 'Schweiz: [über 2,0 °C wärmer als vorindustriell]{cite="meteoschweiz-ch2025#ueber-2-grad"}.'
   DE:
     datensaetze:
     - id: dwd-regional-averages-de
@@ -35,6 +35,7 @@ dach_varianten:
       zweischichtig: Einzeljahre opacity 0.35 + 30-Jahres-Mittel
     baseline: 1881–1900
     textzahl: uba-lufttemperatur-2026#10-waermste-jahre
+    text: 'Deutschland: [alle zehn wärmsten Jahre seit 1881 im 21. Jahrhundert]{cite="uba-lufttemperatur-2026#10-waermste-jahre"}.'
   AT:
     datensaetze:
     - id: geosphere-histalp-at
@@ -56,6 +57,7 @@ dach_varianten:
         ausblenden'
     baseline: 1850–1900
     textzahl: geosphere-klimabilanz-2026#messreihe-1767
+    text: 'Österreich: [Messreihe seit 1767 mit neuen Rekorden]{cite="geosphere-klimabilanz-2026#messreihe-1767"}.'
 datensaetze:
 - id: hadcrut-5-2-0-0
   label: Global (HadCRUT5) zum Vergleich

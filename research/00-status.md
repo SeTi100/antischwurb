@@ -86,3 +86,18 @@ phase: P10 vorgezogen geliefert (E-035) – wartet auf P0-Abnahme – danach MVP
 ### Nächster Schritt (aufgrund `E-032`: MVP-Seite läuft vor `P9`)
 1. **Jetzt:** Projektinhaber beantwortet **`F-28` (`HOCH`)** sowie **`F-26` & `F-27` (`MITTEL`)** in `research/00-offene-fragen.md`.
 2. **Danach sofort:** Je nach `F-28` Erstellung von `antischwurb-research-prompts_V6.md` mit Freigabe für **`P10` (vorgezogener Umsetzungsplan vor Bau/`P9`)** oder direkter Übergang zum MVP-Bau im Repo `SeTi100/antischwurb` (und erst **danach** `P9` auf Basis der laufenden Seite).
+
+---
+
+## 5. Abweichungen der Inhalte von `08-seiten.yaml` (A-P10-05)
+
+`08-seiten.yaml` bleibt Planungsstand. Korrekturen stehen nur in `src/content/`. Ein neuer Lauf von `tools/import_p8.py` würde sie überschreiben.
+
+| Paket | Datei(en) in `src/content/` | Abweichung | Grund |
+| :--- | :--- | :--- | :--- |
+| WP-048 | 40 `quellen/*.yaml` | 133 Ersatz-Umlaute und «Gauß» in Schweizer Schreibweise | E-025, I-04 |
+| WP-047 | `grafiken/{dach-temperatur, schweizer-gletscher, wetter-vs-klima, emissionen-laender-perspektiven, stadt-land-hochgebirge-ch, datenarten-vergleich}.yaml` | `seiten` = Seiten, die die Grafik tatsächlich zeigen. Gestrichen: `klima-es-wird-kaelter-wetter`, `klima-waermeinseleffekt`, `methoden-datenarten` und die zwei Bereiche, deren Seite die Grafik nur über Behauptungen oder einen Link erreicht. Ergänzt: `wettervorhersage-keine-woche` | I-01, E-009 |
+| WP-047 | `behauptungen/co2-nur-004-prozent.md`, `quellen/ipcc-ar6-wg1.yaml` | Satz «Diese Spannweite steht auf der Seite zu Rückkopplungen» durch Beleg `ipcc-ar6-wg1#klimasensitivitaet` ersetzt (SPM A.4.4), Quelle in `quellen_rohdaten` | I-02 |
+| WP-047 | `behauptungen/co2-mensch-anteil-winzig.md` | Satz «Die Seite zu Vulkanen folgt in Phase 2» gestrichen (Seite erst mit E2-10) | I-03 |
+| WP-047 | 41 `quellen/*.yaml` | `unabhaengigkeit_hinweis` und `rohdaten_basis` in Einfache Sprache, höchstens 3 Sätze | I-04 |
+| WP-047 | `grafiken/dach-temperatur.yaml` | Textbausteine des DachSwitchers als `dach_varianten.<LAND>.text` übernommen | V-05 |

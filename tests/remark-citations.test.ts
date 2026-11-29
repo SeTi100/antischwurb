@@ -104,7 +104,7 @@ test("Remark-Plugin wandelt MDAST-Textknoten um und prüft Frontmatter", () => {
   assert.equal(absatz[2].value, ".");
 });
 
-test("alle 148 Belege der 19 importierten Behauptungen lösen fehlerfrei auf", () => {
+test("alle 149 Belege der 19 Behauptungen lösen fehlerfrei auf (148 aus P8 + 1 aus WP-047)", () => {
   const dir = "src/content/behauptungen";
   const dateien = readdirSync(dir).filter((f) => f.endsWith(".md")).sort();
   assert.equal(dateien.length, 19);
@@ -122,5 +122,6 @@ test("alle 148 Belege der 19 importierten Behauptungen lösen fehlerfrei auf", (
       }
     }
   }
-  assert.equal(gesamt, 148);
+  // 148 Belege aus P8; WP-047 ersetzt in co2-nur-004-prozent einen Satz ohne Ziel (I-02) durch einen Beleg.
+  assert.equal(gesamt, 149);
 });

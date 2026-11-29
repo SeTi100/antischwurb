@@ -22,9 +22,9 @@ baseline: n/a (Absolutkonzentration in ppm)
 einfache_erklaerung: Das Scripps-Institut misst am selben Ort mit eigenen Geräten und eigenen Referenzgasen.
   So lassen sich die NOAA-Werte unabhängig prüfen.
 rohdaten_basis:
-- Mauna-Loa-Keeling-Lab (Scripps)
-unabhaengigkeit_hinweis: Eigenes Keeling-Lab-Messgerät & eigenes Referenzgas-System unabhängig von NOAA
-  auf Mauna Loa.
+- Messgeräte des Scripps-Instituts auf dem Mauna Loa
+unabhaengigkeit_hinweis: Scripps misst mit eigenen Geräten und eigenen Vergleichsgasen. Das ist unabhängig
+  von der NOAA am selben Ort.
 update_intervall: monatlich / quartalsweise
 update_intervall_tage: 31
 karenz_tage: 20

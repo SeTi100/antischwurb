@@ -36,6 +36,7 @@ quellen_rohdaten:
 - noaa-aggi
 - feldman-2015
 - epica-bereiter-800kyr-co2
+- ipcc-ar6-wg1
 grafik_ids:
 - co2-mauna-loa-1958
 stand: '2026-11-28'
@@ -51,7 +52,7 @@ Das Argument schliesst von der Menge auf die Wirkung. Für die Wärme zählt abe
 
 ## Was wir sicher wissen – und was unsicher bleibt
 
-Gesichert ist der Anstieg von rund 280 ppm vor der Industrialisierung auf über 426 ppm heute. [Das ist ein Plus von über 52 Prozent]{cite="noaa-gml-co2-mlo#anstieg-seit-vorindustriell"}. Gesichert ist auch die Wärmewirkung von CO₂ im Labor und in der Atmosphäre. Unsicher bleibt, wie stark Wolken und Wasserdampf diese Wirkung zusätzlich verstärken. Diese Spannweite steht auf der Seite zu Rückkopplungen.
+Gesichert ist der Anstieg von rund 280 ppm vor der Industrialisierung auf über 426 ppm heute. [Das ist ein Plus von über 52 Prozent]{cite="noaa-gml-co2-mlo#anstieg-seit-vorindustriell"}. Gesichert ist auch die Wärmewirkung von CO₂ im Labor und in der Atmosphäre. Unsicher bleibt, wie stark Wolken und Wasserdampf diese Wirkung zusätzlich verstärken. [Bei doppelt so viel CO₂ erwärmt sich die Erde deshalb wahrscheinlich um 2,5 bis 4 Grad]{cite="ipcc-ar6-wg1#klimasensitivitaet"}.
 
 ## Was man hier leicht falsch versteht
 

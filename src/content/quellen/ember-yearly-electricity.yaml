@@ -21,9 +21,9 @@ baseline: n/a
 einfache_erklaerung: Ember sammelt die Stromstatistiken aller Länder und zeigt, wie viel Strom aus Kohle,
   Gas, Sonne, Wind und anderen Quellen kommt.
 rohdaten_basis:
-- Nationale Netzbetreiber- und Energiestatistiken
-unabhaengigkeit_hinweis: Eigenständige Zusammenführung nationaler Netzbetreiber- & Statistikdaten (z.
-  B. NBS China, CEA Indien, Eurostat, BFE).
+- Statistiken der Stromnetzbetreiber und Energieämter der einzelnen Länder
+unabhaengigkeit_hinweis: Ember trägt die Zahlen der Länder selbst zusammen, zum Beispiel aus China, Indien,
+  der EU und vom Bundesamt für Energie der Schweiz.
 update_intervall: jährlich + monatliche Ergänzungen (Last-Modified 2026-11-17)
 update_intervall_tage: 365
 karenz_tage: 60
