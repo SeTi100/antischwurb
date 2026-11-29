@@ -1,5 +1,6 @@
 ---
 import "../styles/basis.css";
+import Seitenrahmen from "../components/Seitenrahmen.astro";
 
 interface Props {
   titel: string;
@@ -23,10 +24,10 @@ const seitentitel = titel === "antischwurb" ? titel : `${titel} · antischwurb`;
   </head>
   <body>
     <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
-    <header class="kopf"><div class="seite"><a class="marke" href="/">antischwurb</a></div></header>
+    <Seitenrahmen teil="kopf" />
     <main id="inhalt" class="seite" tabindex="-1">
       <slot />
     </main>
-    <footer class="fuss"><div class="seite">Texte und Grafiken: CC BY 4.0 (Ausnahmen siehe Quellen).</div></footer>
+    <Seitenrahmen teil="fuss" />
   </body>
 </html>

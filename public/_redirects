@@ -3,3 +3,10 @@
 # A-P8-02: Der Bereich methoden-datenarten erscheint als /methodik/.
 /themen/methoden-datenarten/ /methodik/ 301
 /themen/methoden-datenarten /methodik/ 301
+
+# UX-Paket B (Postel): naheliegende Schreibweisen auf die richtigen Bereiche lenken
+/behauptung/* /behauptungen/:splat 301
+/thema/* /themen/:splat 301
+/quelle/* /quellen/:splat 301
+/so-arbeiten-wir/ /methodik/ 301
+/so-arbeiten-wir /methodik/ 301

@@ -66,6 +66,13 @@ a:hover { text-decoration-thickness: 2px; }
 main:focus { outline: none; }
 header.kopf { border-bottom: 1px solid var(--linie); }
 header.kopf .seite { padding-block: 0; }
+.kopf-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--abstand-4);
+}
 /* Logo: Klickfläche ist der ganze Kopfstreifen, nicht nur die Textzeile (Fitts) */
 header.kopf .marke {
   display: inline-flex;
@@ -77,9 +84,47 @@ header.kopf .marke {
   text-decoration: none;
   color: var(--text);
 }
+
+/* Navigation: Listen ohne Aufzählungszeichen, jeder Punkt ≥ 44 px hoch (Fitts) */
+.hauptnav ul, .fussnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--abstand-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hauptnav ul { margin-inline: calc(-1 * var(--abstand-2)); }
+.hauptnav a, .fussnav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ziel-min);
+  padding-inline: var(--abstand-2);
+  text-decoration: none;
+  color: var(--text);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dauer-sofort) var(--easing-wechsel), color var(--dauer-sofort) var(--easing-wechsel);
+}
+.fussnav a { color: var(--text-leise); }
+.hauptnav a:hover, .fussnav a:hover { color: var(--akzent); border-bottom-color: var(--linie); }
+/* Aktuelle Seite: nicht nur über Farbe (WCAG 1.4.1), sondern mit Unterstrich und Schriftgewicht */
+.hauptnav a[aria-current="page"], .fussnav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--akzent);
+}
+
 footer.fuss { border-top: 1px solid var(--linie); color: var(--text-leise); font-size: var(--schrift-klein); }
 footer.fuss .seite { padding-block: var(--abstand-4); }
+footer.fuss p { margin: var(--abstand-2) 0 0; }
+.fussnav ul { margin-inline: calc(-1 * var(--abstand-2)); }
 
+/* Seitenwechsel: kurze Überblendung, nur wo der Browser es kann (Progressive Enhancement).
+   Kein JavaScript, CSP bleibt unberührt. */
+@view-transition { navigation: auto; }
+/* Bei reduzierter Bewegung abgeschaltet, siehe Sicherheitsnetz unten */
+::view-transition-old(root) { animation-duration: var(--dauer-kurz); animation-timing-function: var(--easing-raus); }
+::view-transition-new(root) { animation-duration: var(--dauer-kurz); animation-timing-function: var(--easing-rein); }
 /* Schaltflächen: dezentes Nachgeben beim Drücken, Mindesthöhe 44 px */
 button, .knopf {
   min-height: var(--ziel-min);
@@ -90,6 +135,7 @@ button:active, .knopf:active { transform: scale(0.98); }
 
 /* Sicherheitsnetz für reduzierte Bewegung, auch für Übergänge ohne Token */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -103,3 +149,7 @@ button:active, .knopf:active { transform: scale(0.98); }
   body { background: #fff; color: #000; }
   a { color: #000; }
 }
+
+/* Wegweiser (z. B. 404): grosse Klickflächen */
+.wegweiser { padding-left: 0; list-style: none; }
+.wegweiser a { display: inline-flex; align-items: center; min-height: var(--ziel-min); }
