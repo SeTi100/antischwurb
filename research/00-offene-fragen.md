@@ -65,3 +65,13 @@ Beide am `2026-11-29` entschieden (`E-040`): F-32 = 400 ms, F-33 = nur Paket A.
 | :--- | :--- | :--- | :--- |
 | **F-32** | Hover-Verzögerung des Quellen-Hinweises: 900 ms beibehalten oder auf 400 ms senken (mit sofortigem Feedback am Link und 300–500 ms Schliess-Toleranz)? | **400 ms** ([NN/g](https://www.nngroup.com/articles/timing-exposing-content): 0,3–0,5 s) | `E-005`, WP-019 |
 | **F-33** | Welche Pakete A–F aus `11-ux-review.md` umsetzen? | A und B sofort als PR; C–F als Abnahmekriterien in die Arbeitspakete | WP-015 ff. |
+
+## Fragen aus dem Launch-Plan (`12-launch-plan.md`, 2026-11-29)
+
+Alle drei am `2026-11-29` entschieden (`E-041`): keine eigene Domain, Meldungen als GitHub-Issues, Fachperson organisiert der Projektinhaber privat.
+
+| ID | Frage | Vorschlag | Bezug |
+| :--- | :--- | :--- | :--- |
+| **F-34** | Eigene Domain vor dem Launch verbinden? | Ja, falls gewünscht, dann vor dem Bekanntmachen (geteilte Links bleiben gültig) | `E-016`, `L-06` |
+| **F-35** | Wohin gehen Betriebsmeldungen (Ausfall, veraltete Daten)? | GitHub-Issues mit Label `betrieb`, keine weiteren Dienste | `E-022`, `L-04` |
+| **F-36** | Wer prüft als Fachperson Impressum (Postfach, § 18 MStV / § 5 DDG) und ggf. Art. 27 DSGVO? | vor `T-05` klären | `E-029`, `07-recht.md` Kap. 6 |

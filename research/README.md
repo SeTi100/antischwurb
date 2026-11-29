@@ -18,5 +18,6 @@ Er ist **nicht Teil der öffentlichen Seite**: Der Build liest ihn nicht ein, un
 | `08-architektur.md`, `08-seiten.yaml` | Seitenarchitektur und Seitenentwürfe (P8) |
 | `10-plan.md`, `10-backlog.yaml` | Umsetzungsplan und Backlog (P10) |
 | `11-ux-review.md` | Review Look, Bewegung und Interaktion mit Vorschlagspaketen A–F |
+| `12-launch-plan.md` | Plan bis «production ready»: Launch-Gate, Reihenfolge, neue Pakete L-01–L-06 |
 
 Die massgebliche Fassung liegt beim Projektinhaber lokal. Änderungen hier werden dorthin zurückgeschrieben (und umgekehrt).

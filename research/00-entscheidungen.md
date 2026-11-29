@@ -536,6 +536,20 @@ Dieses Dokument hält alle verbindlichen Leitplanken und getroffenen Entscheidun
 
 ---
 
+## E-041 – Launch ohne eigene Domain, Betriebsmeldungen als Issues, Fachperson privat
+
+- **Datum:** `2026-11-29`
+- **Status:** Entschieden (Projektinhaber, löst `F-34`, `F-35`, `F-36`)
+- **Betroffene Agents:** `Implementierung (L-04, L-06, WP-041), T-05`
+- **Entscheidung:**
+  1. **Keine eigene Domain** zum Launch. Die Seite bleibt unter `antischwurb.seti100m.workers.dev` (bestätigt `E-016`). `L-06` umfasst nur noch die Rollback-Anleitung.
+  2. **Betriebsmeldungen** (Ausfall, fehlende Header, veraltete Daten) erscheinen als GitHub-Issues mit Label `betrieb`. Keine weiteren Dienste (`E-022`).
+  3. Die **Fachperson** für Impressum (Postfach, § 18 MStV / § 5 DDG) und ggf. Art. 27 DSGVO organisiert der Projektinhaber privat. Das Ergebnis wird vor `T-05` als Nachtrag zu diesem Eintrag festgehalten.
+- **Begründung:** Geringster Aufwand und keine laufenden Kosten; ein späterer Domain-Wechsel bleibt möglich (`E-016`).
+- **Verworfene Alternativen:** Domain vor dem Launch; externer Monitoring-Dienst.
+
+---
+
 ## Übersicht: Projektinhaber-Entscheidungen & offene Restpunkte
 
 | Fragen-ID | Thema | Dringlichkeit | Status | Verweis Entscheidung |
@@ -574,6 +588,9 @@ Dieses Dokument hält alle verbindlichen Leitplanken und getroffenen Entscheidun
 | **F-31** | Seite vor `P9` bekannt machen (`P10`) | NIEDRIG | **Entschieden (2026-11-28)** | **`E-038`** |
 | **F-32** | Hover-Verzögerung Quellen-Hinweis 400 ms (UX-Review) | MITTEL | **Entschieden (2026-11-29)** | **`E-040`** |
 | **F-33** | Umfang UX-Pakete (nur Paket A) | MITTEL | **Entschieden (2026-11-29)** | **`E-040`** |
+| **F-34** | Eigene Domain zum Launch (nein) | MITTEL | **Entschieden (2026-11-29)** | **`E-041`** |
+| **F-35** | Betriebsmeldungen als GitHub-Issues | NIEDRIG | **Entschieden (2026-11-29)** | **`E-041`** |
+| **F-36** | Fachperson Impressum (privat organisiert) | HOCH | **Entschieden (2026-11-29)** | **`E-041`** |
 
 ---
 
