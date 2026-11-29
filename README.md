@@ -13,6 +13,10 @@ Inhalte liegen in `src/content/` (`quellen/`, `behauptungen/`, `bereiche/`, `gra
 
 `public/_headers` setzt die CSP (`default-src 'self'`, kein Inline-Code), Sicherheits-Header und Cache-Regeln (`/_astro/*` ein Jahr, `/sw.js` no-cache). `public/_redirects` leitet `/themen/methoden-datenarten/` per 301 auf `/methodik/` um. Der Build-Report prüft Inline-Code und die Free-Plan-Limits von Cloudflare (20 000 Dateien, 25 MiB je Datei, `_headers`/`_redirects`-Regeln).
 
+## Barrierefreiheit (Browser-Tests)
+
+`tests/e2e/barrierefreiheit.spec.ts` prüft jede Seite in `dist/` mit [axe-core](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright) (WCAG 2.2 A/AA, hell und dunkel, Desktop und Handy), mit reduzierter Bewegung (keine Übergangs- oder Animationsdauer über 0,01 ms) und ohne JavaScript (Hauptinhalt und gleiche Überschriften). Neue Seiten werden automatisch mitgeprüft. Lokal: `npm run build`, `npx playwright install chromium`, `npm run test:e2e`. In CI läuft der Job `barrierefreiheit`.
+
 ## Text-Linter
 
 `python -m tools.textlint [Pfade]` prüft alle `.md`/`.mdx` unter `src/content/` gegen `rules/05-kommunikation.yaml` (läuft in der CI bei jedem PR).
