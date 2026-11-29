@@ -84,7 +84,7 @@ Dieses Dokument hält alle verbindlichen Leitplanken und getroffenen Entscheidun
   - **Grafik-Bibliothek:** **Apache ECharts** (`v6.1.0`, Apache-2.0) als Primärwahl (eingebautes Touch-`dataZoom`, LTTB-Sampling, `aria`/`decal`, Client-Export); **uPlot** (`v1.6.32`, MIT) bleibt als leichtgewichtige Alternative im Blick.
   - **Hosting-Ausschluss:** **Netlify** wird wegen des 300-Credit-Modells mit automatischer Seiten-Pausierung im Free-Plan ausgeschlossen. Die Wahl zwischen **Cloudflare Pages** und **GitHub Pages** hängt von F-06 und der DSGVO-Prüfung durch P7 ab.
   - **Aktualitäts-Check:** Erfolgt build-/serverseitig über **GitHub Actions** (`status.json`), **nicht** über Live-Abrufe im Browser (CORS-Blockaden, IP-Datenschutz, Offline-Nutzung).
-  - **Quellen-Hinweis-UX:** Progressive Enhancement auf echten `<a>`-Links; Desktop-Hover `800–1000 ms` (Standard `900 ms`), Touch Zwei-Stufen-Tap mit kompaktem Vorschau-Kärtchen (`44 × 44 px` Ziel), Tastaturfokus + `prefers-reduced-motion`.
+  - **Quellen-Hinweis-UX:** Progressive Enhancement auf echten `<a>`-Links; Desktop-Hover `800–1000 ms` (Standard `900 ms`; **geändert durch `E-040`: `400 ms`**), Touch Zwei-Stufen-Tap mit kompaktem Vorschau-Kärtchen (`44 × 44 px` Ziel), Tastaturfokus + `prefers-reduced-motion`.
 - **Begründung:** Alle genannten Versionen, Lizenzen und Plattform-Grenzen wurden von P6 am `2026-11-28` geprüft; erfüllt Leistungs-, Barrierefreiheits- und Offline-Anforderungen.
 - **Verworfene Alternativen:** Browser-Live-Abruf von Wissenschaftsservern (technisch/datenschutzrechtlich ungeeignet), Netlify Free Plan (Ausfallrisiko bei Traffic-Spitzen), unvalidiertes reines HTML/JS (schlecht wartbar).
 
@@ -523,6 +523,19 @@ Dieses Dokument hält alle verbindlichen Leitplanken und getroffenen Entscheidun
 
 ---
 
+## E-040 – Hover-Verzögerung des Quellen-Hinweises 400 ms; UX-Paket A
+
+- **Datum:** `2026-11-29`
+- **Status:** Entschieden (Projektinhaber, löst `F-32` und `F-33`, ändert `E-005` im Punkt Quellen-Hinweis-UX)
+- **Betroffene Agents:** `Implementierung (WP-019, WP-015 ff.)`
+- **Entscheidung:**
+  1. Desktop-Hover öffnet die Quellen-Vorschau nach **`400 ms`** (Korridor `300–500 ms`) statt `900 ms`. Der Link gibt **sofort** (≤ `100 ms`) sichtbares Feedback (dickere Unterstreichung, grösserer Punkt). Die Vorschau bleibt offen, bis Zeiger Link und Kärtchen länger als `300–500 ms` verlassen hat.
+  2. Aus `research/11-ux-review.md` wird jetzt nur **Paket A** (Design- und Bewegungsgrundlage) umgesetzt. Pakete B–F bleiben Vorschläge.
+- **Begründung:** [NN/g, Timing Guidelines for Exposing Hidden Content](https://www.nngroup.com/articles/timing-exposing-content): Feedback innerhalb 0,1 s, Inhalt nach 0,3–0,5 s; [Doherty-Schwelle](https://lawsofux.com/doherty-threshold/) < 400 ms.
+- **Verworfene Alternative:** `900 ms` beibehalten (wirkt träge, Lesende halten die Vorschau für nicht vorhanden).
+
+---
+
 ## Übersicht: Projektinhaber-Entscheidungen & offene Restpunkte
 
 | Fragen-ID | Thema | Dringlichkeit | Status | Verweis Entscheidung |
@@ -559,6 +572,8 @@ Dieses Dokument hält alle verbindlichen Leitplanken und getroffenen Entscheidun
 | **F-29** | `research/` ins öffentliche Repo (`P10`) | HOCH | **Entschieden (2026-11-28)** | **`E-036`** |
 | **F-30** | Neueste GCB-Ausgabe importieren (`P10`) | MITTEL | **Entschieden (2026-11-28)** | **`E-037`** |
 | **F-31** | Seite vor `P9` bekannt machen (`P10`) | NIEDRIG | **Entschieden (2026-11-28)** | **`E-038`** |
+| **F-32** | Hover-Verzögerung Quellen-Hinweis 400 ms (UX-Review) | MITTEL | **Entschieden (2026-11-29)** | **`E-040`** |
+| **F-33** | Umfang UX-Pakete (nur Paket A) | MITTEL | **Entschieden (2026-11-29)** | **`E-040`** |
 
 ---
 

@@ -1,0 +1,66 @@
+/* Design- und Bewegungs-Tokens (UX-Paket A, research/11-ux-review.md, E-040).
+   Alle Komponenten nehmen Abstände, Schriftgrössen und Bewegung nur von hier. */
+:root {
+  /* Farben */
+  --text: #1c1c1c;
+  --text-leise: #555;
+  --hintergrund: #fdfdfc;
+  --flaeche: #f3f3f1;
+  --akzent: #0b5c8a; /* UI-Akzent, 7,1:1 auf --hintergrund; Grafiken nutzen Okabe-Ito */
+  --linie: #ddd;
+  --fokus: var(--akzent);
+  color-scheme: light dark;
+
+  /* Abstände (0,25 – 3 rem) */
+  --abstand-1: 0.25rem;
+  --abstand-2: 0.5rem;
+  --abstand-3: 0.75rem;
+  --abstand-4: 1rem;
+  --abstand-5: 1.5rem;
+  --abstand-6: 3rem;
+
+  /* Schriftskala, Verhältnis ≈ 1,25 */
+  --schrift-klein: 0.875rem;
+  --schrift-basis: 1.0625rem;
+  --schrift-h3: 1.25rem;
+  --schrift-h2: 1.5625rem;
+  --schrift-h1: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+
+  /* Formen */
+  --radius: 6px;
+  --schatten-1: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.06);
+
+  /* Klickflächen (Fitts; WCAG 2.5.8 verlangt 24 px, wir nehmen 44 px für Bedienelemente) */
+  --ziel-min: 44px;
+
+  /* Bewegung: kurz und zweckgebunden (Doherty < 400 ms; Material 150–300 ms) */
+  --dauer-sofort: 80ms;   /* Druck- und Hover-Feedback */
+  --dauer-kurz: 150ms;    /* kleine Elemente rein, Seitenwechsel */
+  --dauer-mittel: 200ms;  /* Bottom-Sheet, Banner */
+  --dauer-lang: 300ms;    /* Preset-Wechsel in Grafiken, Obergrenze */
+  --easing-rein: cubic-bezier(0, 0, 0.2, 1);     /* abbremsen beim Erscheinen */
+  --easing-raus: cubic-bezier(0.4, 0, 1, 1);     /* beschleunigen beim Verschwinden */
+  --easing-wechsel: cubic-bezier(0.4, 0, 0.2, 1); /* slow in & slow out */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e8e8e6;
+    --text-leise: #aaa;
+    --hintergrund: #141516;
+    --flaeche: #1d1f21;
+    --akzent: #6cb6e6;
+    --linie: #333;
+    --schatten-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.3);
+  }
+}
+
+/* Reduzierte Bewegung (WCAG 2.3.3): Zustände bleiben sichtbar, nur der Weg dazwischen fällt weg. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dauer-sofort: 0ms;
+    --dauer-kurz: 0ms;
+    --dauer-mittel: 0ms;
+    --dauer-lang: 0ms;
+  }
+}

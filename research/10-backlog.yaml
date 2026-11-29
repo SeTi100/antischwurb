@@ -368,9 +368,9 @@ arbeitspakete:
     aufwand: M
     ziel: Quellen sind direkt im Text klickbar, mit Vorschau ohne Zwang zu JavaScript.
     eingaben: [research/06-technik.md Kap. 4, research/08-architektur.md Kap. 5 (CitationLink)]
-    ergebnis: "CitationLink-Verhalten (Inline-Script < 3 KB): 900 ms Hover-Vorschau, Zwei-Stufen-Tap, Tastatur (Fokus + Enter), Ziel ≥ 44 px, Vorschau mit titel, abschnitt, kernaussage, datenart, stand."
+    ergebnis: "CitationLink-Verhalten (Inline-Script < 3 KB): 400 ms Hover-Vorschau (E-040), Zwei-Stufen-Tap, Tastatur (Fokus + Enter), Ziel ≥ 44 px, Vorschau mit titel, abschnitt, kernaussage, datenart, stand."
     abnahme:
-      - "Playwright: Hover 900 ms öffnet, Escape schliesst; Touch-Emulation: 1. Tap Vorschau, 2. Tap navigiert."
+      - "Playwright: Hover 400 ms öffnet, Escape schliesst; Touch-Emulation: 1. Tap Vorschau, 2. Tap navigiert."
       - "Ohne JS: normaler Link auf /quellen/<id>/#<zitat_id>."
       - "axe-core: 0 Verstösse."
     abhaengig_von: [WP-007, WP-018]

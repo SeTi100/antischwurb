@@ -446,7 +446,7 @@ Presets: `800k-gestreckt` «800 000 Jahre (Übersicht, S1–S5)»; `800k-linear`
 
 **Textbausteine:** Fallback – «Diese Rohdaten dürfen aus Lizenzgründen nicht weitergegeben werden. Die Grafik nutzt sie nicht, oder sie wird erst nach Klärung der Lizenz gezeigt. Die Originaldaten sind beim Anbieter abrufbar.» · NC – «Diese Daten dürfen nur nicht kommerziell genutzt werden. Grafiken daraus sind von der CC-BY-Lizenz dieser Seite ausgenommen.» · Ephemer – «Diese Datei ist grösser als 10 MB. Die Datei wird bei jedem Lauf neu geladen und gefiltert, aber nicht im Repository gespeichert.»
 
-**CitationLink:** 900 ms Hover-Vorschau, Zwei-Stufen-Tap (1. Tap Vorschau, 2. Tap Quellenseite), Zielgrösse ≥ 44 px, Vorschau zeigt titel, abschnitt, kernaussage, datenart, stand; ohne JS normaler Link auf /quellen/<id>/#<zitat_id>.
+**CitationLink:** 400 ms Hover-Vorschau (E-040), Zwei-Stufen-Tap (1. Tap Vorschau, 2. Tap Quellenseite), Zielgrösse ≥ 44 px, Vorschau zeigt titel, abschnitt, kernaussage, datenart, stand; ohne JS normaler Link auf /quellen/<id>/#<zitat_id>.
 
 | ID | Typ | Datenart | Mirror | NC | Import | Intervall / Karenz (Tage) | Zitatstellen |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

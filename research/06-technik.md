@@ -256,13 +256,13 @@ export function formatPaleoYear(t: number, compact = false): string {
 
 
 2. **Desktop-Verhalten (Maus / Pointer mit Hover):**
-* `pointerenter` startet einen Verweil-Timer von **`900 ms`** (konfigurierbarer Korridor `800–1000 ms`, `E-005`). Verlässt der Zeiger das Element vorher, wird der Timer abgebrochen.
+* `pointerenter` startet einen Verweil-Timer von **`400 ms`** (konfigurierbarer Korridor `300–500 ms`, `E-040` statt früher `900 ms`). Sofort (≤ `100 ms`) wird die Unterstreichung dicker und der Punkt grösser. Die Vorschau schliesst erst, wenn Zeiger Link und Kärtchen länger als `300–500 ms` verlassen hat. Verlässt der Zeiger das Element vorher, wird der Timer abgebrochen.
 
 
-* Nach `900 ms` wechselt das Element auf `data-state="active"`: Punkt wächst auf `7px × 7px`, Text färbt sich in Akzentblau (Okabe-Ito `#0072B2` im Hellmodus, Kontrast `5,19:1`; helleres Blau mit Kontrast $\ge 4,5:1$ im Dunkelmodus), und ein dezentes Popover erscheint mit Quellenname, Datenart-Badge (`Messung` etc.), Datenstand und Hinweis *„Klicken für Beleg & Aktualitäts-Check“*.
+* Nach `400 ms` wechselt das Element auf `data-state="active"`: Punkt wächst auf `7px × 7px`, Text färbt sich in Akzentblau (Okabe-Ito `#0072B2` im Hellmodus, Kontrast `5,19:1`; helleres Blau mit Kontrast $\ge 4,5:1$ im Dunkelmodus), und ein dezentes Popover erscheint mit Quellenname, Datenart-Badge (`Messung` etc.), Datenstand und Hinweis *„Klicken für Beleg & Aktualitäts-Check“*.
 
 
-* Ein direkter Klick (auch vor Ablauf von `900 ms`) öffnet sofort die projektinterne Quellenseite an der exakten Zitatstelle (`/quellen/<quelle-id>#<zitat-id>`).
+* Ein direkter Klick (auch vor Ablauf von `400 ms`) öffnet sofort die projektinterne Quellenseite an der exakten Zitatstelle (`/quellen/<quelle-id>#<zitat-id>`).
 
 
 
@@ -516,7 +516,7 @@ antischwurb/
 │   │   └── grafiken/                  # YAML-Grafik-Definitionen (inkl. zeit_gemischt, Presets, NC-Hinweis)
 │   ├── components/
 │   │   ├── ChartIsland.astro          # Lazy-ECharts + statische SVG-Vorschau + <details>-Tabelle + Print-CSS
-│   │   ├── CitationLink.astro         # Quellen-Hinweis (900 ms Desktop-Hover, 2-Stufen-Tap Touch, ARIA)
+│   │   ├── CitationLink.astro         # Quellen-Hinweis (400 ms Desktop-Hover, 2-Stufen-Tap Touch, ARIA)
 │   │   ├── FreshnessBadge.astro       # Aktualitäts-Check-Anzeige + >35-Tage-Warnung
 │   │   └── DachSwitcher.astro         # CH/DE/AT-Umschalter (MVP nur für regional-dach-klima-gletscher, E-009)
 │   ├── integrations/
@@ -786,7 +786,7 @@ technik_spezifikation:
     fremde_rohdaten: "Upstream-Lizenzen dokumentiert in data/raw/LICENSES.md"
   quellen_hinweis:
     markdown_syntax: '[Text]{cite="quelle_id#zitat_id"}'
-    desktop_hover_ms: 900
+    desktop_hover_ms: 400
     touch_verhalten: "Zwei-Stufen-Tap (1. Tippen = Bottom-Sheet-Vorschau, 2. Tippen/Button = Quellenseite; Ziel >= 44x44 px)"
     barrierefreiheit: "WCAG 2.2 AA (Tab-Fokus 0 ms, ARIA, nicht nur Farbe, prefers-reduced-motion)"
 

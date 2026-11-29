@@ -127,7 +127,7 @@ Jede Widerlegungsseite folgt exakt dieser Abschnittsreihenfolge. Die Längenanga
 | 10 | **Fakten-Fazit** *(Sandwich-Boden)* | Kernaussage in einfacher Sprache wiederholen (Wahrheits-Sandwich Ende) | 1–2 Sätze (20–35 Wörter) | Kein „Fazit:“-Label im Fließtext nötig, sondern ruhiger Abschlussblock + Link zur Methodikseite |
 | 11 | **Quellen & Rohdaten** *(Kompaktliste)* | Verlinkung auf projektinterne Quellenseiten mit Aktualitäts-Check (`E-001`, `E-005`) | 2–5 Einträge | Kurzzitat, Datenart, Unabhängigkeits-Hinweis, Link zu `/quellen/<id>` |
 
-**Formatierung klickbarer Quellen im Text (`E-001`, `E-005`):** Im Fließtext werden belegte Aussagen direkt über ein dezentes Inline-Link-Element markiert (in Markdown z. B. `[426,69 ppm](/quellen/noaa-mauna-loa){.source-ref}`): Auf Desktop erscheint nach 900 ms Verweilen ein kompakter Hinweis (Quelle + Stand), auf Touch ein Zwei-Stufen-Tap; ein Klick führt auf die projektinterne Quellenseite mit einfacher Erklärung und Aktualitäts-Check.
+**Formatierung klickbarer Quellen im Text (`E-001`, `E-005`):** Im Fließtext werden belegte Aussagen direkt über ein dezentes Inline-Link-Element markiert (in Markdown z. B. `[426,69 ppm](/quellen/noaa-mauna-loa){.source-ref}`): Auf Desktop erscheint nach 400 ms Verweilen (E-040) ein kompakter Hinweis (Quelle + Stand), auf Touch ein Zwei-Stufen-Tap; ein Klick führt auf die projektinterne Quellenseite mit einfacher Erklärung und Aktualitäts-Check.
 
 ---
 
