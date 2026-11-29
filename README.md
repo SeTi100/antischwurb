@@ -27,7 +27,7 @@ Der CI-Job `lighthouse` misst bis zu 5 Seiten aus `dist/` mit [Lighthouse CI](ht
 
 ## Text-Linter
 
-`python -m tools.textlint [Pfade]` prüft alle `.md`/`.mdx` unter `src/content/` gegen `rules/05-kommunikation.yaml` (läuft in der CI bei jedem PR).
+`python -m tools.textlint [Pfade]` prüft alle öffentlichen Texte unter `src/content/` (Behauptungen als `.md`, dazu die Textfelder in `seiten/`, `bereiche/`, `grafiken/`, `quellen/` und `glossar.yaml`) gegen `rules/05-kommunikation.yaml`; welche YAML-Felder nicht öffentlich sind, die Ausnahmen für Ersatz-Umlaute und die Namensliste stehen in `rules/textlint-listen.yaml` (läuft in der CI bei jedem PR).
 
 - **Fehler (CI rot):** gesperrte Wörter (z. B. „Schwurbler“), Genderzeichen wie „:innen“ oder Binnen-I (F-15, neutrale Formen wie „Forschende“ verwenden), fehlende Pflichtabschnitte auf Widerlegungs-Seiten (`src/content/behauptungen/`).
 - **Warnung:** „ß“ und „…“ (Schweizer Rechtschreibung, F-13: „ss“ und «…»), Prüfwörter (z. B. „vielleicht“, „innert“), Satzlänge, Flesch-Amstad, Wiener Sachtextformel 4, Wortzahlen.

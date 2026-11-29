@@ -24,7 +24,7 @@ einfache_erklaerung: Kohlenstoff aus Pflanzen und fossilen Brennstoffen enthält
 rohdaten_basis:
 - Flaschenproben Mauna Loa, Isotopen-Massenspektrometrie
 unabhaengigkeit_hinweis: Eigenes Isotopen-Massenspektrometrie-Verfahren (Suess-Effekt); zeigt direkten
-  Rueckgang des schweren 13C-Isotops durch fossile (biogene) Kohlenstoffquellen.
+  Rückgang des schweren 13C-Isotops durch fossile (biogene) Kohlenstoffquellen.
 update_intervall: historisch eingefroren (Stand 2014-12, Last-Modified 2015-10-26)
 update_intervall_tage: null
 karenz_tage: null

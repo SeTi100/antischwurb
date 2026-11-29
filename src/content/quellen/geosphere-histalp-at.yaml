@@ -22,9 +22,9 @@ einfache_erklaerung: HISTALP enthält sehr lange, geprüfte Messreihen aus dem A
   1775.
 rohdaten_basis:
 - HISTALP-Stationen (alpenweit)
-unabhaengigkeit_hinweis: Eigenstaendige alpenweite Homogenisierung (CH/DE/AT/IT/FR/SI), ideal fuer historischen
+unabhaengigkeit_hinweis: Eigenständige alpenweite Homogenisierung (CH/DE/AT/IT/FR/SI), ideal für historischen
   Kontext vor 1850.
-update_intervall: jaehrlich / unregelmaessig (aktuell bis 2022)
+update_intervall: jährlich / unregelmässig (aktuell bis 2022)
 update_intervall_tage: 365
 karenz_tage: 60
 stand_erkennen: end_time im /metadata Endpunkt der API

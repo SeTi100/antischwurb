@@ -22,9 +22,9 @@ einfache_erklaerung: Das Global Carbon Project schätzt jedes Jahr die CO₂-Emi
   Kohle, Öl, Gas und Zement. Die Daten zeigen Werte im Land selbst, über den Konsum und über die Geschichte.
 rohdaten_basis:
 - Nationale Energie-, Zement- und Handelsstatistiken
-unabhaengigkeit_hinweis: Eigenstaendige Zusammenfuehrung nationaler Energie-, Zement- und Handelsdatenbanken
+unabhaengigkeit_hinweis: Eigenständige Zusammenführung nationaler Energie-, Zement- und Handelsdatenbanken
   (UNFCCC, IEA, EI, Zementstatistiken).
-update_intervall: jaehrlich
+update_intervall: jährlich
 update_intervall_tage: 365
 karenz_tage: 60
 stand_erkennen: ICOS Objekt-ID loCXyssaalv6DPdO6Qdj90qQ / GCP DOI

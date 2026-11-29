@@ -40,10 +40,12 @@ def test_import_anzahlen_vorhanden() -> None:
         assert (CONTENT_DIR / "seiten" / name).is_file()
 
 
-def test_import_idempotent_im_echten_content_ordner() -> None:
-    vorher = snapshot(CONTENT_DIR)
-    anzahlen = import_p8.importiere(RESEARCH_YAML, CONTENT_DIR)
-    nachher = snapshot(CONTENT_DIR)
+def test_import_deckt_alle_inhaltsdateien_ab(tmp_path: Path) -> None:
+    """A-P10-05: Der Import erzeugt dieselben Dateien wie in src/content/. Texte dürfen danach
+    direkt in src/content/ korrigiert werden (z. B. WP-047, WP-048); 08-seiten.yaml bleibt Planungsstand.
+    Der Test schreibt deshalb nie in den echten Inhaltsordner."""
+    ziel = tmp_path / "content"
+    anzahlen = import_p8.importiere(RESEARCH_YAML, ziel)
     assert anzahlen == {
         "behauptungen": 19,
         "quellen": 60,
@@ -52,7 +54,7 @@ def test_import_idempotent_im_echten_content_ordner() -> None:
         "glossar": 30,
         "seiten": 5,
     }
-    assert vorher == nachher
+    assert set(snapshot(ziel)) == set(snapshot(CONTENT_DIR))
 
 
 def test_import_in_leeren_zielordner_und_zweiter_lauf(tmp_path: Path) -> None:
@@ -62,7 +64,6 @@ def test_import_in_leeren_zielordner_und_zweiter_lauf(tmp_path: Path) -> None:
     import_p8.importiere(RESEARCH_YAML, ziel)
     zweiter = snapshot(ziel)
     assert erster == zweiter
-    assert erster == snapshot(CONTENT_DIR)
 
 
 def test_wortzahlen_stimmen_mit_kap_8_2_ueberein() -> None:

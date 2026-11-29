@@ -22,9 +22,9 @@ einfache_erklaerung: 'Diese Datenbank enthält die Monatswerte zehntausender Wet
   unbearbeitet (Rohdaten) und einmal mit korrigierten Messbrüchen. So lässt sich jede Korrektur nachprüfen.'
 rohdaten_basis:
 - GHCN-Stationen (Land)
-unabhaengigkeit_hinweis: Direkte Primaer-Stationsdatenbasis fuer GISTEMP/NOAA GlobalTemp; erlaubt direkten
-  Vergleich von unbereinigten Rohdaten (qcu) gegen homogenisierte Daten (qcf) zur Pruefung von Manipulationsvorwuerfen.
-update_intervall: taeglich / monatlich
+unabhaengigkeit_hinweis: Direkte Primär-Stationsdatenbasis für GISTEMP/NOAA GlobalTemp; erlaubt direkten
+  Vergleich von unbereinigten Rohdaten (qcu) gegen homogenisierte Daten (qcf) zur Prüfung von Manipulationsvorwürfen.
+update_intervall: täglich / monatlich
 update_intervall_tage: 1
 karenz_tage: 10
 stand_erkennen: status.txt bzw. Last-Modified auf ghcnm.tavg.latest.qcu.tar.gz & .qcf.tar.gz

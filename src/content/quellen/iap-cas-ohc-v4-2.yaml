@@ -23,9 +23,9 @@ einfache_erklaerung: Ein Institut der Chinesischen Akademie der Wissenschaften w
 rohdaten_basis:
 - Argo-Bojen
 - XBT/CTD-Schiffssonden
-unabhaengigkeit_hinweis: Eigenstaendiges XBT-Bias-Korrektur- und Ensemble-Mapping-Verfahren (Ensemble
-  Optimal Interpolation) unabhaengig von NOAA Levitus-Methodik.
-update_intervall: jaehrlich / unregelmaessig (Last-Modified 2026-01-08 bis 2025-12)
+unabhaengigkeit_hinweis: Eigenständiges XBT-Bias-Korrektur- und Ensemble-Mapping-Verfahren (Ensemble
+  Optimal Interpolation) unabhängig von NOAA Levitus-Methodik.
+update_intervall: jährlich / unregelmässig (Last-Modified 2026-01-08 bis 2025-12)
 update_intervall_tage: 365
 karenz_tage: 60
 stand_erkennen: Letzte Monatszeile in IAPv4.2_OHC_estimate_update.txt

@@ -23,8 +23,8 @@ einfache_erklaerung: Der Index zeigt, wie weit die Menge ozonschädlicher Gase s
 rohdaten_basis:
 - NOAA-HATS-Messdaten
 unabhaengigkeit_hinweis: Basiert auf NOAA-HATS-Gaschromatographie-Daten; quantifiziert eindeutig den bisher
-  erreichten Abbau (~25-50% Rueckgang seit dem Hoechststand).
-update_intervall: jaehrlich (aktuell Stand bis 2023, Last-Modified 2024-09-30)
+  erreichten Abbau (~25-50% Rückgang seit dem Höchststand).
+update_intervall: jährlich (aktuell Stand bis 2023, Last-Modified 2024-09-30)
 update_intervall_tage: 365
 karenz_tage: 60
 stand_erkennen: Letztes Jahr in odgi_table1.csv

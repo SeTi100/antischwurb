@@ -23,9 +23,9 @@ einfache_erklaerung: Das Physikalisch-Meteorologische Observatorium in Davos ver
   Satelliten seit 1978 zu einer Reihe.
 rohdaten_basis:
 - VIRGO/SOHO und weitere Radiometer, PMOD-Kalibrierung
-unabhaengigkeit_hinweis: Eigenstaendige Schweizer/europaeische Radiometer-Kalibrierung (VIRGO/SOHO, PMOD
-  Davos) unabhaengig von US-NRLTSI2.
-update_intervall: unregelmaessig ueber PMOD-Forschungsreleases (Stand 2025 im Zenodo-Record 14976890)
+unabhaengigkeit_hinweis: Eigenständige Schweizer/europäische Radiometer-Kalibrierung (VIRGO/SOHO, PMOD
+  Davos) unabhängig von US-NRLTSI2.
+update_intervall: unregelmässig über PMOD-Forschungsreleases (Stand 2025 im Zenodo-Record 14976890)
 update_intervall_tage: 365
 karenz_tage: 90
 stand_erkennen: Zenodo API 14976890 / PMOD-Website pruefen; ab 2018 nahtlos nasa-lasp-tsis1-tsi nutzen

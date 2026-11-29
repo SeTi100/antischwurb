@@ -18,14 +18,14 @@ mirror_erlaubt: ja
 nc_ausnahme: false
 ephemeral_filter: false
 import_modus: automatisch
-baseline: n/a (Absolutflaeche & DU; Schwelle <220 DU)
+baseline: n/a (Absolutfläche & DU; Schwelle <220 DU)
 einfache_erklaerung: Satelliten messen jedes Jahr, wie gross das Ozonloch über der Antarktis wird und
   wie wenig Ozon es dort minimal gibt.
 rohdaten_basis:
 - UV-Satelliten (TOMS, OMI, OMPS)
-unabhaengigkeit_hinweis: Eigenstaendiges UV-/Backscatter-Satellitenverfahren unabhaengig von bodengestuetzten
+unabhaengigkeit_hinweis: Eigenständiges UV-/Backscatter-Satellitenverfahren unabhängig von bodengestützten
   FCKW-Gaschromatographen.
-update_intervall: jaehrlich (nach Ende der Antarktis-Saison, Oktober/Dezember; Last-Modified 2025-10-20)
+update_intervall: jährlich (nach Ende der Antarktis-Saison, Oktober/Dezember; Last-Modified 2025-10-20)
 update_intervall_tage: 365
 karenz_tage: 60
 stand_erkennen: Letztes Jahr in annual_data.txt

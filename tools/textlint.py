@@ -5,6 +5,8 @@ Regeln stammen aus rules/05-kommunikation.yaml (Arbeitspaket P5).
 Harte Fehler (Exit-Code 1, CI rot):
   - Wort aus sperrwoerter_und_ersatz.hart_gesperrt im Text
   - Pflichtabschnitt aus seiten_vorlage_widerlegung fehlt (nur Widerlegungs-Seiten)
+  - „ß“ bei sprachregeln.rechtschreibung: CH (E-025)
+  - Ersatz-Umlaut ae/oe/ue statt ä/ö/ü (E-025, WP-048), Ausnahmen in rules/textlint-listen.yaml
 
   - Genderzeichen/Binnen-I (sprachregeln.gender_sonderzeichen_verboten, F-15,
     dazu die Muster aus sprachregeln.gender_sonderzeichen_muster, E-027/A-P8-07)
@@ -12,14 +14,20 @@ Harte Fehler (Exit-Code 1, CI rot):
     «Sie»/«Ihr»/«Ihnen» am Satzanfang nur als Warnung (meist «sie» = 3. Person)
 
 Warnungen (CI bleibt grün, Hinweis im PR):
-  - „ß“ und „…“-Anführungszeichen bei sprachregeln.rechtschreibung: CH (F-13)
+  - „…“-Anführungszeichen bei sprachregeln.rechtschreibung: CH (F-13)
+  - Eigenname einer Person, Partei oder Firma in einer Behauptung (07-recht.md Kap. 4)
   - Wort aus warnung_pruefen
   - Satz länger als satzlaenge_hart_max, Ø-Satzlänge über satzlaenge_schnitt_max
   - Flesch-Amstad unter flesch_amstad_min, Wiener Sachtextformel 4 über wiener_sachtextformel_4_max
   - Gesamtlänge oder Abschnittslänge außerhalb der Vorgabe
 
-Geprüft werden standardmäßig alle .md/.mdx-Dateien unter src/content/.
+Geprüft werden standardmässig alle .md/.mdx- und .yaml-Dateien unter src/content/
+(Behauptungen, seiten, bereiche, grafiken, quellen, glossar.yaml; WP-048).
 Widerlegungs-Seiten = Dateien in einem Ordner namens `behauptungen`.
+In YAML-Dateien und im Frontmatter werden nur öffentliche Textfelder geprüft; welche Felder
+nicht erscheinen oder Originaltext sind, steht in rules/textlint-listen.yaml.
+Wortzahl und Lesbarkeit der Behauptungen zählen titel_h1, haeufige_behauptung, kurzantwort
+und fakten_fazit mit (wie die P8-Zählung, 08-architektur.md Kap. 8.2).
 
 Abschnitts-Konvention je Feld der Seitenvorlage (eines von beiden genügt):
   - Frontmatter-Schlüssel mit dem Feldnamen (z. B. `kurzantwort: ...`)
@@ -37,6 +45,7 @@ from pathlib import Path
 import yaml
 
 RULES_PATH = Path("rules/05-kommunikation.yaml")
+LISTEN_PATH = Path("rules/textlint-listen.yaml")
 CONTENT_DIR = Path("src/content")
 WIDERLEGUNG_DIR = CONTENT_DIR / "behauptungen"
 
@@ -92,6 +101,39 @@ def klartext(md: str, hervorhebung_entfernen: bool = True) -> str:
     if hervorhebung_entfernen:
         t = re.sub(r"[*_]{1,3}", "", t)
     return t
+
+
+def oeffentliche_texte(quelltext: str, listen: dict, zeilenversatz: int = 0) -> list[tuple[str, str, int]]:
+    """Öffentliche Text-Werte eines YAML-Dokuments als (schluessel, text, zeile).
+
+    Überspringt Felder aus listen["nicht_oeffentlich"] (sofern Text oder Textliste) und
+    listen["originaltext"]. zeilenversatz = Zeile vor dem YAML-Anfang (Frontmatter: 1)."""
+    knoten = yaml.compose(quelltext)
+    nicht = set(listen.get("nicht_oeffentlich") or [])
+    original = set(listen.get("originaltext") or [])
+    aus: list[tuple[str, str, int]] = []
+
+    def hat_objekt(n) -> bool:
+        if isinstance(n, yaml.MappingNode):
+            return True
+        return isinstance(n, yaml.SequenceNode) and any(hat_objekt(x) for x in n.value)
+
+    def gehe(n, pfad: str, schluessel: str | None):
+        if isinstance(n, yaml.MappingNode):
+            for k, v in n.value:
+                name = str(k.value)
+                if name in original or (name in nicht and not hat_objekt(v)):
+                    continue
+                gehe(v, f"{pfad}{name}.", name)
+        elif isinstance(n, yaml.SequenceNode):
+            for i, v in enumerate(n.value):
+                gehe(v, f"{pfad}{i}.", schluessel)
+        elif isinstance(n, yaml.ScalarNode) and n.tag.endswith(":str") and n.value.strip():
+            aus.append((pfad.rstrip("."), n.value, n.start_mark.line + 1 + zeilenversatz))
+
+    if knoten is not None:
+        gehe(knoten, "", None)
+    return aus
 
 
 def frontmatter_texte(fm, praefix: str = "") -> list[tuple[str, str]]:
@@ -225,9 +267,63 @@ def pruefe_sprachregeln(datei, texte, regeln) -> list[Befund]:
                                           f"oder 3. Person gemeint ist"))
         if str(sr.get("rechtschreibung", "")).upper() == "CH":
             for m in CH_RE.finditer(text):
-                hinweis = "„ß“ → „ss“ (Schweizer Rechtschreibung)" if "ß" in m.group(0) else "„…“ → «…» (Schweizer Anführungszeichen)"
-                befunde.append(Befund(datei, zeile(m.start()), "warning",
-                                      f"„{m.group(0)}“{herkunft}: {hinweis}"))
+                if "ß" in m.group(0):
+                    befunde.append(Befund(datei, zeile(m.start()), "error",
+                                          f"„{m.group(0)}“{herkunft}: „ß“ → „ss“ (Schweizer Rechtschreibung, E-025)"))
+                else:
+                    befunde.append(Befund(datei, zeile(m.start()), "warning",
+                                          f"„{m.group(0)}“{herkunft}: „…“ → «…» (Schweizer Anführungszeichen)"))
+    return befunde
+
+
+# E-025 / WP-048: Ersatz-Umlaute. ae/oe/ue nach einem Vokal oder q (Frauen, neue, Quelle) sind keine.
+ERSATZ_RE = re.compile(r"(?<![aeiouyäöüq])(ae|oe|ue)")
+UMLAUT = {"ae": "ä", "oe": "ö", "ue": "ü"}
+
+
+def ersatz_umlaut(wort: str, ausnahmen: list[re.Pattern]) -> str | None:
+    """Gibt den Vorschlag mit Umlaut zurück oder None, wenn das Wort in Ordnung ist."""
+    klein = wort.lower()
+    # Wörter mit echtem Umlaut sind nicht ersatzweise geschrieben (Klimaerwärmung = Klima + Erwärmung).
+    if not ERSATZ_RE.search(klein) or re.search(r"[äöü]", klein) or any(a.search(klein) for a in ausnahmen):
+        return None
+
+    def ersetze(m: re.Match) -> str:
+        u = UMLAUT[m.group(0).lower()]
+        return u.upper() if m.group(0)[0].isupper() else u
+
+    return re.sub(r"(?<![aeiouyäöüq])(ae|oe|ue)", ersetze, wort, flags=re.IGNORECASE)
+
+
+def pruefe_ersatz_umlaute(datei, texte, listen) -> list[Befund]:
+    ausnahmen = [re.compile(a) for a in (listen.get("ersatz_umlaute_ausnahmen") or [])]
+    befunde = []
+    for text, versatz, herkunft in texte:
+        for m in WORT_RE.finditer(text):
+            vorschlag = ersatz_umlaut(m.group(0), ausnahmen)
+            if vorschlag:
+                befunde.append(Befund(datei, zeile_von(text, m.start(), versatz), "error",
+                                      f"Ersatz-Umlaut „{m.group(0)}“{herkunft} → „{vorschlag}“ (E-025)"))
+    return befunde
+
+
+def eigennamen_muster(listen) -> list[tuple[str, re.Pattern]]:
+    aus = []
+    for gruppe, namen in (listen.get("eigennamen_warnung") or {}).items():
+        for n in namen or []:
+            aus.append((gruppe, re.compile(r"(?<![\wÄÖÜäöüß])" + re.escape(n) + r"(?![\wÄÖÜäöüß])")))
+    return aus
+
+
+def pruefe_eigennamen(datei, texte, listen) -> list[Befund]:
+    """07-recht.md Kap. 4: Behauptungen ohne Namen von Personen, Parteien oder Firmen (Warnung, R-04)."""
+    befunde = []
+    for gruppe, muster in eigennamen_muster(listen):
+        for text, versatz, herkunft in texte:
+            for m in muster.finditer(text):
+                befunde.append(Befund(datei, zeile_von(text, m.start(), versatz), "warning",
+                                      f"Eigenname „{m.group(0)}“ ({gruppe}){herkunft}: Behauptungen ohne Namen "
+                                      f"formulieren (07-recht.md Kap. 4), sonst Text prüfen lassen"))
     return befunde
 
 
@@ -257,7 +353,9 @@ def pruefe_woerter(datei, texte, regeln) -> list[Befund]:
     return befunde
 
 
-def pruefe_lesbarkeit(datei, text, versatz, ziele, ist_artikel) -> list[Befund]:
+def pruefe_lesbarkeit(datei, text, versatz, ziele, ist_artikel, zusatz: str = "") -> list[Befund]:
+    """zusatz: weitere Texte der Seite (z. B. Frontmatter-Abschnitte), die in Wortzahl und
+    Lesbarkeitswerte eingehen, aber keine eigene Satzlängen-Zeilenangabe bekommen."""
     befunde = []
     hart = ziele.get("satzlaenge_hart_max")
     if hart:
@@ -270,7 +368,7 @@ def pruefe_lesbarkeit(datei, text, versatz, ziele, ist_artikel) -> list[Befund]:
                 suchpos = max(pos, suchpos)
                 befunde.append(Befund(datei, zeile_von(text, max(pos, 0), versatz), "warning",
                                       f"Satz mit {n} Wörtern (max. {hart}): „{anfang} …“"))
-    werte = lesbarkeit(text)
+    werte = lesbarkeit(f"{zusatz}\n\n{text}" if zusatz else text)
     if not werte:
         return befunde
     if ziele.get("satzlaenge_schnitt_max") and werte["asl"] > ziele["satzlaenge_schnitt_max"]:
@@ -365,22 +463,67 @@ def pruefe_vorlage(datei, fm, body, versatz, vorlage) -> list[Befund]:
     return befunde
 
 
-def pruefe_datei(datei: Path, regeln: dict) -> list[Befund]:
+# I-05: Frontmatter-Abschnitte, die P8 in der Wortzahl mitzählt (08-architektur.md Kap. 8.2).
+# Abschnitte 5–9 stehen meist als «## …» im Text; stehen sie im Frontmatter, zählen sie ebenfalls.
+WORTZAHL_FELDER = {"titel_h1", "haeufige_behauptung", "kurzantwort", "wahrer_kern", "unsicherheit", "fakten_fazit"}
+
+_LISTEN: dict | None = None
+
+
+def lade_listen() -> dict:
+    global _LISTEN
+    if _LISTEN is None:
+        _LISTEN = yaml.safe_load(LISTEN_PATH.read_text(encoding="utf-8")) or {}
+    return _LISTEN
+
+
+def sprachpruefungen(datei, texte_roh, regeln, listen, ist_widerlegung) -> list[Befund]:
+    """texte_roh: (markdown_text, zeilenversatz, herkunft). Gemeinsame Prüfungen für .md und .yaml."""
+    texte = [(klartext(t), v, h) for t, v, h in texte_roh]
+    befunde = pruefe_woerter(datei, texte, regeln)
+    befunde += pruefe_sprachregeln(datei, [(klartext(t, hervorhebung_entfernen=False), v, h) for t, v, h in texte_roh], regeln)
+    befunde += pruefe_ersatz_umlaute(datei, texte, listen)
+    if ist_widerlegung:
+        befunde += pruefe_eigennamen(datei, texte, listen)
+    return befunde
+
+
+def pruefe_yaml_datei(datei: Path, regeln: dict, listen: dict) -> list[Befund]:
+    """WP-048: öffentliche Textfelder in seiten/, bereiche/, grafiken/, quellen/ und glossar.yaml."""
+    try:
+        felder = oeffentliche_texte(datei.read_text(encoding="utf-8"), listen)
+    except yaml.YAMLError as exc:
+        return [Befund(datei, 1, "error", f"Kein gültiges YAML: {exc}")]
+    texte = [(t, zeile - 1, f" (Feld `{k}`)") for k, t, zeile in felder]
+    return sprachpruefungen(datei, texte, regeln, listen, ist_widerlegung=False)
+
+
+def pruefe_datei(datei: Path, regeln: dict, listen: dict | None = None) -> list[Befund]:
+    listen = lade_listen() if listen is None else listen
     roh = datei.read_text(encoding="utf-8")
+    if datei.suffix in {".yaml", ".yml"}:
+        return pruefe_yaml_datei(datei, regeln, listen)
     try:
         fm, body, versatz = frontmatter_trennen(roh)
+        fm_roh = roh.split("\n")[1:versatz - 1] if versatz else []
+        fm_felder = oeffentliche_texte("\n".join(fm_roh), listen, zeilenversatz=1) if fm_roh else []
     except yaml.YAMLError as exc:
         return [Befund(datei, 1, "error", f"Frontmatter ist kein gültiges YAML: {exc}")]
-    text = klartext(body)
-    texte = [(text, versatz, "")] + [(v, -1, f" (Frontmatter `{k}`)") for k, v in frontmatter_texte(fm)]
     ist_widerlegung = WIDERLEGUNG_DIR.name in datei.parts
-    befunde = pruefe_woerter(datei, texte, regeln)
-    roh_texte = [(klartext(body, hervorhebung_entfernen=False), versatz, "")] + texte[1:]
-    befunde += pruefe_sprachregeln(datei, roh_texte, regeln)
-    befunde += pruefe_lesbarkeit(datei, text, versatz, regeln.get("lesbarkeit_ziele", {}), ist_widerlegung)
+    texte_roh = [(body, versatz, "")] + [(t, zeile - 1, f" (Frontmatter `{k}`)") for k, t, zeile in fm_felder]
+    befunde = sprachpruefungen(datei, texte_roh, regeln, listen, ist_widerlegung)
+    # I-05: Wortzahl und Lesbarkeit inklusive der Vorlage-Abschnitte aus dem Frontmatter (titel_h1,
+    # haeufige_behauptung, kurzantwort, fakten_fazit …), wie die P8-Zählung (08 Kap. 8.2).
+    vorlage = regeln.get("seiten_vorlage_widerlegung", [])
+    zusatz = "\n\n".join(klartext(t) for k, t, _ in fm_felder if k in WORTZAHL_FELDER) if ist_widerlegung else ""
+    befunde += pruefe_lesbarkeit(datei, klartext(body), versatz, regeln.get("lesbarkeit_ziele", {}),
+                                 ist_widerlegung, zusatz)
     if ist_widerlegung:
-        befunde += pruefe_vorlage(datei, fm, body, versatz, regeln.get("seiten_vorlage_widerlegung", []))
+        befunde += pruefe_vorlage(datei, fm, body, versatz, vorlage)
     return befunde
+
+
+TEXT_ENDUNGEN = {".md", ".mdx", ".yaml", ".yml"}
 
 
 def dateien_finden(pfade: list[str]) -> list[Path]:
@@ -389,7 +532,7 @@ def dateien_finden(pfade: list[str]) -> list[Path]:
     aus: list[Path] = []
     for p in map(Path, pfade):
         if p.is_dir():
-            aus += sorted(x for x in p.rglob("*") if x.suffix in {".md", ".mdx"})
+            aus += sorted(x for x in p.rglob("*") if x.suffix in TEXT_ENDUNGEN)
         elif p.exists():
             aus.append(p)
     return aus

@@ -22,9 +22,9 @@ einfache_erklaerung: Ein europäischer Dienst wertet die Satellitendaten mit ein
   So lassen sich die US-Werte prüfen.
 rohdaten_basis:
 - Passive Mikrowellen-Satelliten (OSI-SAF-Verfahren)
-unabhaengigkeit_hinweis: Eigenstaendiges europaeisches Retrieval-Verfahren (Hybrid/Bristol-Algorithmus
-  auf SSMIS/AMSR2) unabhaengig von NSIDC NASA-Team.
-update_intervall: taeglich / monatlich (Last-Modified 2026-11-28 10:22 GMT)
+unabhaengigkeit_hinweis: Eigenständiges europäisches Retrieval-Verfahren (Hybrid/Bristol-Algorithmus
+  auf SSMIS/AMSR2) unabhängig von NSIDC NASA-Team.
+update_intervall: täglich / monatlich (Last-Modified 2026-11-28 10:22 GMT)
 update_intervall_tage: 1
 karenz_tage: 10
 stand_erkennen: Letzte Datenzeile in der TXT-Datei

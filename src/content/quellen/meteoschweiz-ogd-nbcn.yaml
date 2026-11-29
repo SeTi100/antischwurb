@@ -17,15 +17,15 @@ mirror_erlaubt: ja
 nc_ausnahme: false
 ephemeral_filter: false
 import_modus: automatisch
-baseline: 1991-2020 (fuer Abweichungs-Parameter th9120*) bzw. Absolutwerte
+baseline: 1991-2020 (für Abweichungs-Parameter th9120*) bzw. Absolutwerte
 einfache_erklaerung: MeteoSchweiz stellt lange, geprüfte Messreihen von Stationen im ganzen Land offen
   bereit, teils seit 1864, in Basel seit 1755. Darunter sind Städte und Bergstationen fernab von Siedlungen.
 rohdaten_basis:
 - MeteoSchweiz-Stationsnetz NBCN
-unabhaengigkeit_hinweis: Unabhaengige nationale Behoerdenmessung Schweiz; ermoeglicht direkten Vergleich
-  laendlicher/alpiner Stationen (z. B. Saentis, Jungfraujoch, Altdorf) mit Staedten (Basel, Genf) gegen
-  UHI-Einwaende.
-update_intervall: monatlich / jaehrlich (Meta-Files 2026-11-28)
+unabhaengigkeit_hinweis: Unabhängige nationale Behördenmessung Schweiz; ermöglicht direkten Vergleich
+  ländlicher/alpiner Stationen (z. B. Säntis, Jungfraujoch, Altdorf) mit Städten (Basel, Genf) gegen
+  UHI-Einwände.
+update_intervall: monatlich / jährlich (Meta-Files 2026-11-28)
 update_intervall_tage: 31
 karenz_tage: 20
 stand_erkennen: STAC Collection Asset-Metadata oder letzter reference_timestamp

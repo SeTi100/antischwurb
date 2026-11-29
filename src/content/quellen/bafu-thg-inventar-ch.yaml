@@ -24,7 +24,7 @@ rohdaten_basis:
 - Nationales UNFCCC-Inventar
 unabhaengigkeit_hinweis: Offizielles nationales UNFCCC-Inventar der Schweiz nach IPCC-Leitlinien (Territorialprinzip
   inkl. Brennstoff-/Treibstoffabsatz).
-update_intervall: jaehrlich (jeweils April fuer Jahr t-2)
+update_intervall: jährlich (jeweils April für Jahr t-2)
 update_intervall_tage: 365
 karenz_tage: 60
 stand_erkennen: BAFU Landingpage /de/treibhausgasinventar auf aktuelle Tabelle-Inventar-YYYY_DE.xlsx pruefen

@@ -22,7 +22,7 @@ einfache_erklaerung: Das Verhältnis schwerer und leichter Wassermoleküle im Ei
   Schneefall über der Antarktis war. Die Kurve zeigt die örtliche Temperatur, nicht das Weltmittel.
 rohdaten_basis:
 - EPICA-Dome-C-Eis (Deuterium)
-unabhaengigkeit_hinweis: Wasserisotop im Eis selbst (andere Messgroesse und anderes Altersregister als
+unabhaengigkeit_hinweis: Wasserisotop im Eis selbst (andere Messgrösse und anderes Altersregister als
   Gasblasen-CO2); zeigt antarktische Polarempfindlichkeit (~2x global).
 update_intervall: statisch
 update_intervall_tage: null
@@ -34,7 +34,7 @@ zitatstellen:
   abschnitt: edc3deuttemp2007-noaa.txt, Spalte Temperaturanomalie, 801 662–38 Jahre BP
   kernaussage: Die Antarktis-Temperatur zeigt acht Eiszeit-Warmzeit-Zyklen in 800 000 Jahren.
 - id: polare-verstaerkung
-  abschnitt: Studien-Metadaten NOAA 6090 / P3-Feld unabhaengigkeit
+  abschnitt: Studien-Metadaten NOAA 6090 / P3-Feld unabhängigkeit
   kernaussage: Die Antarktis reagiert etwa doppelt so stark wie das globale Mittel; ein Eiszeit-Sprung
     von rund 9–10 °C in Dome C entspricht etwa 4–6 °C weltweit.
   herkunft: P3 + P4 (eisbohrkerne-isotope, Grenzen)

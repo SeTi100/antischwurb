@@ -1,0 +1,131 @@
+# Zusatzlisten für tools/textlint.py (WP-048). Keine Kopie aus research/, hier direkt pflegen.
+
+# Felder in src/content/**/*.yaml und im Frontmatter der Behauptungen, die NICHT als Text
+# auf der Seite erscheinen (IDs, Pfade, Enums, Technik- und Redaktionsnotizen). Der Linter überspringt sie,
+# solange der Wert ein Text oder eine Liste von Texten ist; Objekte darunter (z. B. datensaetze[].label) prüft er.
+nicht_oeffentlich:
+  # IDs, Verweise, Pfade
+  - id
+  - slug
+  - bereich_id
+  - sekundaer_bereiche
+  - sekundaer
+  - behauptungen
+  - seiten
+  - auswahl
+  - begleitbehauptung
+  - nur_auf
+  - standard_fuer
+  - grafik
+  - grafik_id
+  - grafik_ids
+  - hauptgrafik
+  - zusatzgrafik
+  - quelle_ids
+  - quellen_rohdaten
+  - p3_ids
+  - liste_nc
+  - datensaetze # in ansichten: Liste von IDs
+  - textzahl
+  - pfad
+  - link
+  - href
+  - laender_link
+  - svg_datei
+  - quelle_datei
+  - doi
+  - url
+  - landing_url
+  - download_url
+  # Enums und Technikwerte
+  - gruppe
+  - phase
+  - vertrauensstufe
+  - stand
+  - typ
+  - quellentyp
+  - datenart
+  - datenarten
+  - import_modus
+  - mirror
+  - mirror_erlaubt
+  - modus
+  - preset
+  - standard_preset
+  - segmente_preset
+  - panel
+  - serie
+  - ansicht
+  - art
+  - decal
+  - farbe
+  - farbskala
+  - linienstil
+  - hervorheben
+  - einheit
+  - y_einheit
+  - t_min
+  - t_max
+  - entscheidungen
+  - p7_status
+  - tooltip_felder
+  - lttb_regel
+  - zweischichtig
+  - band_spalte
+  # Redaktions- und Pipeline-Notizen
+  - hinweis
+  - status
+  - zweck
+  - test
+  - berechnung
+  - pipeline
+  - offene_punkte
+  - fallback_regel
+  - weggelassen
+  - nur_segment
+  - stand_erkennen
+  - aktualitaet_status_regel
+  - herkunft
+  - p8_hinweis
+  - build_regel
+  - fachperson_hinweis
+  - pruefhinweis
+  - sortierung
+  - freshness
+
+# Felder mit Originaltext (Titel, Zitat, Lizenzname, Institution, Pflichttexte in Originalsprache).
+# Sie werden wörtlich übernommen und deshalb nicht nach deutschen Sprachregeln geprüft.
+originaltext:
+  - titel_original
+  - zitat
+  - lizenz
+  - institution
+  - pflichttext
+  - copernicus_pflichttext
+
+# Ersatz-Umlaute (ae/oe/ue statt ä/ö/ü, E-025) sind ein Fehler. Diese Muster (regulärer Ausdruck,
+# auf das kleingeschriebene Wort angewendet) sind echte Schreibweisen und bleiben erlaubt.
+ersatz_umlaute_ausnahmen:
+  - aero # Aerosol, aerob
+  - uell # aktuell, manuell, Duell, eventuell
+  - uenz # Frequenz, Sequenz, Kongruenz
+  - uent # konsequent, frequent
+  - ^zue # zuerst, zueinander
+  - ^klimae # Klimaereignis (Wortfuge Klima + e…)
+  - koeff # Koeffizient
+  - koex # Koexistenz
+  - poe[st] # Poesie, Poet
+  - ^suess # Suess-Effekt (Hans E. Suess)
+  - duett
+  - menuett
+  - silhouette
+  - ^(blue|true|issue|due|sue|value|continue|revenue|avenue|venue|rescue|statue|tissue|argue|queue)s?$
+  - ^(influence|joe|does|goes|canoe|oboe|aloe|noel|fuel)
+  - ^(michael|israel|raphael|manuel|samuel|emanuel|puerto|suez)
+
+# Eigennamen von Personen, Parteien und Firmen. In Behauptungstexten nur als Warnung
+# (research/07-recht.md Kap. 4: Behauptungen ohne Namen formulieren). Gross-/Kleinschreibung zählt.
+eigennamen_warnung:
+  parteien: [AfD, SVP, FDP, SPD, CDU, CSU, ÖVP, FPÖ, NEOS, BSW, Grünen, Grünliberale]
+  personen: [Trump, Musk, Weidel, Köppel, Vahrenholt, Lüning, Ganteför, Lomborg, Kirstein, Thunberg, Lesch, Rahmstorf, Latif, Shellenberger, Curry, Lindzen, Happer, Clauser]
+  firmen: [EIKE, Heartland, Exxon, ExxonMobil, Shell, Chevron, Aramco, Glencore, Tesla, BP, Holcim, RWE, Axpo, Alpiq, OMV]
