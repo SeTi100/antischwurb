@@ -1,0 +1,113 @@
+/* Kleine Bedienelemente (UX-Paket E). Bewegung nur über Tokens. */
+
+/* E3 Aufklappbare Abschnitte (Nachfragen, Datentabellen) */
+details { margin-block: var(--abstand-3); border-top: 1px solid var(--linie); }
+details:last-of-type { border-bottom: 1px solid var(--linie); }
+summary {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--abstand-2);
+  min-height: var(--ziel-min);
+  padding-block: var(--abstand-2);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "";
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--dauer-kurz) var(--easing-wechsel);
+}
+details[open] > summary::before { transform: rotate(45deg); }
+summary:hover { color: var(--akzent); }
+/* Sanftes Aufklappen, wo der Browser es kann; sonst klappt es sofort auf */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size var(--dauer-mittel) var(--easing-wechsel), content-visibility var(--dauer-mittel) allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+}
+
+/* E5 Erfolgs-Rückmeldung */
+.rueckmeldung {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  top: var(--abstand-4);
+  padding: var(--abstand-2) var(--abstand-4);
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--hintergrund);
+  font-size: var(--schrift-klein);
+  font-weight: 600;
+  box-shadow: var(--schatten-1);
+  opacity: 0;
+  transform: translate(-50%, -8px) scale(0.96);
+  pointer-events: none;
+  transition: opacity var(--dauer-kurz) var(--easing-raus), transform var(--dauer-kurz) var(--easing-raus);
+}
+.rueckmeldung[data-offen] {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition-timing-function: var(--easing-rein);
+}
+
+/* E6 Hinweis-Banner (z. B. «Neue Daten verfügbar», WP-022): kommt von unten, geht nicht von selbst */
+.hinweis-banner {
+  position: fixed;
+  z-index: 25;
+  left: var(--abstand-3);
+  right: var(--abstand-3);
+  bottom: var(--abstand-3);
+  max-width: 32rem;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-2) var(--abstand-4);
+  padding: var(--abstand-3) var(--abstand-4);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--hintergrund);
+  box-shadow: var(--schatten-1);
+  transform: translateY(calc(100% + var(--abstand-4)));
+  transition: transform var(--dauer-mittel) var(--easing-raus);
+}
+.hinweis-banner[data-offen] { transform: none; transition-timing-function: var(--easing-rein); }
+.hinweis-banner button, .knopf-primaer {
+  min-height: var(--ziel-min);
+  padding-inline: var(--abstand-4);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--akzent);
+  color: var(--hintergrund);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* E7 Aktualitäts-Badge: Symbol + Text, Farbe nur als Zusatz */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  padding: 0 var(--abstand-2);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  font-size: var(--schrift-klein);
+  white-space: nowrap;
+}
+.status-badge[data-ton="gut"] .status-symbol { color: #009E73; }
+.status-badge[data-ton="warnung"] .status-symbol { color: #B45F00; }
+.status-badge[data-ton="fehler"] .status-symbol { color: #D55E00; }
+.status-badge[data-ton="neutral"] .status-symbol { color: var(--text-leise); }
+@media print { .rueckmeldung, .hinweis-banner { display: none; } }

@@ -1,0 +1,16 @@
+---
+/** Aktualitäts-Badge (FreshnessBadge-Basis, WP-020, UX-Paket E7): Symbol + Text, nie nur Farbe. */
+import { statusAnzeige } from "../lib/aktualitaet.ts";
+
+interface Props {
+  status: string;
+  /** z. B. «Stand: Oktober 2026» */
+  stand?: string;
+}
+const { status, stand } = Astro.props;
+const a = statusAnzeige(status);
+---
+<span class="status-badge" data-ton={a.ton} data-status={status}>
+  <span class="status-symbol" aria-hidden="true">{a.symbol}</span>
+  <span>{a.text}{stand && <>, {stand}</>}</span>
+</span>
