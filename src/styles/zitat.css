@@ -1,0 +1,98 @@
+/* Vorschau-Kärtchen für Belege (UX-Paket C, E-040). Bewegung nur über Tokens. */
+.zitat-vorschau {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: min(22rem, calc(100vw - 16px));
+  padding: var(--abstand-3) var(--abstand-4);
+  background: var(--hintergrund);
+  color: var(--text);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten-1);
+  font-size: var(--schrift-klein);
+  line-height: 1.45;
+  hyphens: auto;
+  /* Raus: schnell und beschleunigend (Snappy) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dauer-sofort) var(--easing-raus),
+    transform var(--dauer-sofort) var(--easing-raus),
+    visibility 0s linear var(--dauer-sofort);
+}
+/* Rein: kurz, abbremsend, ohne Überschwingen (Follow Through) */
+.zitat-vorschau[data-offen] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--dauer-kurz) var(--easing-rein),
+    transform var(--dauer-kurz) var(--easing-rein),
+    visibility 0s;
+}
+.zitat-vorschau p { margin: 0 0 var(--abstand-1); }
+.zv-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--abstand-1) var(--abstand-2); }
+.zv-art {
+  font-size: 0.8em;
+  padding: 0 var(--abstand-2);
+  border: 1px solid var(--linie);
+  border-radius: 999px;
+  color: var(--text-leise);
+  white-space: nowrap;
+}
+.zv-institution, .zv-abschnitt, .zv-hinweis { color: var(--text-leise); }
+.zv-kernaussage { margin-block: var(--abstand-2) !important; }
+.zv-aktionen { display: none; }
+
+/* Popover (Maus/Tastatur): nur lesen, keine Bedienelemente */
+.zitat-vorschau[data-art="popover"] { pointer-events: auto; }
+
+/* Bottom-Sheet (Touch): Zwei-Stufen-Tap, grosser Knopf */
+.zitat-vorschau[data-art="sheet"] {
+  position: fixed;
+  top: auto !important;
+  left: 0 !important;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--abstand-4) var(--abstand-4) calc(var(--abstand-4) + env(safe-area-inset-bottom));
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: var(--schrift-basis);
+  transform: translateY(16px);
+  transition-duration: var(--dauer-kurz);
+}
+.zitat-vorschau[data-art="sheet"][data-offen] { transform: none; transition-duration: var(--dauer-mittel); }
+.zitat-vorschau[data-art="sheet"] .zv-hinweis { display: none; }
+.zitat-vorschau[data-art="sheet"] .zv-aktionen {
+  display: flex;
+  gap: var(--abstand-2);
+  margin-top: var(--abstand-3);
+}
+.zv-knopf {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--abstand-4);
+  border-radius: var(--radius);
+  background: var(--akzent);
+  color: var(--hintergrund);
+  font-weight: 600;
+  text-decoration: none;
+}
+.zv-schliessen {
+  min-width: var(--ziel-min);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.4em;
+  line-height: 1;
+  cursor: pointer;
+}
+@media print { .zitat-vorschau { display: none; } }

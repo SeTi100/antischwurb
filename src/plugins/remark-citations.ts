@@ -143,7 +143,8 @@ export function baueZitatLink(
     ` data-cite-id="${escapeHtml(ziel)}"` +
     ` data-source-title="${escapeHtml(quelle.titel)}"` +
     ` data-source-institution="${escapeHtml(quelle.institution)}"` +
-    ` data-source-kind="${escapeHtml(quelle.datenart_label)}"` +
+    ` data-source-kind="${escapeHtml(quelle.datenart ? quelle.datenart_label : "")}"` +
+    ` data-quote-section="${escapeHtml(zitat.abschnitt)}"` +
     ` data-quote-summary="${escapeHtml(zitat.kernaussage)}">${escapeHtml(sauberText)}</a>`
   );
 }

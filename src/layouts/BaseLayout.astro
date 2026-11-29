@@ -1,15 +1,18 @@
 ---
 import "../styles/basis.css";
 import Seitenrahmen from "../components/Seitenrahmen.astro";
+import ZitatVorschau from "../components/ZitatVorschau.astro";
 
 interface Props {
   titel: string;
   beschreibung?: string;
   /** false für Seiten ohne eigene Adresse (z. B. 404) */
   kanonisch?: boolean;
+  /** true, wenn die Seite Belege (a.cite) enthält: lädt die Quellen-Vorschau (WP-019) */
+  zitate?: boolean;
 }
 
-const { titel, beschreibung = "Klimafakten mit Quellen und geprüften Daten.", kanonisch = true } = Astro.props;
+const { titel, beschreibung = "Klimafakten mit Quellen und geprüften Daten.", kanonisch = true, zitate = false } = Astro.props;
 const seitentitel = titel === "antischwurb" ? titel : `${titel} · antischwurb`;
 ---
 <!doctype html>
@@ -29,5 +32,6 @@ const seitentitel = titel === "antischwurb" ? titel : `${titel} · antischwurb`;
       <slot />
     </main>
     <Seitenrahmen teil="fuss" />
+    {zitate && <ZitatVorschau />}
   </body>
 </html>

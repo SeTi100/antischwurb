@@ -35,6 +35,33 @@ a {
 }
 a:hover { text-decoration-thickness: 2px; }
 
+/* Belege im Text (06-technik Kap. 4): nie nur Farbe – gepunktete Linie und Punkt.
+   Beim Überfahren sofort kräftiger (Anticipation: die Vorschau kündigt sich an). */
+a.cite {
+  position: relative;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  transition: color var(--dauer-sofort) var(--easing-wechsel), text-decoration-thickness var(--dauer-sofort) var(--easing-wechsel);
+}
+a.cite::after {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 1px;
+  vertical-align: super;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform var(--dauer-sofort) var(--easing-wechsel);
+}
+a.cite:hover, a.cite[data-state="active"] { text-decoration-style: solid; text-decoration-thickness: 2px; }
+a.cite:hover::after, a.cite[data-state="active"]::after { transform: scale(1.75); }
+/* Tippfläche: seitlich breiter, vertikal nur bis zur Zeilenhöhe, damit Nachbarzeilen frei bleiben
+   (WCAG 2.5.8, Ausnahme für Links im Satz; research/11-ux-review.md C3) */
+@media (hover: none) {
+  a.cite::before { content: ""; position: absolute; inset: -0.3em -0.4em; }
+}
+
 /* Sichtbarer Tastaturfokus (06-technik Kap. 4: 2px solid, Offset 2px) */
 :focus-visible {
   outline: 2px solid var(--fokus);

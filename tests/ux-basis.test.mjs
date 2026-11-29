@@ -2,7 +2,7 @@
 // Prüft die Quell-CSS statisch; der Browser-Test mit reducedMotion folgt in WP-023 (Playwright).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 const tokens = readFileSync("src/styles/tokens.css", "utf8");
 const basis = readFileSync("src/styles/basis.css", "utf8");
@@ -39,9 +39,12 @@ test("Sicherheitsnetz: reduzierte Bewegung schaltet alle Übergänge ab", () => 
   assert.match(reduziert, /animation-duration:\s*0\.01ms\s*!important/);
 });
 
-test("Übergänge in basis.css nutzen nur Tokens, keine festen Zeiten", () => {
-  for (const m of basis.matchAll(/transition:\s*([^;]+);/g)) {
-    assert.doesNotMatch(m[1], /\d+m?s\b/, `feste Zeit in «${m[1]}»`);
+test("Übergänge in src/styles/ nutzen nur Tokens, keine festen Zeiten (ausser 0s)", () => {
+  for (const datei of readdirSync("src/styles").filter((f) => f.endsWith(".css") && f !== "tokens.css")) {
+    const css = readFileSync(`src/styles/${datei}`, "utf8").replace(/@media \(prefers-reduced-motion[\s\S]*?\n\}/, "");
+    for (const m of css.matchAll(/(?:transition|transition-duration|animation-duration):\s*([^;]+);/g)) {
+      assert.doesNotMatch(m[1].replaceAll(/\b0s\b/g, ""), /\d+m?s\b/, `${datei}: feste Zeit in «${m[1]}»`);
+    }
   }
 });
 
