@@ -392,6 +392,7 @@ arbeitspakete:
       - "60 Quellenseiten im Build; jede zitat_id ist als Anker vorhanden; Rücklinks zählen insgesamt 148."
       - "Testdaten für alle fünf Status rendern den richtigen Text."
       - "Literaturquellen zeigen keinen Datenart-Badge (datenart null)."
+      - "UX-Paket E7: FreshnessBadge nutzt StatusBadge.astro / src/lib/aktualitaet.ts (Symbol + Text je Status, unbekannter Status = Fehler)."
     abhaengig_von: [WP-010, WP-018]
     entscheidungen: [E-019, A-P8-03]
     status: offen
@@ -424,6 +425,7 @@ arbeitspakete:
     abnahme:
       - "Offline-Bundle ≤ 15 MB (Build-Report)."
       - "Chrome DevTools/Lighthouse: installierbar."
+      - "UX-Paket E6: Update-Banner nutzt .hinweis-banner (von unten in 200 ms, verschwindet nicht von selbst, Knopf ≥ 44 px)."
     abhaengig_von: [WP-021]
     entscheidungen: [E-005]
     status: offen
@@ -635,6 +637,7 @@ arbeitspakete:
       - "Playwright: Tastatur, URL-Parameter, localStorage, aria-live-Ansage."
       - "Umschalter erscheint nur auf regional-dach-klima-gletscher und den zwei zugehörigen Behauptungsseiten (E-009)."
       - "Gletschergrafik nutzt wgms-fog-2026 (E-033)."
+      - "UX-Paket E1/E2: Umschalter ist SegmentSchalter.astro; Land über waehleLand() aus src/lib/land.ts (?land=ch, Schweiz, Österreich … werden angenommen)."
     abhaengig_von: [WP-015, WP-024, WP-025, WP-026]
     entscheidungen: [E-009, E-033, A-P8-05]
     status: offen

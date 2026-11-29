@@ -1,6 +1,7 @@
 /* Basis-Stil: System-Schriften, keine externen Fonts (06-technik Kap. 8).
    Werte kommen aus tokens.css (UX-Paket A, research/11-ux-review.md). */
 @import "./tokens.css";
+@import "./elemente.css";
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
