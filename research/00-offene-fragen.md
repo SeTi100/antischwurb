@@ -3,7 +3,7 @@ projekt: antischwurb
 rolle: P0 (Projektleiter:in)
 dokument: research/00-offene-fragen.md
 stand: 2026-11-28
-status: F-01–F-36 entschieden (bis E-041); F-37 und F-38 aus der Plan-Prüfung offen (2026-11-29)
+status: Alle Fragen F-01–F-38 entschieden (bis E-042) – 0 offen
 ---
 
 # Offene Fragen an den Projektinhaber
@@ -78,7 +78,7 @@ Alle drei am `2026-11-29` entschieden (`E-041`): keine eigene Domain, Meldungen 
 
 ## Fragen aus der Plan-Prüfung (`13-plan-pruefung.md`, 2026-11-29)
 
-Beide offen. Sie ändern den MVP nicht, nur die Planung danach.
+Beide am `2026-11-29` entschieden (`E-042`): jeweils Option A.
 
 | ID | Frage | Vorschlag | Bezug |
 | :--- | :--- | :--- | :--- |

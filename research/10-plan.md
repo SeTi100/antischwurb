@@ -9,6 +9,7 @@
 - **Abdeckung:** Die MVP-Definition (Kap. 2) ist vollständig auf Pakete verteilt: 19/19 Behauptungsseiten, 16/16 Grafiken, 40/40 Grafik-Datensätze, 60 Quellenseiten, alle Funktionen (Tabelle `abdeckung` in `10-backlog.yaml`).
 - **Pflichtpunkte aus P6/P8:** `W-09`-Build-Test → `WP-013`; `rules/`-Sync `A-P8-07` → `WP-002`; GCB-Nachführung `E-019` → `T-03` + `WP-030`; 54-Sätze-Prüfliste für P9 → `WP-044`; Workers-Limits → geprüft (Kap. 1.3) + `WP-004`; ECharts `customValues` → `WP-015`.
 - **Neue Entscheidungen:** `E-033` (WGMS-Gletschergrafik), `E-034` (keine Pro-Kopf-Ansicht im MVP), `E-035` (P10 vorziehen) in `00-entscheidungen.md` eingetragen.
+- **Nachtrag 2026-11-29 (`E-042`):** Prüfung `13-plan-pruefung.md` übernommen: `WP-047`–`WP-051`, `B-08`, `B-09`, Epics `E2-10`, `E2-11`; Reihenfolge siehe dort Kap. 8.
 - **Entscheidungen nach P10 (Tim, 2026-11-28):** `E-036` `research/` ins Repo, `E-037` immer neueste GCB-Ausgabe, `E-038` Seite vor P9 bekannt machen, `E-039` Prüf-Markierung bei neuen Daten (`WP-046`). Keine Frage offen.
 
 ## 1. Ausgangslage
@@ -145,13 +146,18 @@ Details (Eingaben, Ergebnis, Abnahmekriterien) in `research/10-backlog.yaml`.
 | `WP-037` | Behauptungen Paket B (5) | M4 | M | WP-021, 030, 032–034 |
 | `WP-038` | Behauptungen Paket C (6) | M4 | M | WP-021, 032, 034, 035 |
 | `WP-039` | Übersichten, Bereichsseiten, Navigation | M4 | M | WP-036–038 |
-| `WP-040` | Methodik, Glossar, Bald verfügbar | M4 | M | WP-018, 034 |
+| `WP-040` | Glossar, Bald verfügbar (geteilt nach `E-042`) | M2 | S | WP-018, 049 |
+| `WP-051` | Methodik «So arbeiten wir» | M4 | M | WP-018, 034, 036 |
 | `WP-041` | Impressum (Platzhalter), Datenschutz | M4 | S | WP-018 |
 | `WP-042` | Mail-Entwürfe GLAMOS, BLV | M4 | S | – |
 | `WP-043` | MVP-Abnahmelauf | M4 | M | WP-023, 039–041 |
 | `WP-044` | **P9-Übergabepaket (54 Sätze aus Kap. 8.3)** | M4 | S | WP-043 |
 | `WP-045` | Pagefind-Suche (optional) | M4 | S | WP-039 |
 | `WP-046` | **Prüf-Markierung bei neuen Daten (E-039)** | M4 | M | WP-007, 010, 020 |
+| `WP-047` | Inhalts-Korrekturen vor dem Seitenbau (`E-042`) | M2 | M | WP-048 |
+| `WP-048` | Linter für alle öffentlichen Texte | M2 | S | – |
+| `WP-049` | Live-Verlinkung, ID→Pfad, Weiterleitungen, Linkcheck | M2 | M | – |
+| `WP-050` | Auffindbarkeit (Sitemap, robots, Beschreibungen) | M4 | S | WP-049 |
 
 ## 6. Wie ein Agent ein Paket abarbeitet
 

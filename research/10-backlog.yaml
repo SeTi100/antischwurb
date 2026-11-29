@@ -1,6 +1,6 @@
 # research/10-backlog.yaml
 # Projekt: antischwurb – Arbeitspaket P10 (Umsetzungsplan & Backlog), vorgezogen nach E-032/E-035
-# Stand: 2026-11-29 (ergänzt um E-036–E-041; Status nachgeführt mit L-01) · Eingaben: research/00–08 (ohne 09) + Repo SeTi100/antischwurb (Stand main e4d8b3e)
+# Stand: 2026-11-29 (ergänzt um E-036–E-042; Status nachgeführt mit L-01; Ergänzungen aus 13-plan-pruefung.md) · Eingaben: research/00–08 (ohne 09) + Repo SeTi100/antischwurb (Stand main e4d8b3e)
 # Lesart: Jedes Arbeitspaket (WP) ist auf eine Agent-Sitzung zugeschnitten. T-xx = Schritt für den Projektinhaber.
 # Aufwand: S = bis ca. 1 h Agent-Zeit, M = halbe Sitzung bis ganze Sitzung, L = volle Sitzung (bei Bedarf teilen).
 # Pfade: Repo-Konvention nach A-P10-01 (pipeline/, tools/, rules/) statt der Skizze in 06-technik.md Kap. 9.
@@ -228,6 +228,7 @@ arbeitspakete:
       - "Klasse B schreibt Rohdatei nur nach data/raw/tmp/ und nie in den Commit (Test)."
       - "Klasse C schreibt nur Manifest + abgeleitete Werte (Test)."
       - "status.json enthält pro Quelle die fünf Status-Werte gemäss 08-architektur.md Kap. 5."
+      - "status.json enthält für jede der 60 Quellen einen Eintrag; Quellen ohne Fetcher stehen auf «ausstehend» (13-plan-pruefung.md F-02)."
     abhaengig_von: [WP-008]
     entscheidungen: [E-010, E-012, E-018, E-020]
     status: offen
@@ -301,7 +302,7 @@ arbeitspakete:
     typ: agent
     aufwand: L
     ziel: Eine wiederverwendbare Grafik-Komponente nach P6, inklusive Ehrlichkeitsregeln.
-    eingaben: [research/06-technik.md Kap. 2.1–2.3 und 8, research/08-architektur.md Kap. 4 (gemeinsame Regeln), src/content/grafiken/*.yaml]
+    eingaben: ["research/06-technik.md Kap. 2.1–2.3 und 8", "research/08-architektur.md Kap. 4 (gemeinsame Regeln)", "src/content/grafiken/*.yaml", "research/04-proxys.md Regeln 1–5", "research/05-kommunikation.md Kap. 7.2 (Bausteine A–F)"]
     ergebnis: "src/lib/paleo-axis.ts (S1–S5, yearToAxisU/inverse, Ticks), src/components/ChartIsland.astro (lazy bei Sichtbarkeit, Tree-Shaken ECharts, Okabe-Ito + Linienstile/decal, Bänder grau 20–30 %, lttb nur wo erlaubt), build-zeitige SVG-Vorschau (tools/render_svg.py oder Node-Skript), <details>-Tabelle, Print-CSS, DatenartBadge.astro."
     abnahme:
       - "axisLabel.customValues in der gepinnten ECharts-Version geprüft (P6-[UNGEPRÜFT] Nr. 2); Ergebnis im PR; sonst markLine-Fallback aktiv."
@@ -310,6 +311,8 @@ arbeitspakete:
       - "Tooltip zeigt Jahr, Wert ± Unsicherheit, Datenart, Auflösung, Änderungsrate."
       - "UX-Paket D: Jede Grafik-Option läuft durch mitBewegung() aus src/lib/grafik-bewegung.ts (Aufbau 400 ms, Preset-Wechsel 300 ms, Tooltip ohne Verzögerung, Hervorhebung der Serie); folgeReduzierterBewegung() aktiv (Unit-Test auf die Option)."
       - "UX-Paket D: SVG-Vorschau sofort sichtbar, Canvas blendet in 150 ms darüber; Presets über SegmentSchalter.astro (≥ 44 px, Pfeiltasten, ohne JS bedienbar); Zoom-Schieber mit ZOOM_SCHIEBER."
+      - "Unter jeder Grafik steht «Daten: <Institution>, <Lizenz>» aus lizenz_pflichten der genutzten Quellen (CC BY, 07-recht.md Kap. 2 und 5)."
+      - "UX-Paket E5: Aktionen «Link kopieren» und «Grafik als PNG speichern» mit zeigeRueckmeldung(); das PNG enthält Titel, Datenquelle und Lizenz."
     abhaengig_von: [WP-003, WP-005]
     entscheidungen: [E-005, E-023]
     status: offen
@@ -320,7 +323,7 @@ arbeitspakete:
     typ: agent
     aufwand: L
     ziel: Die Einstiegsgrafik nach E-023/E-024/E-031 rendert mit echten Daten.
-    eingaben: [research/08-architektur.md Kap. 4.1, src/content/grafiken/klimageschichte-800k.yaml, WP-012/013/014-Daten]
+    eingaben: ["research/08-architektur.md Kap. 4.1", "src/content/grafiken/klimageschichte-800k.yaml", "WP-012/013/014-Daten", "research/04-proxys.md Regeln 3–5 (Übergänge, Massstabswechsel)"]
     ergebnis: "Drei gekoppelte Panels (CO₂, global, Antarktis auf eigener Achse mit 2×-Pflichthinweis), Presets 800k-gestreckt, 800k-linear, 12k-linear, 2k-linear, 1850-linear, deglaziation; Holozän-Band nur S2; gestrichelte markLines an den Segmentgrenzen; No-JS-SVG + Tabelle nach Vorgabe."
     abnahme:
       - "Sichtprüfung je Preset als Screenshot im PR (6 Bilder)."
@@ -361,7 +364,10 @@ arbeitspakete:
       - "Abschnitt «Was daran stimmt» steht vor «Wo der Fehlschluss liegt»."
       - "Seite ohne Grafik-JS ≤ 50 KB."
       - "UX-Paket F4/F5: Abschnitte 1–11 optisch in drei .band-Bändern (Kern 1–4, Einordnung 5–8, Vertiefung 9–11), Reihenfolge unverändert; MythBox = .behauptung-kasten (neutral, «…»), «Was daran stimmt» = .was-stimmt; BaseLayout mit zitate."
-    abhaengig_von: [WP-006, WP-007]
+      - "Breadcrumb «Start › So arbeiten wir › …» für wettervorhersage-keine-woche, sonst «Start › Themen › Bereich › …»."
+      - "Abschnitt 10 endet mit Link auf /methodik/; SourceList zeigt je Eintrag Datenart und Unabhängigkeits-Hinweis; Varianten der Behauptung aufklappbar (05-kommunikation.md Kap. 3)."
+      - "Alle internen Links laufen über pfadZu() aus WP-049."
+    abhaengig_von: ["WP-006", "WP-007", "WP-047", "WP-049"]
     entscheidungen: [E-025, E-026, E-027]
     status: offen
 
@@ -377,6 +383,7 @@ arbeitspakete:
       - "Playwright: Hover 400 ms öffnet, Escape schliesst; Touch-Emulation: 1. Tap Vorschau, 2. Tap navigiert."
       - "Ohne JS: normaler Link auf /quellen/<id>/#<zitat_id>."
       - "axe-core: 0 Verstösse."
+      - "UX-Paket C3: Touch-Ziel seitlich erweitert, vertikal auf die Zeilenhöhe begrenzt (kein Fehltreffer auf Nachbarzeilen)."
     abhaengig_von: [WP-007, WP-018]
     entscheidungen: [W-07]
     status: teilweise erledigt (Verhalten mit UX-Paket C, PR #15 gemergt 2026-11-29; offen: Einbindung in die Behauptungsseiten nach WP-018 und axe-Prüfung mit L-02)
@@ -390,11 +397,13 @@ arbeitspakete:
     eingaben: [research/08-architektur.md Kap. 5, data/status.json]
     ergebnis: "src/pages/quellen/index.astro, quellen/[id].astro, FreshnessBadge.astro (aktuell, ueberfaellig, fehler, statisch, manuell; Warnung > 35 Tage ohne Lauf); Textbausteine Fallback, NC, Ephemer, Copernicus."
     abnahme:
-      - "60 Quellenseiten im Build; jede zitat_id ist als Anker vorhanden; Rücklinks zählen insgesamt 148."
+      - "60 Quellenseiten im Build; jede zitat_id ist als Anker vorhanden; Rücklinks werden aus den Belegen berechnet (109 Paare Seite × Zitatstelle in den Behauptungen, dazu Startseite und DachSwitcher) und im Test gegen diese Zählung geprüft; Rücklinks nur auf live Seiten."
       - "Testdaten für alle fünf Status rendern den richtigen Text."
       - "Literaturquellen zeigen keinen Datenart-Badge (datenart null)."
       - "UX-Paket E7: FreshnessBadge nutzt StatusBadge.astro / src/lib/aktualitaet.ts (Symbol + Text je Status, unbekannter Status = Fehler)."
-    abhaengig_von: [WP-010, WP-018]
+      - "Sechster Zustand «ausstehend» («Noch kein automatischer Abruf», neutrales Symbol) für Quellen ohne Fetcher; nie «Abruf fehlgeschlagen» vor dem ersten Abruf."
+      - "Abschnitt «Verwendet in Grafik …» aus grafiken[].p3_ids, auch für die 9 Zitatstellen ohne Text-Rücklink."
+    abhaengig_von: ["WP-010", "WP-018", "WP-047", "WP-049"]
     entscheidungen: [E-019, A-P8-03]
     status: offen
 
@@ -410,7 +419,9 @@ arbeitspakete:
       - "Alle cites der drei Seiten (8 + 7 + 6) öffnen die richtige Zitatstelle."
       - "Linter 0 Fehler; Lighthouse mobil: Performance ≥ 90, Accessibility ≥ 95."
       - "Startseiten-Zahl «Oktober 2026: 426,69 ppm» stammt aus data/processed (nicht hart codiert) oder ist als dynamische Zitatstelle gekennzeichnet."
-    abhaengig_von: [WP-016, WP-017, WP-019, WP-020]
+      - "Startseiten-Blöcke und Bereichsseiten zeigen nur live Behauptungen und gebaute Bereiche (istLive()); BaseLayout zitate auf der Startseite."
+      - "Linkcheck aus WP-049 grün."
+    abhaengig_von: ["WP-016", "WP-017", "WP-019", "WP-020", "WP-047", "WP-049"]
     entscheidungen: [E-032]
     status: offen
 
@@ -564,7 +575,7 @@ arbeitspakete:
     typ: projektinhaber
     aufwand: S
     ziel: ICOS verlangt einen Lizenz-Klick im Browser; das kann kein Workflow (E-019).
-    eingaben: [Landing-URLs aus research/03-datenquellen.yaml (gcb-2025-global-budget, gcb-2025-national-fossil)]
+    eingaben: ["GCB 2026 (erschienen Nov. 2026): https://www.icos-cp.eu/impact/science/global-carbon-budget/2026 – Dateien «2026 Global Budget 2026 v0.1» (meta.icos-cp.eu/objects/tGBR0_JV6zn3TGDzwaIEUNNn) und «2026 National Fossil Carbon Emissions 2026 v0.1» (meta.icos-cp.eu/objects/Zwy3Vk45XdhwcM2gGmo2QuPw), DOI 10.18160/gcp-2026"]
     ergebnis: Zwei XLSX-Dateien (Global Budget, National Fossil) der neuesten Ausgabe (E-037) im Projektordner oder als Upload im Thread.
     abnahme: ["Dateien liegen vor; Ausgabejahr notiert."]
     abhaengig_von: []
@@ -632,13 +643,14 @@ arbeitspakete:
     typ: agent
     aufwand: L
     ziel: CH/DE/AT-Umschaltung nach E-009 für Temperatur und Gletscher.
-    eingaben: [research/08-architektur.md Kap. 4.2 und 6.6, WP-024/025/026-Daten]
+    eingaben: ["research/08-architektur.md Kap. 4.2 und 6.6", "WP-024/025/026-Daten", "research/08-seiten.yaml dach_switcher (Textbausteine, Datenquellen je Land)"]
     ergebnis: "src/components/DachSwitcher.astro (radiogroup, Pfeiltasten, aria-live polite, ?land=CH|DE|AT vor localStorage antischwurb.land), zwei Grafiken, Textbausteine je Land, No-JS: drei <details>-Blöcke."
     abnahme:
       - "Playwright: Tastatur, URL-Parameter, localStorage, aria-live-Ansage."
       - "Umschalter erscheint nur auf regional-dach-klima-gletscher und den zwei zugehörigen Behauptungsseiten (E-009)."
       - "Gletschergrafik nutzt wgms-fog-2026 (E-033)."
       - "UX-Paket E1/E2: Umschalter ist SegmentSchalter.astro; Land über waehleLand() aus src/lib/land.ts (?land=ch, Schweiz, Österreich … werden angenommen)."
+      - "Bereichsseite zeigt dach-temperatur und die Zusatzgrafik schweizer-gletscher; Textbaustein je Land mit Beleg."
     abhaengig_von: [WP-015, WP-024, WP-025, WP-026]
     entscheidungen: [E-009, E-033, A-P8-05]
     status: offen
@@ -691,22 +703,40 @@ arbeitspakete:
     ziel: /themen/, 10 Bereichsseiten, /behauptungen/ (mit Filter), Haupt- und Fussnavigation, Breadcrumb.
     eingaben: [research/08-architektur.md Kap. 1.1–1.4]
     ergebnis: Alle Übersichtsseiten nach 08.
-    abnahme: ["10 Bereichsseiten mit Hauptgrafik, primären und sekundären Behauptungen.", "Linkcheck intern: 0 tote Links.", "UX-Paket F1–F3: Kacheln und Listen als .karte (ganze Fläche klickbar, ein Link); /behauptungen/ mit src/scripts/filter.ts (Suche tolerant: CO2 = CO₂, ae = ä; Bereichs-Chips ≥ 44 px; Trefferzahl per aria-live); ohne JS ganze Liste sichtbar."]
+    abnahme: ["10 Bereichsseiten mit Hauptgrafik, primären und sekundären Behauptungen.", "Linkcheck intern: 0 tote Links.", "UX-Paket F1–F3: Kacheln und Listen als .karte (ganze Fläche klickbar, ein Link); /behauptungen/ mit src/scripts/filter.ts (Suche tolerant: CO2 = CO₂, ae = ä; Bereichs-Chips ≥ 44 px; Trefferzahl per aria-live); ohne JS ganze Liste sichtbar.", "Filter mit 11. Chip «So arbeiten wir»; Kachelzahl = primäre Behauptungen; Quellenliste je Bereich = p3_ids der Hauptgrafik(en) + quellen_rohdaten der primären Behauptungen, nach rang sortiert."]
     abhaengig_von: [WP-036, WP-037, WP-038]
     entscheidungen: [E-006, E-007]
     status: offen
 
   - id: WP-040
-    titel: Methodik, Glossar, Bald verfügbar
+    titel: Glossar und Bald verfügbar
+    meilenstein: M2
+    typ: agent
+    aufwand: S
+    ziel: /glossar/ (30 Begriffe) und /bald/ früh live, weil sie keine Daten brauchen (13-plan-pruefung.md F-01).
+    eingaben: ["research/08-architektur.md Kap. 6.2 und 6.5", src/content/glossar.yaml, src/content/seiten/bald.yaml]
+    ergebnis: Zwei Seiten ohne JavaScript (ausser Quellen-Vorschau als eigene Datei, falls Belege).
+    abnahme:
+      - "Linter 0 Fehler."
+      - "Jeder Glossarbegriff und jedes Thema auf /bald/ hat einen Anker (#<id>), Ziel der Links aus WP-049."
+    abhaengig_von: [WP-018, WP-049]
+    entscheidungen: [E-006, E-024]
+    status: offen
+
+  - id: WP-051
+    titel: Methodik «So arbeiten wir»
     meilenstein: M4
     typ: agent
     aufwand: M
-    ziel: /methodik/ («So arbeiten wir», inkl. #lizenzen und PWA-Hilfe), /glossar/ (30 Begriffe), /bald/.
-    eingaben: ["research/08-architektur.md Kap. 6.1, 6.2, 6.5"]
-    ergebnis: Drei Seiten ohne JavaScript (ausser CitationLink-Inline-Script).
-    abnahme: ["Linter 0 Fehler.", "Methodik verlinkt wettervorhersage-keine-woche und datenarten-vergleich."]
-    abhaengig_von: [WP-034, WP-018]
-    entscheidungen: [E-002, E-006, A-P8-02]
+    ziel: /methodik/ mit allen Abschnitten inkl. #lizenzen und #offline (früher Teil von WP-040).
+    eingaben: ["research/08-architektur.md Kap. 6.1", src/content/seiten/methodik.yaml, research/03-datenquellen.yaml (landing_url der NC-Datensätze)]
+    ergebnis: "Methodik-Seite ohne JavaScript (ausser Quellen-Vorschau als eigene Datei); Issue-Vorlage .github/ISSUE_TEMPLATE/inhalt.yml (Seite, Satz, Beleg) für #fehler-melden."
+    abnahme:
+      - "Linter 0 Fehler."
+      - "Methodik verlinkt wettervorhersage-keine-woche und zeigt datenarten-vergleich."
+      - "Die 5 NC-Datensätze unter #lizenzen erscheinen mit ausgeschriebenem Namen und externem Link auf landing_url, ohne eigene Quellenseite (A-P8-06)."
+    abhaengig_von: [WP-018, WP-034, WP-036]
+    entscheidungen: [E-002, E-006, E-041, A-P8-02, A-P8-06]
     status: offen
 
   - id: WP-041
@@ -720,6 +750,7 @@ arbeitspakete:
     abnahme:
       - "Build-Warnung, solange das Impressum den Platzhalter enthält (build_regel aus 08-seiten.yaml)."
       - "Keine private Wohnadresse im Repo (grep-Test)."
+      - "Datenschutz nennt im localStorage nur das gewählte Land (kein Hell-/Dunkel-Schalter, Modus folgt dem System)."
     abhaengig_von: [WP-018]
     entscheidungen: [E-016, E-022, E-029]
     status: offen
@@ -773,12 +804,13 @@ arbeitspakete:
     ergebnis: "research/10-abnahme-mvp.md mit Zählungen und Prüfergebnissen."
     abnahme:
       - "19/19 Behauptungen, 10/10 Bereiche, 16/16 Grafiken, 60/60 Quellen, 30 Glossarbegriffe live."
-      - "148/148 cites lösen auf; 0 NC-Serien in Grafiken; 0 Fallback-Rohdaten; Linter 0 Fehler."
+      - "148/148 Belege in Behauptungen und alle Belege auf Startseite und DachSwitcher lösen auf; Rücklinks berechnet; Linkcheck aus WP-049 grün; 0 NC-Serien in Grafiken; 0 Fallback-Rohdaten; Linter 0 Fehler."
       - "Externer Linkcheck aller landing_url/download_url (Ergebnisliste, tote Links als Issue)."
       - "Lighthouse mobil auf 5 Stichprobenseiten: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95."
       - "Ladezeit-Budget aus 06 Kap. 8 eingehalten."
       - "Zwei Wochen Daten-Workflow ohne daten-fehler-Issue oder alle Issues geschlossen."
-    abhaengig_von: [WP-023, WP-039, WP-040, WP-041]
+      - "Textseiten ohne Grafik laden kein JavaScript ausser der Quellen-Vorschau (06-technik.md Kap. 8.3)."
+    abhaengig_von: ["WP-023", "WP-039", "WP-040", "WP-041", "WP-050", "WP-051"]
     entscheidungen: [E-032]
     status: offen
 
@@ -828,6 +860,72 @@ arbeitspakete:
     entscheidungen: [E-039]
     status: offen
 
+
+  - id: WP-047
+    titel: Inhalts-Korrekturen vor dem Seitenbau
+    meilenstein: M2
+    typ: agent
+    aufwand: M
+    ziel: Alle Seiten erben widerspruchsfreie Inhalte; kein Satz verspricht eine Seite, die es nicht gibt.
+    eingaben: [research/13-plan-pruefung.md Kap. 3–4, src/content/, research/08-seiten.yaml, research/03-datenquellen.yaml]
+    ergebnis: "grafiken/*.yaml: seiten an grafik_ids angeglichen (I-01); Sätze I-02 und I-03 ersetzt oder belegt; unabhaengigkeit_hinweis und rohdaten_basis der 60 Quellen in Einfache Sprache und Schweizer Rechtschreibung (I-04); DachSwitcher-Textbausteine in dach-temperatur.yaml übernommen (V-05); 08-seiten.yaml bleibt Planungsstand (A-P10-05), Abweichungen in research/00-status.md."
+    abnahme:
+      - "Schema-Test: grafik.seiten == Menge der Seiten, die die Grafik als grafik_id/hauptgrafik/zusatzgrafik/grafik nutzen."
+      - "grep: kein «Seite zu», «folgt in Phase» ohne Link auf eine gebaute Seite oder /bald/#id."
+      - "Linter (WP-048) über src/content/quellen/: 0 Fehler."
+      - "Belegprüfung findet die 3 DachSwitcher-Belege."
+    abhaengig_von: [WP-048]
+    entscheidungen: [E-009, E-025, A-P10-05]
+    status: offen
+
+  - id: WP-048
+    titel: Linter für alle öffentlichen Texte
+    meilenstein: M2
+    typ: agent
+    aufwand: S
+    ziel: Sprachregeln gelten für jeden Text, der auf der Seite erscheint, nicht nur für Behauptungen.
+    eingaben: [tools/textlint.py, rules/05-kommunikation.yaml, research/07-recht.md Kap. 4]
+    ergebnis: "textlint prüft zusätzlich die Textfelder in src/content/{seiten,bereiche,grafiken,quellen}/*.yaml und glossar.yaml (Sprachregeln, Sperrwörter, ß, «…», Gender, Anrede, neu: Ersatz-Umlaute ae/oe/ue als Fehler mit Ausnahmeliste); Wortzählung der Behauptungen inklusive titel_h1, haeufige_behauptung, kurzantwort, fakten_fazit; Warnung bei Eigennamen von Personen/Parteien/Firmen in Behauptungstexten."
+    abnahme:
+      - "Testfall «Unabhaengige» in einer Quellen-YAML → Fehler; «Gauß» → Fehler."
+      - "Wortzahlen der 19 Seiten liegen im Bereich der P8-Zählung (08 Kap. 8.2, ± 5 %)."
+      - "CI ruft den erweiterten Linter auf; research/ bleibt ausgenommen (test_research)."
+    abhaengig_von: []
+    entscheidungen: [E-017, E-025, E-026, E-027]
+    status: offen
+
+  - id: WP-049
+    titel: Live-Verlinkung, ID→Pfad, Weiterleitungen und interner Linkcheck
+    meilenstein: M2
+    typ: agent
+    aufwand: M
+    ziel: Kein Link führt auf eine nicht freigeschaltete oder nicht existierende Seite, ab der ersten öffentlichen Inhaltsseite.
+    eingaben: [research/13-plan-pruefung.md Kap. 3, src/lib/navigation.ts, public/_redirects, research/08-seiten.yaml]
+    ergebnis: "src/lib/verweise.ts: pfadZu(typ, id) für Behauptung (ID→Slug), Bereich (methoden-datenarten → /methodik/), Quelle, Grafik-Anker, Glossar; istLive() aus entwurf-Feld; Nicht-MVP-Bereiche → /bald/#id oder kein Link; 9 Weiterleitungen /behauptungen/<id>/ → /behauptungen/<slug>/ (301); tools/linkcheck.mjs prüft in dist/ jedes interne href und jeden Anker; CI-Schritt nach dem Build."
+    abnahme:
+      - "Unit-Tests: alle 19 IDs und 19 Slugs lösen auf denselben Pfad auf; Entwurf → kein Link."
+      - "Linkcheck: 0 tote interne Links, 0 fehlende Anker, 0 Links auf Entwürfe."
+      - "build-report: Weiterleitungen unter der Free-Plan-Grenze."
+    abhaengig_von: []
+    entscheidungen: [A-P8-01, A-P8-02, A-P10-07]
+    status: offen
+
+  - id: WP-050
+    titel: Auffindbarkeit (Sitemap, robots, Beschreibungen, Vorschaubild)
+    meilenstein: M4
+    typ: agent
+    aufwand: S
+    ziel: Die Seite lässt sich finden und sauber teilen, bevor sie bekannt gemacht wird (E-038).
+    eingaben: [research/10-plan.md A-P10-07, src/layouts/BaseLayout.astro, astro.config.mjs]
+    ergebnis: "sitemap.xml aus allen live Seiten (ohne Entwürfe, ohne 404), robots.txt mit Sitemap-Verweis, Meta-Beschreibung je Seite (Behauptung: kurzantwort ohne Beleg-Markup; Bereich: kernfrage; Quelle: einfache_erklaerung), ein statisches Vorschaubild (eigene Datei, keine Fremd-Hosts), Favicon."
+    abnahme:
+      - "Sitemap enthält genau die Seiten, die istLive() liefert."
+      - "Keine Seite mit dem Standardtext als Beschreibung."
+      - "CSP unverändert; 0 Fremd-Hosts (build-report)."
+    abhaengig_von: [WP-049]
+    entscheidungen: [E-022, E-038, E-041]
+    status: offen
+
   - id: WP-045
     titel: Suche mit Pagefind (optional)
     meilenstein: M4
@@ -865,6 +963,13 @@ betrieb:
     titel: Abhängigkeiten aktualisieren
     regel: "Vierteljährlich npm- und pip-Versionen prüfen; Update nur mit grüner CI und Playwright."
 
+  - id: B-08
+    titel: Datenschutz-Grundlagen prüfen
+    regel: "Im August 2027 und danach jährlich DPF-Zertifizierung von Cloudflare (gültig bis 2027-09-15) und Customer DPA prüfen; Datenschutzseite nachführen (13-plan-pruefung.md R-02)."
+  - id: B-09
+    titel: Externe Quellenlinks prüfen
+    regel: "Monatlich landing_url und download_url aller Quellen prüfen (im Live-Check, L-04); tote Links als Issue mit Label betrieb (13-plan-pruefung.md R-03)."
+
 # ---------------------------------------------------------------- Launch (research/12-launch-plan.md Kap. 3)
 launch_pakete:
   - {id: L-01, titel: "Backlog nachführen", phase: 0, status: "erledigt mit diesem PR (2026-11-29)"}
@@ -885,6 +990,8 @@ phase2_epics:
   - {id: E2-07, titel: "Umwelt-Startpaket (Phase-2-Bereiche aus 01-themen.yaml)", bezug: E-006}
   - {id: E2-08, titel: "Eigene Domain über Cloudflare-Nameserver", bezug: E-016}
   - {id: E2-09, titel: "Phase 3: pfas-und-nitrat-panikmache teilen; Umwelt-Behauptungen stufe niedrig", bezug: "E-014, E-015"}
+  - {id: E2-10, titel: "Top-15 vervollständigen: kein-wissenschaftlicher-konsens, klimamodelle-liegen-immer-falsch, co2-ist-pflanzennahrung, extremwetter-nimmt-nicht-zu, dazu vulkane-mehr-co2; direkt nach E2-01", bezug: "E-042, F-38"}
+  - {id: E2-11, titel: "Ungenutzte P3-Datensätze nach P9 aufnehmen: zuerst noaa-uscrn-monthly, noaa-gml-ghg-global, dann lr04-benthic-stack, uah-msu-v6-1-tlt (Fallback), piomas-sea-ice-volume (Fallback)", bezug: "E-042, F-37"}
 
 # ---------------------------------------------------------------- Abdeckung (Abnahme P10)
 abdeckung:
@@ -892,7 +999,7 @@ abdeckung:
     startseite: WP-021
     bereichsseiten_10: WP-039 (eiszeiten-milankovic, treibhausgase bereits WP-021)
     behauptungen_19: "WP-021 (3) + WP-036 (5) + WP-037 (5) + WP-038 (6) = 19"
-    methodik_glossar_bald: WP-040
+    methodik_glossar_bald: WP-040 (Glossar, Bald), WP-051 (Methodik)
     quellen_60: WP-020
     impressum_datenschutz: WP-041
     "404": WP-003
@@ -929,7 +1036,10 @@ abdeckung:
     pwa_offline: WP-022, WP-023
     no_js_print: WP-015, WP-023
     dach_switcher: WP-035
-    text_linter: WP-002, WP-009
+    text_linter: WP-002, WP-009, WP-048
+    verweise_live_redirects_linkcheck: WP-049
+    sitemap_robots_beschreibung: WP-050
+    grafik_aktionen_namensnennung: WP-015
     lizenz_guard: WP-008
     pruef_markierung_neue_daten: WP-046
     heartbeat_45_tage: "bereits im Repo (update-data.yml); WP-010 erweitert status.json"

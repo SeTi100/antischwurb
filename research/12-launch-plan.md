@@ -60,7 +60,7 @@ Phase 1 Daten ──► Phase 2 Grafiken ──► Phase 3 Erste Seiten ──�
 | **2** Grafiken | WP-015 ChartIsland (mit `grafik-bewegung.ts`, SegmentSchalter), WP-016 Leitgrafik, WP-017 Temperatur/Mauna Loa | 6 Presets der Leitgrafik als Screenshot im PR | Phase 1 |
 | **3** Erste Seiten | WP-018 Vorlage, WP-019 (Verhalten mit #15 erledigt, Rest: Einbindung + axe), WP-020 Quellenseiten + FreshnessBadge, WP-021 drei Seiten + Startseite | 3 Behauptungsseiten live, alle Belege führen auf Quellenseiten | Phase 2 |
 | **4** Offline + Tests | WP-022 PWA, WP-023 Playwright; neu `L-02` axe-core + reduzierte Bewegung in Playwright, `L-03` Lighthouse CI | Playwright und Lighthouse laufen in CI auf jedem PR | Phase 3 |
-| **5** Restinhalte | WP-031–034 Grafiken, WP-035 DachSwitcher, WP-036–038 16 Behauptungen, WP-039 Übersichten + Navigation, WP-040 Methodik/Glossar, WP-046 Prüf-Markierung | G1, G2, G4 erfüllt | Phase 3, Fetcher |
+| **5** Restinhalte | WP-031–034 Grafiken, WP-035 DachSwitcher, WP-036–038 16 Behauptungen, WP-039 Übersichten + Navigation, WP-051 Methodik, WP-046 Prüf-Markierung, WP-050 Auffindbarkeit (Glossar und `/bald/` als WP-040 schon in Phase 3; WP-047–049 vor WP-018, `E-042`) | G1, G2, G4 erfüllt | Phase 3, Fetcher |
 | **6** Recht + Betrieb | WP-041 Impressum/Datenschutz, WP-042 Mail-Entwürfe, `T-04`, `T-05`; neu `L-04` Live-Check, `L-05` Dependabot, `L-06` Domain und Rollback | G5, G9–G12 erfüllt | WP-041 braucht WP-018 |
 | **7** Abnahme + Launch | WP-043 Abnahmelauf, WP-044 P9-Paket, `T-06` Launch-Freigabe | Launch-Gate Kap. 2 komplett | alles davor |
 | **danach** | P9 Red Team, Korrekturen, Phase 2 (`E2-01` ff.) | – | Launch (`E-038`) |
