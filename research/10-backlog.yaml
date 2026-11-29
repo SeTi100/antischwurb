@@ -870,7 +870,7 @@ launch_pakete:
   - {id: L-01, titel: "Backlog nachführen", phase: 0, status: "erledigt mit diesem PR (2026-11-29)"}
   - {id: L-02, titel: "Barrierefreiheit automatisch prüfen (Playwright + axe-core, reduzierte Bewegung, ohne JS)", phase: 4, status: "erledigt (2026-11-29)"}
   - {id: L-03, titel: "Lighthouse in CI mit Schwellen aus G6/G7", phase: 4, status: "erledigt (2026-11-29)"}
-  - {id: L-04, titel: "Live-Check täglich, Fehler als Issue mit Label betrieb (E-041)", phase: 6, status: offen}
+  - {id: L-04, titel: "Live-Check täglich, Fehler als Issue mit Label betrieb (E-041)", phase: 6, status: "erledigt (2026-11-29), Testlauf mit falscher URL durch Tim offen"}
   - {id: L-05, titel: "Dependabot für npm, pip und GitHub Actions, monatlich, gruppiert (B-07)", phase: 6, status: offen}
   - {id: L-06, titel: "Rollback-Anleitung; keine eigene Domain (E-041)", phase: 6, status: offen}
 
