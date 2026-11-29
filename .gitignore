@@ -7,3 +7,5 @@ __pycache__/
 .venv/
 .wrangler/
 .astro/
+test-results/
+playwright-report/

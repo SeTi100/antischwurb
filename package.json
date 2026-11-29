@@ -12,7 +12,8 @@
     "check": "astro check",
     "build": "astro build && node tools/build-report.mjs",
     "preview": "astro preview",
-    "test": "node --test --test-concurrency=1 tests/*.test.ts tests/*.test.mjs"
+    "test": "node --test --test-concurrency=1 tests/*.test.ts tests/*.test.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -21,6 +22,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
     "@types/node": "^26.6.11",
     "typescript": "^6.0.3",
     "yaml": "2.9.1"

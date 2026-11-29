@@ -37,3 +37,20 @@ jobs:
         run: npm test
       - name: Astro-Build (inkl. Build-Report Budget und Fremd-Hosts)
         run: npm run build
+
+  # L-02 (research/12-launch-plan.md, Gate G7): axe-core, reduzierte Bewegung und ohne JS auf jeder gebauten Seite
+  barrierefreiheit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Chromium für Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Playwright mit axe-core
+        run: npm run test:e2e

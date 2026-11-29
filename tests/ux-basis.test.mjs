@@ -1,5 +1,5 @@
 // UX-Paket A (research/11-ux-review.md, E-040): Grundregeln für Bewegung, Fokus und Klickflächen.
-// Prüft die Quell-CSS statisch; der Browser-Test mit reducedMotion folgt in WP-023 (Playwright).
+// Prüft die Quell-CSS statisch; der Browser-Test mit reducedMotion steht in tests/e2e/barrierefreiheit.spec.ts (L-02).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
