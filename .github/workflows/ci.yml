@@ -54,3 +54,26 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Playwright mit axe-core
         run: npm run test:e2e
+
+  # L-03 (research/12-launch-plan.md, Gate G6/G7): Lighthouse mobil gegen den lokalen Build, Schwellen in lighthouserc.json
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Lighthouse CI (Performance ≥ 90, Accessibility ≥ 95, LCP < 1,8 s, CLS 0)
+        run: npx --yes @lhci/cli@0.16.1 autorun
+      - name: Berichte als Artefakt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-berichte
+          path: lighthouse-berichte/
+          if-no-files-found: ignore
+          retention-days: 14
